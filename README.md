@@ -21,6 +21,7 @@ Hackathon Claude Community × Nova «Reinventing Networking in the AI Era» (Mad
 | `docs/investigacion/jurado.md` | Quién es cada juez, qué ha dicho en público y qué valora; patrocinadores y organización |
 | `docs/investigacion/nova.md` | Nova y Nova Recruiter: negocio, precios, lo que publican de su MCP y su tesis sobre networking |
 | `docs/investigacion/nova-mcp.md` | El MCP de Nova Recruiter comprobado al conectarlo: cómo se entra, las 165 herramientas, qué devuelve una búsqueda y un perfil, tiempos, límites y qué no llamar |
+| `docs/investigacion/charlas.md` | Lo que se dice en las charlas y presentaciones del fin de semana, con quién lo cuenta y cuándo |
 | `docs/investigacion/builderbase.md` | Lo que dice el panel de BuilderBase campo a campo: plazos, check-ins, entrega, criterios, jurado, premios, recursos y ayuda |
 | `docs/investigacion/mercado.md` | Productos que ya existen por área, huecos y datos con fuente |
 | `docs/investigacion/participantes.md` | Equipos y participantes según BuilderBase el viernes por la noche (la hora está en el archivo) |

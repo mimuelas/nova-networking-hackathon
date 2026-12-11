@@ -1,6 +1,6 @@
 # Estado actual
 
-Actualizado el 11/12/2026 a las 20:47.
+Actualizado el 11/12/2026 a las 20:53.
 
 ## Dónde estamos
 
@@ -25,9 +25,9 @@ Actualizado el 11/12/2026 a las 20:47.
 
 ## Pendiente
 
-- Crear el equipo en BuilderBase (sin equipo de 2 a 4 no se puede entregar). Lo hace una persona del equipo.
-- Charlas del sábado (Karumi 12:00, Cristian 15:30) y del domingo (Eduardo 12:00): apuntar lo que digan en `docs/investigacion/charlas.md` y añadir su línea al índice del README.
-- Check-in de sábado y domingo en BuilderBase (abre a las 07:00).
+- Crear el equipo en BuilderBase (sin equipo de 2 a 4 no se puede entregar). El equipo lo estaba creando el viernes a las 20:52; falta comprobarlo en el panel.
+- Charlas del sábado (Karumi 12:00, Cristian 15:30) y del domingo (Eduardo 12:00): apuntar lo que digan en `docs/investigacion/charlas.md`. La presentación del reto del viernes ya está apuntada: siguió el guion de las diapositivas.
+- Check-in de sábado y domingo en BuilderBase (abre a las 07:00). El del viernes está hecho.
 - Sin fuente todavía: proyectos ganadores de la edición de octubre.
 - MCP de Nova sin probar: campañas, mensajes y contacto (envían o cobran), ATS y CRM, y las claves de Settings › API (`nova-mcp.md`, sección 11).
 - Post de LinkedIn: borradores en `docs/post-linkedin.md`, sin publicar.
