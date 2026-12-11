@@ -1,10 +1,10 @@
 # Estado actual
 
-Actualizado el 11/12/2026 a las 20:53.
+Actualizado el 11/12/2026 a las 21:58.
 
 ## Dónde estamos
 
-- Hackathon en curso (viernes 11/12 19:45 → domingo 13/12 15:30). Equipo formado en persona; nombre por decidir y **sin crear todavía en BuilderBase** (comprobado a las 20:36: Miguel no figura en ninguno).
+- Hackathon en curso (viernes 11/12 19:45 → domingo 13/12 15:30). **Equipo creado en BuilderBase: «ReiNet»**, 2 de 4 plazas (Angels, líder, y Miguel), con dos huecos libres (BuilderBase › My team, 11/12 a las 21:57). Entregas hechas: 0 de 4.
 - Fase: recabar y centralizar toda la información disponible. No hay código del reto ni idea elegida.
 - Créditos de la API de Claude: 100 $ por persona, solicitados; Anthropic confirmó por correo el primer tramo.
 - **Nova Recruiter**: cuenta creada en el entorno de pruebas con el Google de muelastenoriomiguel (empresa «Claude Code Community», la única forma de pasar el alta), plan Growth activo con la tarjeta de prueba de Stripe (sin cobro) y MCP conectado y probado. Para usarlo desde Claude Code en este repo está `.mcp.json`: al abrir una sesión nueva pide aprobar el servidor `nova-recruiter` y después se entra con esa cuenta desde `/mcp` (la aprobación se ha visto con `claude mcp list`; el inicio de sesión desde `/mcp` está sin probar).
@@ -25,7 +25,7 @@ Actualizado el 11/12/2026 a las 20:53.
 
 ## Pendiente
 
-- Crear el equipo en BuilderBase (sin equipo de 2 a 4 no se puede entregar). El equipo lo estaba creando el viernes a las 20:52; falta comprobarlo en el panel.
+- Elegir la idea y escribir el guion de la demo (un usuario del dataset, tres acciones) antes de programar.
 - Charlas del sábado (Karumi 12:00, Cristian 15:30) y del domingo (Eduardo 12:00): apuntar lo que digan en `docs/investigacion/charlas.md`. La presentación del reto del viernes ya está apuntada: siguió el guion de las diapositivas.
 - Check-in de sábado y domingo en BuilderBase (abre a las 07:00). El del viernes está hecho.
 - Sin fuente todavía: proyectos ganadores de la edición de octubre.

@@ -25,4 +25,4 @@ Una página con lo esencial de toda la investigación. Cada afirmación sale de 
 - ~~Javier Vadillo~~: resuelto. Es Javier Sánchez Vadillo, Founding Full-Stack AI Engineer en Karumi, según su perfil de LinkedIn. (`jurado.md`, sección 4)
 - **Edición de octubre**: no hay publicaciones de los organizadores sobre los proyectos ganadores. (`nova.md`)
 - **Cifras del dataset**: son de respuestas simuladas; el propio kit pide contrastarlas con personas reales antes de usarlas en un pitch.
-- **Equipo en BuilderBase**: a las 20:36 del viernes aún no estaba creado, y sin equipo de 2 a 4 no se puede entregar. (`participantes.md`)
+- ~~Equipo en BuilderBase~~: resuelto. Equipo «ReiNet», 2 de 4 (Angels, líder, y Miguel), según BuilderBase › My team el 11/12 a las 21:57.
