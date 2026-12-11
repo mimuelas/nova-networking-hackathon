@@ -1,0 +1,96 @@
+linkedin_premium: 1 | R039
+open_to_work: 9 | R024, R043, R052, R078, R101, R129, R135, R173, R196
+linkedin_publicar: 19 | R010, R021, R022, R036, R040, R042, R047, R048, R069, R073, R082, R107, R145, R152, R153, R155, R171, R186, R200
+mensajes_frio: 47 | R007, R011, R017, R020, R024, R026, R036, R038, R047, R051, R055, R057, R058, R073, R075, R078, R081, R082, R089, R092, R094, R097, R099, R101, R106, R124, R125, R126, R129, R132, R137, R156, R158, R160, R161, R165, R167, R170, R178, R179, R182, R183, R186, R188, R195, R198, R199
+candidaturas_cv: 32 | R003, R021, R022, R025, R032, R038, R055, R060, R062, R069, R070, R073, R075, R076, R103, R105, R107, R109, R114, R130, R139, R141, R142, R154, R159, R166, R179, R180, R184, R190, R191, R197
+eventos_meetups: 53 | R005, R007, R009, R012, R014, R019, R023, R026, R027, R030, R032, R035, R037, R039, R041, R048, R053, R058, R064, R072, R075, R076, R079, R080, R084, R086, R100, R102, R111, R116, R119, R120, R121, R122, R124, R128, R129, R131, R140, R143, R150, R153, R156, R162, R168, R178, R181, R183, R187, R188, R192, R195, R200
+ferias_congresos: 19 | R047, R056, R060, R091, R095, R097, R098, R104, R113, R117, R127, R133, R144, R146, R163, R165, R182, R189, R194
+mentoring_programas: 8 | R006, R008, R015, R077, R148, R149, R157, R178
+plataformas_pago_agencias: 11 | R004, R008, R039, R066, R104, R106, R113, R118, R120, R158, R161
+cursos_formacion: 34 | R002, R007, R034, R038, R050, R051, R054, R056, R059, R061, R063, R065, R067, R082, R083, R110, R113, R115, R126, R136, R141, R154, R155, R166, R170, R171, R172, R173, R175, R183, R184, R192, R197, R199
+aceleradoras: 5 | R016, R018, R176, R178, R195
+instagram_redes: 23 | R010, R041, R053, R066, R067, R069, R085, R086, R089, R093, R094, R109, R116, R117, R118, R132, R141, R143, R144, R158, R159, R161, R162
+web_propia: 9 | R044, R049, R079, R084, R091, R103, R119, R139, R162
+asociaciones_colegio: 14 | R001, R039, R040, R048, R069, R077, R079, R121, R123, R131, R149, R157, R184, R185
+coworking: 3 | R012, R168, R182
+excompaneros_referidos: 26 | R013, R017, R018, R022, R027, R033, R042, R056, R062, R071, R090, R099, R107, R118, R122, R132, R141, R142, R152, R163, R166, R170, R184, R186, R194, R198
+empty P13: 5
+
+--- cold message numbers
+R003 | Mandé el portfolio a unos 30 estudios de Madrid. Me contestaron 3, uno para decirme que no.
+R011 | Escribir a gente de empresas donde quería entrar, preguntando, no pidiendo trabajo. Contestaba 1 de cada 10, pero ese 1 a veces ayudaba de verdad.
+R017 | Para la semilla mandé unos 80 correos en frío a fondos: 6 reuniones, 1 inversión. Lo que funcionó de verdad fueron las presentaciones de otros fundadores.
+R020 | LinkedIn me funcionó para el primer trabajo: escribí a unas 40 personas que habían venido de la ciencia al desarrollo. Contestaron bastantes, la verdad.
+R026 | He escrito a unas 15 personas por LinkedIn con mensaje personalizado, me contestaron 4 y solo una aceptó un café. Fui a una jornada de renovables y estuvo bien, pero era todo de ventas.
+R038 | Hice un curso de modelización financiera para reforzar el CV. Mandé mensajes a 10 personas de fondos, me contestaron dos, con una tomé café y fue muy útil.
+R051 | Mandé unos 15 mensajes en LinkedIn a medical advisors, me contestaron 2. Uno muy majo, el otro me intentó vender un máster de 9.000 euros.
+R054 | Probé lo de la aseguradora y fue un error, era más comercial que sanitario. Ahora hago cursos online, que algo ayudan, y he escrito a 4 o 5 personas, me contestaron 2.
+R058 | He escrito unos 20 mensajes en LinkedIn este otoño: 4 respuestas, 1 llamada. Fui a un meetup de IA y salud que estuvo bien pero nadie estaba contratando.
+R081 | Probé a escribir a dircoms por LinkedIn con un mensaje majo: contestaron 2 de 15. Lo que funcionó fue ir a presentaciones de informes y quedarme al café.
+R092 | Escribí a tres responsables de derechos por LinkedIn. Una me contestó y tomamos un café, me dio buenos consejos. Los otros dos ni lo leyeron.
+R095 | Fuimos con stand a una feria, mucha gente jugó a la demo y muy buen rollo, pero de publishers solo vinieron dos. Mandamos el deck a unos 25 por correo: 3 respuestas, todas 'no es para nosotros'.
+R106 | Me apunté a un club de pádel para conocer gente y algo ha funcionado. Por LinkedIn escribí a cuatro o cinco personas del sector en Palma, contestaron dos.
+R125 | Me tomé el perfil de LinkedIn más en serio y escribí a una docena de startups. Contestaron tres, una me pidió un informe gratis y ya no supe más.
+R126 | Un curso online de fotovoltaica y escribir a 6 o 7 personas por LinkedIn. Me contestaron dos, una muy maja. Lo demás silencio.
+R132 | Escribí a gente de promotoras por LinkedIn, contestó uno de cinco. Lo que mejor me ha ido es preguntar a ex compañeros de la constructora que se fueron.
+R137 | Escribí a 10 o 12 técnicos de eólica por LinkedIn, me respondieron 3 y uno me pasó el contacto de su jefe. Eso fue lo mejor.
+R151 | Probé a mandar una plantilla a 60 AEs: contestaron cuatro. Cuando les hablo como excomercial, de cuota y de variable, la cosa cambia. Lo que mejor me funciona es pedir a cada candidato que coloco dos nombres de su antiguo equipo.
+R154 | Mandé el portafolio a unas 30 agencias, me contestaron 4 y era para decir que no. Me apunté a un curso de IA para diseñadores a ver si me reciclo, de momento bien.
+R161 | Hice una tanda de mensajes a 40 negocios por Instagram con un vídeo de muestra. Me respondieron 5, cerré 1. También probé con un perfil en una plataforma de freelancers pero ahí compites por precio con gente de todo el mundo.
+R165 | Mando mensajes por LinkedIn a importadores, responde uno de cada diez más o menos. Las ferias funcionan pero voy a dos al año como mucho.
+R167 | Probé con plantillas, fatal. Empecé a escribir mensajes cortos mencionando algo de su GitHub y subió bastante. También les pedí a los devs de casa que me pasen contactos y algún nombre bueno salió.
+R179 | Actualicé el perfil y escribí a cinco personas. Me contestaron dos, muy amables, y ahí se quedó. Los portales de empleo del sector tienen ofertas de técnico junior o de director, nada en medio.
+R182 | Cold emails to agencies (2 replies out of ~40), a stand at a startup event (mostly students), coworking breakfasts (nice people, zero business).
+R184 | Mandar portfolio a doce estudios, presentarme a un concurso con mi amiga, ir a dos actos del colegio. Lo único que ha salido es lo del concurso, y por la amiga.
+R186 | Mensajes con plantilla por LinkedIn (fatal), mensajes uno a uno (mejor, pero no me da la vida) y publicar en los grupos de nómadas. Lo que mejor funciona es pedir a los que ya hemos colocado que me pasen a amigos.
+R188 | Escribí a tres profesionales por LinkedIn y me contestó una. Fui a unas jornadas de patrimonio pero eran todo profesores.
+R195 | Un programa de aceleración online (útil), dos foros de inversión en Madrid (carísimo ir, poca conversión) y mensajes en frío a inversores: de 30, me contestaron 3.
+R196 | Puse el 'open to work' (tardé una semana en decidirme). He escrito a unos 15 contactos, contestaron 9 y salieron dos procesos. Ninguna oferta todavía.
+R007 | Clases de castellano (ya lo hablo bastante bien), eventos de producto, mensajes en frío. Lo que mejor ha funcionado fue un evento pequeño, de unas 20 personas.
+R036 | He escrito notas de tesis sobre algunos sectores y las he compartido en LinkedIn, me han dado algo de visibilidad. Los mensajes en frío a partners: casi cero respuestas.
+R104 | Contraté una vez a una agencia de exportación que te prometía agendas en ferias. Tres reuniones y ninguna venta. Lo que más me ha servido es que otra bodega me pase un contacto.
+R062 | Los portales de empleo de siempre, tirar de la base de datos de la oficina y pedir a los que ya están trabajando que traigan a algún conocido. Eso último es lo único que funciona de verdad.
+
+W primary+secondary: n=54 paid=32 ge10=19 empresa=6 {'10-30': 14, '<=10': 13, '>30': 5, 'No': 16, 'Empresa': 6}
+  P19=Si: R007, R016, R018, R026, R036, R058, R081, R092, R095, R102, R104, R118, R120, R122, R126, R129, R135, R139, R143, R154, R176, R177, R179, R191, R195, R198
+
+Founders (P1): n=14 paid=12 ge10=9 empresa=0 {'>30': 3, '10-30': 6, 'No': 2, '<=10': 3}
+  P19=Si: R016, R018, R094, R095, R120, R122, R143, R176, R177, R195
+
+Founders+freelance in W/E: n=35 paid=24 ge10=17 empresa=0 {'No': 11, '10-30': 12, '>30': 5, '<=10': 7}
+  P19=Si: R012, R016, R018, R084, R094, R095, R104, R118, R120, R122, R143, R154, R173, R176, R177, R195, R198
+
+Job changers (empleado buscando cambio) in W/I/B: n=37 paid=20 ge10=10 empresa=2 {'No': 15, '10-30': 9, '<=10': 10, 'Empresa': 2, '>30': 1}
+  P19=Si: R004, R006, R007, R026, R029, R031, R033, R051, R058, R097, R114, R126, R128, R129, R135, R139, R141, R179, R191
+
+I or B primary/secondary: n=44 paid=14 ge10=6 empresa=4 {'No': 26, '10-30': 4, 'Empresa': 4, '>30': 2, '<=10': 8}
+  P19=Si: R004, R006, R016, R021, R029, R031, R033, R051, R058, R071, R081, R097, R110, R114, R123, R128, R141, R148, R184
+
+P10 interview with insider: n=41 paid=22 ge10=7 empresa=2 {'10-30': 6, 'No': 17, '<=10': 15, 'Empresa': 2, '>30': 1}
+  P19=Si: R004, R006, R021, R026, R029, R031, R033, R051, R058, R071, R092, R097, R110, R114, R126, R129, R132, R135, R139, R141, R179, R191, R196
+
+P10 mentor: n=62 paid=16 ge10=7 empresa=7 {'No': 39, '10-30': 6, 'Empresa': 7, '<=10': 9, '>30': 1}
+  P19=Si: R007, R009, R015, R021, R031, R051, R059, R065, R073, R076, R081, R086, R089, R097, R114, R123, R126, R128, R139, R162, R167, R188
+
+N primary+secondary: n=29 paid=11 ge10=3 empresa=1 {'No': 17, '10-30': 3, '<=10': 8, 'Empresa': 1}
+  P19=Si: R009, R026, R051, R059, R086, R089, R126, R135, R141, R162, R181, R188, R191, R196
+
+Recruiters/TA (rol): n=8 paid=5 ge10=1 empresa=1 {'No': 2, '<=10': 4, 'Empresa': 1, '10-30': 1}
+  P19=Si: R151, R156, R167, R170, R198
+
+Hiring now/6m (P23): n=32 paid=18 ge10=12 empresa=6 {'>30': 3, '10-30': 9, 'Empresa': 6, 'No': 8, '<=10': 6}
+  P19=Si: R018, R094, R095, R114, R118, R120, R122, R143, R151, R156, R167, R170, R176, R195, R198
+
+P/peers: n=35 paid=13 ge10=6 empresa=6 {'No': 16, '10-30': 6, 'Empresa': 6, '<=10': 7}
+  P19=Si: R001, R015, R039, R073, R074, R108, R111, R114, R123, R137, R156, R181
+
+E radar: n=59 paid=24 ge10=11 empresa=3 {'No': 32, '10-30': 9, 'Empresa': 3, '<=10': 13, '>30': 2}
+  P19=Si: R012, R047, R053, R059, R063, R065, R076, R078, R084, R086, R092, R094, R102, R111, R118, R143, R154, R159, R162, R171, R173, R177, R184, R196
+  recruiter R062 Técnica de selección en una ETT | No | P24 Más de 50
+  recruiter R151 Consultor de selección en boutique de headhunting de perfiles comerciales | <=10 | P24 Más de 50
+  recruiter R156 Talent acquisition manager en remoto para startup estadounidense | <=10 | P24 Más de 50
+  recruiter R157 Talent acquisition manager en scale-up de software | Empresa | P24 Más de 50
+  recruiter R167 Talent sourcer en empresa de software | <=10 | P24 21-50
+  recruiter R170 Headhunter independiente de directores comerciales y de ventas | No | P24 21-50
+  recruiter R186 Recruiter internacional en remoto (perfiles bilingües y de atención al cliente) | <=10 | P24 21-50
+  recruiter R198 Recruiter y consultora de RR. HH. autónoma para pymes industriales | 10-30 | P24 Más de 50

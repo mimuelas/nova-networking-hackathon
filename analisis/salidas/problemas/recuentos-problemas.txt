@@ -1,0 +1,181 @@
+BASE: P14 media 2.50 P15 media 2.96; Madrid/Barcelona 76 de 200; P18 sí 81, empresa 19, no 100
+
+## P1 Mercado oculto: 38 de 200
+  ids: R001 R003 R010 R011 R024 R036 R037 R043 R055 R056 R057 R058 R059 R060 R076 R077 R078 R080 R085 R088 R090 R091 R092 R101 R105 R109 R116 R117 R120 R147 R159 R167 R179 R180 R184 R188 R191 R192
+  area: Cultura, medios y diseño 10, Hostelería, turismo y ocio 5, Construcción e inmobiliaria 4, Salud 4, Finanzas y seguros 3
+  seniority: Intermedio 17, Senior 11, Junior 8, Mánager 1
+  P1: Empleado/a y buscando cambio 23, Empleado/a por cuenta ajena 9, Autónomo/a o freelance 3, Buscando empleo 1
+  edad: 25-34 17, 35-44 12, 45-54 6, 18-24 2, 55+ 1
+  Madrid/Barcelona: 13 de 38
+  P14 media 2.29  P15 media 2.74
+  P18 paga individuo: 12 de 38; solo empresa: 2; no: 24
+  P19=Si (14): R001 R036 R058 R059 R076 R078 R092 R120 R159 R167 R179 R184 R188 R191
+
+## P2 Red en el sitio equivocado: 53 de 200
+  ids: R001 R005 R007 R009 R012 R013 R014 R026 R027 R036 R039 R043 R047 R048 R051 R059 R060 R071 R074 R075 R080 R081 R084 R086 R087 R102 R105 R106 R109 R111 R116 R117 R120 R129 R131 R132 R137 R140 R142 R152 R154 R156 R158 R168 R174 R177 R180 R181 R182 R183 R184 R185 R187
+  area: Tecnología 9, Finanzas y seguros 7, Cultura, medios y diseño 6, Hostelería, turismo y ocio 6, Construcción e inmobiliaria 5
+  seniority: Senior 23, Intermedio 18, Mánager 6, Junior 5
+  P1: Empleado/a por cuenta ajena 21, Empleado/a y buscando cambio 16, Autónomo/a o freelance 11, Buscando empleo 2
+  edad: 25-34 23, 35-44 19, 45-54 9, 18-24 1, 55+ 1
+  Madrid/Barcelona: 20 de 53
+  P14 media 2.26  P15 media 3.11
+  P18 paga individuo: 30 de 53; solo empresa: 5; no: 18
+  P19=Si (27): R001 R007 R009 R012 R026 R036 R039 R047 R048 R051 R059 R071 R074 R081 R084 R086 R102 R111 R120 R129 R132 R137 R154 R156 R177 R181 R184
+
+## P3 Perfil que no se traduce: 65 de 200
+  ids: R004 R007 R013 R020 R025 R028 R032 R033 R034 R035 R037 R038 R047 R051 R052 R054 R058 R059 R060 R063 R070 R071 R077 R083 R086 R089 R097 R099 R101 R105 R110 R111 R112 R114 R115 R117 R124 R125 R126 R129 R130 R133 R134 R135 R136 R137 R138 R140 R141 R142 R144 R145 R149 R150 R151 R153 R154 R155 R159 R164 R165 R169 R193 R197 R199
+  area: Industria y energía 14, Finanzas y seguros 8, Cultura, medios y diseño 8, Tecnología 5, Construcción e inmobiliaria 4
+  seniority: Intermedio 28, Senior 22, Mánager 8, Junior 7
+  P1: Empleado/a y buscando cambio 38, Empleado/a por cuenta ajena 15, Autónomo/a o freelance 5, Funcionario/a 4
+  edad: 25-34 24, 35-44 23, 45-54 17, 18-24 1
+  Madrid/Barcelona: 24 de 65
+  P14 media 2.46  P15 media 2.71
+  P18 paga individuo: 21 de 65; solo empresa: 4; no: 40
+  P19=Si (23): R004 R007 R033 R047 R051 R058 R059 R063 R071 R086 R089 R097 R110 R111 R114 R126 R129 R135 R137 R141 R151 R154 R159
+
+## P4 Edadismo 45+: 34 de 200
+  ids: R002 R012 R016 R019 R034 R047 R049 R052 R057 R063 R074 R078 R079 R083 R093 R100 R101 R105 R108 R113 R119 R125 R127 R130 R141 R148 R153 R166 R170 R171 R179 R194 R199 R200
+  area: Cultura, medios y diseño 7, Hostelería, turismo y ocio 4, Industria y energía 4, Tecnología 3, Finanzas y seguros 3
+  seniority: Senior 25, Intermedio 4, Mánager 3, C-level 1
+  P1: Autónomo/a o freelance 13, Empleado/a y buscando cambio 12, Empleado/a por cuenta ajena 7, Fundador/a o socio/a 1
+  edad: 45-54 22, 55+ 11, 35-44 1
+  Madrid/Barcelona: 13 de 34
+  P14 media 2.56  P15 media 2.76
+  P18 paga individuo: 10 de 34; solo empresa: 2; no: 22
+  P19=Si (12): R012 R016 R047 R063 R074 R078 R108 R141 R148 R170 R171 R179
+
+## P5 Nadie a quien preguntar: 38 de 200
+  ids: R004 R006 R008 R009 R015 R023 R026 R027 R029 R031 R040 R046 R051 R054 R055 R065 R077 R081 R082 R092 R095 R097 R103 R108 R110 R114 R126 R128 R134 R136 R149 R157 R162 R165 R166 R187 R189 R190
+  area: Tecnología 6, Industria y energía 6, Cultura, medios y diseño 6, Salud 5, Derecho y consultoría 4
+  seniority: Junior 12, Senior 12, Intermedio 10, Mánager 2
+  P1: Empleado/a y buscando cambio 21, Empleado/a por cuenta ajena 13, Autónomo/a o freelance 1, Fundador/a o socio/a 1
+  edad: 35-44 15, 25-34 13, 18-24 5, 45-54 4, 55+ 1
+  Madrid/Barcelona: 17 de 38
+  P14 media 2.39  P15 media 2.74
+  P18 paga individuo: 14 de 38; solo empresa: 6; no: 18
+  P19=Si (19): R004 R006 R009 R015 R026 R029 R031 R051 R065 R081 R092 R095 R097 R108 R110 R114 R126 R128 R162
+
+## P6 Al vacio (sin respuesta / no avanza): 66 de 200
+  ids: R002 R003 R007 R010 R011 R016 R017 R018 R021 R025 R026 R030 R032 R036 R038 R051 R053 R055 R058 R062 R073 R075 R076 R081 R084 R086 R087 R089 R093 R095 R097 R099 R104 R114 R118 R121 R122 R125 R126 R130 R132 R137 R139 R151 R152 R154 R155 R156 R158 R160 R161 R165 R167 R170 R176 R178 R182 R184 R186 R188 R189 R190 R193 R195 R198 R200
+  area: Cultura, medios y diseño 12, Marketing y RR. HH. 10, Tecnología 8, Construcción e inmobiliaria 7, Salud 5
+  seniority: Junior 20, Intermedio 18, Senior 17, Mánager 6
+  P1: Empleado/a y buscando cambio 23, Autónomo/a o freelance 15, Empleado/a por cuenta ajena 15, Fundador/a o socio/a 8
+  edad: 25-34 28, 35-44 20, 45-54 9, 18-24 6, 55+ 3
+  Madrid/Barcelona: 27 de 66
+  P14 media 2.36  P15 media 3.20
+  P18 paga individuo: 34 de 66; solo empresa: 3; no: 29
+  P19=Si (35): R007 R016 R018 R021 R026 R036 R051 R053 R058 R073 R076 R081 R084 R086 R089 R095 R097 R104 R114 R118 R122 R126 R132 R137 R139 R151 R154 R156 R167 R170 R176 R184 R188 R195 R198
+
+## P7 Apuro de pedir y venderse: 56 de 200
+  ids: R004 R005 R009 R021 R025 R026 R027 R031 R034 R038 R041 R042 R046 R052 R054 R055 R056 R059 R062 R066 R079 R082 R085 R087 R088 R089 R090 R091 R100 R103 R110 R126 R127 R128 R133 R135 R141 R146 R150 R154 R156 R160 R161 R162 R166 R169 R178 R179 R180 R185 R187 R188 R191 R196 R197 R198
+  area: Cultura, medios y diseño 10, Tecnología 7, Salud 6, Marketing y RR. HH. 6, Industria y energía 6
+  seniority: Senior 21, Intermedio 17, Junior 14, Mánager 4
+  P1: Empleado/a y buscando cambio 24, Empleado/a por cuenta ajena 14, Autónomo/a o freelance 12, Buscando empleo 4
+  edad: 25-34 20, 45-54 15, 35-44 13, 18-24 5, 55+ 3
+  Madrid/Barcelona: 23 de 56
+  P14 media 2.29  P15 media 2.30
+  P18 paga individuo: 19 de 56; solo empresa: 3; no: 34
+  P19=Si (21): R004 R009 R021 R026 R031 R041 R059 R089 R110 R126 R128 R135 R141 R154 R156 R162 R179 R188 R191 R196 R198
+
+## P8 Eventos: no sirven o no puedo ir: 94 de 200
+  ids: R001 R004 R005 R012 R014 R015 R016 R017 R018 R019 R020 R021 R023 R025 R027 R028 R029 R030 R032 R035 R037 R039 R040 R041 R044 R045 R048 R052 R053 R054 R058 R061 R064 R065 R068 R071 R072 R073 R077 R083 R094 R096 R097 R098 R100 R103 R104 R106 R107 R108 R109 R114 R115 R118 R121 R123 R124 R127 R128 R129 R131 R132 R133 R134 R135 R136 R138 R139 R141 R143 R144 R145 R147 R148 R152 R153 R155 R158 R159 R164 R168 R169 R173 R175 R181 R182 R183 R185 R187 R189 R192 R193 R194 R195
+  area: Tecnología 16, Industria y energía 12, Finanzas y seguros 11, Hostelería, turismo y ocio 9, Construcción e inmobiliaria 8
+  seniority: Senior 39, Intermedio 26, Junior 12, Mánager 9
+  P1: Empleado/a por cuenta ajena 33, Empleado/a y buscando cambio 30, Autónomo/a o freelance 16, Fundador/a o socio/a 7
+  edad: 35-44 34, 25-34 32, 45-54 18, 55+ 7, 18-24 3
+  Madrid/Barcelona: 39 de 94
+  P14 media 2.61  P15 media 3.07
+  P18 paga individuo: 42 de 94; solo empresa: 9; no: 43
+  P19=Si (38): R001 R004 R012 R015 R016 R018 R021 R029 R039 R041 R044 R048 R053 R058 R065 R068 R071 R073 R094 R097 R104 R108 R114 R118 R123 R128 R129 R132 R135 R139 R141 R143 R148 R159 R173 R175 R181 R195
+
+## P8a   8a no sirven: 54 de 200
+  ids: R004 R005 R012 R015 R016 R017 R019 R020 R021 R023 R025 R027 R030 R032 R035 R039 R040 R041 R045 R048 R052 R053 R058 R064 R068 R071 R073 R083 R094 R096 R097 R098 R104 R106 R107 R118 R123 R124 R129 R131 R133 R134 R135 R143 R145 R148 R153 R155 R158 R169 R173 R181 R183 R187
+  area: Tecnología 12, Finanzas y seguros 7, Cultura, medios y diseño 5, Salud 4, Industria y energía 4
+  seniority: Senior 20, Intermedio 15, Junior 6, Mánager 6
+  P1: Empleado/a por cuenta ajena 18, Empleado/a y buscando cambio 15, Autónomo/a o freelance 11, Fundador/a o socio/a 5
+  edad: 25-34 19, 35-44 17, 45-54 15, 55+ 3
+  Madrid/Barcelona: 26 de 54
+  P14 media 2.81  P15 media 3.20
+  P18 paga individuo: 27 de 54; solo empresa: 7; no: 20
+  P19=Si (24): R004 R012 R015 R016 R021 R039 R041 R048 R053 R058 R068 R071 R073 R094 R097 R104 R118 R123 R129 R135 R143 R148 R173 R181
+
+## P8b   8b no puedo ir (tiempo/horario/distancia): 48 de 200
+  ids: R001 R014 R018 R028 R029 R037 R044 R052 R053 R054 R061 R065 R072 R077 R094 R098 R100 R103 R107 R108 R109 R114 R115 R121 R123 R124 R127 R128 R132 R136 R138 R139 R141 R144 R147 R148 R152 R159 R164 R168 R175 R182 R185 R189 R192 R193 R194 R195
+  area: Industria y energía 9, Hostelería, turismo y ocio 7, Construcción e inmobiliaria 4, Finanzas y seguros 4, Salud 4
+  seniority: Senior 23, Intermedio 13, Junior 7, Mánager 3
+  P1: Empleado/a por cuenta ajena 18, Empleado/a y buscando cambio 18, Autónomo/a o freelance 6, Fundador/a o socio/a 3
+  edad: 35-44 20, 25-34 16, 45-54 5, 55+ 4, 18-24 3
+  Madrid/Barcelona: 15 de 48
+  P14 media 2.46  P15 media 2.96
+  P18 paga individuo: 20 de 48; solo empresa: 3; no: 25
+  P19=Si (18): R001 R018 R029 R044 R053 R065 R094 R108 R114 R123 R128 R132 R139 R141 R148 R159 R175 R195
+
+## P9 Negocio: clientes, socios, inversion, talento: 77 de 200
+  ids: R002 R012 R013 R016 R017 R018 R022 R039 R041 R042 R044 R045 R048 R049 R050 R057 R062 R064 R065 R066 R067 R068 R069 R075 R079 R082 R084 R085 R086 R087 R091 R093 R094 R095 R096 R098 R099 R100 R102 R104 R107 R113 R118 R119 R120 R121 R122 R125 R143 R144 R146 R151 R157 R158 R160 R161 R162 R163 R164 R165 R167 R170 R171 R172 R173 R174 R175 R176 R177 R178 R182 R186 R194 R195 R198 R199 R200
+  area: Cultura, medios y diseño 17, Marketing y RR. HH. 9, Tecnología 8, Hostelería, turismo y ocio 8, Salud 7
+  seniority: Senior 34, Intermedio 13, Junior 10, C-level 9
+  P1: Autónomo/a o freelance 39, Empleado/a por cuenta ajena 17, Fundador/a o socio/a 14, Empleado/a y buscando cambio 4
+  edad: 35-44 23, 25-34 23, 45-54 17, 55+ 12, 18-24 2
+  Madrid/Barcelona: 23 de 77
+  P14 media 2.64  P15 media 3.29
+  P18 paga individuo: 39 de 77; solo empresa: 7; no: 31
+  P19=Si (30): R012 R016 R018 R039 R041 R044 R048 R065 R068 R084 R086 R094 R095 R102 R104 R118 R120 R122 R143 R151 R162 R167 R170 R171 R173 R175 R176 R177 R195 R198
+
+## SEG discrecion: 12
+  ids: R029 R031 R045 R050 R071 R072 R083 R112 R129 R139 R155 R179
+  area: Derecho y consultoría 3, Sector público y tercer sector 3, Finanzas y seguros 2, Industria y energía 2, Cultura, medios y diseño 1
+  seniority: Senior 5, Mánager 4, C-level 1, Intermedio 1
+  P1: Empleado/a y buscando cambio 8, Funcionario/a 2, Fundador/a o socio/a 1, Empleado/a por cuenta ajena 1
+  edad: 35-44 6, 45-54 3, 25-34 2, 55+ 1
+  Madrid/Barcelona: 5 de 12
+  P14 media 2.83  P15 media 2.83
+  P18 paga individuo: 6 de 12; solo empresa: 2; no: 4
+  P19=Si (6): R029 R031 R071 R129 R139 R179
+
+## SEG mujer_entorno_masculino: 14
+  ids: R015 R037 R071 R097 R107 R117 R123 R133 R136 R144 R148 R149 R150 R164
+  area: Industria y energía 5, Hostelería, turismo y ocio 2, Construcción e inmobiliaria 2, Tecnología 1, Finanzas y seguros 1
+  seniority: Senior 6, Intermedio 4, Junior 2, Mánager 1
+  P1: Empleado/a por cuenta ajena 8, Empleado/a y buscando cambio 5, Funcionario/a 1
+  edad: 35-44 6, 25-34 5, 45-54 3
+  Madrid/Barcelona: 3 de 14
+  P14 media 2.64  P15 media 2.64
+  P18 paga individuo: 3 de 14; solo empresa: 3; no: 8
+  P19=Si (5): R015 R071 R097 R123 R148
+
+## SEG vuelta_tras_cuidados_o_maternidad: 5
+  ids: R110 R139 R164 R175 R123
+  area: Industria y energía 2, Hostelería, turismo y ocio 1, Tecnología 1, Agroalimentación 1
+  seniority: Intermedio 2, Senior 2, Mánager 1
+  P1: Empleado/a y buscando cambio 3, Autónomo/a o freelance 1, Empleado/a por cuenta ajena 1
+  edad: 35-44 4, 25-34 1
+  Madrid/Barcelona: 1 de 5
+  P14 media 2.00  P15 media 2.60
+  P18 paga individuo: 1 de 5; solo empresa: 0; no: 4
+  P19=Si (4): R110 R139 R175 R123
+
+## SEG despido_o_cierre_reciente: 7
+  ids: R011 R170 R196 R197 R198 R016 R173
+  area: Tecnología 4, Marketing y RR. HH. 2, Retail y moda 1
+  seniority: Senior 3, Mánager 2, Junior 1, C-level 1
+  P1: Autónomo/a o freelance 3, Buscando empleo 2, Empleado/a y buscando cambio 1, Fundador/a o socio/a 1
+  edad: 55+ 2, 45-54 2, 35-44 2, 18-24 1
+  Madrid/Barcelona: 6 de 7
+  P14 media 2.71  P15 media 3.00
+  P18 paga individuo: 3 de 7; solo empresa: 0; no: 4
+  P19=Si (5): R170 R196 R198 R016 R173
+
+## SEG recruiters_candidatos_no_contestan: 7
+  ids: R062 R151 R167 R170 R186 R198 R075
+  area: Marketing y RR. HH. 6, Salud 1
+  seniority: Junior 3, Senior 2, Intermedio 1, Mánager 1
+  P1: Empleado/a por cuenta ajena 5, Autónomo/a o freelance 2
+  edad: 25-34 4, 35-44 2, 55+ 1
+  Madrid/Barcelona: 3 de 7
+  P14 media 2.57  P15 media 3.57
+  P18 paga individuo: 4 de 7; solo empresa: 1; no: 2
+  P19=Si (4): R151 R167 R170 R198
+
+## P18 valores: Counter({'No': 100, 'Sí, hasta 10 €/mes': 40, 'Sí, entre 10 y 30 €/mes': 35, 'Solo si lo paga mi empresa': 19, 'Sí, más de 30 €/mes': 6})
+## P1 valores: Counter({'Empleado/a y buscando cambio': 69, 'Empleado/a por cuenta ajena': 60, 'Autónomo/a o freelance': 41, 'Fundador/a o socio/a': 14, 'Buscando empleo': 7, 'Funcionario/a': 7, 'Estudiando': 2})
+## categorias por persona: [(1, 16), (2, 74), (3, 83), (4, 27)]

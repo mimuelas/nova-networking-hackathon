@@ -1,0 +1,201 @@
+R001 | migracion_homologar_fuera | Trabajar en remoto desde España para constructoras de EE. UU.
+R002 | oficio_tecnico | Certificación energética y dirección de obra en reformas pequeñas
+R003 | cambio_carrera,entrar_primer_empleo_oposicion,oficio_tecnico | Llevar el BIM en un estudio pequeño empezando de becaria
+R004 | cambio_carrera | Pasar de periodista a backend pasados los 30
+R005 | - | Buscar trabajo de desarrolladora con el permiso atado al contrato
+R006 | oficio_tecnico | Preparar algoritmos para entrevistas técnicas, que eso sí lo tengo dominado
+R007 | cambio_carrera,oficio_tecnico | Pasar de ventas en banca a product manager de pagos
+R008 | cambio_carrera | Saltar de investigación biomédica a producto en salud digital
+R009 | emprender_autonomo,oficio_tecnico,mujer_minoria_conciliacion | Montar cuadros de mando siendo la única de datos
+R010 | oficio_tecnico | Analizar partidos con datos públicos y enseñarlo en redes
+R011 | entrar_primer_empleo_oposicion,oficio_tecnico | Aguantar una búsqueda larga del primer trabajo de datos
+R012 | oficio_tecnico | Auditorías de accesibilidad web con la normativa europea
+R013 | oficio_tecnico | Identidad y packaging para marcas chiquitas, que lo hice con la mía
+R014 | migracion_homologar_fuera | Irse a currar a Londres y volver con familia sin dejar el remoto
+R015 | cambio_carrera | Pasar de desarrollo a DevOps y plataforma sin venir de informática
+R016 | emprender_autonomo | Winding down a startup without burning bridges with investors or the team
+R017 | migracion_homologar_fuera,emprender_autonomo | Levantar una semilla siendo fundadora extranjera en España
+R018 | oficio_tecnico | Vender a colegios: ciclos de compra eternos y presupuesto cero
+R019 | cambio_carrera | Reciclarse a programación pasados los 40 con un bootcamp
+R020 | entrar_primer_empleo_oposicion | Salir de la academia al desarrollo web después del doctorado
+R021 | emprender_autonomo,oficio_tecnico | Montar proyectos de portfolio que parezcan curro real
+R022 | cambio_carrera,emprender_autonomo,oficio_tecnico | Pasar de científico de datos en empresa grande a CTO de startup
+R023 | emprender_autonomo,oficio_tecnico | Montar equipos de ML en entornos regulados de salud
+R024 | cambio_carrera | Pasar de desarrollo web a QA automation
+R025 | cambio_carrera | Aprender a automatizar pruebas por tu cuenta, sin carrera
+R026 | migracion_homologar_fuera | Irte a trabajar a EE. UU. después de la carrera y volver a Madrid sin red
+R027 | migracion_homologar_fuera,entrar_primer_empleo_oposicion | Entrar en una Big Four en Madrid siendo extranjera y sin red de universidad aquí
+R028 | cambio_carrera | Pasar de matemáticas a consultoría de riesgos sin saber nada de banca
+R029 | oficio_tecnico | Especializarte en regulatorio de energía saliendo del máster
+R030 | cambio_carrera,entrar_primer_empleo_oposicion | Empezar en concursal de becario en una boutique y saltar a una firma grande
+R031 | migracion_homologar_fuera,emprender_autonomo | Hacer carrera en un despacho en España siendo abogado extranjero
+R032 | cambio_carrera | Llegar a una Big Four después de haber hecho de todo, sin el currículum típico
+R033 | cambio_carrera | Pasar de una firma mediana a una Big Four y llegar a manager antes de los 30
+R034 | emprender_autonomo,entrar_primer_empleo_oposicion | Trasladarte de ciudad con el banco y empezar de cero con una cartera nueva
+R035 | cambio_carrera,entrar_primer_empleo_oposicion | Entrar en banca comercial viniendo de Derecho
+R036 | oficio_tecnico | Preparar un caso de LBO para entrevistas de private equity
+R037 | cambio_carrera | Pasar de banca de inversión a un fondo de private equity
+R038 | cambio_carrera | Pasar de arquitectura a inversión inmobiliaria sin venir de finanzas
+R039 | migracion_homologar_fuera,emprender_autonomo | Trabajar de autónoma en remoto para una empresa alemana viviendo en España
+R040 | oficio_tecnico | Negociar la financiación con los bancos desde una pyme industrial
+R041 | emprender_autonomo | Hacerte agente financiera autónoma en vez de opositar
+R042 | emprender_autonomo,entrar_primer_empleo_oposicion,oficio_tecnico | Sacarse la certificación de asesor y no rendirse con los primeros clientes
+R043 | migracion_homologar_fuera,entrar_primer_empleo_oposicion | Homologar el título de contabilidad y entrar en una asesoría española
+R044 | emprender_autonomo,entrar_primer_empleo_oposicion | Darte de alta como gestor y sacar los primeros clientes fuera de la familia
+R045 | emprender_autonomo | Sacar adelante una asesoría propia durante treinta años con clientes de toda la vida
+R046 | - | Hacerte cargo del compliance de una empresa pequeña tú sola sin haber estudiado derecho
+R047 | cambio_carrera,emprender_autonomo | Pasar de abogada de despacho a compliance in-house cambiando de ciudad pasados los 45
+R048 | migracion_homologar_fuera,emprender_autonomo | Volver a tu ciudad y abrir despacho propio de laboral después de unos años en Madrid
+R049 | oficio_tecnico | Ir a juicio en lo social sin que te coman los nervios
+R050 | mujer_minoria_conciliacion | Sacarte la abogacía a distancia con críos y trabajando a jornada completa
+R051 | migracion_homologar_fuera,cambio_carrera | Homologar el título de Medicina viniendo de Latinoamérica y preparar el MIR mientras trabajas en otra cosa
+R052 | oficio_tecnico,mujer_minoria_conciliacion | Cómo aguantar las guardias de anestesia con críos pequeños sin quemarte, aunque a mí al final me pasó
+R053 | oficio_tecnico | Validar un prototipo de rehabilitación con ojos de clínico antes de gastarte el dinero
+R054 | entrar_primer_empleo_oposicion,oficio_tecnico | Moverse por las bolsas de enfermería en Valencia sin volverse loca con los contratos de días sueltos
+R055 | entrar_primer_empleo_oposicion,oficio_tecnico | Las primeras semanas de prácticas en planta, lo que no te explican en la facultad
+R056 | cambio_carrera,entrar_primer_empleo_oposicion | Entrar en la industria como MSL viniendo de biotecnología y no de medicina
+R057 | cambio_carrera | Pasar de visitadora médica a MSL, que hace más de diez años casi nadie lo conseguía
+R058 | cambio_carrera | Pasar de la farmacia de barrio a la biología computacional aprendiendo a programar sobre la marcha
+R059 | migracion_homologar_fuera | Los papeles de residencia cuando eres investigadora extranjera y el permiso depende del contrato
+R060 | migracion_homologar_fuera,entrar_primer_empleo_oposicion | Pedir un postdoc fuera y lo que nadie te cuenta de volver antes de tiempo
+R061 | cambio_carrera,entrar_primer_empleo_oposicion | Aprobar la oposición de dibujo viniendo de Arquitectura y sobrevivir al primer destino lejos de casa
+R062 | entrar_primer_empleo_oposicion,oficio_tecnico | Qué mira una ETT en un CV de almacén u hostelería para pasar el primer filtro
+R063 | cambio_carrera,oficio_tecnico | Reinventarse cuando se hunde la construcción: yo pasé de la obra a teleoperador y vuelta
+R064 | - | Qué es de verdad una carrera universitaria en ingeniería, contado sin adornos, para quien se plantea el doctorado
+R065 | entrar_primer_empleo_oposicion,oficio_tecnico | Sobrevivir a diez años de contratos postdoc sin dejar de pedir proyectos, y cuándo plantearse salir
+R066 | oficio_tecnico | Conseguir derivaciones presentándote en persona a los médicos de la zona, sin sentirte un vendedor
+R067 | emprender_autonomo,entrar_primer_empleo_oposicion | Primer año de autónoma colaborando a porcentaje: qué preguntar a un centro antes de aceptar
+R068 | emprender_autonomo,entrar_primer_empleo_oposicion,oficio_tecnico | Empezar como fisio autónomo a domicilio: tarifas, kilómetros y papeleo
+R069 | emprender_autonomo | Abrir clínica de fisio sin soltar de golpe el trabajo por cuenta ajena
+R070 | entrar_primer_empleo_oposicion | Preparar una oposición de gestión mientras curras en un call center
+R071 | migracion_homologar_fuera,mujer_minoria_conciliacion | Ser la única ingeniera en una obra fuera de España y conseguir que te hagan caso
+R072 | oficio_tecnico | Cómo funciona por dentro la justificación de fondos europeos, que nadie lo explica bien
+R073 | emprender_autonomo,oficio_tecnico | Montar un portfolio de bioinformática en un repositorio público cuando no tienes experiencia en empresa
+R074 | cambio_carrera,oficio_tecnico | Pasar de monitora de ensayos a datos clínicos sin quedarte encasillada
+R075 | cambio_carrera,emprender_autonomo,oficio_tecnico | Pasar de bioinformática en un centro público a liderar un equipo de datos en una startup
+R076 | - | Llevar producción de eventos y teatro con cuatro duros y sin morir en el intento
+R077 | cambio_carrera | Pasar de la cooperación al documental sin escuela de cine detrás
+R078 | oficio_tecnico | Cuadrar presupuesto y equipo en una gira de teatro sin que se caiga ninguna fecha
+R079 | oficio_tecnico | Iluminar un documental de actualidad con lo justo y deprisa, como en la tele de antes
+R080 | - | Com entrar a muntar en agències creatives del Regne Unit venint del periodisme
+R081 | migracion_homologar_fuera,emprender_autonomo,oficio_tecnico | Vender temas de clima y energía a los medios siendo freelance y extranjero
+R082 | oficio_tecnico | Colar en la prensa local la noticia de una pyme sin pagar publicidad
+R083 | oficio_tecnico | Hacer comunicación interna en una empresa con miles de personas en obra que no miran el correo
+R084 | migracion_homologar_fuera,cambio_carrera,emprender_autonomo | Pasar de efectos visuales a sonido y montarse como freelance en otro país
+R085 | oficio_tecnico | Sonorizar una verbena en una plaza con viento sin que se acople nada
+R086 | cambio_carrera | Pasar de atención al cliente a diseño haciendo el ciclo mientras trabajas
+R087 | migracion_homologar_fuera,emprender_autonomo | Trabajar para clientes del Reino Unido desde España sin perderlos por el camino
+R088 | entrar_primer_empleo_oposicion | Moverse por bolsas, interinidades y concursos de cultura en ayuntamientos andaluces
+R089 | oficio_tecnico | Escribir a artistas por Instagram para traerlos a tu centro aunque no haya presupuesto
+R090 | oficio_tecnico | Cómo se monta la museografía de un centro de interpretación, del pliego a la inauguración
+R091 | - | Calcular tarifes de correcció i no acceptar les de misèria
+R092 | migracion_homologar_fuera,oficio_tecnico | Exportar el catálogo de una editorial pequeña a América Latina y Estados Unidos
+R093 | oficio_tecnico | Fotografiar un barco desde una lancha con mar de fondo, como se hacía antes del dron
+R094 | emprender_autonomo | Abrir estudio de foto propio en Palma y sobrevivir al invierno
+R095 | emprender_autonomo | Montar un estudio indie con amigos nada más acabar la carrera
+R096 | - | Sacar un juego pequeño tú solo de principio a fin y publicarlo en móvil
+R097 | cambio_carrera | Llegar a programar videojuegos sin carrera, viniendo de la recepción de un hotel
+R098 | oficio_tecnico | Especializarse en localización de juegos de mesa y de rol, que casi nadie lo hace
+R099 | mujer_minoria_conciliacion | Trabajar de intérprete de árabe en servicios públicos sin dejar que te paguen cualquier cosa
+R100 | emprender_autonomo | Conseguir y mantener clientes directos de museos y fundaciones sin pasar por agencias
+R101 | oficio_tecnico | Cocina de producto de toda la vida: pescado, bacalao y guisos de aquí
+R102 | migracion_homologar_fuera,cambio_carrera,oficio_tecnico | Llegar de fuera y pasar de la barra de pintxos a llevar una cocina en Donostia
+R103 | oficio_tecnico,mujer_minoria_conciliacion | Llevar la parrilla y la partida de carnes en un asador, y aguantar en cocina criando a los hijos
+R104 | oficio_tecnico | Contratos con importadores y distribuidores desde el lado legal, que es lo mío, y exportar sin departamento ni presupuesto
+R105 | emprender_autonomo,oficio_tecnico | Vender en la calle y abrir clientes nuevos, que es lo que hice veinte años allá
+R106 | cambio_carrera,emprender_autonomo,entrar_primer_empleo_oposicion | Entrar en revenue hotelero viniendo de ADE, y volver al sector después de montar algo propio que no salió
+R107 | migracion_homologar_fuera,cambio_carrera,mujer_minoria_conciliacion | Pasar de atención al cliente a dirigir un hotel siendo mujer y de fuera
+R108 | oficio_tecnico | Guiding German and Scandinavian groups in the south: the routes, the stories, and what to do when the bus breaks down
+R109 | migracion_homologar_fuera,entrar_primer_empleo_oposicion,oficio_tecnico | Empezar de guía acompañante: llevar un grupo de cuarenta personas dos semanas por Europa sin perder a nadie
+R110 | mujer_minoria_conciliacion | Volver a currar después de cinco años en casa con los niños (en ello estoy, pero algo he aprendido)
+R111 | cambio_carrera,oficio_tecnico | Pasar del patronaje en papel al digital y 3D sin volverte loca con el software
+R112 | cambio_carrera,oficio_tecnico | Llegar a diseñar colección sin carrera, empezando de dependiente, y cómo se trabaja la línea infantil (tallajes, normativa de seguridad)
+R113 | oficio_tecnico | Estampar a mano y ponerle precio a una pieza artesanal sin regalarla
+R114 | - | Llevar una tienda premium y su equipo en Navidad y rebajas sin que se te vaya nadie
+R115 | cambio_carrera | Pasar de dependiente a encargado en retail deportivo y llevar un equipo de tienda joven
+R116 | migracion_homologar_fuera,cambio_carrera | Homologar el título de Ciencias del Deporte viniendo de Colombia (sigo en ello, pero ya sé dónde se atasca)
+R117 | migracion_homologar_fuera,entrar_primer_empleo_oposicion,mujer_minoria_conciliacion | Conseguir trabajo de preparadora en clubes de Asia u Oriente Medio, y sobrevivir siendo la única mujer del staff
+R118 | cambio_carrera,emprender_autonomo | Montar un negocio de bodas desde cero pasados los 45, viniendo del mundo comercial
+R119 | - | Coordinar un congreso médico a pie de sede cuando todo falla: ponentes, traslados, proveedores
+R120 | migracion_homologar_fuera,emprender_autonomo | Abrir y sacar adelante un restaurante fuera de España: papeles, idioma y equipo desde cero
+R121 | emprender_autonomo | Lo que hay que mirar antes de firmar una franquicia: royalties, contrato y números
+R122 | emprender_autonomo | Números de un negocio de comida para llevar: márgenes, mermas y cuándo abrir el siguiente punto
+R123 | oficio_tecnico | Certificación ecológica y control biológico de plagas en invernadero, a pie de finca
+R124 | emprender_autonomo,oficio_tecnico | Cómo es un invernadero del Poniente por dentro, para gente de startups que no ha pisado uno
+R125 | oficio_tecnico | Cómo funciona por dentro un programa de mejora de tomate o pimiento, y lo que tarda de verdad una variedad en llegar al mercado
+R126 | entrar_primer_empleo_oposicion,oficio_tecnico | Procesos de estampación y soldadura en planta, para quien entra recién salido de la escuela
+R127 | oficio_tecnico | Inyección de aluminio: porosidades, moldes y lo que no viene en los libros y se aprende a pie de máquina
+R128 | entrar_primer_empleo_oposicion | Cómo conseguir prácticas en simulación y gemelos digitales cuando aún estás en la carrera
+R129 | migracion_homologar_fuera,cambio_carrera,entrar_primer_empleo_oposicion | Homologar el título de ingeniería eléctrica viniendo de Centroamérica y empezar otra vez de becaria
+R130 | cambio_carrera | Reciclarse a renovables pasados los 45 y después de dos años en el paro
+R131 | emprender_autonomo,oficio_tecnico | Hacer proyectos para ayuntamientos pequeños como autónomo: contratos menores, plazos y cómo cobrar
+R132 | migracion_homologar_fuera | Irte a una obra en Reino Unido con la constructora: papeles, idioma y si compensa de verdad
+R133 | mujer_minoria_conciliacion | Aguantar en obra de carreteras siendo la única mujer, que lo viví con veintitantos en Sudamérica
+R134 | cambio_carrera | Pasar de mozo a jefe de almacén sin estudios: carretilla, Excel y echarle morro
+R135 | emprender_autonomo,oficio_tecnico | Despachos de aduanas e importación para quien empieza en administración de una transitaria, como yo hace veinte años
+R136 | oficio_tecnico | Aguantar años de contratos temporales en la planta hasta el fijo, y qué hacer los meses que no te llaman
+R137 | oficio_tecnico | Inspección de aerogeneradores (palas, multiplicadoras, qué mirar en una revisión) para técnicos que arrancan
+R138 | cambio_carrera,entrar_primer_empleo_oposicion,oficio_tecnico | Entrar en ingeniería del gran fabricante viniendo de consultora, y sobrevivir a sus procesos internos
+R139 | emprender_autonomo,oficio_tecnico | Montar calidad y seguridad en un operador pequeño cuando eres tú sola para todo, auditorías incluidas
+R140 | oficio_tecnico | Ensayos en vuelo: instrumentación, planificar campañas y entenderse con los pilotos de pruebas
+R141 | entrar_primer_empleo_oposicion,oficio_tecnico | Diseño de procesos de refino: balances, simulación y P&ID, para ingenieros químicos recién salidos
+R142 | - | Trabajar de contrata en paradas de refinería: turnos, viajes y seguridad, lo que nadie te cuenta antes
+R143 | emprender_autonomo,entrar_primer_empleo_oposicion,oficio_tecnico | Dejar la constructora y montar despacho de dirección de ejecución con treinta años: primeros encargos, seguro y tarifas
+R144 | migracion_homologar_fuera,cambio_carrera,mujer_minoria_conciliacion | Homologar arquitectura técnica viniendo de Sudamérica y que en obra te respeten siendo mujer
+R145 | entrar_primer_empleo_oposicion,oficio_tecnico | Preparar la oposición de inspección de buques y sobrevivir al primer año de inspecciones
+R146 | cambio_carrera,oficio_tecnico | Pasar de ingeniero de estructuras offshore a comercial sin saber vender, y lo que aprendí intentando ir por libre
+R147 | entrar_primer_empleo_oposicion,oficio_tecnico | Primer embarque como alumno de máquinas: guardias, certificados y cómo aguantar meses fuera de casa
+R148 | oficio_tecnico,mujer_minoria_conciliacion | Negociar un aumento y hacerte oír siendo la única ingeniera en una obra o en una reunión de proyecto
+R149 | emprender_autonomo | Qué hacer cuando la startup recorta y te quedas medio año parada, y cómo contarlo en las entrevistas sin que pese
+R150 | cambio_carrera,oficio_tecnico,mujer_minoria_conciliacion | Pasar de consultoría en Madrid a una acería viniendo de diseño industrial, y que en planta te tomen en serio
+R151 | cambio_carrera,oficio_tecnico | Pasar de SDR a AE sin carrera y prepararse el role play
+R152 | migracion_homologar_fuera,entrar_primer_empleo_oposicion,oficio_tecnico | Entrar de SDR en Madrid recién llegado y sin que nadie conozca tus empresas anteriores
+R153 | entrar_primer_empleo_oposicion,oficio_tecnico | Volver a empezar de BDR con casi 40 sin que se te caigan los anillos
+R154 | emprender_autonomo | Sostener un estudio de diseño propio quince años a base de recomendaciones
+R155 | cambio_carrera,emprender_autonomo,oficio_tecnico | Pasar de periodista a captación de pago y montar experimentación en una empresa grande
+R156 | migracion_homologar_fuera,emprender_autonomo,entrar_primer_empleo_oposicion | Empezar como recruiter freelance en España llegando de Ucrania sin conocer a nadie
+R157 | cambio_carrera,oficio_tecnico | Pasar de recruiter de consultora a llevar la captación in-house en una scale-up
+R158 | migracion_homologar_fuera,cambio_carrera | Switching to real estate abroad mid-career after years running your own business
+R159 | migracion_homologar_fuera,cambio_carrera | Pasar de atención al cliente en un súper a agente inmobiliaria viniendo de Colombia
+R160 | migracion_homologar_fuera,cambio_carrera,oficio_tecnico | Pasar de ingeniería y operaciones a vender obra nueva a compradores extranjeros
+R161 | entrar_primer_empleo_oposicion,oficio_tecnico | Sacarse el certificado de dron y empezar a cobrar por grabar
+R162 | emprender_autonomo,entrar_primer_empleo_oposicion,oficio_tecnico | Montar un portfolio de diseño mientras haces el máster y encadenas prácticas
+R163 | migracion_homologar_fuera,oficio_tecnico | Elegir distribuidores en el extranjero sin que te la cuelen
+R164 | oficio_tecnico,mujer_minoria_conciliacion | Ser joven y mujer en exportación industrial y que en las ferias no te tomen por la intérprete
+R165 | entrar_primer_empleo_oposicion,oficio_tecnico | Ir solo a tu primera feria internacional y volver con contactos
+R166 | oficio_tecnico | Llevar nóminas y altas de una empresa con mucha rotación de personal
+R167 | migracion_homologar_fuera,cambio_carrera | Homologar el título de Psicología viniendo de Argentina sin tirar la toalla con los trámites
+R168 | emprender_autonomo,oficio_tecnico | Montar un equipo de customer success para EMEA casi desde cero
+R169 | cambio_carrera,oficio_tecnico | Pasar de consultor técnico a customer success pasados los 40
+R170 | cambio_carrera,oficio_tecnico | Reinventarse pasados los 55 cuando el mercado te da por amortizado
+R171 | emprender_autonomo | Montar un equipo comercial en una pyme que nunca lo ha tenido
+R172 | oficio_tecnico | Vender coches de una marca que todavía no conoce nadie
+R173 | emprender_autonomo,oficio_tecnico | Vivir más de diez años de freelance SAP a base de antiguos compañeros
+R174 | oficio_tecnico | Formar en SAP de mantenimiento a técnicos que no quieren ni oír hablar de SAP
+R175 | emprender_autonomo,oficio_tecnico,mujer_minoria_conciliacion | Volver a engancharse a proyectos SAP freelance después de una baja de maternidad
+R176 | emprender_autonomo | Montar una empresa de cuidados a domicilio que sea rentable sin vivir de la subvención
+R177 | migracion_homologar_fuera,emprender_autonomo | Emprender en España llegando de Latinoamérica sin conocer a nadie
+R178 | emprender_autonomo,oficio_tecnico | Hacer el plan financiero de un pequeño negocio cuando nunca has visto un balance
+R179 | migracion_homologar_fuera,mujer_minoria_conciliacion | Irse a trabajar sobre el terreno en Centroamérica y aguantar más de dos años sin quemarse
+R180 | emprender_autonomo,oficio_tecnico | Montar talleres de competencias digitales para personas mayores
+R181 | cambio_carrera | Moving from teaching or journalism into UX without a design degree
+R182 | migracion_homologar_fuera,emprender_autonomo | Freelancing for US startups from Spain: contracts, rates and time zones
+R183 | cambio_carrera,emprender_autonomo,entrar_primer_empleo_oposicion,oficio_tecnico | Pasar de gestionar cuentas en una gran tecnológica a ser la primera de Customer Success en una startup
+R184 | migracion_homologar_fuera,entrar_primer_empleo_oposicion | Irte a trabajar de arquitecta a Londres o a Holanda recién titulada
+R185 | migracion_homologar_fuera | Irte unos años a una sucursal europea del banco y volver a Madrid sin perder el tren
+R186 | migracion_homologar_fuera | Sacar partido a los idiomas para trabajar en remoto desde Canarias
+R187 | cambio_carrera,entrar_primer_empleo_oposicion | Entrar en ciberseguridad sin título universitario
+R188 | entrar_primer_empleo_oposicion | Cómo conseguir una beca en el archivo de la universidad y sacarle partido
+R189 | entrar_primer_empleo_oposicion | Pedir una beca de iniciación a la investigación estando todavía en el grado
+R190 | entrar_primer_empleo_oposicion | Conseguir las prácticas en una consultora grande y que luego te contraten
+R191 | entrar_primer_empleo_oposicion | Entrar en la bolsa de administrativos del servicio de salud mientras buscas lo tuyo
+R192 | cambio_carrera,entrar_primer_empleo_oposicion | Pasar de la contabilidad en empresa privada a interina en la administración
+R193 | oficio_tecnico | Llevar las redes de un alojamiento rural sin presupuesto
+R194 | cambio_carrera,emprender_autonomo | Dejar la fábrica y montar una casa rural en el Pirineo pasados los cuarenta
+R195 | oficio_tecnico | Vender tecnología a ganaderos que no se fían de una chica con una tablet
+R196 | migracion_homologar_fuera,oficio_tecnico | Negociar con fábricas de Asia y Portugal cuando empiezas en compras
+R197 | mujer_minoria_conciliacion | Llevar una tienda de telefonía con objetivos imposibles sin quemar al equipo
+R198 | - | Salir de una empresa a los seis meses y contarlo en una entrevista sin que pese
+R199 | oficio_tecnico | Poner precio a una ilustración para editorial sin regalar tu trabajo
+R200 | oficio_tecnico | Meter la IA generativa en el proceso creativo sin perder el criterio
+Counter({'oficio_tecnico': 98, 'cambio_carrera': 58, 'emprender_autonomo': 53, 'entrar_primer_empleo_oposicion': 46, 'migracion_homologar_fuera': 40, 'mujer_minoria_conciliacion': 17})

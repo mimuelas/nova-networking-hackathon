@@ -1,0 +1,338 @@
+
+======== P17 primary x P18 ========
+E: n=47 | {'No': 27, '10-30': 7, 'Empresa': 2, '<=10': 10, '>30': 1} | +secondary 12
+   ids: R002, R012, R013, R024, R025, R028, R043, R047, R053, R055, R059, R061, R063, R065, R076, R077, R079, R084, R085, R086, R087, R088, R090, R091, R092, R094, R098, R099, R100, R101, R116, R124, R125, R140, R143, R146, R147, R154, R159, R161, R173, R177, R180, R184, R192, R193, R200
+   payers(<=10,10-30,>30): R012, R065, R076, R084, R087, R088, R092, R094, R098, R116, R124, R140, R143, R161, R173, R177, R193, R200
+   empresa: R047, R146
+   P1: {'Autónomo/a o freelance': 17, 'Empleado/a y buscando cambio': 19, 'Funcionario/a': 2, 'Empleado/a por cuenta ajena': 5, 'Buscando empleo': 1, 'Fundador/a o socio/a': 3}
+   sen: {'Senior': 23, 'Intermedio': 15, 'Mánager': 3, 'Junior': 5, 'C-level': 1}
+   area: {'Cultura, medios y diseño': 17, 'Construcción e inmobiliaria': 4, 'Tecnología': 3, 'Educación': 3, 'Hostelería, turismo y ocio': 3}
+   secondary ids: R060, R078, R083, R102, R109, R111, R118, R138, R162, R169, R171, R196
+W: n=41 | {'10-30': 13, '<=10': 9, '>30': 4, 'Empresa': 4, 'No': 11} | +secondary 13
+   ids: R007, R010, R016, R017, R018, R026, R027, R036, R056, R058, R060, R064, R083, R095, R102, R104, R105, R112, R117, R118, R119, R120, R122, R126, R129, R135, R138, R139, R155, R158, R160, R163, R164, R165, R174, R176, R179, R182, R191, R195, R198
+   payers(<=10,10-30,>30): R007, R010, R016, R017, R018, R026, R027, R036, R058, R083, R095, R102, R104, R112, R118, R120, R122, R126, R129, R135, R158, R176, R179, R182, R195, R198
+   empresa: R056, R138, R155, R163
+   P1: {'Empleado/a y buscando cambio': 17, 'Fundador/a o socio/a': 8, 'Empleado/a por cuenta ajena': 7, 'Buscando empleo': 1, 'Funcionario/a': 1, 'Autónomo/a o freelance': 7}
+   sen: {'Senior': 13, 'Junior': 7, 'C-level': 6, 'Intermedio': 9, 'Mánager': 6}
+   area: {'Industria y energía': 7, 'Hostelería, turismo y ocio': 6, 'Tecnología': 4, 'Agroalimentación': 4, 'Finanzas y seguros': 3}
+   secondary ids: R024, R043, R081, R091, R092, R101, R116, R140, R143, R146, R154, R177, R193
+P: n=29 | {'No': 13, '10-30': 5, 'Empresa': 5, '<=10': 6} | +secondary 6
+   ids: R001, R005, R014, R015, R023, R035, R039, R040, R054, R072, R073, R074, R106, R108, R109, R111, R123, R131, R133, R134, R137, R142, R152, R156, R168, R181, R183, R185, R187
+   payers(<=10,10-30,>30): R014, R035, R039, R074, R109, R111, R152, R156, R168, R181, R187
+   empresa: R015, R023, R106, R133, R183
+   P1: {'Empleado/a por cuenta ajena': 21, 'Empleado/a y buscando cambio': 5, 'Autónomo/a o freelance': 1, 'Funcionario/a': 1, 'Buscando empleo': 1}
+   sen: {'Senior': 14, 'Intermedio': 9, 'C-level': 1, 'Director/a': 1, 'Junior': 3, 'Mánager': 1}
+   area: {'Tecnología': 6, 'Finanzas y seguros': 4, 'Construcción e inmobiliaria': 3, 'Salud': 3, 'Industria y energía': 3}
+   secondary ids: R020, R107, R114, R117, R121, R186
+B: n=28 | {'No': 18, 'Empresa': 3, '>30': 1, '<=10': 5, '10-30': 1} | +secondary 7
+   ids: R003, R008, R011, R019, R020, R031, R032, R033, R034, R038, R051, R052, R070, R071, R081, R103, R115, R128, R130, R136, R141, R145, R148, R149, R157, R189, R197, R199
+   payers(<=10,10-30,>30): R031, R038, R051, R052, R071, R141, R148
+   empresa: R008, R081, R157
+   P1: {'Empleado/a y buscando cambio': 14, 'Empleado/a por cuenta ajena': 8, 'Funcionario/a': 3, 'Estudiando': 1, 'Buscando empleo': 1, 'Autónomo/a o freelance': 1}
+   sen: {'Intermedio': 8, 'Senior': 13, 'Junior': 3, 'Mánager': 4}
+   area: {'Industria y energía': 7, 'Finanzas y seguros': 4, 'Salud': 3, 'Tecnología': 3, 'Construcción e inmobiliaria': 2}
+   secondary ids: R016, R058, R061, R123, R142, R184, R192
+K: n=13 | {'10-30': 3, '<=10': 3, 'No': 7} | +secondary 0
+   ids: R041, R044, R045, R048, R050, R066, R067, R068, R093, R096, R121, R144, R194
+   payers(<=10,10-30,>30): R041, R044, R048, R066, R068, R144
+   empresa: 
+   P1: {'Autónomo/a o freelance': 9, 'Fundador/a o socio/a': 1, 'Empleado/a por cuenta ajena': 2, 'Empleado/a y buscando cambio': 1}
+   sen: {'Intermedio': 4, 'C-level': 1, 'Senior': 6, 'Junior': 1, 'Mánager': 1}
+   area: {'Finanzas y seguros': 3, 'Salud': 3, 'Derecho y consultoría': 2, 'Cultura, medios y diseño': 2, 'Hostelería, turismo y ocio': 2}
+   secondary ids: 
+F: n=10 | {'No': 7, '<=10': 2, '10-30': 1} | +secondary 4
+   ids: R030, R037, R042, R078, R110, R132, R169, R170, R171, R175
+   payers(<=10,10-30,>30): R132, R171, R175
+   empresa: 
+   P1: {'Empleado/a por cuenta ajena': 4, 'Autónomo/a o freelance': 3, 'Empleado/a y buscando cambio': 3}
+   sen: {'Intermedio': 4, 'Senior': 5, 'Director/a': 1}
+   area: {'Derecho y consultoría': 2, 'Finanzas y seguros': 2, 'Tecnología': 2, 'Cultura, medios y diseño': 1, 'Hostelería, turismo y ocio': 1}
+   secondary ids: R041, R158, R165, R179
+J: n=9 | {'Empresa': 3, 'No': 2, '10-30': 1, '<=10': 3} | +secondary 2
+   ids: R057, R062, R069, R075, R107, R151, R167, R172, R186
+   payers(<=10,10-30,>30): R069, R151, R167, R186
+   empresa: R057, R075, R107
+   P1: {'Empleado/a por cuenta ajena': 8, 'Fundador/a o socio/a': 1}
+   sen: {'Mánager': 2, 'Junior': 3, 'Senior': 1, 'Director/a': 2, 'Intermedio': 1}
+   area: {'Marketing y RR. HH.': 4, 'Salud': 3, 'Hostelería, turismo y ocio': 1, 'Industria y energía': 1}
+   secondary ids: R170, R198
+I: n=8 | {'10-30': 3, 'No': 2, 'Empresa': 1, '<=10': 2} | +secondary 2
+   ids: R004, R006, R021, R029, R082, R097, R114, R190
+   payers(<=10,10-30,>30): R004, R006, R082, R114, R190
+   empresa: R029
+   P1: {'Empleado/a y buscando cambio': 6, 'Buscando empleo': 1, 'Autónomo/a o freelance': 1}
+   sen: {'Junior': 4, 'Intermedio': 2, 'Senior': 1, 'Mánager': 1}
+   area: {'Tecnología': 3, 'Cultura, medios y diseño': 2, 'Finanzas y seguros': 1, 'Derecho y consultoría': 1, 'Retail y moda': 1}
+   secondary ids: R110, R115
+N: n=8 | {'No': 8} | +secondary 21
+   ids: R009, R046, R089, R150, R153, R162, R188, R196
+   payers(<=10,10-30,>30): 
+   empresa: 
+   P1: {'Empleado/a por cuenta ajena': 3, 'Empleado/a y buscando cambio': 2, 'Buscando empleo': 2, 'Estudiando': 1}
+   sen: {'Junior': 6, 'Intermedio': 1, 'Mánager': 1}
+   area: {'Tecnología': 2, 'Cultura, medios y diseño': 2, 'Finanzas y seguros': 1, 'Industria y energía': 1, 'Marketing y RR. HH.': 1}
+   secondary ids: R026, R027, R038, R051, R059, R072, R086, R103, R105, R119, R126, R135, R141, R144, R152, R160, R164, R181, R183, R191, R200
+-: n=7 | {'Empresa': 1, 'No': 5, '10-30': 1} | +secondary 0
+   ids: R022, R049, R080, R113, R127, R166, R178
+   payers(<=10,10-30,>30): R080
+   empresa: R022
+   P1: {'Empleado/a por cuenta ajena': 2, 'Autónomo/a o freelance': 2, 'Empleado/a y buscando cambio': 2, 'Fundador/a o socio/a': 1}
+   sen: {'C-level': 1, 'Senior': 3, 'Intermedio': 3}
+   area: {'Sector público y tercer sector': 2, 'Tecnología': 1, 'Derecho y consultoría': 1, 'Cultura, medios y diseño': 1, 'Retail y moda': 1}
+   secondary ids: 
+
+======== P18 overall and by P1 / seniority ========
+Counter({'No': 100, '<=10': 40, '10-30': 35, 'Empresa': 19, '>30': 6})
+-- p01_situacion_laboral
+  Empleado/a y buscando cambio: n=69 paid=30 (>=10:14) empresa=3 no=36 {'No': 36, '10-30': 13, '<=10': 16, 'Empresa': 3, '>30': 1}
+  Empleado/a por cuenta ajena: n=60 paid=17 (>=10:6) empresa=16 no=27 {'No': 27, 'Empresa': 16, '10-30': 6, '<=10': 11}
+  Autónomo/a o freelance: n=41 paid=21 (>=10:12) empresa=0 no=20 {'No': 20, '10-30': 10, '<=10': 9, '>30': 2}
+  Fundador/a o socio/a: n=14 paid=12 (>=10:9) empresa=0 no=2 {'>30': 3, '10-30': 6, 'No': 2, '<=10': 3}
+  Buscando empleo: n=7 paid=0 (>=10:0) empresa=0 no=7 {'No': 7}
+  Funcionario/a: n=7 paid=1 (>=10:0) empresa=0 no=6 {'No': 6, '<=10': 1}
+  Estudiando: n=2 paid=0 (>=10:0) empresa=0 no=2 {'No': 2}
+-- seniority
+  Senior: n=79 paid=30 (>=10:22) empresa=8 no=41 {'No': 41, '10-30': 20, 'Empresa': 8, '>30': 2, '<=10': 8}
+  Intermedio: n=56 paid=26 (>=10:7) empresa=0 no=30 {'No': 30, '10-30': 6, '<=10': 19, '>30': 1}
+  Junior: n=32 paid=10 (>=10:1) empresa=1 no=21 {'10-30': 1, 'No': 21, '<=10': 9, 'Empresa': 1}
+  Mánager: n=19 paid=7 (>=10:3) empresa=7 no=5 {'No': 5, 'Empresa': 7, '<=10': 4, '10-30': 3}
+  C-level: n=10 paid=7 (>=10:7) empresa=2 no=1 {'>30': 3, '10-30': 4, 'Empresa': 2, 'No': 1}
+  Director/a: n=4 paid=1 (>=10:1) empresa=1 no=2 {'No': 2, 'Empresa': 1, '10-30': 1}
+-- tipo_empresa
+  Gran empresa (250+): n=46 paid=18 (>=10:9) empresa=9 no=19 {'10-30': 8, 'No': 19, 'Empresa': 9, '<=10': 9, '>30': 1}
+  Autónomo/freelance: n=44 paid=22 (>=10:13) empresa=0 no=22 {'No': 22, '10-30': 11, '<=10': 9, '>30': 2}
+  Pyme (50-250): n=42 paid=13 (>=10:9) empresa=6 no=23 {'No': 23, '10-30': 8, 'Empresa': 6, '<=10': 4, '>30': 1}
+  Pequeña empresa o startup (<50): n=36 paid=20 (>=10:8) empresa=3 no=13 {'No': 13, '10-30': 6, '>30': 2, 'Empresa': 3, '<=10': 12}
+  Sector público: n=15 paid=4 (>=10:1) empresa=0 no=11 {'<=10': 3, '10-30': 1, 'No': 11}
+  ONG / tercer sector: n=7 paid=2 (>=10:0) empresa=1 no=4 {'No': 4, 'Empresa': 1, '<=10': 2}
+  Universidad / centro de investigación: n=6 paid=2 (>=10:1) empresa=0 no=4 {'<=10': 1, 'No': 4, '10-30': 1}
+  Sin empresa actualmente: n=4 paid=0 (>=10:0) empresa=0 no=4 {'No': 4}
+
+======== High willingness: 10-30 or >30 ========
+41 R004, R006, R007, R012, R014, R016, R017, R018, R026, R031, R036, R039, R041, R052, R065, R066, R069, R074, R080, R083, R087, R094, R104, R112, R114, R118, R120, R122, R129, R140, R143, R144, R158, R168, R171, R173, R176, R182, R187, R198, R200
+  R004 I 10-30 | Empleado/a y buscando cambio | Junior | Tecnología | P23=No
+  R006 I 10-30 | Empleado/a y buscando cambio | Intermedio | Finanzas y seguros | P23=No
+  R007 W 10-30 | Empleado/a y buscando cambio | Senior | Finanzas y seguros | P23=No decido yo, pero influyo
+  R012 E 10-30 | Autónomo/a o freelance | Senior | Tecnología | P23=No
+  R014 P 10-30 | Empleado/a por cuenta ajena | Senior | Finanzas y seguros | P23=No decido yo, pero influyo
+  R016 W >30 | Fundador/a o socio/a | C-level | Tecnología | P23=No
+  R017 W >30 | Fundador/a o socio/a | C-level | Marketing y RR. HH. | P23=Sí, ahora mismo
+  R018 W 10-30 | Fundador/a o socio/a | C-level | Salud | P23=Sí, en los próximos 6 meses
+  R026 W 10-30 | Empleado/a y buscando cambio | Intermedio | Derecho y consultoría | P23=No
+  R031 B >30 | Empleado/a y buscando cambio | Senior | Derecho y consultoría | P23=No decido yo, pero influyo
+  R036 W 10-30 | Empleado/a por cuenta ajena | Intermedio | Finanzas y seguros | P23=No decido yo, pero influyo
+  R039 P 10-30 | Autónomo/a o freelance | Senior | Finanzas y seguros | P23=No
+  R041 K 10-30 | Autónomo/a o freelance | Intermedio | Finanzas y seguros | P23=No
+  R052 B 10-30 | Empleado/a y buscando cambio | Senior | Salud | P23=No
+  R065 E 10-30 | Empleado/a y buscando cambio | Senior | Ciencia e investigación | P23=No decido yo, pero influyo
+  R066 K 10-30 | Autónomo/a o freelance | Senior | Salud | P23=No
+  R069 J 10-30 | Fundador/a o socio/a | Senior | Salud | P23=Sí, ahora mismo
+  R074 P 10-30 | Empleado/a por cuenta ajena | Senior | Salud | P23=No decido yo, pero influyo
+  R080 - 10-30 | Empleado/a y buscando cambio | Intermedio | Cultura, medios y diseño | P23=No
+  R083 W 10-30 | Empleado/a y buscando cambio | Mánager | Cultura, medios y diseño | P23=No decido yo, pero influyo
+  R087 E 10-30 | Autónomo/a o freelance | Senior | Cultura, medios y diseño | P23=No
+  R094 E 10-30 | Fundador/a o socio/a | Intermedio | Cultura, medios y diseño | P23=Sí, en los próximos 6 meses
+  R104 W 10-30 | Autónomo/a o freelance | Mánager | Agroalimentación | P23=No decido yo, pero influyo
+  R112 W 10-30 | Empleado/a y buscando cambio | Senior | Retail y moda | P23=No decido yo, pero influyo
+  R114 I 10-30 | Empleado/a y buscando cambio | Mánager | Retail y moda | P23=Sí, ahora mismo
+  R118 W >30 | Autónomo/a o freelance | Intermedio | Hostelería, turismo y ocio | P23=Sí, en los próximos 6 meses
+  R120 W 10-30 | Fundador/a o socio/a | C-level | Hostelería, turismo y ocio | P23=Sí, en los próximos 6 meses
+  R122 W 10-30 | Fundador/a o socio/a | C-level | Hostelería, turismo y ocio | P23=Sí, ahora mismo
+  R129 W 10-30 | Empleado/a y buscando cambio | Senior | Industria y energía | P23=No
+  R140 E 10-30 | Empleado/a por cuenta ajena | Senior | Industria y energía | P23=No
+  R143 E >30 | Fundador/a o socio/a | C-level | Construcción e inmobiliaria | P23=Sí, en los próximos 6 meses
+  R144 K 10-30 | Empleado/a y buscando cambio | Senior | Construcción e inmobiliaria | P23=No decido yo, pero influyo
+  R158 W >30 | Autónomo/a o freelance | Senior | Construcción e inmobiliaria | P23=No
+  R168 P 10-30 | Empleado/a por cuenta ajena | Senior | Tecnología | P23=No decido yo, pero influyo
+  R171 F 10-30 | Empleado/a y buscando cambio | Director/a | Derecho y consultoría | P23=No decido yo, pero influyo
+  R173 E 10-30 | Autónomo/a o freelance | Senior | Tecnología | P23=No
+  R176 W 10-30 | Fundador/a o socio/a | C-level | Sector público y tercer sector | P23=Sí, ahora mismo
+  R182 W 10-30 | Autónomo/a o freelance | Senior | Tecnología | P23=No
+  R187 P 10-30 | Empleado/a por cuenta ajena | Senior | Tecnología | P23=No decido yo, pero influyo
+  R198 W 10-30 | Autónomo/a o freelance | Senior | Marketing y RR. HH. | P23=Sí, ahora mismo
+  R200 E 10-30 | Autónomo/a o freelance | Senior | Cultura, medios y diseño | P23=Sí, en los próximos 6 meses
+Empresa payers:
+  R008 B | Senior product manager | Senior | Gran empresa (250+) | P23=No decido yo, pero influyo | P24=6-20
+  R015 P | Platform engineer | Senior | Gran empresa (250+) | P23=No decido yo, pero influyo | P24=6-20
+  R022 - | CTO | C-level | Pequeña empresa o startup (<50) | P23=Sí, ahora mismo | P24=Más de 50
+  R023 P | CTO | C-level | Pyme (50-250) | P23=Sí, ahora mismo | P24=Más de 50
+  R029 I | Abogada asociada senior de derecho público y regulatorio | Senior | Gran empresa (250+) | P23=No decido yo, pero influyo | P24=6-20
+  R047 E | Responsable de cumplimiento normativo | Mánager | Pyme (50-250) | P23=No decido yo, pero influyo | P24=6-20
+  R056 W | Medical Science Liaison (MSL) | Junior | Gran empresa (250+) | P23=No | P24=1-5
+  R057 J | Medical manager en oncología | Mánager | Gran empresa (250+) | P23=Sí, ahora mismo | P24=21-50
+  R075 J | Responsable de equipo de ciencia de datos | Mánager | Pequeña empresa o startup (<50) | P23=Sí, ahora mismo | P24=21-50
+  R081 B | Responsable de comunicación en una fundación | Senior | ONG / tercer sector | P23=No decido yo, pero influyo | P24=6-20
+  R106 P | Revenue manager regional | Mánager | Gran empresa (250+) | P23=No decido yo, pero influyo | P24=6-20
+  R107 J | Directora de hotel | Director/a | Pyme (50-250) | P23=Sí, ahora mismo | P24=21-50
+  R133 P | Ingeniera de caminos en asistencia técnica a la Administración | Senior | Pyme (50-250) | P23=No | P24=1-5
+  R138 W | Ingeniero aeronáutico | Senior | Gran empresa (250+) | P23=No | P24=6-20
+  R146 E | Responsable de desarrollo de negocio offshore | Mánager | Pyme (50-250) | P23=No decido yo, pero influyo | P24=21-50
+  R155 W | Responsable de growth digital en aseguradora | Mánager | Gran empresa (250+) | P23=No decido yo, pero influyo | P24=21-50
+  R157 B | Talent acquisition manager en scale-up de software | Mánager | Pyme (50-250) | P23=Sí, ahora mismo | P24=Más de 50
+  R163 W | Area export manager en fabricante industrial | Senior | Gran empresa (250+) | P23=No | P24=6-20
+  R183 P | Customer Success Manager senior | Senior | Pequeña empresa o startup (<50) | P23=No | P24=6-20
+
+======== P25 codes ========
+CONC: 48 | R004, R008, R011, R024, R028, R039, R047, R053, R054, R056, R063, R064, R066, R076, R081, R082, R083, R087, R088, R090, R091, R099, R107, R110, R111, R115, R117, R119, R122, R123, R133, R139, R145, R151, R153, R155, R156, R161, R170, R173, R175, R177, R183, R184, R186, R187, R192, R198
+DOM: 44 | R001, R010, R023, R025, R032, R048, R049, R054, R059, R061, R065, R066, R068, R073, R075, R076, R080, R084, R088, R089, R090, R101, R106, R111, R116, R121, R123, R124, R125, R126, R131, R133, R137, R138, R140, R142, R145, R155, R168, R172, R180, R187, R193, R195
+ID: 44 | R004, R005, R013, R015, R016, R019, R020, R026, R027, R037, R038, R039, R043, R050, R051, R059, R072, R080, R086, R092, R095, R097, R102, R108, R114, R117, R126, R128, R137, R140, R141, R148, R149, R151, R152, R168, R171, R177, R181, R184, R185, R189, R190, R191
+REF: 44 | R016, R017, R023, R031, R036, R040, R042, R045, R052, R057, R060, R062, R063, R064, R075, R077, R078, R080, R083, R098, R103, R104, R108, R110, R118, R120, R122, R127, R135, R136, R143, R154, R158, R163, R166, R169, R172, R173, R174, R175, R176, R179, R185, R197
+SHORT: 30 | R001, R008, R011, R017, R027, R028, R029, R036, R048, R062, R072, R076, R081, R094, R102, R106, R114, R118, R122, R132, R139, R144, R149, R157, R160, R164, R177, R182, R195, R200
+PERS: 30 | R007, R023, R026, R030, R047, R057, R058, R065, R073, R079, R081, R082, R091, R096, R097, R113, R115, R122, R135, R139, R154, R156, R157, R169, R171, R179, R180, R181, R199, R200
+LOC: 29 | R001, R012, R014, R024, R035, R043, R048, R061, R068, R070, R072, R073, R074, R075, R080, R089, R094, R106, R107, R109, R126, R156, R161, R166, R168, R191, R192, R193, R194
+NOSALE: 27 | R002, R012, R022, R025, R038, R041, R043, R050, R071, R074, R075, R083, R087, R106, R116, R120, R121, R133, R152, R158, R159, R160, R187, R190, R193, R197, R200
+OPP: 24 | R002, R018, R022, R024, R044, R067, R069, R078, R082, R084, R085, R087, R094, R095, R098, R099, R104, R143, R144, R160, R161, R162, R172, R189
+JUN: 24 | R003, R009, R029, R033, R037, R044, R046, R052, R053, R055, R057, R058, R067, R070, R077, R089, R097, R124, R147, R148, R159, R161, R176, R199
+ALL: 16 | R021, R034, R041, R086, R100, R105, R119, R128, R130, R146, R150, R162, R167, R178, R188, R196
+SAL: 7 | R005, R006, R099, R134, R157, R161, R173
+CHANNEL: 5 | R049, R085, R093, R170, R194
+GIVE: 4 | R071, R118, R165, R179
+CTX: 3 | R030, R056, R182
+DISC: 3 | R031, R112, R129
+NOFLAT: 3 | R047, R149, R199
+WHO: 3 | R092, R114, R171
+TIME: 3 | R121, R123, R144
+
+======== P25 codes x P24 ========
+P24 dist: Counter({'1-5': 94, '6-20': 59, '21-50': 25, 'Ninguno': 13, 'Más de 50': 9})
+  CONC: Ninguno=1 1-5=22 6-20=14 21-50=7 Más de 50=4
+  DOM: Ninguno=1 1-5=27 6-20=11 21-50=4 Más de 50=1
+  ID: Ninguno=2 1-5=24 6-20=14 21-50=3 Más de 50=1
+  REF: Ninguno=5 1-5=13 6-20=10 21-50=12 Más de 50=4
+  SHORT: Ninguno=0 1-5=8 6-20=16 21-50=2 Más de 50=4
+  PERS: Ninguno=0 1-5=16 6-20=8 21-50=2 Más de 50=4
+  LOC: Ninguno=4 1-5=13 6-20=8 21-50=3 Más de 50=1
+  NOSALE: Ninguno=0 1-5=11 6-20=11 21-50=4 Más de 50=1
+  OPP: Ninguno=1 1-5=10 6-20=9 21-50=3 Más de 50=1
+  JUN: Ninguno=2 1-5=12 6-20=6 21-50=4 Más de 50=0
+  ALL: Ninguno=1 1-5=11 6-20=1 21-50=3 Más de 50=0
+  SAL: Ninguno=0 1-5=2 6-20=3 21-50=1 Más de 50=1
+  CHANNEL: Ninguno=2 1-5=2 6-20=0 21-50=1 Más de 50=0
+  GIVE: Ninguno=0 1-5=1 6-20=2 21-50=1 Más de 50=0
+  CTX: Ninguno=0 1-5=1 6-20=2 21-50=0 Más de 50=0
+  DISC: Ninguno=0 1-5=1 6-20=2 21-50=0 Más de 50=0
+  NOFLAT: Ninguno=0 1-5=1 6-20=2 21-50=0 Más de 50=0
+  WHO: Ninguno=0 1-5=0 6-20=2 21-50=1 Más de 50=0
+  TIME: Ninguno=0 1-5=1 6-20=2 21-50=0 Más de 50=0
+
+======== P25 codes x seniority ========
+sen dist: Counter({'Senior': 79, 'Intermedio': 56, 'Junior': 32, 'Mánager': 19, 'C-level': 10, 'Director/a': 4})
+  CONC: Junior=5 Intermedio=13 Senior=23 Mánager=5 Director/a=1 C-level=1
+  DOM: Junior=5 Intermedio=15 Senior=18 Mánager=4 Director/a=1 C-level=1
+  ID: Junior=11 Intermedio=17 Senior=11 Mánager=3 Director/a=1 C-level=1
+  REF: Junior=1 Intermedio=8 Senior=19 Mánager=6 Director/a=2 C-level=8
+  SHORT: Junior=5 Intermedio=6 Senior=11 Mánager=6 Director/a=0 C-level=2
+  PERS: Junior=2 Intermedio=7 Senior=13 Mánager=5 Director/a=1 C-level=2
+  LOC: Junior=4 Intermedio=12 Senior=10 Mánager=2 Director/a=1 C-level=0
+  NOSALE: Junior=3 Intermedio=7 Senior=9 Mánager=6 Director/a=0 C-level=2
+  OPP: Junior=5 Intermedio=5 Senior=9 Mánager=1 Director/a=1 C-level=3
+  JUN: Junior=8 Intermedio=7 Senior=6 Mánager=2 Director/a=0 C-level=1
+  ALL: Junior=7 Intermedio=4 Senior=3 Mánager=2 Director/a=0 C-level=0
+  SAL: Junior=0 Intermedio=5 Senior=1 Mánager=1 Director/a=0 C-level=0
+  CHANNEL: Junior=0 Intermedio=0 Senior=5 Mánager=0 Director/a=0 C-level=0
+  GIVE: Junior=1 Intermedio=1 Senior=1 Mánager=1 Director/a=0 C-level=0
+  CTX: Junior=1 Intermedio=1 Senior=1 Mánager=0 Director/a=0 C-level=0
+  DISC: Junior=0 Intermedio=0 Senior=3 Mánager=0 Director/a=0 C-level=0
+  NOFLAT: Junior=0 Intermedio=0 Senior=2 Mánager=1 Director/a=0 C-level=0
+  WHO: Junior=0 Intermedio=1 Senior=0 Mánager=1 Director/a=1 C-level=0
+  TIME: Junior=0 Intermedio=0 Senior=2 Mánager=1 Director/a=0 C-level=0
+
+======== High-volume receivers (21-50, >50) P25 codes ========
+34 R014, R016, R017, R018, R022, R023, R033, R036, R037, R040, R057, R062, R075, R083, R107, R118, R120, R122, R143, R146, R151, R155, R156, R157, R167, R170, R171, R172, R173, R176, R186, R187, R196, R198
+[('REF', 16), ('CONC', 11), ('SHORT', 6), ('PERS', 6), ('NOSALE', 5), ('DOM', 5), ('LOC', 4), ('ID', 4), ('OPP', 4), ('JUN', 4), ('ALL', 3), ('SAL', 2), ('GIVE', 1), ('CHANNEL', 1), ('WHO', 1)]
+low volume 107 [('DOM', 28), ('ID', 26), ('CONC', 23), ('REF', 18), ('LOC', 17), ('PERS', 16), ('JUN', 14), ('ALL', 12), ('NOSALE', 11), ('OPP', 11), ('SHORT', 8), ('CHANNEL', 4), ('SAL', 2), ('CTX', 1), ('DISC', 1), ('TIME', 1), ('GIVE', 1), ('NOFLAT', 1)]
+
+======== AI P20 x P21 ========
+Counter({'Sí, de vez en cuando': 76, 'Lo he probado alguna vez': 53, 'Sí, casi siempre': 36, 'No': 35})
+Counter({'Alguna vez': 80, 'A menudo': 74, 'No que yo sepa': 29, 'Casi todos los que recibo': 17})
+  Sí, de vez en cuando {'Alguna vez': 37, 'A menudo': 32, 'Casi todos los que recibo': 5, 'No que yo sepa': 2}
+  Lo he probado alguna vez {'A menudo': 16, 'Alguna vez': 24, 'No que yo sepa': 12, 'Casi todos los que recibo': 1}
+  Sí, casi siempre {'Alguna vez': 8, 'A menudo': 18, 'Casi todos los que recibo': 7, 'No que yo sepa': 3}
+  No {'Casi todos los que recibo': 4, 'A menudo': 8, 'No que yo sepa': 12, 'Alguna vez': 11}
+P21 x P24:
+  Ninguno {'No que yo sepa': 12, 'Alguna vez': 1}
+  1-5 {'Alguna vez': 63, 'A menudo': 14, 'No que yo sepa': 17}
+  6-20 {'A menudo': 42, 'Alguna vez': 16, 'Casi todos los que recibo': 1}
+  21-50 {'Casi todos los que recibo': 9, 'A menudo': 16}
+  Más de 50 {'Casi todos los que recibo': 7, 'A menudo': 2}
+P20 x seniority / age:
+   C-level {'Sí, de vez en cuando': 5, 'Sí, casi siempre': 3, 'No': 2}
+   Director/a {'No': 1, 'Lo he probado alguna vez': 2, 'Sí, de vez en cuando': 1}
+   Intermedio {'Sí, de vez en cuando': 28, 'Sí, casi siempre': 11, 'Lo he probado alguna vez': 14, 'No': 3}
+   Junior {'Sí, de vez en cuando': 13, 'Lo he probado alguna vez': 5, 'Sí, casi siempre': 14}
+   Mánager {'Sí, de vez en cuando': 10, 'No': 2, 'Sí, casi siempre': 2, 'Lo he probado alguna vez': 5}
+   Senior {'Sí, de vez en cuando': 19, 'Lo he probado alguna vez': 27, 'Sí, casi siempre': 6, 'No': 27}
+   18-24 {'Lo he probado alguna vez': 1, 'Sí, casi siempre': 4, 'Sí, de vez en cuando': 4}
+   25-34 {'Sí, de vez en cuando': 35, 'Sí, casi siempre': 23, 'Lo he probado alguna vez': 13}
+   35-44 {'Sí, de vez en cuando': 26, 'Sí, casi siempre': 7, 'Lo he probado alguna vez': 23, 'No': 6}
+   45-54 {'Lo he probado alguna vez': 14, 'Sí, de vez en cuando': 10, 'No': 18, 'Sí, casi siempre': 2}
+   55+ {'Sí, de vez en cuando': 1, 'No': 11, 'Lo he probado alguna vez': 2}
+
+======== P20b regex: uses and refusals ========
+cv_cartas: 50 | R002, R005, R010, R011, R021, R025, R026, R027, R032, R034, R043, R051, R054, R058, R059, R073, R076, R078, R083, R086, R088, R097, R105, R110, R114, R115, R117, R126, R128, R129, R130, R134, R137, R138, R139, R142, R147, R149, R153, R159, R162, R166, R173, R179, R180, R184, R186, R190, R191, R193
+idioma_traduccion: 42 | R003, R005, R007, R012, R013, R027, R036, R039, R058, R059, R070, R074, R077, R080, R084, R086, R097, R100, R104, R105, R111, R117, R128, R132, R140, R143, R144, R146, R147, R156, R159, R160, R163, R165, R168, R173, R181, R182, R183, R184, R186, R193
+entrevistas: 15 | R004, R005, R026, R029, R043, R052, R058, R080, R097, R129, R141, R142, R149, R156, R190
+investigar: 17 | R009, R017, R029, R030, R036, R056, R060, R081, R095, R122, R129, R146, R151, R155, R156, R164, R186
+contenido_posts: 20 | R010, R026, R041, R047, R048, R067, R069, R082, R094, R102, R107, R115, R119, R135, R143, R161, R171, R193, R196, R198
+mensajes_personas: 97 | R002, R003, R004, R007, R008, R009, R010, R011, R012, R015, R016, R017, R019, R023, R026, R027, R030, R031, R036, R038, R046, R048, R054, R055, R058, R059, R065, R066, R069, R074, R075, R076, R077, R078, R079, R081, R084, R086, R087, R094, R095, R096, R097, R098, R102, R104, R106, R111, R114, R116, R117, R118, R120, R121, R122, R124, R125, R126, R128, R132, R133, R140, R141, R143, R144, R145, R146, R150, R151, R152, R154, R155, R156, R157, R158, R160, R162, R163, R165, R167, R168, R171, R175, R176, R178, R179, R180, R183, R184, R186, R187, R188, R190, R195, R198, R199, R200
+trabajo_diario: 11 | R019, R030, R033, R074, R081, R132, R133, R138, R155, R170, R187
+refuse/rewrite/distrust: 61 | R002, R003, R009, R010, R011, R012, R015, R017, R025, R026, R029, R031, R033, R036, R045, R046, R047, R051, R054, R058, R060, R064, R074, R075, R076, R078, R079, R081, R086, R087, R097, R102, R110, R113, R114, R116, R120, R121, R125, R126, R127, R129, R133, R135, R142, R146, R152, R153, R156, R157, R163, R166, R167, R171, R176, R178, R179, R183, R186, R188, R196
+hallucination: 8 | R012, R029, R047, R050, R051, R060, R133, R163
+job threat mention: 14 | R013, R024, R043, R061, R062, R087, R098, R113, R147, R150, R154, R186, R199, R200
+empty P20b: 37
+
+======== P21b regex: signals and reactions ========
+halago_generico: 52 | R002, R004, R016, R017, R020, R021, R027, R028, R030, R031, R047, R052, R053, R056, R057, R058, R062, R069, R073, R083, R087, R092, R095, R102, R106, R107, R111, R114, R118, R125, R126, R128, R131, R143, R151, R152, R154, R155, R156, R167, R168, R169, R170, R171, R176, R180, R181, R182, R186, R187, R195, R198
+nombre_mal: 21 | R004, R005, R014, R036, R060, R074, R091, R092, R094, R099, R112, R115, R120, R156, R158, R161, R172, R175, R184, R190, R199
+no_encaja_perfil: 22 | R005, R007, R010, R011, R026, R028, R052, R057, R058, R069, R073, R074, R095, R097, R110, R132, R161, R168, R169, R185, R187, R190
+plantilla_calco: 59 | R001, R004, R006, R007, R012, R017, R020, R024, R027, R030, R033, R035, R036, R037, R041, R044, R051, R054, R056, R062, R067, R068, R072, R074, R075, R078, R086, R094, R095, R104, R106, R111, R114, R117, R118, R120, R129, R133, R135, R137, R140, R144, R147, R148, R155, R156, R165, R167, R169, R171, R173, R175, R182, R185, R187, R193, R196, R198, R200
+formula_apertura: 17 | R004, R026, R035, R037, R077, R101, R110, R119, R128, R130, R138, R146, R149, R157, R173, R177, R197
+emojis_formato: 15 | R045, R064, R065, R067, R071, R075, R082, R091, R098, R100, R139, R146, R155, R165, R193
+venta_detras: 74 | R001, R002, R011, R012, R016, R017, R018, R022, R027, R030, R031, R034, R037, R040, R045, R047, R048, R051, R052, R053, R058, R066, R067, R068, R069, R071, R075, R076, R077, R078, R080, R082, R083, R085, R086, R087, R094, R095, R098, R099, R100, R102, R104, R106, R117, R118, R119, R122, R124, R125, R130, R131, R132, R137, R139, R141, R143, R144, R146, R147, R154, R155, R157, R158, R161, R165, R168, R170, R172, R176, R183, R184, R198, R199
+ignore/delete: 79 | R001, R002, R012, R014, R016, R017, R018, R026, R028, R031, R037, R040, R043, R044, R045, R048, R052, R053, R054, R064, R065, R066, R067, R068, R072, R076, R077, R080, R081, R082, R083, R085, R089, R092, R094, R097, R098, R099, R100, R101, R102, R104, R109, R114, R115, R117, R120, R122, R126, R128, R130, R132, R133, R137, R138, R141, R143, R147, R149, R152, R154, R155, R158, R161, R165, R168, R169, R170, R171, R175, R176, R177, R180, R181, R182, R184, R185, R186, R187
+answers if substance fits: 25 | R005, R006, R030, R033, R036, R038, R047, R051, R057, R062, R074, R107, R119, R120, R129, R140, R148, R151, R156, R157, R160, R167, R195, R198, R200
+both: R120
+empty P21b: 41
+
+======== Tension ========
+use (vez/siempre): 112 | tried or more: 165 | receive often/almost all: 91
+use AND receive often: 62 R004, R006, R007, R011, R012, R016, R017, R018, R021, R022, R027, R030, R033, R036, R041, R047, R056, R062, R067, R073, R074, R075, R080, R081, R082, R092, R094, R095, R104, R106, R111, R114, R117, R118, R120, R122, R124, R129, R132, R143, R146, R149, R151, R152, R155, R156, R157, R158, R161, R165, R167, R168, R172, R175, R176, R181, R182, R183, R186, R195, R198, R200
+use AND ignore/delete AI-like msgs: 51 R001, R012, R016, R017, R018, R026, R043, R044, R048, R053, R054, R067, R072, R076, R080, R081, R082, R089, R092, R094, R097, R099, R102, R104, R109, R114, R115, R117, R120, R122, R126, R128, R132, R137, R141, R143, R149, R152, R154, R155, R158, R161, R165, R168, R175, R176, R177, R180, R181, R182, R186
+tried-or-more AND ignore/delete: 66
+explicitly keep person-to-person messages human / rewrite: 33 R002, R003, R004, R012, R015, R019, R023, R026, R031, R036, R038, R058, R074, R075, R077, R078, R081, R096, R102, R120, R125, R126, R133, R141, R152, R155, R156, R167, R168, R176, R183, R186, R187
+  of them users(vez/siempre): 23
+
+======== Offer side P22 / P23 / P24 / P14 ========
+[('Mentoría en mi campo', 200), ('Presentar a gente de mi red', 109), ('Revisar CV, portfolio o perfil', 60), ('Preparar entrevistas', 53), ('Dar trabajo o encargos', 35), ('Invertir o asesorar a startups', 13)]
+offer >=2 kinds of help: 176
+offer intros: 109 | of them receive <=5 msgs: 53
+offer interview prep: 53 | <=5 msgs: 13 R026, R035, R056, R060, R070, R072, R088, R115, R119, R141, R179, R190, R197
+offer CV review: 60 | <=5 msgs: 31
+give work: 35 R017, R018, R022, R023, R040, R045, R048, R057, R064, R069, R075, R076, R077, R078, R081, R094, R095, R102, R104, R107, R113, R114, R118, R120, R121, R122, R143, R146, R155, R157, R172, R176, R186, R198, R200 | <=5 msgs: R045, R064, R076, R077, R078, R102, R113
+invest: 13 R016, R017, R018, R023, R096, R106, R122, R125, R158, R171, R176, R177, R182
+P23: Counter({'No': 130, 'No decido yo, pero influyo': 38, 'Sí, ahora mismo': 20, 'Sí, en los próximos 6 meses': 12})
+hiring now/6m: 32 R017, R018, R022, R023, R040, R045, R057, R062, R064, R069, R075, R094, R095, R107, R113, R114, R118, R120, R121, R122, R143, R151, R156, R157, R167, R170, R172, R176, R186, R195, R198, R200
+  hiring & <=5 msgs: R045, R064, R113
+P14: Counter({2: 88, 3: 87, 4: 13, 1: 12})
+P14<=2: 100 | P14<=2 & <=5 msgs: 71
+idle mentors (P24<=5): 107 | idle & P14<=2: 71
+P24 x seniority:
+   Junior Ninguno=4 1-5=20 6-20=5 21-50=2 Más de 50=1
+   Intermedio Ninguno=5 1-5=32 6-20=15 21-50=3 Más de 50=1
+   Senior Ninguno=4 1-5=38 6-20=31 21-50=4 Más de 50=2
+   Mánager Ninguno=0 1-5=3 6-20=8 21-50=7 Más de 50=1
+   Director/a Ninguno=0 1-5=0 6-20=0 21-50=4 Más de 50=0
+   C-level Ninguno=0 1-5=1 6-20=0 21-50=5 Más de 50=4
+P10 Encontrar mentor/a: 62
+P10 Preparar entrevistas dentro: 41
+P19 Si: 80
+  P19=Si in -: 
+  P19=Si in B: R031, R033, R051, R071, R081, R128, R141, R148
+  P19=Si in E: R012, R047, R053, R059, R063, R065, R076, R084, R086, R092, R094, R143, R154, R159, R173, R177, R184
+  P19=Si in F: R078, R110, R132, R170, R171, R175
+  P19=Si in I: R004, R006, R021, R029, R097, R114
+  P19=Si in J: R151, R167
+  P19=Si in K: R041, R044, R048, R068
+  P19=Si in N: R009, R089, R162, R188, R196
+  P19=Si in P: R001, R015, R039, R073, R074, R108, R111, R123, R137, R156, R181
+  P19=Si in W: R007, R016, R018, R026, R036, R058, R095, R102, R104, R118, R120, R122, R126, R129, R135, R139, R176, R179, R191, R195, R198
