@@ -90,6 +90,15 @@ El precio ha cambiado mucho, y estas son las fuentes por fecha:
 
 - **Qué es**: «The all-in-one, AI-native recruitment platform», que cubre sourcing, outreach y seguimiento [3]. Está pensada para agencias de headhunting, equipos de recruiting, startups, freelancers y corporates [3]. La web es `novarecruiter.ai` (`novatalent.com/nova-recruiter` redirige allí) y la app está en `recruiter.novatalent.com`.
 
+### Por qué lo crearon (leído el 11/12/2026 en [12] y [13])
+- Venían de seis años haciendo headhunting: «We've been headhunters for six years» [13]. El producto sale de su propio oficio, no de una herramienta interna que citen.
+- El problema que describen: los mejores candidatos son pasivos, no están en portales de empleo y contestan a menos del 10 % de los mensajes («response rates below 10%») [12][13]; los buscadores de siempre «match keywords, not merit» y, aun con filtros de IA, casi todo el trabajo sigue siendo manual [13].
+- A quién va dirigido: «recruiters, hiring managers, and talent acquisition teams» [13]. No nombran clientes en esos dos textos.
+- Uso que describen, en tres fases: «Shortlist builder», «Outreach writer» y «Response drafter»; y desde Claude por MCP con una sola frase («Find 30 senior AI engineers… and launch») [12].
+- Resultados que dan, sin muestra ni fuente: la mitad de tiempo de búsqueda, 95 % menos de trabajo manual y 2,5 veces más respuestas según «early users» [13]; objetivo de ahorrar 20 horas por contratación [12].
+- Lo que reconocen que no va bien [12]: buscar perfiles «fractional» («Harder than it looks»), la automatización en LinkedIn («gray zone») y el sesgo («We won't claim to have solved bias in AI»).
+- De dónde salen los perfiles: solo dicen «public profiles», con «ethical sourcing practices» y RGPD [13]; no nombran proveedor.
+
 ### Búsqueda
 - **Lenguaje natural más constructor de filtros** [3][5]:
   - Se describe el puesto o se pega o sube una JD en PDF, y el asistente rellena los filtros [5].
