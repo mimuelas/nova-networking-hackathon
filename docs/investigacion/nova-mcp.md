@@ -330,7 +330,7 @@ Cuenta de Miguel en `recruiter-staging.novatalent.com`, empresa «Claude Code Co
 
 - Tres búsquedas: 3571 «AI Engineers Madrid», 3573 «B2B SaaS Founders Barcelona Madrid» y 3575 «Nova Talent alumni (MCP test)».
 - Una lista: 1105 «Hackathon MCP test», con 3 perfiles y una nota de prueba en el primero.
-- Un cliente OAuth autorizado, registrado como «Claude Code».
+- Un cliente OAuth registrado como «Claude Code», con sus tokens revocados al terminar la exploración (11/12, 20:48; el servidor respondió 401 después). Quien quiera usar el MCP vuelve a pasar por «Permitir».
 - Ninguna campaña, ningún mensaje, ningún crédito gastado.
 
 ---
