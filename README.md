@@ -19,15 +19,20 @@ Hackathon Claude Community × Nova «Reinventing Networking in the AI Era» (Mad
 | `docs/investigacion/datos-problemas.md` | Las respuestas abiertas leídas una a una: 9 problemas con cuántas personas los tienen, quiénes son y citas |
 | `docs/investigacion/datos-soluciones.md` | Qué herramienta piden, quién pagaría, qué hace que alguien conteste a un desconocido y qué pasa con los mensajes escritos por IA |
 | `docs/investigacion/jurado.md` | Quién es cada juez, qué ha dicho en público y qué valora; patrocinadores y organización |
-| `docs/investigacion/nova.md` | Nova y Nova Recruiter: negocio, precios, las herramientas de su MCP y su tesis sobre networking |
+| `docs/investigacion/nova.md` | Nova y Nova Recruiter: negocio, precios, lo que publican de su MCP y su tesis sobre networking |
+| `docs/investigacion/nova-mcp.md` | El MCP de Nova Recruiter comprobado al conectarlo: cómo se entra, las 165 herramientas, qué devuelve una búsqueda y un perfil, tiempos, límites y qué no llamar |
+| `docs/investigacion/builderbase.md` | Lo que dice el panel de BuilderBase campo a campo: plazos, check-ins, entrega, criterios, jurado, premios, recursos y ayuda |
 | `docs/investigacion/mercado.md` | Productos que ya existen por área, huecos y datos con fuente |
-| `docs/investigacion/participantes.md` | Equipos y participantes según BuilderBase el viernes a las 20:05 |
+| `docs/investigacion/participantes.md` | Equipos y participantes según BuilderBase el viernes por la noche (la hora está en el archivo) |
 | `docs/investigacion/lecciones-hackiamm.md` | Qué funcionó y qué no en el hackathon anterior, y piezas reutilizables |
 | `docs/post-linkedin.md` | Borradores del post de LinkedIn (sin publicar) |
 | `kit/` | Kit del reto tal cual lo dan los organizadores: diapositivas (`Nova_Hackathon_The_Challenge.pdf`), `LEEME.md`, frase de entrevista y el dataset en Excel, `csv/` y `json/` |
 | `analisis/scripts/` | Scripts de Python que producen las cifras de los tres análisis del dataset (solo librería estándar) |
 | `analisis/salidas/` | Salidas en bruto de esos scripts y extractos de las 200 respuestas |
-| `analisis/builderbase/` | Listas de equipos y participantes en JSON y el script que genera `participantes.md` |
+| `analisis/builderbase/` | Listas de equipos y participantes en JSON y el script que genera `participantes.md`; en `panel/`, los datos en bruto del panel (evento, criterios, entrega, horario, jurado, recursos) |
+| `analisis/nova-mcp/` | Lista completa de herramientas del MCP de Nova Recruiter con sus parámetros (`tools.json`, `herramientas.md`), instrucciones del servidor y respuestas reales de ejemplo |
+| `analisis/scripts/nova-mcp/` | Script que genera `herramientas.md` a partir de `tools.json` |
+| `.mcp.json` | Conexión del MCP de Nova Recruiter para Claude Code en este repo; cada persona entra con su cuenta con `/mcp` |
 | `local/` | Solo en el portátil, no se sube: PDF de créditos de Claude (enlace personal) y el zip original del kit |
 
 ## Cómo leer la investigación
@@ -38,4 +43,4 @@ Hackathon Claude Community × Nova «Reinventing Networking in the AI Era» (Mad
 
 ## Antes de hacerlo público
 
-Este repo es privado. `docs/investigacion/jurado.md`, `participantes.md`, `nova.md`, `analisis/builderbase/` y `docs/post-linkedin.md` son material interno y con datos de personas: no deben quedar a la vista del jurado ni en internet, y cambiar la visibilidad del repo publicaría también todo su historial. Para la entrega se publica el código desde un historial limpio (repo nuevo o historial reescrito sin esas rutas).
+Este repo es privado. `docs/investigacion/jurado.md`, `participantes.md`, `nova.md`, `nova-mcp.md`, `builderbase.md`, `analisis/builderbase/`, `analisis/nova-mcp/` y `docs/post-linkedin.md` son material interno y con datos de personas: no deben quedar a la vista del jurado ni en internet, y cambiar la visibilidad del repo publicaría también todo su historial. Para la entrega se publica el código desde un historial limpio (repo nuevo o historial reescrito sin esas rutas).

@@ -1,0 +1,10 @@
+{
+ "tool": "credits_get",
+ "arguments": {},
+ "called": "2026-12-11, 20:31-20:42 Europe/Madrid",
+ "elapsed_ms": 64,
+ "isError": false,
+ "response": {
+  "credits": 300
+ }
+}

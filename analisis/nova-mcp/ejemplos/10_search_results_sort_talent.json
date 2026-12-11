@@ -1,0 +1,107 @@
+{
+ "tool": "search_results",
+ "arguments": {
+  "searchId": 3571,
+  "limit": 5,
+  "sort": "bestTalentScore:DESC"
+ },
+ "called": "2026-12-11, 20:31-20:42 Europe/Madrid",
+ "elapsed_ms": 820,
+ "isError": false,
+ "note": "trimmed to 3 of 5 profiles",
+ "response": {
+  "data": [
+   {
+    "profileId": "anon-vssvtw24d2z56bvu5mhv4msvbd26tzoyriedcjz7kt5fodhs",
+    "novaUrl": "https://recruiter-dev.novatalent.com/searches/3571/results?profile=anon-vssvtw24d2z56bvu5mhv4msvbd26tzoyriedcjz7kt5fodhs",
+    "fullName": "Carmelo M.",
+    "title": "Senior AI Engineer",
+    "headline": "Senior AI Engineer",
+    "location": "Madrid",
+    "linkedinUrl": "https://www.linkedin.com/in/anon-vssvtw24d2z56bvu5mhv4msvbd26tzoyriedcjz7kt5fodhs",
+    "totalYearsOfExperience": 4,
+    "isNova": false,
+    "novaPercentage": 89,
+    "isOpenToOpportunities": false,
+    "isOpenToWork": false,
+    "blacklist": null,
+    "shortlists": [],
+    "hiddenShortlistsCount": 0,
+    "latestExperience": {
+     "title": "Senior AI Engineer",
+     "company": "Duckbill",
+     "isCurrent": true
+    },
+    "latestEducation": {
+     "school": "Universidad Politécnica de Madrid",
+     "degree": null,
+     "fieldOfStudy": "Máster Ingeniería de telecomunicaciones"
+    },
+    "searchPercentage": 53,
+    "matchPercentage": 87,
+    "yearsInRelevantRoles": null
+   },
+   {
+    "profileId": "anon-eutchuoa64gxrznoht7ah65wz73azzsuglyhwrlkm2u4u5qvbiyiu7c3",
+    "novaUrl": "https://recruiter-dev.novatalent.com/searches/3571/results?profile=anon-eutchuoa64gxrznoht7ah65wz73azzsuglyhwrlkm2u4u5qvbiyiu7c3",
+    "fullName": "Juana I.",
+    "title": "AI Engineer",
+    "headline": "AI/ML Engineer @ Telefónica | Telecommunications Engineer",
+    "location": "Madrid",
+    "linkedinUrl": "https://www.linkedin.com/in/anon-eutchuoa64gxrznoht7ah65wz73azzsuglyhwrlkm2u4u5qvbiyiu7c3",
+    "totalYearsOfExperience": 3,
+    "isNova": false,
+    "novaPercentage": 89,
+    "isOpenToOpportunities": false,
+    "isOpenToWork": false,
+    "blacklist": null,
+    "shortlists": [],
+    "hiddenShortlistsCount": 0,
+    "latestExperience": {
+     "title": "AI Engineer",
+     "company": "Telefónica",
+     "isCurrent": true
+    },
+    "latestEducation": {
+     "school": "Politecnico di Milano",
+     "degree": "Master's degree",
+     "fieldOfStudy": "Business Analytics and Big Data"
+    },
+    "searchPercentage": 51,
+    "matchPercentage": 21,
+    "yearsInRelevantRoles": null
+   },
+   {
+    "profileId": "anon-zipcgdertlzjc4x2b2qjwyr2gyeqowu3r4jz6l3l",
+    "novaUrl": "https://recruiter-dev.novatalent.com/searches/3571/results?profile=anon-zipcgdertlzjc4x2b2qjwyr2gyeqowu3r4jz6l3l",
+    "fullName": "Manuela D.",
+    "title": "Founding Engineer · AI Engineer (R&D)",
+    "headline": "AI & Computer Vision Engineer | Author on Generative AI & LLMs | Speaker @ RootedCON | Published Researcher | ML Instructor",
+    "location": "Madrid",
+    "linkedinUrl": "https://www.linkedin.com/in/anon-zipcgdertlzjc4x2b2qjwyr2gyeqowu3r4jz6l3l",
+    "totalYearsOfExperience": 4,
+    "isNova": false,
+    "novaPercentage": 88,
+    "isOpenToOpportunities": false,
+    "isOpenToWork": false,
+    "blacklist": null,
+    "shortlists": [],
+    "hiddenShortlistsCount": 0,
+    "latestExperience": {
+     "title": "Founding Engineer · AI Engineer (R&D)",
+     "company": "Sperid Labs",
+     "isCurrent": true
+    },
+    "latestEducation": {
+     "school": "Universidad Carlos III de Madrid",
+     "degree": "Master's degree Computer Science",
+     "fieldOfStudy": null
+    },
+    "searchPercentage": 85,
+    "matchPercentage": 94,
+    "yearsInRelevantRoles": null
+   }
+  ],
+  "totalCount": 434
+ }
+}

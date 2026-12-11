@@ -1,6 +1,6 @@
 # Claude Community × Nova Hackathon — «Reinventing Networking»
 
-Madrid, viernes 11/12 18:00 → domingo 13/12 18:30. Informe del 11/12 a las 15:30; secciones 0, 1, 2 y 3 actualizadas a las 19:58 con el kit del reto y BuilderBase (lo confirmado manda sobre lo que se suponía por la mañana).
+Madrid, viernes 11/12 18:00 → domingo 13/12 18:30. Informe del 11/12 a las 15:30; secciones 0, 1, 2 y 3 actualizadas a las 19:58 con el kit del reto y BuilderBase (lo confirmado manda sobre lo que se suponía por la mañana); jurado, premios y wifi de la sección 0, a las 20:40.
 
 ## 0. Lo confirmado el viernes por la tarde
 
@@ -8,13 +8,15 @@ Madrid, viernes 11/12 18:00 → domingo 13/12 18:30. Informe del 11/12 a las 15:
 - **Entrega, domingo 15:30** (en BuilderBase › Hand in; exige equipo de 2 a 4): enlace al repo (público o compartido con el jurado, con README de instalación), deck en PDF de 5 diapositivas como máximo (problema, usuario, producto, negocio, siguientes pasos) y vídeo de 1 minuto del producto funcionando por si falla la demo. Opcional: «How you built it with Claude Code».
 - **Demo**: 5 minutos + 3 de preguntas, en directo.
 - **Criterios** (1 a 5 cada uno): **MVP 50 %** (funciona en directo, profundidad técnica, buen uso de Claude, uso real del dataset y de la API de Nova), **Negocio 25 %** (problema y usuario claros, quién paga y por qué, por qué ahora), **Pitch 25 %** (historia clara, demo en directo y no el vídeo, en tiempo).
-- **Jurado**: Javier Vadillo (Karumi), Ramón Rodrigáñez (Nova), Eduardo García Garzón (Claude Community Madrid) y Cristian (Nova, el de los datos).
-- **Premios**: 1.º 1.000 €, 2.º 500 €, 3.º un año de membresía de Nova.
+- **Jurado**: Javier Vadillo (Karumi), Ramón Rodrigáñez (Nova), Eduardo García Garzón (Claude Community Madrid) y Cristian García Fernández (Nova, el de los datos). En BuilderBase figuran como jueces los otros tres, no Eduardo (`investigacion/builderbase.md`).
+- **Premios**: 1.º 1.000 € y membresía Lifetime de Nova, 2.º 500 € y membresía Annual, 3.º un año de membresía de Nova (detalle de BuilderBase, 11/12 20:20).
 - **Equipos**: de 2 a 4. A las 19:55 había 11 equipos y 42 personas en BuilderBase, 5 equipos con hueco. **Miguel aún no figura en ninguno.**
 - **Créditos**: 100 $ de API de Claude por persona (solo API, no Claude.ai). Solicitados; Anthropic confirmó por correo el primer tramo abonado, y el siguiente se desbloquea al gastar.
 - **Kit de datos** (`kit_hackathon_networking.zip`, en BuilderBase › Resources): 200 perfiles reales anonimizados de profesionales en España con respuestas simuladas a 26 preguntas sobre networking, 788 etapas de historial laboral, 655 empresas ficticias y 415 relaciones (quién conoce a quién, cercanía, si se atrevería a pedir ayuda). En Excel, CSV y JSON; en español. 80 personas «aceptan entrevista»: se las entrevista pidiendo a Claude que haga de ellas con su fila (`prompt_entrevista.txt`). Aviso del LEEME: es punto de partida, no validación; las cifras se dan como «80 de 200» y lo que diga una entrevista simulada es hipótesis.
 - **Nova Recruiter** (buscador de Nova sobre más de 800 M de perfiles públicos, con MCP para Claude): cuenta en `recruiter-staging.novatalent.com/login` → Settings › MCP → plan Growth → pago en Stripe en modo test con la tarjeta de prueba que da la diapositiva 6 → copiar la URL del servidor MCP y añadirla a Claude como conector. Es entorno de pruebas: no cobra.
 - **Dudas**: de datos, Cristian; de lo demás, BuilderBase › Help (organizadores y mentores por mensaje).
+- **Wifi**: las claves de las tres redes de la oficina están en el aviso fijado de BuilderBase › Overview.
+- Todo lo que dice el panel de BuilderBase, campo a campo: `investigacion/builderbase.md`. Lo comprobado al conectar el MCP de Nova Recruiter: `investigacion/nova-mcp.md`.
 
 ## 1. Lo práctico
 

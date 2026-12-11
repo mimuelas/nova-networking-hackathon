@@ -1,0 +1,111 @@
+{
+ "tool": "search_execute",
+ "arguments": {
+  "searchId": 3573,
+  "limit": 20
+ },
+ "called": "2026-12-11, 20:31-20:42 Europe/Madrid",
+ "elapsed_ms": 106853,
+ "isError": false,
+ "note": "trimmed to 3 of 20 profiles",
+ "response": {
+  "search": {
+   "id": 3573,
+   "status": "COMPLETED",
+   "totalResults": 500
+  },
+  "data": [
+   {
+    "profileId": "anon-pldizfgm4iov4g2hct7kvtpgkoowvyogt66km6i52fgxhyy",
+    "novaUrl": "https://recruiter-dev.novatalent.com/searches/3573/results?profile=anon-pldizfgm4iov4g2hct7kvtpgkoowvyogt66km6i52fgxhyy",
+    "fullName": "Cristian B.",
+    "title": "Co Founder & Co-CEO",
+    "headline": "Shotl Founder and CEO",
+    "location": "Barcelona",
+    "linkedinUrl": "https://www.linkedin.com/in/anon-pldizfgm4iov4g2hct7kvtpgkoowvyogt66km6i52fgxhyy",
+    "totalYearsOfExperience": 31,
+    "isNova": false,
+    "novaPercentage": 59,
+    "isOpenToOpportunities": false,
+    "isOpenToWork": false,
+    "blacklist": null,
+    "shortlists": [],
+    "hiddenShortlistsCount": 0,
+    "latestExperience": {
+     "title": "Founding Partner",
+     "company": "Drivania Chauffeurs",
+     "isCurrent": true
+    },
+    "latestEducation": {
+     "school": "Massachusetts Institute of Technology",
+     "degree": null,
+     "fieldOfStudy": "Global Growth Program (Barcelona) - Prof. Keneth P.Morse / Prof. Bill Autlet Entrepreneurship/Entrepreneurial Studies"
+    },
+    "searchPercentage": 100,
+    "matchPercentage": 78,
+    "yearsInRelevantRoles": null
+   },
+   {
+    "profileId": "anon-j2ey5lohdhgmpdn3b2vkw63w33i3frljdkbukcvwvvg7eboh5y6y3xtvwklz3ka",
+    "novaUrl": "https://recruiter-dev.novatalent.com/searches/3573/results?profile=anon-j2ey5lohdhgmpdn3b2vkw63w33i3frljdkbukcvwvvg7eboh5y6y3xtvwklz3ka",
+    "fullName": "Lourdes F.",
+    "title": "Co-Founder & Chief Executive Officer",
+    "headline": "Co-Fundador y Director Ejecutivo en Roomonitor | Co-Fundador y Director Ejecutivo",
+    "location": "Barcelona",
+    "linkedinUrl": "https://www.linkedin.com/in/anon-j2ey5lohdhgmpdn3b2vkw63w33i3frljdkbukcvwvvg7eboh5y6y3xtvwklz3ka",
+    "totalYearsOfExperience": 25,
+    "isNova": false,
+    "novaPercentage": 55,
+    "isOpenToOpportunities": false,
+    "isOpenToWork": false,
+    "blacklist": null,
+    "shortlists": [],
+    "hiddenShortlistsCount": 0,
+    "latestExperience": {
+     "title": "Co-founder",
+     "company": "Black Swan Hostels",
+     "isCurrent": true
+    },
+    "latestEducation": {
+     "school": "Universitat de Girona",
+     "degree": null,
+     "fieldOfStudy": "Ingenieria Tecnica Industrial"
+    },
+    "searchPercentage": 99,
+    "matchPercentage": 59,
+    "yearsInRelevantRoles": null
+   },
+   {
+    "profileId": "anon-flhurvegn3xbphlfp5v7wry3wpb6rfr2emftuy7q2e",
+    "novaUrl": "https://recruiter-dev.novatalent.com/searches/3573/results?profile=anon-flhurvegn3xbphlfp5v7wry3wpb6rfr2emftuy7q2e",
+    "fullName": "Paula N.",
+    "title": "Co-founder",
+    "headline": "Entrepreneur & Advisor",
+    "location": "Madrid",
+    "linkedinUrl": "https://www.linkedin.com/in/anon-flhurvegn3xbphlfp5v7wry3wpb6rfr2emftuy7q2e",
+    "totalYearsOfExperience": 26,
+    "isNova": false,
+    "novaPercentage": 71,
+    "isOpenToOpportunities": false,
+    "isOpenToWork": false,
+    "blacklist": null,
+    "shortlists": [],
+    "hiddenShortlistsCount": 0,
+    "latestExperience": {
+     "title": "Co-founder",
+     "company": "D3LF",
+     "isCurrent": true
+    },
+    "latestEducation": {
+     "school": "INSEAD",
+     "degree": null,
+     "fieldOfStudy": "MBA Business"
+    },
+    "searchPercentage": 96,
+    "matchPercentage": 70,
+    "yearsInRelevantRoles": null
+   }
+  ],
+  "totalCount": 500
+ }
+}

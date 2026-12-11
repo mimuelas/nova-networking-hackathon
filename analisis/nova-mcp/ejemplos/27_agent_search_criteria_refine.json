@@ -1,0 +1,110 @@
+{
+ "tool": "agent_search_criteria",
+ "arguments": {
+  "searchId": 3573,
+  "message": "Make the language requirement nice to have instead of mandatory, and add Madrid as a second location"
+ },
+ "called": "2026-12-11, 20:31-20:42 Europe/Madrid",
+ "elapsed_ms": 4264,
+ "isError": false,
+ "response": {
+  "message": "Updated the languages to nice-to-have and added Madrid as a second location.",
+  "criteria": {
+   "general": {
+    "searchName": "B2B SaaS Founders Barcelona Madrid",
+    "totalExperience": {
+     "min": {
+      "value": 8,
+      "niceToHave": false
+     }
+    },
+    "locations": [
+     "Barcelona, Catalonia, Spain",
+     "Madrid, Madrid, Spain"
+    ],
+    "locationRadius": {
+     "radiusKm": 50
+    },
+    "keywords": {
+     "niceToHave": {
+      "groups": [
+       {
+        "operator": "OR",
+        "values": [
+         {
+          "value": "Mentor",
+          "not": false
+         },
+         {
+          "value": "Advisor",
+          "not": false
+         },
+         {
+          "value": "Mentorship",
+          "not": false
+         },
+         {
+          "value": "Advisory",
+          "not": false
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "roles": {
+    "roles": [
+     {
+      "value": "Founder",
+      "temporal": "CURRENT_AND_PAST"
+     },
+     {
+      "value": "Co-Founder",
+      "temporal": "CURRENT_AND_PAST"
+     },
+     {
+      "value": "Founding Partner",
+      "temporal": "CURRENT_AND_PAST"
+     },
+     {
+      "value": "Chief Executive Officer",
+      "temporal": "CURRENT_AND_PAST"
+     }
+    ]
+   },
+   "companies": {
+    "subindustries": [
+     {
+      "value": "Software Development",
+      "importance": "MUST",
+      "temporal": "CURRENT_AND_PAST"
+     }
+    ],
+    "businessModels": [
+     {
+      "value": "B2B",
+      "importance": "MUST",
+      "temporal": "CURRENT_AND_PAST"
+     }
+    ]
+   },
+   "languages": {
+    "languages": [
+     {
+      "value": "Spanish",
+      "importance": "NICE_TO_HAVE",
+      "minProficiency": "FULL_PROFESSIONAL"
+     },
+     {
+      "value": "English",
+      "importance": "NICE_TO_HAVE",
+      "minProficiency": "FULL_PROFESSIONAL"
+     }
+    ]
+   },
+   "educations": {}
+  },
+  "searchId": 3573
+ }
+}

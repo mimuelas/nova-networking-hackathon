@@ -1,0 +1,114 @@
+{
+ "success": true,
+ "data": {
+  "isOrganiser": false,
+  "organisers": [
+   {
+    "id": "0a3bfb47-7bf8-4425-9256-b3c0ae27a966",
+    "name": "Geoffrey Rolin Jacquemyns",
+    "last_name": "Rolin Jacquemyns",
+    "first_name": "Geoffrey",
+    "role": "OWNER"
+   },
+   {
+    "id": "90aa952c-8927-4e9e-a38f-c8ec6e06eff7",
+    "name": "Nate Rundberg",
+    "last_name": "Rundberg",
+    "first_name": "Nate",
+    "role": "ADMIN"
+   },
+   {
+    "id": "60150bf3-4dcf-4d34-bee5-1fbb7ad7f10c",
+    "name": "Ahmed Tamer",
+    "last_name": "Tamer",
+    "first_name": "Ahmed",
+    "role": "OWNER"
+   },
+   {
+    "id": "dc250233-864d-42e7-8df9-a66388af73b5",
+    "name": "Arvinder Gujral",
+    "last_name": "Gujral",
+    "first_name": "Arvinder",
+    "role": "OWNER"
+   },
+   {
+    "id": "859cb3e7-592a-47d0-b157-215c558b3968",
+    "name": "Bartosz Urbański",
+    "last_name": "Urbański",
+    "first_name": "Bartosz",
+    "role": "OWNER"
+   },
+   {
+    "id": "d5368453-54e0-4448-a2e3-8d592079f083",
+    "name": "Doménica Isch",
+    "last_name": "Isch",
+    "first_name": "Doménica",
+    "role": "OWNER"
+   },
+   {
+    "id": "202b961b-4fb1-4865-a511-8326f0d07dc2",
+    "name": "Hazem Mansour",
+    "last_name": "Mansour",
+    "first_name": "Hazem",
+    "role": "OWNER"
+   },
+   {
+    "id": "c122275c-74d8-4f32-81ba-f48d0206c305",
+    "name": "jacob Pedersen",
+    "last_name": "Pedersen",
+    "first_name": "jacob",
+    "role": "OWNER"
+   },
+   {
+    "id": "50f43002-906c-4b6e-bc1d-a43ad1221c1e",
+    "name": "Jens Ingelstedt",
+    "last_name": "Ingelstedt",
+    "first_name": "Jens",
+    "role": "OWNER"
+   },
+   {
+    "id": "fd9c223f-ea3f-4efe-b2ee-e15146e0f614",
+    "name": "Sean Chiu",
+    "last_name": "Chiu",
+    "first_name": "Sean",
+    "role": "OWNER"
+   },
+   {
+    "id": "8d4c6a35-5604-43e9-a9de-c1f38af57c9b",
+    "name": "jina",
+    "last_name": "Yoo",
+    "first_name": "jina",
+    "role": "ADMIN"
+   },
+   {
+    "id": "2a961381-5245-49d7-ae52-40e9062754a7",
+    "name": "Noureldin Ehab",
+    "last_name": "Ehab",
+    "first_name": "Noureldin",
+    "role": "ADMIN"
+   },
+   {
+    "id": "852190e9-3375-49e6-9464-ff08e860a0c5",
+    "name": "Roksana Khalid",
+    "last_name": "Khalid",
+    "first_name": "Roksana",
+    "role": "ADMIN"
+   },
+   {
+    "id": "0c2fa52f-19ca-4293-ae27-f5b4bc23cd3f",
+    "name": "Fanny Ingelstedt",
+    "last_name": "Ingelstedt",
+    "first_name": "Fanny",
+    "role": "ADMIN"
+   },
+   {
+    "id": "4e2c446e-f9ac-4c16-b374-b823a271a996",
+    "name": "Franek Żakowicz",
+    "last_name": "Żakowicz",
+    "first_name": "Franek",
+    "role": "ADMIN"
+   }
+  ],
+  "orgId": "10b6c1a1-16f9-4c4a-bfc0-1bdc97b29037"
+ }
+}

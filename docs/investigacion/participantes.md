@@ -1,6 +1,6 @@
 # Equipos y participantes
 
-Sacado de BuilderBase › My team el 11/12/2026 a las 20:05 (lo que cada persona escribió en su perfil; se ve con cualquier cuenta de participante). 11 equipos y 42 personas registradas. Cambia durante la noche: es una foto.
+Sacado de BuilderBase › My team el 11/12/2026 a las 20:36 (lo que cada persona escribió en su perfil; se ve con cualquier cuenta de participante). 11 equipos y 42 personas registradas. Cambia durante la noche: es una foto.
 
 ## Equipos
 
@@ -14,7 +14,7 @@ Sacado de BuilderBase › My team el 11/12/2026 a las 20:05 (lo que cada persona
 - **Claudia Lollobattista** — [LinkedIn](https://www.linkedin.com/in/claudia-lollobattista-b241941aa/)
   - Curious and driven, I thrive at the intersection of psychology, business, and AI. Passionate about leveraging technology to understand human behavior, I bring a sharp analytical mindset, precision, and a proactive approach. With experience in research, digital health, and strategic networking, I aim to bridge science and innovation to create meaningful impact.
 
-### Kenneth Ruiz — 3 de 4, 1 hueco(s)
+### Kenneth Ruiz — 4 de 4, completo
 
 - **Leticia Ramos** (líder) — [LinkedIn](https://www.linkedin.com/in/leticia-r-511ba1194/)
   - ;)
@@ -22,6 +22,8 @@ Sacado de BuilderBase › My team el 11/12/2026 a las 20:05 (lo que cada persona
   - Software engineer in Madrid. I build AI agents and automations that teams actually use.At Burlingame Studios (San Francisco, remote) I built an AI-powered CMS where LLMs validate and tag content. It took the artists' workflow from about a week to less than a day. I also brought Claude Code into the team's daily work: code review, tests and production logs.I care a lot about cost and observability in AI systems: what each agent run costs, and how you know it's working.I'm doing the MSc in Applied AI at Universidad Carlos III de Madrid and I teach software development at UFM.Spanish (native), English (professional).
 - **Ignacio José Caamaño Martín** — [LinkedIn](https://www.linkedin.com/in/ignacio-jos%C3%A9-caama%C3%B1o-mart%C3%ADn-2550b01bb?utm_source=share_via&utm_content=profile&utm_medium=member_ios)
   - Passionate about entrepreneurship, sales and personal growth.Experience across banking, sales and entrepreneurship. Founder of the first entrepreneurship and professional development student association at the University of Oviedo.Let’s connect and make things happen!
+- **Jorge Asenjo** — [LinkedIn](https://www.linkedin.com/in/jorge-asenjo/)
+  - En poco más de un año he cofundado una startup de IA, he diseñado un sistema de agentes cuyo hallazgo en Jenkins fue recompensado y he competido en un reto de investigación de OpenAI.Me especializo en agentes de IA: diseñarlos, evaluarlos y llevarlos a producción. Como founder lo he hecho de principio a fin: reunirme con el cliente para entender su problema, diseñar la arquitectura, construir, desplegar y enseñar a su equipo a sacarle partido. Trabajo sobre todo con Claude Code, Codex, MCP, la API de Claude y Python.Emprendo desde los 14 años. Eso me ha enseñado a tomar la iniciativa: detectar un problema, construir la solución y ponerla delante de quien la va a usar. También me ha llevado a muchos eventos del ecosistema, donde he podido hablar con mis mayores referentes y aprender de ellos.Mi objetivo es llevar esa mentalidad a las empresas que están definiendo cómo será la IA de los próximos años.Estudio Análisis de Datos y Negocios en la Universidad Francisco de Vitoria, con un minor en Inteligencia Artificial y Data Science.
 
 ### D.E.G.eneration Nova — 3 de 4, 1 hueco(s)
 
@@ -111,10 +113,8 @@ Sacado de BuilderBase › My team el 11/12/2026 a las 20:05 (lo que cada persona
 - **Alonso Sandoval** — [LinkedIn](https://www.linkedin.com/in/alonso-sandoval-martinez/)
   - Co-Founder at Caudals / Evaluation of enterprise AI systems / Telecom engineer, 42 Madrid
 
-## Sin equipo a esa hora (4)
+## Sin equipo a esa hora (3)
 
-- **Jorge Asenjo** — [LinkedIn](https://www.linkedin.com/in/jorge-asenjo/)
-  - En poco más de un año he cofundado una startup de IA, he diseñado un sistema de agentes cuyo hallazgo en Jenkins fue recompensado y he competido en un reto de investigación de OpenAI.Me especializo en agentes de IA: diseñarlos, evaluarlos y llevarlos a producción. Como founder lo he hecho de principio a fin: reunirme con el cliente para entender su problema, diseñar la arquitectura, construir, desplegar y enseñar a su equipo a sacarle partido. Trabajo sobre todo con Claude Code, Codex, MCP, la API de Claude y Python.Emprendo desde los 14 años. Eso me ha enseñado a tomar la iniciativa: detectar un problema, construir la solución y ponerla delante de quien la va a usar. También me ha llevado a muchos eventos del ecosistema, donde he podido hablar con mis mayores referentes y aprender de ellos.Mi objetivo es llevar esa mentalidad a las empresas que están definiendo cómo será la IA de los próximos años.Estudio Análisis de Datos y Negocios en la Universidad Francisco de Vitoria, con un minor en Inteligencia Artificial y Data Science.
 - **Angels** — [LinkedIn](https://www.linkedin.com/in/angelsgutierrezd/)
   - Hi! I’m Angels. I help early-stage startups turn complex ideas into clear, viable products, from strategy to shipped screens. If you’re a founder, CTO, or part of a product team building fast, I’m the design partner who brings product thinking, not just pixels.I’m a freelance Product Designer focused on B2B SaaS, with deep experience in retail and hospitality tech. My work goes beyond UI, covering research, business strategy, design systems, growth, and data visualization.Currently, I’m designing AI agents for the restaurant industry at haddock, and helping shape core product strategy alongside the leadership team at Stockagile, an omnichannel retail platform.I've designed for mobile, tablet, and desktop — from 0→1 MVPs to optimizing existing products (onboarding, activation, retention). I run an AI-powered workflow that lets me move fast on execution and spend my energy where it counts: product thinking and strategic decisions.I listen first, then I'll tell you what I really think — honest feedback is how good products get built. Based in Spain, working with teams worldwide.Great ideas start with a conversation → calendly.com/angels-gutierrez-d
 - **Ramses Contreras** — [LinkedIn](https://www.linkedin.com/in/ramses-contreras-sulbaran/)

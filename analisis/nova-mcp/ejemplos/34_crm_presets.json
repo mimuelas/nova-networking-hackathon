@@ -1,0 +1,155 @@
+{
+ "tool": "crm_presets",
+ "arguments": {},
+ "called": "2026-12-11, 20:31-20:42 Europe/Madrid",
+ "elapsed_ms": null,
+ "isError": false,
+ "response": {
+  "contactStatuses": [
+   "NEW",
+   "ATTEMPTED",
+   "ENGAGED",
+   "QUALIFIED",
+   "ACTIVE_CLIENT",
+   "PAST_CLIENT",
+   "UNQUALIFIED",
+   "LEFT_COMPANY",
+   "DO_NOT_CONTACT"
+  ],
+  "stages": [
+   {
+    "stage": "LEAD_IDENTIFIED",
+    "probability": 10
+   },
+   {
+    "stage": "FIRST_MEETING",
+    "probability": 25
+   },
+   {
+    "stage": "SECOND_MEETING_PROPOSAL",
+    "probability": 50
+   },
+   {
+    "stage": "CONTRACT_SENT",
+    "probability": 80
+   }
+  ],
+  "outcomes": [
+   "WON",
+   "LOST"
+  ],
+  "lossReasons": [
+   "PRICE",
+   "LOST_TO_COMPETITOR",
+   "NO_BUDGET",
+   "BAD_TIMING",
+   "WENT_UNRESPONSIVE",
+   "OTHER"
+  ],
+  "productModels": [
+   {
+    "model": "SUCCESS_FEE",
+    "isFeeModel": true
+   },
+   {
+    "model": "EXCLUSIVE_CONTINGENCY",
+    "isFeeModel": true
+   },
+   {
+    "model": "RETAINER_SUCCESS_FEE",
+    "isFeeModel": true
+   },
+   {
+    "model": "RETAINED_IN_THIRDS",
+    "isFeeModel": true
+   },
+   {
+    "model": "ENGAGED_CONTAINER",
+    "isFeeModel": true
+   },
+   {
+    "model": "FIXED_FEE",
+    "isFeeModel": false
+   },
+   {
+    "model": "SUBSCRIPTION_RPO",
+    "isFeeModel": false
+   },
+   {
+    "model": "PRESENTATION_FEE",
+    "isFeeModel": false
+   }
+  ],
+  "dealTypes": [
+   "NEW_BUSINESS",
+   "EXISTING_CLIENT"
+  ],
+  "leadSources": [
+   "INBOUND_WEBSITE",
+   "INBOUND_REFERRAL",
+   "OUTBOUND",
+   "EVENT",
+   "CAMPAIGN",
+   "PARTNER",
+   "EXISTING_CLIENT",
+   "PAST_CLIENT",
+   "OTHER"
+  ],
+  "currencies": [
+   "EUR",
+   "USD",
+   "GBP"
+  ],
+  "defaultCurrency": "EUR",
+  "meetingTypes": [
+   "FIRST_MEETING",
+   "SECOND_OR_LATER_MEETING",
+   "FARMING_MEETING"
+  ],
+  "activityTypes": [
+   {
+    "type": "EMAIL",
+    "isInteraction": true
+   },
+   {
+    "type": "CALL",
+    "isInteraction": true
+   },
+   {
+    "type": "MEETING",
+    "isInteraction": true
+   },
+   {
+    "type": "PROPOSAL",
+    "isInteraction": true
+   },
+   {
+    "type": "TODO",
+    "isInteraction": false
+   },
+   {
+    "type": "NOTE",
+    "isInteraction": false
+   },
+   {
+    "type": "FILE",
+    "isInteraction": false
+   }
+  ],
+  "relationships": [
+   "PROSPECT",
+   "IN_CONVERSATION",
+   "CLIENT"
+  ],
+  "stageWarningFromDays": 12,
+  "stageStalledAfterDays": 15,
+  "files": {
+   "maxSizeMb": 10,
+   "extensions": [
+    "pdf",
+    "doc",
+    "docx"
+   ]
+  }
+ }
+}

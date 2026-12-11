@@ -1,0 +1,115 @@
+{
+ "tool": "search_get",
+ "arguments": {
+  "searchId": 3571
+ },
+ "called": "2026-12-11, 20:31-20:42 Europe/Madrid",
+ "elapsed_ms": 169,
+ "isError": false,
+ "response": {
+  "id": 3571,
+  "title": "AI Engineers Madrid",
+  "status": "COMPLETED",
+  "description": "",
+  "createdAt": "2026-12-11T19:32:22Z",
+  "updatedAt": "2026-12-11T19:34:40Z",
+  "totalResults": 434,
+  "totalResultsNova": 0,
+  "totalShortlisted": 0,
+  "totalContacted": 0,
+  "totalPendingContacts": 0,
+  "nextToken": "eyJ2IjogMiwgImJ1Y2tldHMiOiB7ImV1IjogIkNKYlgzUUVhQmhEd2hPcUxDQm9PV2d4cHFUYnpSZEVIbVV6S1FlMGlEbG9NYWFrMjgwWFJCNWxNeWtIdCJ9LCAibWF4U2VhcmNoU2NvcmUiOiA0My43NTIyNzczNzQyNjc1OH0=",
+  "visibility": "PRIVATE",
+  "members": [],
+  "clientRepresentative": {
+   "id": 882,
+   "fullName": "<redacted: account owner>",
+   "pictureUrl": "<redacted: account owner>"
+  },
+  "searchCriteria": {
+   "general": {
+    "keywords": {
+     "must": {
+      "groups": [
+       {
+        "values": [
+         {
+          "not": false,
+          "value": "Python"
+         }
+        ],
+        "operator": "AND"
+       }
+      ]
+     },
+     "niceToHave": {
+      "groups": [
+       {
+        "values": [
+         {
+          "not": false,
+          "value": "Generative AI"
+         },
+         {
+          "not": false,
+          "value": "LLMs"
+         },
+         {
+          "not": false,
+          "value": "LangChain"
+         },
+         {
+          "not": false,
+          "value": "LlamaIndex"
+         }
+        ],
+        "operator": "OR"
+       }
+      ]
+     }
+    },
+    "locations": [
+     {
+      "value": "Madrid, Madrid, Spain"
+     }
+    ],
+    "locationRadius": {
+     "radiusKm": 50
+    },
+    "totalExperience": {
+     "max": {
+      "value": 4,
+      "niceToHave": false
+     },
+     "min": {
+      "value": 2,
+      "niceToHave": false
+     }
+    }
+   },
+   "roles": {
+    "roles": [
+     {
+      "value": "AI Engineer",
+      "temporal": "CURRENT_AND_PAST"
+     },
+     {
+      "value": "Artificial Intelligence Engineer",
+      "temporal": "CURRENT_AND_PAST"
+     },
+     {
+      "value": "Machine Learning Engineer",
+      "temporal": "CURRENT_AND_PAST"
+     },
+     {
+      "value": "GenAI Engineer",
+      "temporal": "CURRENT_AND_PAST"
+     }
+    ]
+   },
+   "companies": {},
+   "languages": {},
+   "educations": {}
+  }
+ }
+}

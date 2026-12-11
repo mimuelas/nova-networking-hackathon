@@ -1,0 +1,42 @@
+{
+ "tool": "search_list",
+ "arguments": {},
+ "called": "2026-12-11, 20:31-20:42 Europe/Madrid",
+ "elapsed_ms": 219,
+ "isError": false,
+ "response": {
+  "data": [
+   {
+    "id": 3573,
+    "title": "B2B SaaS Founders Barcelona Madrid",
+    "status": "COMPLETED",
+    "description": "",
+    "totalResults": 500,
+    "totalResultsNova": 0,
+    "visibility": "PRIVATE",
+    "createdBy": {
+     "id": 882,
+     "fullName": "<redacted: account owner>"
+    },
+    "members": [],
+    "createdAt": "2026-12-11T19:37:03Z"
+   },
+   {
+    "id": 3571,
+    "title": "AI Engineers Madrid",
+    "status": "COMPLETED",
+    "description": "",
+    "totalResults": 434,
+    "totalResultsNova": 0,
+    "visibility": "PRIVATE",
+    "createdBy": {
+     "id": 882,
+     "fullName": "<redacted: account owner>"
+    },
+    "members": [],
+    "createdAt": "2026-12-11T19:32:22Z"
+   }
+  ],
+  "totalCount": 2
+ }
+}

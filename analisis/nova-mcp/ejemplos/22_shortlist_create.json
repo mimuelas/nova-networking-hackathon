@@ -1,0 +1,38 @@
+{
+ "tool": "shortlist_create",
+ "arguments": {
+  "name": "Hackathon MCP test"
+ },
+ "called": "2026-12-11, 20:31-20:42 Europe/Madrid",
+ "elapsed_ms": 237,
+ "isError": false,
+ "response": {
+  "id": 1105,
+  "clientRepresentative": {
+   "id": 882,
+   "clientId": 2248,
+   "email": "<redacted: account owner>",
+   "firstName": "<redacted: account owner>",
+   "lastName": "<redacted: account owner>",
+   "fullName": "<redacted: account owner>",
+   "linkedinUrl": null,
+   "pictureUrl": "<redacted: account owner>",
+   "emailVerifiedAt": "2026-12-11T19:25:08Z",
+   "status": "ACTIVE",
+   "phone": null,
+   "role": null,
+   "hasSeat": false
+  },
+  "name": "Hackathon MCP test",
+  "source": "manual",
+  "linkedinProjectId": null,
+  "createdAt": "2026-12-11T19:36:54Z",
+  "updatedAt": "2026-12-11T19:36:54Z",
+  "totalProfiles": 0,
+  "totalContacts": 0,
+  "campaigns": [],
+  "hiddenCampaignsCount": 0,
+  "visibility": "PUBLIC",
+  "members": []
+ }
+}

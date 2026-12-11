@@ -1,0 +1,112 @@
+{
+ "tool": "search_execute",
+ "arguments": {
+  "searchId": 3575,
+  "limit": 20,
+  "sort": "novasFirst:DESC"
+ },
+ "called": "2026-12-11, 20:31-20:42 Europe/Madrid",
+ "elapsed_ms": 90427,
+ "isError": false,
+ "note": "trimmed to 3 of 20 profiles",
+ "response": {
+  "search": {
+   "id": 3575,
+   "status": "COMPLETED",
+   "totalResults": 500
+  },
+  "data": [
+   {
+    "profileId": "anon-fdxjotenavlt7ytvdvcnrycrzz62o4rajwjp25qz7isrquropx5zcg77",
+    "novaUrl": "https://recruiter-dev.novatalent.com/searches/3575/results?profile=anon-fdxjotenavlt7ytvdvcnrycrzz62o4rajwjp25qz7isrquropx5zcg77",
+    "fullName": "Amparo R.",
+    "title": "Senior Bioinformatics Consultant",
+    "headline": "Bioinformatics Consultant | PhD in Biomedicine | Multiomics & Data Analysis expert driving innovation to advance Precision Medicine & patient outcomes",
+    "location": "Valencia",
+    "linkedinUrl": "https://www.linkedin.com/in/anon-fdxjotenavlt7ytvdvcnrycrzz62o4rajwjp25qz7isrquropx5zcg77",
+    "totalYearsOfExperience": 9,
+    "isNova": false,
+    "novaPercentage": 85,
+    "isOpenToOpportunities": false,
+    "isOpenToWork": false,
+    "blacklist": null,
+    "shortlists": [],
+    "hiddenShortlistsCount": 0,
+    "latestExperience": {
+     "title": "Member",
+     "company": "Nova Talent",
+     "isCurrent": true
+    },
+    "latestEducation": {
+     "school": "Universitat Oberta de Catalunya",
+     "degree": "Master's degree Bioinformatics and Biostatistics",
+     "fieldOfStudy": null
+    },
+    "searchPercentage": 100,
+    "matchPercentage": 94,
+    "yearsInRelevantRoles": null
+   },
+   {
+    "profileId": "anon-rferyrcsnfu7ouwaybe4tok3c5wnmpbv4rankp32lmurxp6ptmudtchzmkcgcbtrgmebcpel4hba",
+    "novaUrl": "https://recruiter-dev.novatalent.com/searches/3575/results?profile=anon-rferyrcsnfu7ouwaybe4tok3c5wnmpbv4rankp32lmurxp6ptmudtchzmkcgcbtrgmebcpel4hba",
+    "fullName": "Aurora E.",
+    "title": "Manager - Consulting LSHC",
+    "headline": "Manager @Deloitte | Strategy & Innovation Consulting | ICEX MBA",
+    "location": "Spain",
+    "linkedinUrl": "https://www.linkedin.com/in/anon-rferyrcsnfu7ouwaybe4tok3c5wnmpbv4rankp32lmurxp6ptmudtchzmkcgcbtrgmebcpel4hba",
+    "totalYearsOfExperience": 11,
+    "isNova": false,
+    "novaPercentage": 73,
+    "isOpenToOpportunities": false,
+    "isOpenToWork": false,
+    "blacklist": null,
+    "shortlists": [],
+    "hiddenShortlistsCount": 0,
+    "latestExperience": {
+     "title": "Member",
+     "company": "Nova Talent",
+     "isCurrent": true
+    },
+    "latestEducation": {
+     "school": "Copenhagen Business School",
+     "degree": "Business Model and Planning for Social Innovation",
+     "fieldOfStudy": "Innovation"
+    },
+    "searchPercentage": 100,
+    "matchPercentage": 93,
+    "yearsInRelevantRoles": null
+   },
+   {
+    "profileId": "anon-5d52ljam2sf3oqu3vqvmh7stgvijaitxrjfl3uf2qb7rc",
+    "novaUrl": "https://recruiter-dev.novatalent.com/searches/3575/results?profile=anon-5d52ljam2sf3oqu3vqvmh7stgvijaitxrjfl3uf2qb7rc",
+    "fullName": "César L.",
+    "title": "Financial Sector Analyst",
+    "headline": "Financial Sector Consultant at The World Bank Group",
+    "location": "Madrid",
+    "linkedinUrl": "https://www.linkedin.com/in/anon-5d52ljam2sf3oqu3vqvmh7stgvijaitxrjfl3uf2qb7rc",
+    "totalYearsOfExperience": 6,
+    "isNova": false,
+    "novaPercentage": 72,
+    "isOpenToOpportunities": false,
+    "isOpenToWork": false,
+    "blacklist": null,
+    "shortlists": [],
+    "hiddenShortlistsCount": 0,
+    "latestExperience": {
+     "title": "Financial Sector Analyst",
+     "company": "The World Bank",
+     "isCurrent": true
+    },
+    "latestEducation": {
+     "school": "DataCamp",
+     "degree": null,
+     "fieldOfStudy": "Data Scientist"
+    },
+    "searchPercentage": 100,
+    "matchPercentage": 93,
+    "yearsInRelevantRoles": null
+   }
+  ],
+  "totalCount": 500
+ }
+}

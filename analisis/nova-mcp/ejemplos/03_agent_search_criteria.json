@@ -1,0 +1,98 @@
+{
+ "tool": "agent_search_criteria",
+ "arguments": {
+  "message": "AI Engineers in Madrid with 2-4 years of experience, Gen AI, expert Python"
+ },
+ "called": "2026-12-11, 20:31-20:42 Europe/Madrid",
+ "elapsed_ms": 5297,
+ "isError": false,
+ "note": "locations come back as strings; search_update needs {value} objects",
+ "response": {
+  "message": "I've set up your search for AI Engineers in Madrid with 2–4 years of experience, requiring Python and featuring Generative AI skills. Anything you'd like to adjust?",
+  "criteria": {
+   "general": {
+    "searchName": "AI Engineers Madrid",
+    "totalExperience": {
+     "min": {
+      "value": 2,
+      "niceToHave": false
+     },
+     "max": {
+      "value": 4,
+      "niceToHave": false
+     }
+    },
+    "locations": [
+     "Madrid, Madrid, Spain"
+    ],
+    "locationRadius": {
+     "radiusKm": 50
+    },
+    "keywords": {
+     "must": {
+      "groups": [
+       {
+        "operator": "AND",
+        "values": [
+         {
+          "value": "Python",
+          "not": false
+         }
+        ]
+       }
+      ]
+     },
+     "niceToHave": {
+      "groups": [
+       {
+        "operator": "OR",
+        "values": [
+         {
+          "value": "Generative AI",
+          "not": false
+         },
+         {
+          "value": "LLMs",
+          "not": false
+         },
+         {
+          "value": "LangChain",
+          "not": false
+         },
+         {
+          "value": "LlamaIndex",
+          "not": false
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "roles": {
+    "roles": [
+     {
+      "value": "AI Engineer",
+      "temporal": "CURRENT_AND_PAST"
+     },
+     {
+      "value": "Artificial Intelligence Engineer",
+      "temporal": "CURRENT_AND_PAST"
+     },
+     {
+      "value": "Machine Learning Engineer",
+      "temporal": "CURRENT_AND_PAST"
+     },
+     {
+      "value": "GenAI Engineer",
+      "temporal": "CURRENT_AND_PAST"
+     }
+    ]
+   },
+   "companies": {},
+   "languages": {},
+   "educations": {}
+  },
+  "searchId": 3571
+ }
+}

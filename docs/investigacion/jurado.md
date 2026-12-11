@@ -89,7 +89,8 @@ Formato oficial según Luma [1]: viernes 18:30 briefing del reto y del dataset/A
 
 ## 4. Javier Vadillo: Karumi
 
-### Quién es (identificación incierta)
+### Quién es
+- **Comprobado el 11/12/2026 a las 20:38 en LinkedIn** (búsqueda «Javier Vadillo Karumi» con sesión iniciada): **Javier Sánchez Vadillo, «Founding Full-Stack AI Engineer @ Karumi (YC F25)»**, puesto actual «Full-Stack AI Engineer en Karumi (YC F25)», ubicación «Nueva York y alrededores», 701 seguidores. Perfil: https://www.linkedin.com/in/javivadillo/. Es ingeniero del equipo fundador, no cofundador. Lo que sigue es lo que se encontró antes en la web abierta y encaja con esa identidad.
 - **No hay fuente pública sólida que ligue a un «Javier Vadillo» con Karumi.** YC solo lista a los fundadores, Pablo Omeñaca (CEO; ex founding engineer y COO de StackAI, MIT, ex BCG Gamma) y Toni López (CTO; ex StackAI e IBM Research), y un equipo de 16 personas [F][28].
 - Candidato más probable: **Javier Sánchez Vadillo**, «Founder & Product Engineer… product direction, interface systems, and full-stack delivery», lema «I turn stubborn ideas into shipped products» [F][29]. Su proyecto NotCode es una app nativa de macOS que avisa cuando Claude Code, Codex o Cursor necesitan juicio humano [F][30]. Un resumen de buscador de un post de LinkedIn lo citaba como «Javier Sánchez Vadillo Karumi (YC F25)» en el stand de Karumi en el Web Summit de Lisboa (nov. 2026), pero no pude abrir el post. Tracxn lo lista como fundador de una startup en *stealth* de 2026 [F][31]. HIPÓTESIS: trabaja en Karumi en un rol de producto/ingeniería o forward-deployed; su cargo exacto queda sin verificar.
 - No encontré nada público suyo sobre networking, talento o IA más allá de su portfolio.
@@ -151,8 +152,8 @@ Formato oficial según Luma [1]: viernes 18:30 briefing del reto y del dataset/A
 ---
 
 ## Qué no he podido verificar
-- La relación de **Javier Vadillo** con Karumi y su cargo (identidad probable: Javier Sánchez Vadillo; sin fuente abierta que lo confirme).
-- Que **Cristian García Fernández** sea el ponente del sábado y el responsable del dataset (encaja, pero sin fuente explícita).
+- ~~La relación de Javier Vadillo con Karumi y su cargo~~: resuelto el 11/12 a las 20:38 (sección 4): Javier Sánchez Vadillo, Founding Full-Stack AI Engineer en Karumi, según su perfil de LinkedIn.
+- Que **Cristian García Fernández** sea el ponente del sábado y el responsable del dataset. Comprobado el 11/12 a las 20:20: BuilderBase lo da de alta como juez con ese nombre completo (`builderbase.md`, `analisis/builderbase/panel/staff.json`), así que el Cristian del jurado es el CPO. Que la charla del sábado y las dudas del dataset («Questions about the data: Cristian») sean de la misma persona sigue siendo HIPÓTESIS, muy probable.
 - La **docencia de Ramón en ICAI**; tampoco su formación exacta más allá de «ingeniero industrial» (el paso por BCG solo sale en un perfil de ponente).
 - Publicaciones sobre **Cerebro** u otros ganadores anteriores; jurado, criterios y premios no aparecen en ninguna página pública del evento.
 - Ronda y clientes de Karumi.

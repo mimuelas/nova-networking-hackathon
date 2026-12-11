@@ -1,0 +1,111 @@
+{
+ "tool": "search_execute",
+ "arguments": {
+  "searchId": 3571,
+  "limit": 5
+ },
+ "called": "2026-12-11, 20:31-20:42 Europe/Madrid",
+ "elapsed_ms": 106687,
+ "isError": false,
+ "note": "trimmed to 3 of 5 profiles",
+ "response": {
+  "search": {
+   "id": 3571,
+   "status": "COMPLETED",
+   "totalResults": 434
+  },
+  "data": [
+   {
+    "profileId": "anon-5a44cdwcof5oqd5jooobkgjw45rzfgqjymmepkgsrx4sk",
+    "novaUrl": "https://recruiter-dev.novatalent.com/searches/3571/results?profile=anon-5a44cdwcof5oqd5jooobkgjw45rzfgqjymmepkgsrx4sk",
+    "fullName": "Iván M.",
+    "title": "Artificial Intelligence Engineer",
+    "headline": "AI Engineer | GenAI Specialist",
+    "location": "Madrid",
+    "linkedinUrl": "https://www.linkedin.com/in/anon-5a44cdwcof5oqd5jooobkgjw45rzfgqjymmepkgsrx4sk",
+    "totalYearsOfExperience": 3,
+    "isNova": false,
+    "novaPercentage": 56,
+    "isOpenToOpportunities": false,
+    "isOpenToWork": false,
+    "blacklist": null,
+    "shortlists": [],
+    "hiddenShortlistsCount": 0,
+    "latestExperience": {
+     "title": "Artificial Intelligence Engineer",
+     "company": "AILY LABS",
+     "isCurrent": true
+    },
+    "latestEducation": {
+     "school": "Ecole Supérieure Privée d'Ingénierie et de Technologies - ESPRIT",
+     "degree": "Engineering Degree Data Science",
+     "fieldOfStudy": null
+    },
+    "searchPercentage": 100,
+    "matchPercentage": 91,
+    "yearsInRelevantRoles": null
+   },
+   {
+    "profileId": "anon-jkbp2y3ectemrcc4wwv3b7i7z44nvqld6x65vkhjkg7wrqmhqjwm6m5rlorg5qyyrdj3en2gikyr4d3tdkoa",
+    "novaUrl": "https://recruiter-dev.novatalent.com/searches/3571/results?profile=anon-jkbp2y3ectemrcc4wwv3b7i7z44nvqld6x65vkhjkg7wrqmhqjwm6m5rlorg5qyyrdj3en2gikyr4d3tdkoa",
+    "fullName": "Simón G.",
+    "title": "Technical Lead - RepAgents",
+    "headline": "AI Software Engineer @repsol | Bachelor’s Degree in Physics | MSc in Big Data and AI @Pontifical University of Comillas (ICAI).",
+    "location": "Madrid",
+    "linkedinUrl": "https://www.linkedin.com/in/anon-jkbp2y3ectemrcc4wwv3b7i7z44nvqld6x65vkhjkg7wrqmhqjwm6m5rlorg5qyyrdj3en2gikyr4d3tdkoa",
+    "totalYearsOfExperience": 2,
+    "isNova": false,
+    "novaPercentage": 72,
+    "isOpenToOpportunities": false,
+    "isOpenToWork": false,
+    "blacklist": null,
+    "shortlists": [],
+    "hiddenShortlistsCount": 0,
+    "latestExperience": {
+     "title": "Technical Lead - RepAgents",
+     "company": "repsol",
+     "isCurrent": true
+    },
+    "latestEducation": {
+     "school": "Universidad Pontificia Comillas",
+     "degree": "Master's degree",
+     "fieldOfStudy": "Máster en Big Data"
+    },
+    "searchPercentage": 95,
+    "matchPercentage": 84,
+    "yearsInRelevantRoles": null
+   },
+   {
+    "profileId": "anon-ddqbyb6xupehsge6h52nonnxxpsem7wbkjp64aakf7ahqci",
+    "novaUrl": "https://recruiter-dev.novatalent.com/searches/3571/results?profile=anon-ddqbyb6xupehsge6h52nonnxxpsem7wbkjp64aakf7ahqci",
+    "fullName": "Marta N.",
+    "title": "Lead ML Engineer",
+    "headline": "Lead ML Engineer at BankCheck by Lacuna Solutions",
+    "location": "Madrid",
+    "linkedinUrl": "https://www.linkedin.com/in/anon-ddqbyb6xupehsge6h52nonnxxpsem7wbkjp64aakf7ahqci",
+    "totalYearsOfExperience": 4,
+    "isNova": false,
+    "novaPercentage": 0,
+    "isOpenToOpportunities": false,
+    "isOpenToWork": false,
+    "blacklist": null,
+    "shortlists": [],
+    "hiddenShortlistsCount": 0,
+    "latestExperience": {
+     "title": "Lead ML Engineer",
+     "company": "BankCheck by Lacuna Solutions",
+     "isCurrent": true
+    },
+    "latestEducation": {
+     "school": "University of Belgrade",
+     "degree": "Master's degree Computer Science",
+     "fieldOfStudy": null
+    },
+    "searchPercentage": 91,
+    "matchPercentage": 80,
+    "yearsInRelevantRoles": null
+   }
+  ],
+  "totalCount": 434
+ }
+}

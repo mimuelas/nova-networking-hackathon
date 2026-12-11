@@ -1,0 +1,35 @@
+{
+ "tool": "profile_details",
+ "arguments": {
+  "profileId": "anon-5a44cdwcof5oqd5jooobkgjw45rzfgqjymmepkgsrx4sk",
+  "detail": "educations"
+ },
+ "called": "2026-12-11, 20:31-20:42 Europe/Madrid",
+ "elapsed_ms": 103,
+ "isError": false,
+ "response": {
+  "data": [
+   {
+    "startDate": "2021-01-01T00:00:00Z",
+    "endDate": "2024-01-01T00:00:00Z",
+    "fieldOfStudy": null,
+    "degreeName": "Engineering Degree Data Science",
+    "school": "Ecole Supérieure Privée d'Ingénierie et de Technologies - ESPRIT",
+    "description": null,
+    "logoUrl": "https://images.contactout.com/companies/7bec49214c14515e648d7d1f8fcd81bd",
+    "educationLinkedinUrl": "https://www.linkedin.com/school/ecole-supérieure-privée-d'ingénierie-et-de-technologies---esprit"
+   },
+   {
+    "startDate": "2018-01-01T00:00:00Z",
+    "endDate": "2021-01-01T00:00:00Z",
+    "fieldOfStudy": null,
+    "degreeName": "Bachelor's degree Software Development",
+    "school": "Higher Institute of Technological Studies of Rades (ISET Rades)",
+    "description": null,
+    "logoUrl": "https://images.contactout.com/companies/bdbb0f1f5244dc4c3dff97e65ad940ac",
+    "educationLinkedinUrl": "https://www.linkedin.com/school/iset-rades"
+   }
+  ],
+  "totalCount": 2
+ }
+}

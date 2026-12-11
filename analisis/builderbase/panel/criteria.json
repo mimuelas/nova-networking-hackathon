@@ -1,0 +1,45 @@
+{
+ "success": true,
+ "data": {
+  "criteria": [
+   {
+    "id": "706e091a-be6d-4dd6-9d7b-d46d3cfe1e7c",
+    "event_id": "f6912139-84bc-4697-86f0-7a0e31f51ff7",
+    "name": "Pitch",
+    "weight": 0.25,
+    "order_index": 0,
+    "description": "A clear story, a live demo (not the backup video), delivered within the time.",
+    "round_id": null,
+    "scale_min": 1,
+    "scale_max": 5,
+    "super_event_id": null
+   },
+   {
+    "id": "a28cd93c-96cb-4cdc-a0e6-0647a5b99678",
+    "event_id": "f6912139-84bc-4697-86f0-7a0e31f51ff7",
+    "name": "MVP",
+    "weight": 0.5,
+    "order_index": 1,
+    "description": "The product works live. Technical depth, good use of Claude, and real use of Nova's dataset and API.",
+    "round_id": null,
+    "scale_min": 1,
+    "scale_max": 5,
+    "super_event_id": null
+   },
+   {
+    "id": "17208943-50d9-4f46-bb69-72e2db8de6ac",
+    "event_id": "f6912139-84bc-4697-86f0-7a0e31f51ff7",
+    "name": "Business",
+    "weight": 0.25,
+    "order_index": 4,
+    "description": "A clear problem and user, who pays and why, and why now.",
+    "round_id": null,
+    "scale_min": 1,
+    "scale_max": 5,
+    "super_event_id": null
+   }
+  ],
+  "count": 3,
+  "inherited": false
+ }
+}

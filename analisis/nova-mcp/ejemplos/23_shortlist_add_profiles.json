@@ -1,0 +1,12 @@
+{
+ "tool": "shortlist_add_profiles",
+ "arguments": "<shortlistId 1105 + 3 profileIds + one match {profileId, score: 91, reasoning}>",
+ "called": "2026-12-11, 20:31-20:42 Europe/Madrid",
+ "elapsed_ms": 307,
+ "isError": false,
+ "response": {
+  "added": 3,
+  "blacklisted": 0,
+  "_guidance": {}
+ }
+}

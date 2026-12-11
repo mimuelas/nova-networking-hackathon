@@ -141,6 +141,8 @@ El precio ha cambiado mucho, y estas son las fuentes por fecha:
 
 ## 3. El MCP de Nova Recruiter
 
+> **Actualización del 11/12/2026 a las 20:35**: el MCP ya está conectado con una cuenta del entorno de pruebas y lo comprobado está en `nova-mcp.md`. El servidor expone **165 herramientas**, no las 14 que se deducían de la web. Esta sección queda como registro de lo que Nova publica; donde no coincida con `nova-mcp.md`, manda aquel.
+
 **Resumen: no hay documentación técnica pública**. No se publica URL del servidor, esquema de parámetros, límites ni guía de instalación. Sí hay una página de producto con los **nombres de las tools** [26b] y un vídeo del curso que enseña «nova-recruiter mcp connected · 14 mcp tools» [27b]. Lo que falta hay que comprobarlo al conectarlo.
 
 ### Lo publicado
@@ -282,7 +284,7 @@ Ordenadas por lo que creo que más le serviría. Todas son hipótesis razonadas 
 ---
 
 ## Lo que no pude verificar
-- URL del MCP, autenticación, parámetros y respuestas de las tools, y límites (no hay docs públicas).
+- ~~URL del MCP, autenticación, parámetros y respuestas de las tools~~: comprobado al conectarlo el 11/12 (`nova-mcp.md`).
 - Precio actual de Annual y Lifetime.
 - ARR de Recruiter después de abril de 2026 y si cerraron la Serie A.
 - Plantilla en 2026.

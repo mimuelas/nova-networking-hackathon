@@ -1,0 +1,111 @@
+{
+ "tool": "profile_details",
+ "arguments": {
+  "profileId": "anon-5a44cdwcof5oqd5jooobkgjw45rzfgqjymmepkgsrx4sk",
+  "detail": "experiences"
+ },
+ "called": "2026-12-11, 20:31-20:42 Europe/Madrid",
+ "elapsed_ms": 60,
+ "isError": false,
+ "note": "experience descriptions truncated to 160 chars",
+ "response": {
+  "data": [
+   {
+    "startDate": "2026-08-01T00:00:00Z",
+    "company": "AILY LABS",
+    "location": "Provincia de Madrid",
+    "title": "Artificial Intelligence Engineer",
+    "description": null,
+    "logoUrl": "https://images.contactout.com/companies/76ae6bdb3bd333084c2122707c6f1bbc",
+    "role": "",
+    "employmentType": null,
+    "companyLinkedinUrl": "https://www.linkedin.com/company/ailylabs"
+   },
+   {
+    "startDate": "2025-12-01T00:00:00Z",
+    "endDate": "2026-06-01T00:00:00Z",
+    "company": "Multiverse Computing",
+    "location": "Provincia de Madrid",
+    "title": "Machine Learning Engineer",
+    "description": "- Built a RAG-based knowledge system for pharmaceutical research, enabling natural language querying across clinical, biomedical, and scientific documents using…",
+    "logoUrl": "https://images.contactout.com/companies/deb34b9c2c31642de88c792b17bae1d6",
+    "role": "",
+    "employmentType": "Full-time",
+    "companyLinkedinUrl": "https://www.linkedin.com/company/multiversecomputing"
+   },
+   {
+    "startDate": "2024-07-01T00:00:00Z",
+    "endDate": "2025-12-01T00:00:00Z",
+    "company": "Tech-Expert",
+    "location": null,
+    "title": "Artificial Intelligence Engineer",
+    "description": "- Designed and deployed advanced AI systems using agent-based architectures, RAG pipelines, and secure multi-agent orchestration frameworks. - Built production-…",
+    "logoUrl": "https://images.contactout.com/companies/81b9f5b3a70e58a93df6b414037fe99d",
+    "role": "",
+    "employmentType": null,
+    "companyLinkedinUrl": "https://www.linkedin.com/company/tech-expert-io"
+   },
+   {
+    "startDate": "2024-01-01T00:00:00Z",
+    "endDate": "2024-07-01T00:00:00Z",
+    "company": "Tech-Expert",
+    "location": null,
+    "title": "Artificial Intelligence Intern",
+    "description": "Developed a chatbot for a job matching website using RAG (Retrieval-Augmented Generation) to recommend personalized job offers based on CV input and user prefer…",
+    "logoUrl": "https://images.contactout.com/companies/81b9f5b3a70e58a93df6b414037fe99d",
+    "role": "",
+    "employmentType": null,
+    "companyLinkedinUrl": "https://www.linkedin.com/company/tech-expert-io"
+   },
+   {
+    "startDate": "2023-07-01T00:00:00Z",
+    "endDate": "2023-09-01T00:00:00Z",
+    "company": "Tech-Expert",
+    "location": null,
+    "title": "Data Science Intern",
+    "description": "Conducted job title normalization using NLP techniques on scraped IT job dataset to enhance data accuracy and consistency: - Scraped IT job data using Selenium …",
+    "logoUrl": "https://images.contactout.com/companies/81b9f5b3a70e58a93df6b414037fe99d",
+    "role": "",
+    "employmentType": "Internship",
+    "companyLinkedinUrl": "https://www.linkedin.com/company/tech-expert-io"
+   },
+   {
+    "startDate": "2022-07-01T00:00:00Z",
+    "endDate": "2022-08-01T00:00:00Z",
+    "company": "HOTIX",
+    "location": null,
+    "title": "Web Development Intern",
+    "description": "Developed a mobile app in Android Kotlin to streamline housekeeping operations, allowing hotel staff to manage room cleaning tasks efficiently: - Built a web-ba…",
+    "logoUrl": "https://images.contactout.com/companies/923ee9baa693b834b660ffa09cb51688",
+    "role": "",
+    "employmentType": "Internship",
+    "companyLinkedinUrl": "https://www.linkedin.com/company/hotix"
+   },
+   {
+    "startDate": "2021-02-01T00:00:00Z",
+    "endDate": "2021-06-01T00:00:00Z",
+    "company": "Orange Tunisie",
+    "location": null,
+    "title": "Mobile Development Intern",
+    "description": "Developed a mobile application using Kotlin in Android Studio to digitalize the internship application process, enabling efficient management of applications, i…",
+    "logoUrl": "https://images.contactout.com/companies/8ac5681b8816dfeb68ad4a77070adae5",
+    "role": "",
+    "employmentType": "Internship",
+    "companyLinkedinUrl": "https://www.linkedin.com/company/orange-tunisie"
+   },
+   {
+    "startDate": "2020-01-01T00:00:00Z",
+    "endDate": "2020-02-01T00:00:00Z",
+    "company": "BIAT",
+    "location": null,
+    "title": "Business Intelligence Intern",
+    "description": "Developed and implemented an ETL process using Talend to extract, transform, and load data, enhancing the bank’s decision-making capabilities regarding customer…",
+    "logoUrl": "https://images.contactout.com/companies/65a1da9dd218ef854962f97488deec3e",
+    "role": "",
+    "employmentType": "Internship",
+    "companyLinkedinUrl": "https://www.linkedin.com/company/biat"
+   }
+  ],
+  "totalCount": 8
+ }
+}

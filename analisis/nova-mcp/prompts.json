@@ -1,0 +1,25 @@
+{
+ "result": {
+  "prompts": [
+   {
+    "name": "launch_campaign",
+    "title": "Launch a campaign",
+    "description": "Guided flow to create, preview and launch an outbound campaign for a shortlist from chat.",
+    "arguments": [
+     {
+      "name": "shortlist",
+      "description": "Name or id of the shortlist to launch the campaign for, if already known",
+      "required": false
+     },
+     {
+      "name": "jobDescription",
+      "description": "Job description to tailor messages and pre-fill language, highlights and salary",
+      "required": false
+     }
+    ]
+   }
+  ]
+ },
+ "jsonrpc": "2.0",
+ "id": 2
+}

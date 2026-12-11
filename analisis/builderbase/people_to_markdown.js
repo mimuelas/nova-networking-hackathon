@@ -8,7 +8,7 @@ const skills = s => s && typeof s === 'object' ? Object.entries(s).map(([k, v]) 
 const links = p => [p.linkedin_url && `[LinkedIn](${p.linkedin_url})`, p.github_url && `[GitHub](${p.github_url})`, p.twitter_url && `[X](${p.twitter_url})`].filter(Boolean).join(' · ')
 const line = (p, role) => `- **${clean(p.name)}**${role ? ` (${role})` : ''}${links(p) ? ' — ' + links(p) : ''}${skills(p.skills) ? `\n  - Temas: ${skills(p.skills)}` : ''}${clean(p.bio) ? `\n  - ${clean(p.bio)}` : ''}`
 const inTeam = new Set()
-let md = `# Equipos y participantes\n\nSacado de BuilderBase › My team el 11/12/2026 a las 20:40 (lo que cada persona escribió en su perfil; se ve con cualquier cuenta de participante). ${teams.length} equipos y ${people.length} personas registradas. Cambia durante la noche: es una foto.\n\n## Equipos\n`
+let md = `# Equipos y participantes\n\nSacado de BuilderBase › My team el 11/12/2026 a las 20:36 (lo que cada persona escribió en su perfil; se ve con cualquier cuenta de participante). ${teams.length} equipos y ${people.length} personas registradas. Cambia durante la noche: es una foto.\n\n## Equipos\n`
 for (const t of teams) {
   md += `\n### ${clean(t.name)} — ${t.current_members} de ${t.max_members}${t.available_slots ? `, ${t.available_slots} hueco(s)` : ', completo'}\n`
   if (clean(t.problem)) md += `\nProblema que dicen atacar: ${clean(t.problem)}\n`

@@ -1,0 +1,107 @@
+{
+ "tool": "search_update",
+ "arguments": "<searchId 3571 + title + the criteria above with locations as [{\"value\": ...}]>",
+ "called": "2026-12-11, 20:31-20:42 Europe/Madrid",
+ "elapsed_ms": 507,
+ "isError": false,
+ "response": {
+  "id": 3571,
+  "title": "AI Engineers Madrid",
+  "status": "DRAFT",
+  "description": "",
+  "createdAt": "2026-12-11T19:32:22Z",
+  "updatedAt": "2026-12-11T19:33:00Z",
+  "visibility": "PRIVATE",
+  "members": [],
+  "clientRepresentative": {
+   "id": 882,
+   "fullName": "<redacted: account owner>",
+   "pictureUrl": "<redacted: account owner>"
+  },
+  "searchCriteria": {
+   "general": {
+    "totalExperience": {
+     "min": {
+      "value": 2,
+      "niceToHave": false
+     },
+     "max": {
+      "value": 4,
+      "niceToHave": false
+     }
+    },
+    "locations": [
+     {
+      "value": "Madrid, Madrid, Spain"
+     }
+    ],
+    "locationRadius": {
+     "radiusKm": 50
+    },
+    "keywords": {
+     "must": {
+      "groups": [
+       {
+        "operator": "AND",
+        "values": [
+         {
+          "value": "Python",
+          "not": false
+         }
+        ]
+       }
+      ]
+     },
+     "niceToHave": {
+      "groups": [
+       {
+        "operator": "OR",
+        "values": [
+         {
+          "value": "Generative AI",
+          "not": false
+         },
+         {
+          "value": "LLMs",
+          "not": false
+         },
+         {
+          "value": "LangChain",
+          "not": false
+         },
+         {
+          "value": "LlamaIndex",
+          "not": false
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "roles": {
+    "roles": [
+     {
+      "value": "AI Engineer",
+      "temporal": "CURRENT_AND_PAST"
+     },
+     {
+      "value": "Artificial Intelligence Engineer",
+      "temporal": "CURRENT_AND_PAST"
+     },
+     {
+      "value": "Machine Learning Engineer",
+      "temporal": "CURRENT_AND_PAST"
+     },
+     {
+      "value": "GenAI Engineer",
+      "temporal": "CURRENT_AND_PAST"
+     }
+    ]
+   },
+   "companies": {},
+   "languages": {},
+   "educations": {}
+  }
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "tool": "profile_details",
+ "arguments": {
+  "profileId": "<first result of search 3575>",
+  "detail": "experiences"
+ },
+ "called": "2026-12-11, 20:31-20:42 Europe/Madrid",
+ "elapsed_ms": 476,
+ "isError": false,
+ "note": "experience descriptions truncated to 160 chars; trimmed to 4 of 11 experiences",
+ "response": {
+  "data": [
+   {
+    "startDate": "2026-10-01T00:00:00Z",
+    "company": "Insira",
+    "location": "Barcelona, Spain",
+    "title": "Senior Bioinformatics Consultant",
+    "description": null,
+    "logoUrl": "https://images.contactout.com/companies/c52f7d5cf569423cbc39ba1959efa14d",
+    "role": "",
+    "employmentType": null,
+    "companyLinkedinUrl": "https://www.linkedin.com/company/insira-global"
+   },
+   {
+    "startDate": "2021-06-01T00:00:00Z",
+    "company": "Nova Talent",
+    "location": null,
+    "title": "Member",
+    "description": "Nova Member Certificate",
+    "logoUrl": "https://images.contactout.com/companies/d5deb8354b98958d68d1b8a793dcef39",
+    "role": "",
+    "employmentType": null,
+    "companyLinkedinUrl": "https://www.linkedin.com/company/nova"
+   },
+   {
+    "startDate": "2026-04-01T00:00:00Z",
+    "endDate": "2026-10-01T00:00:00Z",
+    "company": "Clarivate",
+    "location": "Barcelona",
+    "title": "Senior Bioinformatics Consultant",
+    "description": null,
+    "logoUrl": "https://images.contactout.com/companies/0a745466ce20ce8f57700e8c8e8a4b61",
+    "role": "",
+    "employmentType": "Full-time",
+    "companyLinkedinUrl": "https://www.linkedin.com/company/clarivate"
+   },
+   {
+    "startDate": "2024-01-01T00:00:00Z",
+    "endDate": "2026-04-01T00:00:00Z",
+    "company": "Clarivate",
+    "location": "Barcelona, Catalonia, Spain",
+    "title": "Bioinformatics Consultant",
+    "description": "𝗞𝗲𝘆 𝗰𝗼𝗺𝗽𝗲𝘁𝗲𝗻𝗰𝗲𝘀: • Analyze multiple pre-clinical and clinical omics datasets (genomics, transcriptomics, proteomics, epigenomics, metabolomics) in oncology and …",
+    "logoUrl": "https://images.contactout.com/companies/0a745466ce20ce8f57700e8c8e8a4b61",
+    "role": "",
+    "employmentType": "Full-time",
+    "companyLinkedinUrl": "https://www.linkedin.com/company/clarivate"
+   }
+  ],
+  "totalCount": 11
+ }
+}

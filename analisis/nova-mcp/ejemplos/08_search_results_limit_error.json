@@ -1,0 +1,12 @@
+{
+ "tool": "search_results",
+ "arguments": {
+  "searchId": 3571,
+  "limit": 500
+ },
+ "called": "2026-12-11, 20:31-20:42 Europe/Madrid",
+ "elapsed_ms": 39,
+ "isError": true,
+ "note": "limit is capped at 200",
+ "response": "MCP error -32602: Input validation error: Invalid arguments for tool search_results: Number must be less than or equal to 200 at limit"
+}

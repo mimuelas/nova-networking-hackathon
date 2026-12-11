@@ -1,0 +1,16 @@
+{
+ "success": true,
+ "data": {
+  "venue": {
+   "lat": 40.4493524,
+   "lng": -3.7073271,
+   "placeId": "ChIJoQwSbdkpQg0RxhBA3UM_-34",
+   "formatted": "C/ de Aranjuez, 2, Tetuán, 28039 Madrid, Spain",
+   "postalCode": "28039",
+   "addressRegion": "MD",
+   "streetAddress": "2 Calle de Aranjuez",
+   "addressCountry": "ES",
+   "addressLocality": "Madrid"
+  }
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "tool": "taxonomy_get",
+ "arguments": {
+  "path": "location",
+  "search": "Madrid",
+  "limit": 5
+ },
+ "called": "2026-12-11, 20:31-20:42 Europe/Madrid",
+ "elapsed_ms": 268,
+ "isError": false,
+ "response": {
+  "cities": [
+   {
+    "value": "Madrid, Madrid, Spain",
+    "label": "Madrid, Madrid, Spain"
+   },
+   {
+    "value": "Madrid, Cundinamarca, Colombia",
+    "label": "Madrid, Cundinamarca, Colombia"
+   },
+   {
+    "value": "Madridejos, Castille-La Mancha, Spain",
+    "label": "Madridejos, Castille-La Mancha, Spain"
+   },
+   {
+    "value": "Madrid, Colima, Mexico",
+    "label": "Madrid, Colima, Mexico"
+   },
+   {
+    "value": "Madrid, Iowa, United States",
+    "label": "Madrid, Iowa, United States"
+   }
+  ],
+  "regions": [
+   {
+    "value": "Madrid, Spain",
+    "label": "Madrid, Spain"
+   },
+   {
+    "value": "Madriz Department, Nicaragua",
+    "label": "Madriz Department, Nicaragua"
+   }
+  ],
+  "countries": [],
+  "continents": []
+ }
+}

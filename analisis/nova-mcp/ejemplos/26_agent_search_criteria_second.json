@@ -1,0 +1,101 @@
+{
+ "tool": "agent_search_criteria",
+ "arguments": {
+  "message": "Founders or co-founders of B2B SaaS startups based in Barcelona who have also been mentors or advisors, 8+ years of experience, fluent in Spanish and English"
+ },
+ "called": "2026-12-11, 20:31-20:42 Europe/Madrid",
+ "elapsed_ms": 4566,
+ "isError": false,
+ "response": {
+  "message": "I've set up your search for B2B SaaS founders and mentors in Barcelona with 8+ years of experience and English/Spanish fluency. Anything you'd like to adjust?",
+  "criteria": {
+   "general": {
+    "searchName": "B2B SaaS Founders Mentors Barcelona",
+    "totalExperience": {
+     "min": {
+      "value": 8,
+      "niceToHave": false
+     }
+    },
+    "locations": [
+     "Barcelona, Catalonia, Spain"
+    ],
+    "locationRadius": {
+     "radiusKm": 50
+    }
+   },
+   "roles": {
+    "roles": [
+     {
+      "value": "Founder",
+      "temporal": "CURRENT_AND_PAST"
+     },
+     {
+      "value": "Co-Founder",
+      "temporal": "CURRENT_AND_PAST"
+     },
+     {
+      "value": "Mentor",
+      "temporal": "CURRENT_AND_PAST"
+     },
+     {
+      "value": "Advisor",
+      "temporal": "CURRENT_AND_PAST"
+     },
+     {
+      "value": "Startup Advisor",
+      "temporal": "CURRENT_AND_PAST"
+     },
+     {
+      "value": "Board Member",
+      "temporal": "CURRENT_AND_PAST"
+     }
+    ]
+   },
+   "companies": {
+    "fundingRounds": [
+     {
+      "value": "Seed",
+      "importance": "NICE_TO_HAVE",
+      "temporal": "CURRENT_AND_PAST"
+     },
+     {
+      "value": "Series A",
+      "importance": "NICE_TO_HAVE",
+      "temporal": "CURRENT_AND_PAST"
+     }
+    ],
+    "subindustries": [
+     {
+      "value": "Software Development",
+      "importance": "MUST",
+      "temporal": "CURRENT_AND_PAST"
+     }
+    ],
+    "businessModels": [
+     {
+      "value": "B2B",
+      "importance": "MUST",
+      "temporal": "CURRENT_AND_PAST"
+     }
+    ]
+   },
+   "languages": {
+    "languages": [
+     {
+      "value": "Spanish",
+      "importance": "MUST",
+      "minProficiency": "FULL_PROFESSIONAL"
+     },
+     {
+      "value": "English",
+      "importance": "MUST",
+      "minProficiency": "FULL_PROFESSIONAL"
+     }
+    ]
+   },
+   "educations": {}
+  },
+  "searchId": 3573
+ }
+}

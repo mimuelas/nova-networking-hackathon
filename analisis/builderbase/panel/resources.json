@@ -1,0 +1,89 @@
+{
+ "success": true,
+ "data": {
+  "batches": [
+   {
+    "id": "41a68b95-d0f4-4578-beaa-3c0204137156",
+    "name": "Challenge data kit",
+    "description": "The challenge dataset: 200 real profiles of professionals in Spain, anonymized, with simulated answers about their networking problems. In Excel, CSV and JSON. The data is in Spanish. Also includes the challenge slides, with how to get into Nova Recruiter.",
+    "instructions": "Start with LEEME.md. To interview someone from the survey, use prompt_entrevista.txt with their row. To get into Nova Recruiter and connect it to Claude, see slide 6 of Nova_Hackathon_The_Challenge.pdf. Questions about the data: Cristian.",
+    "target_type": "individual",
+    "distribution_type": "broadcast",
+    "reveal_timing": "manual",
+    "revealed_at": "2026-12-11T18:27:22.396+00:00",
+    "super_event_id": null,
+    "event_id": "f6912139-84bc-4697-86f0-7a0e31f51ff7",
+    "event_partner_id": null,
+    "uploaded_by": "bac5f2f1-3932-49d1-a2e7-48555617d410",
+    "created_at": "2026-12-11T13:54:48.811159+00:00",
+    "updated_at": "2026-12-11T18:30:04.656516+00:00",
+    "deleted_at": null,
+    "sponsor_org_id": null,
+    "marketplace_offer_id": null,
+    "super_event_sponsor_id": null,
+    "unlock_notified_at": "2026-12-11T18:29:55.904+00:00",
+    "checkin_gated": false,
+    "upload_id": null,
+    "sponsor_org": null,
+    "roster_sponsor": null,
+    "event_partners": null,
+    "can_reveal": true,
+    "files": [
+     {
+      "id": "8b1e8383-b310-4a7b-b4f5-255790b08ccc",
+      "name": "kit_hackathon_networking.zip",
+      "size": 847080,
+      "mime_type": "application/zip",
+      "created_at": "2026-12-11T13:54:49.037934+00:00"
+     },
+     {
+      "id": "f608c89c-8674-48ac-aa96-a9970ef8d928",
+      "name": "Nova_Hackathon_The_Challenge.pdf",
+      "size": 668430,
+      "mime_type": "application/pdf",
+      "created_at": "2026-12-11T17:33:35.04741+00:00"
+     }
+    ],
+    "sponsor": null
+   },
+   {
+    "id": "e628d21e-7d4d-4d06-b64c-1ef6637cba13",
+    "name": "Claude API Credits",
+    "description": null,
+    "instructions": null,
+    "target_type": "individual",
+    "distribution_type": "broadcast",
+    "reveal_timing": "event_start",
+    "revealed_at": "2026-12-11T17:00:00+00:00",
+    "super_event_id": null,
+    "event_id": "f6912139-84bc-4697-86f0-7a0e31f51ff7",
+    "event_partner_id": null,
+    "uploaded_by": "d5368453-54e0-4448-a2e3-8d592079f083",
+    "created_at": "2026-12-11T13:52:30.476798+00:00",
+    "updated_at": "2026-12-11T17:00:03.527289+00:00",
+    "deleted_at": null,
+    "sponsor_org_id": null,
+    "marketplace_offer_id": null,
+    "super_event_sponsor_id": null,
+    "unlock_notified_at": "2026-12-11T17:00:01.272+00:00",
+    "checkin_gated": true,
+    "upload_id": null,
+    "sponsor_org": null,
+    "roster_sponsor": null,
+    "event_partners": null,
+    "can_reveal": true,
+    "files": [
+     {
+      "id": "a14342fd-83a3-4863-8ce8-76592440c5d6",
+      "name": "Claude API Credits - Claude Community x Nova Hackathon.pdf",
+      "size": 225700,
+      "mime_type": "application/pdf",
+      "created_at": "2026-12-11T13:52:30.695643+00:00"
+     }
+    ],
+    "sponsor": null
+   }
+  ],
+  "lockedGated": []
+ }
+}

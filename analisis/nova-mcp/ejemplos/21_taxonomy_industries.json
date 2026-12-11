@@ -1,0 +1,44 @@
+{
+ "tool": "taxonomy_get",
+ "arguments": {
+  "path": "experience/industries",
+  "limit": 8
+ },
+ "called": "2026-12-11, 20:31-20:42 Europe/Madrid",
+ "elapsed_ms": 56,
+ "isError": false,
+ "response": [
+  {
+   "name": "Bars, Taverns, and Nightclubs",
+   "industry": "Accommodation Services"
+  },
+  {
+   "name": "Bed-and-Breakfasts, Hostels, Homestays",
+   "industry": "Accommodation Services"
+  },
+  {
+   "name": "Caterers",
+   "industry": "Accommodation Services"
+  },
+  {
+   "name": "Food and Beverage Services",
+   "industry": "Accommodation Services"
+  },
+  {
+   "name": "Hotels & Hospitality",
+   "industry": "Accommodation Services"
+  },
+  {
+   "name": "Restaurants",
+   "industry": "Accommodation Services"
+  },
+  {
+   "name": "TravelTech",
+   "industry": "Accommodation Services"
+  },
+  {
+   "name": "Collection Agencies",
+   "industry": "Administrative and Support Services"
+  }
+ ]
+}

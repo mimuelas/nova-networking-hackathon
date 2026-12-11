@@ -1,4 +1,4 @@
-# Síntesis de la investigación (11/12, 20:13)
+# Síntesis de la investigación (11/12, 20:13; MCP, jurado y BuilderBase a las 20:47)
 
 Una página con lo esencial de toda la investigación. Cada afirmación sale de uno de los archivos de esta carpeta; el detalle y las fuentes están allí. Las cifras del dataset son de respuestas simuladas: sirven para elegir y para la demo, no como cifras de mercado.
 
@@ -15,14 +15,14 @@ Una página con lo esencial de toda la investigación. Cada afirmación sale de 
 
 - **Nova ya hace emparejamiento (Gravity, unas 1.500 conexiones 1:1 por semana) y ya vende presentaciones.** Su métrica principal desde 2026 es el número y el valor de las conexiones entre miembros, y su directorio abierto se les llenó de spam. Lo que construyamos tiene que servirle a Nova o ir donde Nova no llega. (`nova.md`, `mercado.md`)
 - **El jurado**: Ramón preguntará quién paga y por qué no lo hace LinkedIn o Gravity; Cristian (jefe de producto), cómo sabemos que las recomendaciones son buenas; Eduardo, si es un agente que actúa o un envoltorio, y pide cada recomendación con su porqué y sin ranking de personas para empresas; Karumi espera demo en vivo que aguante un caso pedido por un juez. (`jurado.md`)
-- **Nota**: MVP 50 % con uso real del dataset y del MCP de Nova Recruiter. El MCP tiene 14 herramientas (buscar, listas, campañas, previsualizar y enviar mensajes) y no tiene documentación pública: hay que conectarlo esta noche para saber qué devuelve. (`nova.md`)
+- **Nota**: MVP 50 % con uso real del dataset y del MCP de Nova Recruiter. El MCP ya está conectado y probado: 165 herramientas (búsqueda, perfiles, listas, campañas, bandeja, un ATS y un CRM). Una búsqueda en lenguaje natural devuelve hasta 500 perfiles con tres porcentajes cada uno, **tarda entre 90 y 107 segundos en ejecutarse** y no gasta créditos; los perfiles traen trayectoria real (empresas, puestos, estudios, habilidades) con el nombre y el enlace anonimizados, y ninguno sale marcado como miembro de Nova. (`nova-mcp.md`)
 - **Ya existe**: agentes que negocian presentaciones (Boardy), redes de IA por mensajes (Series), escribir mensajes con IA (LinkedIn), candidaturas en masa. Emparejar cafés sin contexto no retuvo usuarios (Lunchclub). (`mercado.md`)
 - **De HackIAmm**: cerrar la idea esta noche, guion de demo antes que código, producto funcionando el sábado por la noche. (`lecciones-hackiamm.md`)
 
 ## Sin comprobar todavía
 
-- **MCP de Nova Recruiter**: se conocen los nombres de sus 14 herramientas, no qué devuelven ni sus límites. Se sabrá al conectarlo (alta en el entorno de pruebas: diapositiva 6 de `kit/Nova_Hackathon_The_Challenge.pdf`).
-- **Javier Vadillo**: su cargo en Karumi no tiene fuente fiable. (`jurado.md`)
+- **MCP de Nova Recruiter**: comprobado lo de buscar, leer perfiles y hacer listas. Sin probar: campañas, mensajes y contacto (envían o cobran), el ATS y el CRM, la conexión desde Claude Code con `/mcp`, qué cuenta como «ejecución de agente» (40 en el plan) y si el entorno de pruebas tiene todos los perfiles de producción. (`nova-mcp.md`, secciones 8 y 11)
+- ~~Javier Vadillo~~: resuelto. Es Javier Sánchez Vadillo, Founding Full-Stack AI Engineer en Karumi, según su perfil de LinkedIn. (`jurado.md`, sección 4)
 - **Edición de octubre**: no hay publicaciones de los organizadores sobre los proyectos ganadores. (`nova.md`)
 - **Cifras del dataset**: son de respuestas simuladas; el propio kit pide contrastarlas con personas reales antes de usarlas en un pitch.
-- **Equipo en BuilderBase**: a las 20:05 del viernes aún no estaba creado, y sin equipo de 2 a 4 no se puede entregar. (`participantes.md`)
+- **Equipo en BuilderBase**: a las 20:36 del viernes aún no estaba creado, y sin equipo de 2 a 4 no se puede entregar. (`participantes.md`)

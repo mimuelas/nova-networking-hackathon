@@ -1,0 +1,63 @@
+{
+ "tool": "search_create",
+ "arguments": {
+  "title": "Nova Talent alumni (MCP test)",
+  "searchCriteria": {
+   "general": {
+    "locations": [
+     {
+      "value": "Spain"
+     }
+    ]
+   },
+   "roles": {},
+   "companies": {
+    "companies": [
+     {
+      "value": "Nova Talent",
+      "id": 81904876,
+      "importance": "MUST",
+      "temporal": "CURRENT_AND_PAST"
+     }
+    ]
+   },
+   "languages": {},
+   "educations": {}
+  }
+ },
+ "called": "2026-12-11, 20:31-20:42 Europe/Madrid",
+ "elapsed_ms": 208,
+ "isError": false,
+ "response": {
+  "id": 3575,
+  "title": "Nova Talent alumni (MCP test)",
+  "status": "DRAFT",
+  "description": "",
+  "createdAt": "2026-12-11T19:40:02Z",
+  "updatedAt": "2026-12-11T19:40:02Z",
+  "visibility": "PRIVATE",
+  "members": [],
+  "searchCriteria": {
+   "general": {
+    "locations": [
+     {
+      "value": "Spain"
+     }
+    ]
+   },
+   "roles": {},
+   "companies": {
+    "companies": [
+     {
+      "value": "Nova Talent",
+      "importance": "MUST",
+      "temporal": "CURRENT_AND_PAST",
+      "id": 81904876
+     }
+    ]
+   },
+   "languages": {},
+   "educations": {}
+  }
+ }
+}

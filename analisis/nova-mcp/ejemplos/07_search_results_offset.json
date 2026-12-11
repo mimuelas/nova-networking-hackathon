@@ -1,0 +1,106 @@
+{
+ "tool": "search_results",
+ "arguments": {
+  "searchId": 3571,
+  "limit": 3,
+  "offset": 20
+ },
+ "called": "2026-12-11, 20:31-20:42 Europe/Madrid",
+ "elapsed_ms": 3504,
+ "isError": false,
+ "response": {
+  "data": [
+   {
+    "profileId": "anon-eret2zxrz6wxvjbcbjlbqhhrblubapnbmdgm3arjqpcvxcp5ebwdyds6lf5hm2dgzi",
+    "novaUrl": "https://recruiter-dev.novatalent.com/searches/3571/results?profile=anon-eret2zxrz6wxvjbcbjlbqhhrblubapnbmdgm3arjqpcvxcp5ebwdyds6lf5hm2dgzi",
+    "fullName": "Juana D.",
+    "title": "Senior Artificial Intelligence Engineer",
+    "headline": "Senior Artificial Intelligence Engineer",
+    "location": "Madrid",
+    "linkedinUrl": "https://www.linkedin.com/in/anon-eret2zxrz6wxvjbcbjlbqhhrblubapnbmdgm3arjqpcvxcp5ebwdyds6lf5hm2dgzi",
+    "totalYearsOfExperience": 2,
+    "isNova": false,
+    "novaPercentage": 69,
+    "isOpenToOpportunities": false,
+    "isOpenToWork": false,
+    "blacklist": null,
+    "shortlists": [],
+    "hiddenShortlistsCount": 0,
+    "latestExperience": {
+     "title": "AI Research Analyst – Computer Vision Technologies",
+     "company": "Phiteca-IA",
+     "isCurrent": true
+    },
+    "latestEducation": {
+     "school": "Platzi",
+     "degree": "NLP",
+     "fieldOfStudy": "Inteligencia artificial"
+    },
+    "searchPercentage": 77,
+    "matchPercentage": 81,
+    "yearsInRelevantRoles": null
+   },
+   {
+    "profileId": "anon-isd3d3udzwzcgfr7udhdlipj4sr67vagrkyysfmqqfm4lv66lckpt45d37p7blqfii",
+    "novaUrl": "https://recruiter-dev.novatalent.com/searches/3571/results?profile=anon-isd3d3udzwzcgfr7udhdlipj4sr67vagrkyysfmqqfm4lv66lckpt45d37p7blqfii",
+    "fullName": "Cristina N.",
+    "title": "ROCA - Tech Lead",
+    "headline": "Senior AI Consultant & Solutions Architect | Generative AI | AI Training & Tech Pre-Sales",
+    "location": "Madrid",
+    "linkedinUrl": "https://www.linkedin.com/in/anon-isd3d3udzwzcgfr7udhdlipj4sr67vagrkyysfmqqfm4lv66lckpt45d37p7blqfii",
+    "totalYearsOfExperience": 4,
+    "isNova": false,
+    "novaPercentage": 68,
+    "isOpenToOpportunities": false,
+    "isOpenToWork": false,
+    "blacklist": null,
+    "shortlists": [],
+    "hiddenShortlistsCount": 0,
+    "latestExperience": {
+     "title": "AI & Python Instructor (Freelance)",
+     "company": "Freelance",
+     "isCurrent": true
+    },
+    "latestEducation": {
+     "school": "Universidad de Castilla-La Mancha",
+     "degree": null,
+     "fieldOfStudy": "Grado en Ingeniería Ingeniería eléctrica y electrónica"
+    },
+    "searchPercentage": 77,
+    "matchPercentage": 88,
+    "yearsInRelevantRoles": null
+   },
+   {
+    "profileId": "anon-jiwdpryxclh2mqy2s3whrqktqgpxvnktkewis5ijoch522r2os6njhtode6g6ka",
+    "novaUrl": "https://recruiter-dev.novatalent.com/searches/3571/results?profile=anon-jiwdpryxclh2mqy2s3whrqktqgpxvnktkewis5ijoch522r2os6njhtode6g6ka",
+    "fullName": "Pascual A.",
+    "title": "AI Engineer",
+    "headline": "AI Engineer | Generative AI & MLOps | AWS & Azure Certified | @ Verisure",
+    "location": "Madrid",
+    "linkedinUrl": "https://www.linkedin.com/in/anon-jiwdpryxclh2mqy2s3whrqktqgpxvnktkewis5ijoch522r2os6njhtode6g6ka",
+    "totalYearsOfExperience": 4,
+    "isNova": false,
+    "novaPercentage": 79,
+    "isOpenToOpportunities": false,
+    "isOpenToWork": false,
+    "blacklist": null,
+    "shortlists": [],
+    "hiddenShortlistsCount": 0,
+    "latestExperience": {
+     "title": "AI Engineer",
+     "company": "TMC",
+     "isCurrent": true
+    },
+    "latestEducation": {
+     "school": "Universidad Internacional de La Rioja",
+     "degree": "Máster en Inteligencia Artificial",
+     "fieldOfStudy": "Informática"
+    },
+    "searchPercentage": 76,
+    "matchPercentage": 89,
+    "yearsInRelevantRoles": null
+   }
+  ],
+  "totalCount": 434
+ }
+}

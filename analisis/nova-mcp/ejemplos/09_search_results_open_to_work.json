@@ -1,0 +1,106 @@
+{
+ "tool": "search_results",
+ "arguments": {
+  "searchId": 3571,
+  "limit": 3,
+  "isOpenToWork": true
+ },
+ "called": "2026-12-11, 20:31-20:42 Europe/Madrid",
+ "elapsed_ms": 555,
+ "isError": false,
+ "response": {
+  "data": [
+   {
+    "profileId": "anon-x5bt3yrdz6t4hhxwrwz3kc3f32crebkmamzbhcwnib7j6fod4qgiuklobcsk5423y57t7ocvjk4wj763",
+    "novaUrl": "https://recruiter-dev.novatalent.com/searches/3571/results?profile=anon-x5bt3yrdz6t4hhxwrwz3kc3f32crebkmamzbhcwnib7j6fod4qgiuklobcsk5423y57t7ocvjk4wj763",
+    "fullName": "Raquel B.",
+    "title": "Artificial Intelligence Engineer",
+    "headline": "AI & Quant Engineer | Time-Series Forecasting, Deep Learning & LLMs | Creator of TITAN Framework",
+    "location": "Madrid",
+    "linkedinUrl": "https://www.linkedin.com/in/anon-x5bt3yrdz6t4hhxwrwz3kc3f32crebkmamzbhcwnib7j6fod4qgiuklobcsk5423y57t7ocvjk4wj763",
+    "totalYearsOfExperience": 4,
+    "isNova": false,
+    "novaPercentage": 0,
+    "isOpenToOpportunities": false,
+    "isOpenToWork": true,
+    "blacklist": null,
+    "shortlists": [],
+    "hiddenShortlistsCount": 0,
+    "latestExperience": {
+     "title": "Founder & Lead Quant Researcher",
+     "company": "TITAN Research (Self-Employed)",
+     "isCurrent": true
+    },
+    "latestEducation": {
+     "school": "Johannes Kepler Universität Linz",
+     "degree": "Bachelor's degree Artificial Intelligence",
+     "fieldOfStudy": null
+    },
+    "searchPercentage": 51,
+    "matchPercentage": 18,
+    "yearsInRelevantRoles": null
+   },
+   {
+    "profileId": "anon-5wdrkdmyao33flau72tppj7vdn5b2bleflpdkhpryxoge6rmxiuyaeeia5izicmyj2vkcr26k4",
+    "novaUrl": "https://recruiter-dev.novatalent.com/searches/3571/results?profile=anon-5wdrkdmyao33flau72tppj7vdn5b2bleflpdkhpryxoge6rmxiuyaeeia5izicmyj2vkcr26k4",
+    "fullName": "Guillermo V.",
+    "title": "Ingeniero de Inteligencia Artificial",
+    "headline": "Ingeniero de Telecomunicación (M.Sc. UPM) | AI Engineer | LLMs, RAG Avanzado, LangGraph & FastAPI",
+    "location": "Alcorcón",
+    "linkedinUrl": "https://www.linkedin.com/in/anon-5wdrkdmyao33flau72tppj7vdn5b2bleflpdkhpryxoge6rmxiuyaeeia5izicmyj2vkcr26k4",
+    "totalYearsOfExperience": 2,
+    "isNova": false,
+    "novaPercentage": 0,
+    "isOpenToOpportunities": false,
+    "isOpenToWork": true,
+    "blacklist": null,
+    "shortlists": [],
+    "hiddenShortlistsCount": 0,
+    "latestExperience": {
+     "title": "Ingeniero de Inteligencia Artificial",
+     "company": "HI Iberia Ingeniería y Proyectos",
+     "isCurrent": true
+    },
+    "latestEducation": {
+     "school": "Universidad Politécnica de Madrid",
+     "degree": "Master Universitario Ingeniería de Telecomunicaciones",
+     "fieldOfStudy": null
+    },
+    "searchPercentage": 45,
+    "matchPercentage": 16,
+    "yearsInRelevantRoles": null
+   },
+   {
+    "profileId": "anon-hlzrosdi7eggxgx5ybndskvpfn5ooqwnhympi476tnfhhaqnotqlc",
+    "novaUrl": "https://recruiter-dev.novatalent.com/searches/3571/results?profile=anon-hlzrosdi7eggxgx5ybndskvpfn5ooqwnhympi476tnfhhaqnotqlc",
+    "fullName": "Roberto S.",
+    "title": "AI Automation Specialist",
+    "headline": "AI Specialist @WeloData | HEMs | AI Compute Governance",
+    "location": "Madrid",
+    "linkedinUrl": "https://www.linkedin.com/in/anon-hlzrosdi7eggxgx5ybndskvpfn5ooqwnhympi476tnfhhaqnotqlc",
+    "totalYearsOfExperience": 3,
+    "isNova": false,
+    "novaPercentage": 0,
+    "isOpenToOpportunities": false,
+    "isOpenToWork": true,
+    "blacklist": null,
+    "shortlists": [],
+    "hiddenShortlistsCount": 0,
+    "latestExperience": {
+     "title": "AI Automation Specialist",
+     "company": "Welo Data",
+     "isCurrent": true
+    },
+    "latestEducation": {
+     "school": "The University of Tokyo",
+     "degree": null,
+     "fieldOfStudy": "Associate of Science Artificiale Intelligence"
+    },
+    "searchPercentage": 34,
+    "matchPercentage": 12,
+    "yearsInRelevantRoles": null
+   }
+  ],
+  "totalCount": 10
+ }
+}

@@ -1,0 +1,122 @@
+{
+ "tool": "shortlist_profiles",
+ "arguments": {
+  "shortlistId": 1105
+ },
+ "called": "2026-12-11, 20:31-20:42 Europe/Madrid",
+ "elapsed_ms": 401,
+ "isError": false,
+ "response": {
+  "data": [
+   {
+    "profileId": "anon-5a44cdwcof5oqd5jooobkgjw45rzfgqjymmepkgsrx4sk",
+    "isNova": false,
+    "novaPercentage": 56,
+    "title": "Artificial Intelligence Engineer",
+    "headline": "AI Engineer | GenAI Specialist",
+    "fullName": "Iván M.",
+    "location": "Madrid",
+    "linkedinUrl": "https://www.linkedin.com/in/anon-5a44cdwcof5oqd5jooobkgjw45rzfgqjymmepkgsrx4sk",
+    "totalYearsOfExperience": 3,
+    "isOpenToOpportunities": false,
+    "isOpenToWork": false,
+    "latestExperience": {
+     "title": "Artificial Intelligence Engineer",
+     "company": "AILY LABS",
+     "isCurrent": true
+    },
+    "latestEducation": {
+     "school": "Ecole Supérieure Privée d'Ingénierie et de Technologies - ESPRIT",
+     "degree": "Engineering Degree Data Science",
+     "fieldOfStudy": null
+    },
+    "shortlists": [
+     {
+      "id": 1105,
+      "name": "Hackathon MCP test"
+     }
+    ],
+    "hiddenShortlistsCount": 0,
+    "matchScore": 91,
+    "matchReasoning": "Test reasoning written through the MCP: GenAI engineer in Madrid with LangGraph experience.",
+    "addedAt": "2026-12-11 19:36:55",
+    "position": 1,
+    "notesCount": 0,
+    "blacklist": null
+   },
+   {
+    "profileId": "anon-jkbp2y3ectemrcc4wwv3b7i7z44nvqld6x65vkhjkg7wrqmhqjwm6m5rlorg5qyyrdj3en2gikyr4d3tdkoa",
+    "isNova": false,
+    "novaPercentage": 72,
+    "title": "Technical Lead - RepAgents",
+    "headline": "AI Software Engineer @repsol | Bachelor’s Degree in Physics | MSc in Big Data and AI @Pontifical University of Comillas (ICAI).",
+    "fullName": "Simón G.",
+    "location": "Madrid",
+    "linkedinUrl": "https://www.linkedin.com/in/anon-jkbp2y3ectemrcc4wwv3b7i7z44nvqld6x65vkhjkg7wrqmhqjwm6m5rlorg5qyyrdj3en2gikyr4d3tdkoa",
+    "totalYearsOfExperience": 2,
+    "isOpenToOpportunities": false,
+    "isOpenToWork": false,
+    "latestExperience": {
+     "title": "Technical Lead - RepAgents",
+     "company": "repsol",
+     "isCurrent": true
+    },
+    "latestEducation": {
+     "school": "Universidad Pontificia Comillas",
+     "degree": "Master's degree",
+     "fieldOfStudy": "Máster en Big Data"
+    },
+    "shortlists": [
+     {
+      "id": 1105,
+      "name": "Hackathon MCP test"
+     }
+    ],
+    "hiddenShortlistsCount": 0,
+    "matchScore": null,
+    "matchReasoning": null,
+    "addedAt": "2026-12-11 19:36:55",
+    "position": 2,
+    "notesCount": 0,
+    "blacklist": null
+   },
+   {
+    "profileId": "anon-ddqbyb6xupehsge6h52nonnxxpsem7wbkjp64aakf7ahqci",
+    "isNova": false,
+    "novaPercentage": 0,
+    "title": "Lead ML Engineer",
+    "headline": "Lead ML Engineer at BankCheck by Lacuna Solutions",
+    "fullName": "Marta N.",
+    "location": "Madrid",
+    "linkedinUrl": "https://www.linkedin.com/in/anon-ddqbyb6xupehsge6h52nonnxxpsem7wbkjp64aakf7ahqci",
+    "totalYearsOfExperience": 4,
+    "isOpenToOpportunities": false,
+    "isOpenToWork": false,
+    "latestExperience": {
+     "title": "Lead ML Engineer",
+     "company": "BankCheck by Lacuna Solutions",
+     "isCurrent": true
+    },
+    "latestEducation": {
+     "school": "University of Belgrade",
+     "degree": "Master's degree Computer Science",
+     "fieldOfStudy": null
+    },
+    "shortlists": [
+     {
+      "id": 1105,
+      "name": "Hackathon MCP test"
+     }
+    ],
+    "hiddenShortlistsCount": 0,
+    "matchScore": null,
+    "matchReasoning": null,
+    "addedAt": "2026-12-11 19:36:55",
+    "position": 3,
+    "notesCount": 0,
+    "blacklist": null
+   }
+  ],
+  "totalCount": 3
+ }
+}

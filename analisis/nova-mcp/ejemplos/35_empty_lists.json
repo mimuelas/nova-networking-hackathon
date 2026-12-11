@@ -1,0 +1,38 @@
+{
+ "note": "Read-only list tools called on the fresh account (arguments {} or the profileId); all empty.",
+ "called": "2026-12-11, 20:35-20:42 Europe/Madrid",
+ "responses": {
+  "campaign_list": {
+   "data": [],
+   "totalCount": 0
+  },
+  "conversation_list": {
+   "data": [],
+   "totalCount": 0
+  },
+  "ats_list_accounts": {
+   "data": [],
+   "totalCount": 0
+  },
+  "ats_job_list": {
+   "data": [],
+   "totalCount": 0
+  },
+  "company_context_list": {
+   "data": [],
+   "totalCount": 0
+  },
+  "ats_email_template_list": {
+   "data": [],
+   "totalCount": 0
+  },
+  "profile_audiences": {
+   "data": [],
+   "totalCount": 0
+  },
+  "profile_notes": {
+   "data": [],
+   "totalCount": 0
+  }
+ }
+}

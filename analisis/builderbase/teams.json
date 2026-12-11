@@ -65,9 +65,9 @@
   "id": "c4b5a707-3325-4999-a080-8fa082053740",
   "name": "Kenneth Ruiz",
   "problem": null,
-  "current_members": 3,
+  "current_members": 4,
   "max_members": 4,
-  "available_slots": 1,
+  "available_slots": 0,
   "leader_name": "Leticia Ramos",
   "leader_id": "bda27910-f645-4612-b5ae-e9e889c5f149",
   "members": [
@@ -106,9 +106,21 @@
     "gender": null,
     "skills": {},
     "role": "MEMBER"
+   },
+   {
+    "id": "7a6b06d5-f159-4846-9147-576cf08d2eb5",
+    "name": "Jorge Asenjo",
+    "avatar_url": "https://sbnxiexidrjwubdfjepb.supabase.co/storage/v1/object/public/uploads/user/7a6b06d5-f159-4846-9147-576cf08d2eb5/d7e0e01f-8b95-4184-9917-d34a98fb29ac.jpg",
+    "bio": "En poco más de un año he cofundado una startup de IA, he diseñado un sistema de agentes cuyo hallazgo en Jenkins fue recompensado y he competido en un reto de investigación de OpenAI.Me especializo en agentes de IA: diseñarlos, evaluarlos y llevarlos a producción. Como founder lo he hecho de principio a fin: reunirme con el cliente para entender su problema, diseñar la arquitectura, construir, desplegar y enseñar a su equipo a sacarle partido. Trabajo sobre todo con Claude Code, Codex, MCP, la API de Claude y Python.Emprendo desde los 14 años. Eso me ha enseñado a tomar la iniciativa: detectar un problema, construir la solución y ponerla delante de quien la va a usar. También me ha llevado a muchos eventos del ecosistema, donde he podido hablar con mis mayores referentes y aprender de ellos.Mi objetivo es llevar esa mentalidad a las empresas que están definiendo cómo será la IA de los próximos años.Estudio Análisis de Datos y Negocios en la Universidad Francisco de Vitoria, con un minor en Inteligencia Artificial y Data Science.",
+    "linkedin_url": "https://www.linkedin.com/in/jorge-asenjo/",
+    "github_url": null,
+    "twitter_url": null,
+    "gender": null,
+    "skills": {},
+    "role": "MEMBER"
    }
   ],
-  "can_request_join": true,
+  "can_request_join": false,
   "created_at": "2026-12-11T18:38:18.772063+00:00"
  },
  {

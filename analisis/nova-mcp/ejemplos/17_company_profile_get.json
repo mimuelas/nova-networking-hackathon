@@ -1,0 +1,40 @@
+{
+ "tool": "company_profile_get",
+ "arguments": {
+  "company": "https://www.linkedin.com/company/multiversecomputing"
+ },
+ "called": "2026-12-11, 20:31-20:42 Europe/Madrid",
+ "elapsed_ms": 219,
+ "isError": false,
+ "response": {
+  "name": "Multiverse Computing",
+  "linkedinUrl": "https://www.linkedin.com/company/multiversecomputing",
+  "followers": 48461,
+  "website": "http://multiversecomputing.com",
+  "tagline": "Pioneering the Era of Efficient & Sovereign AI. Smaller, Leaner, Smarter AI Models.",
+  "industries": [
+   "Technology"
+  ],
+  "subindustries": [
+   "Software Development"
+  ],
+  "linkedinIndustry": "Software Development",
+  "businessModels": [
+   "B2B"
+  ],
+  "sizeRange": "201-500 employees",
+  "employeesOnLinkedin": 396,
+  "country": "ES",
+  "foundedYear": 2019,
+  "fundingStage": "Series C",
+  "overview": "Multiverse Computing is an AI model provider leader in AI model compression. Its compressed AI models use techniques derived from quantum computing, enabling the smooth implementation of large AI language models and other systems with more than half the cost and energy consumption without sacrificing performance. With a global presence, its headquarters are located in Donostia-San Sebastián, Spain, with offices in Canada, the United Kingdom, France, Germany, Italy, and the United States. Multinational companies such as Iberdrola, Moody's Analytics, the Bank of Canada, and Telefonica have used Multiverse Computing's products. In 2025, they were named one of the “100 Most Promising Companies in AI” by CB Insights, and Digital Europe awarded them the “Future Unicorn 2024 Award.”",
+  "specialties": [
+   "Quantum Computing",
+   "Quantum Algorithms",
+   "Quantum Machine Learning",
+   "Artificial Intelligence",
+   "Machine Learning",
+   "AI Models"
+  ]
+ }
+}

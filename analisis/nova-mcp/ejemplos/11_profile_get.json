@@ -1,0 +1,77 @@
+{
+ "tool": "profile_get",
+ "arguments": {
+  "profileId": "anon-5a44cdwcof5oqd5jooobkgjw45rzfgqjymmepkgsrx4sk"
+ },
+ "called": "2026-12-11, 20:31-20:42 Europe/Madrid",
+ "elapsed_ms": 902,
+ "isError": false,
+ "response": {
+  "id": "anon-5a44cdwcof5oqd5jooobkgjw45rzfgqjymmepkgsrx4sk",
+  "isNova": false,
+  "email": null,
+  "workEmail": null,
+  "phone": null,
+  "contactDetails": {
+   "personalEmail": {
+    "state": "NOT_REVEALED",
+    "verified": false
+   },
+   "workEmail": {
+    "state": "NOT_REVEALED",
+    "verified": false
+   },
+   "phone": {
+    "state": "NOT_REVEALED",
+    "verified": false
+   }
+  },
+  "novaPercentage": 56,
+  "description": "Artificial Intelligence Engineer with 3 years of experience, currently at AILY LABS and previously at Multiverse Computing and Tech-Expert. Background in Ecole …",
+  "title": "Artificial Intelligence Engineer",
+  "headline": "AI Engineer | GenAI Specialist",
+  "fullName": "Iván M.",
+  "location": "Madrid",
+  "profilePictureUrl": "https://recruiter-public-assets.s3.eu-west-1.amazonaws.com/anon-portraits/male/89.jpg",
+  "linkedinUrl": "https://www.linkedin.com/in/anon-5a44cdwcof5oqd5jooobkgjw45rzfgqjymmepkgsrx4sk",
+  "totalYearsOfExperience": 3,
+  "isOpenToOpportunities": false,
+  "isOpenToWork": false,
+  "latestExperience": {
+   "startDate": "2026-08-01T00:00:00Z",
+   "company": "AILY LABS",
+   "location": "Provincia de Madrid",
+   "title": "Artificial Intelligence Engineer",
+   "description": null,
+   "logoUrl": "https://images.contactout.com/companies/76ae6bdb3bd333084c2122707c6f1bbc",
+   "role": "",
+   "employmentType": null,
+   "companyLinkedinUrl": "https://www.linkedin.com/company/ailylabs"
+  },
+  "latestEducation": {
+   "startDate": "2021-01-01T00:00:00Z",
+   "endDate": "2024-01-01T00:00:00Z",
+   "fieldOfStudy": null,
+   "degreeName": "Engineering Degree Data Science",
+   "school": "Ecole Supérieure Privée d'Ingénierie et de Technologies - ESPRIT",
+   "description": null,
+   "logoUrl": "https://images.contactout.com/companies/7bec49214c14515e648d7d1f8fcd81bd",
+   "educationLinkedinUrl": "https://www.linkedin.com/school/ecole-supérieure-privée-d'ingénierie-et-de-technologies---esprit"
+  },
+  "shortlists": [],
+  "hiddenShortlistsCount": 0,
+  "contactRequests": [],
+  "atsData": [],
+  "matchScore": null,
+  "matchReasoning": null,
+  "addedAt": null,
+  "notesCount": 0,
+  "blacklist": null,
+  "salary": {
+   "estimate": 34000,
+   "rangeMin": 30600,
+   "rangeMax": 37400,
+   "currency": "USD"
+  }
+ }
+}

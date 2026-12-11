@@ -1,0 +1,17 @@
+{
+ "tool": "teammate_search",
+ "arguments": {},
+ "called": "2026-12-11, 20:31-20:42 Europe/Madrid",
+ "elapsed_ms": 79,
+ "isError": false,
+ "response": {
+  "data": [
+   {
+    "id": 882,
+    "fullName": "<redacted: account owner>",
+    "pictureUrl": "<redacted: account owner>"
+   }
+  ],
+  "totalCount": 1
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "tool": "profile_details",
+ "arguments": {
+  "profileId": "anon-5a44cdwcof5oqd5jooobkgjw45rzfgqjymmepkgsrx4sk",
+  "detail": "skills"
+ },
+ "called": "2026-12-11, 20:31-20:42 Europe/Madrid",
+ "elapsed_ms": 380,
+ "isError": false,
+ "note": "default page of 20 out of totalCount 100",
+ "response": {
+  "data": [
+   {
+    "skill": ".NET Framework"
+   },
+   {
+    "skill": "Academic English"
+   },
+   {
+    "skill": "Agents"
+   },
+   {
+    "skill": "Agile Methodologies"
+   },
+   {
+    "skill": "AI Agents"
+   },
+   {
+    "skill": "AI Prompting"
+   },
+   {
+    "skill": "American English"
+   },
+   {
+    "skill": "Apache Airflow"
+   },
+   {
+    "skill": "Application Development"
+   },
+   {
+    "skill": "Application Programming Interfaces (API)"
+   },
+   {
+    "skill": "Artificial Intelligence (AI)"
+   },
+   {
+    "skill": "Back-End Web Development"
+   },
+   {
+    "skill": "Big Data"
+   },
+   {
+    "skill": "Bootstrap (Framework)"
+   },
+   {
+    "skill": "Business Intelligence (BI)"
+   },
+   {
+    "skill": "C#"
+   },
+   {
+    "skill": "C++"
+   },
+   {
+    "skill": "Cascading Style Sheets (CSS)"
+   },
+   {
+    "skill": "Chatbots"
+   },
+   {
+    "skill": "ChatGPT"
+   }
+  ],
+  "totalCount": 100
+ }
+}

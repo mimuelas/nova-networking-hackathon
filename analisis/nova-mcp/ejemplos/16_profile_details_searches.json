@@ -1,0 +1,20 @@
+{
+ "tool": "profile_details",
+ "arguments": {
+  "profileId": "anon-5a44cdwcof5oqd5jooobkgjw45rzfgqjymmepkgsrx4sk",
+  "detail": "searches"
+ },
+ "called": "2026-12-11, 20:31-20:42 Europe/Madrid",
+ "elapsed_ms": 69,
+ "isError": false,
+ "response": {
+  "data": [
+   {
+    "id": 3571,
+    "title": "AI Engineers Madrid",
+    "addedAt": "2026-12-11T19:34:40Z"
+   }
+  ],
+  "totalCount": 1
+ }
+}

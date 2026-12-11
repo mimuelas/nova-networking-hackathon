@@ -1,0 +1,65 @@
+{
+ "tool": "provider_list",
+ "arguments": {},
+ "called": "2026-12-11, 20:31-20:42 Europe/Madrid",
+ "elapsed_ms": 99,
+ "isError": false,
+ "response": {
+  "data": [
+   {
+    "providerSettings": {
+     "provider": "EMAIL",
+     "status": "NOT_CONNECTED",
+     "dailyConnectionLimit": 0,
+     "dailyMessageLimit": 0,
+     "dailyInmailLimit": 0,
+     "dailyProfileCheckLimit": 0,
+     "providerDisabledUntil": null,
+     "contactRequestsDisabledUntil": null,
+     "inmailsDisabledUntil": null,
+     "plan": null,
+     "pace": "CUSTOM",
+     "createdAt": "2026-12-11T19:32:09Z",
+     "updatedAt": "2026-12-11T19:32:09Z"
+    },
+    "connectionRequired": false
+   },
+   {
+    "providerSettings": {
+     "provider": "LINKEDIN",
+     "status": "NOT_CONNECTED",
+     "dailyConnectionLimit": 0,
+     "dailyMessageLimit": 0,
+     "dailyInmailLimit": 0,
+     "dailyProfileCheckLimit": 0,
+     "providerDisabledUntil": null,
+     "contactRequestsDisabledUntil": null,
+     "inmailsDisabledUntil": null,
+     "plan": null,
+     "pace": "CUSTOM",
+     "createdAt": "2026-12-11T19:32:09Z",
+     "updatedAt": "2026-12-11T19:32:09Z"
+    },
+    "connectionRequired": false
+   },
+   {
+    "providerSettings": {
+     "provider": "NOVA",
+     "status": "CONNECTED",
+     "dailyConnectionLimit": 0,
+     "dailyMessageLimit": 0,
+     "dailyInmailLimit": 0,
+     "dailyProfileCheckLimit": 0,
+     "contactRequestsDisabledUntil": null,
+     "inmailsDisabledUntil": null,
+     "plan": null,
+     "pace": "CUSTOM",
+     "createdAt": "2026-12-11T19:25:12Z",
+     "updatedAt": "2026-12-11T19:25:12Z"
+    },
+    "connectionRequired": false
+   }
+  ],
+  "totalCount": 3
+ }
+}

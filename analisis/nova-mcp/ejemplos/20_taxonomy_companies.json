@@ -1,0 +1,43 @@
+{
+ "tool": "taxonomy_get",
+ "arguments": {
+  "path": "experience/companies",
+  "search": "Nova Talent",
+  "limit": 5
+ },
+ "called": "2026-12-11, 20:31-20:42 Europe/Madrid",
+ "elapsed_ms": 2828,
+ "isError": false,
+ "response": [
+  {
+   "name": "Nova Talent",
+   "logoUrl": "https://images.contactout.com/companies/212d840478fa68efcaede76c7d3ba727",
+   "domain": "nova-talent.com",
+   "id": 81904876
+  },
+  {
+   "name": "LinkedIn Talent Solutions",
+   "logoUrl": "https://images.contactout.com/companies/7cf850e4cb7a2e9edd13bccb47189c3a",
+   "domain": "lnkd.in",
+   "id": 3519575
+  },
+  {
+   "name": "24 Seven Talent",
+   "logoUrl": "https://images.contactout.com/companies/2392569838d7824951801d280297aab4",
+   "domain": "24seventalent.com",
+   "id": 17937
+  },
+  {
+   "name": "MCG Talent",
+   "logoUrl": "https://images.contactout.com/companies/4575ea3fa8ac44e23ba3d509913f7eaf",
+   "domain": "mcgtalent.io",
+   "id": 1158884
+  },
+  {
+   "name": "Talent",
+   "logoUrl": "https://images.contactout.com/companies/2af99de336cb06c027c54bc7ab38e67d",
+   "domain": "talentinternational.com",
+   "id": 24989
+  }
+ ]
+}

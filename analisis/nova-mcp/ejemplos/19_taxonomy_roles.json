@@ -1,0 +1,28 @@
+{
+ "tool": "taxonomy_get",
+ "arguments": {
+  "path": "experience/roles",
+  "search": "founder",
+  "limit": 5
+ },
+ "called": "2026-12-11, 20:31-20:42 Europe/Madrid",
+ "elapsed_ms": 160,
+ "isError": false,
+ "response": [
+  {
+   "name": "Founder"
+  },
+  {
+   "name": "Co-Founder"
+  },
+  {
+   "name": "Fund Manager"
+  },
+  {
+   "name": "Announcer"
+  },
+  {
+   "name": "Founding Partner"
+  }
+ ]
+}
