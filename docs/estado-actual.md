@@ -1,6 +1,6 @@
 # Estado actual
 
-Actualizado el 12/12/2026 a las 16:54.
+Actualizado el 12/12/2026 a las 16:55.
 
 ## Dónde estamos
 
@@ -31,6 +31,7 @@ Actualizado el 12/12/2026 a las 16:54.
 - 12/12, 15:48: el equipo se inclina por la plataforma de agentes con demo sobre la gente de la sala (`propuesta-equipo.md`, tercera vuelta). Reparto dicho por Miguel: un compañero se encarga de reunir la información de cada persona; el resto, de la plataforma y de la conversación entre agentes. Comprobado en BuilderBase a las 15:47: sigue habiendo 42 personas y 11 equipos, y el panel solo enseña el correo de los miembros del propio equipo; de los demás da nombre, bio, foto y enlace a LinkedIn (41 de 42).
 - 12/12, 16:03: lista de la gente de la sala en `analisis/sala/personas.json` y `personas.csv`: 43 participantes (los 42 del panel más Miguel, que el panel no se lista a sí mismo) y los 4 jueces; 46 de 47 con enlace de LinkedIn (falta el de Maytee, que no lo puso). Es la entrada para construir los perfiles de la demo. Sin correos. Acordado con Miguel: en la demo cada persona elige su nombre tras escanear el QR.
 - 12/12, 16:29: empezada la recogida de información pública de la gente de la sala, para tener con qué comparar las herramientas del compañero. Leídos 18 de 46 perfiles de LinkedIn (`analisis/sala/linkedin/raw/`, con `analisis/scripts/sala/linkedin_profiles.js`: uno a uno y despacio, con la cuenta de Miguel). El resto, y la búsqueda en otras webs, pasa a una sesión aparte que abre el frente.
+- 12/12, 16:55: LinkedIn de la sala completo: 46 de 46 perfiles leídos enteros. Los 18 primeros se habían guardado sin experiencia ni estudios (el perfil carga esas secciones al hacer scroll dentro de la página, no de la ventana) y se han vuelto a leer con el lector corregido. Perfil estructurado por persona en `analisis/sala/linkedin/perfiles.json` (titular, ubicación, acerca de, experiencia, estudios, certificaciones, proyectos, premios, idiomas, enlaces y contactos en común que enseña LinkedIn) y publicaciones recientes aparte y recortadas en `actividad.json`, con `analisis/scripts/sala/parse_linkedin.py`. LinkedIn solo enseña en el perfil los primeros puestos y estudios de cada lista. Corregido en `build_people.py` el enlace de Edu Labrador, que venía de BuilderBase con texto pegado detrás.
 
 ## Pendiente
 

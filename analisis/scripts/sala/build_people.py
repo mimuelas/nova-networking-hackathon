@@ -16,7 +16,11 @@ def clean_url(url):
     """Drop tracking parameters and fragments from a profile link."""
     if not url:
         return None
-    parts = urlsplit(url.strip())
+    # Some links were pasted with trailing UI text (e.g. "linkedin.com/in/x  Copiar"): keep the first token.
+    url = url.strip().split()[0]
+    if not url.startswith(("http://", "https://")):
+        url = "https://" + url
+    parts = urlsplit(url)
     return urlunsplit((parts.scheme, parts.netloc, parts.path, "", ""))
 
 
