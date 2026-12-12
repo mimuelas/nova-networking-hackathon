@@ -1,0 +1,127 @@
+// ReiNet · live lookup of anyone (#/vivo/<name>). Loaded before app.js; exposes window.ReiNetVivo.
+// app.js owns the router and hands over its helpers (H), as with chat.js.
+//
+// Someone who is not in the list types their name: the server runs the engine's real tools (POST /api/tool,
+// tool `buscar_persona`): search engine, public LinkedIn profile and posts, open web. This screen shows what
+// each source returned, how long it took and where every fact comes from. Nothing here is prepared data.
+// Then the same profile feeds `buscar_fuera` (people outside the room) and `redactar_mensaje` (Claude drafts).
+window.ReiNetVivo = (() => {
+  let H = null, run = 0;
+  const ROWS = [
+    ["LinkedIn profiles with that name", "Buscando tu perfil público…", "Perfil público encontrado", "Sin perfil público con ese nombre"],
+    ["LinkedIn profile and posts", "Leyendo tu LinkedIn y tus publicaciones…", "LinkedIn y publicaciones leídos", "No se pudo leer el perfil"],
+    ["open web by name", "Buscando qué se dice de ti en la web…", "Menciones en la web", "Sin menciones en la web"],
+  ];
+  const GOALS = [["vender", "Clientes"], ["contratar", "Equipo"], ["socio", "Socio"], ["inversion", "Inversión"]];
+  const secs = (ms) => `${(ms / 1000).toFixed(1).replace(".", ",")} s`;
+  const why = (m) => m.replace(/^Works in (.+)$/, "Trabaja en $1").replace(/^Their role says.*$/, "Su cargo encaja con lo que buscas")
+    .replace(/^Their headline matches.*$/, "Su titular coincide con lo que buscas").replace(/^Their public profile mentions (.+)$/, "Su perfil menciona $1");
+
+  async function tool(name, args) {
+    const t = await H.DB.token();
+    const r = await fetch("/api/tool", { method: "POST", headers: { "Content-Type": "application/json", ...(t ? { Authorization: `Bearer ${t}` } : {}) },
+      body: JSON.stringify({ name, arguments: args }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || `El servidor contestó ${r.status}`);
+    return d.result;
+  }
+
+  const fact = (v, s, url) => `<div class="fact"><span class="v">${v}</span><span class="s">${url ? `<a href="${H.esc(url)}" target="_blank" rel="noopener">${H.esc(s)}</a>` : H.esc(s)}</span></div>`;
+
+  function profile(r) {
+    const { esc } = H, p = r.perfil || {}, li = p.linkedin;
+    const exp = (p.experiencia || []).map((e) => fact(`<b>${esc(e.puesto || "")}</b>${e.empresa ? ` · ${esc(e.empresa)}` : ""} <span class="vivo-when">${esc([e.desde, e.hasta || "hoy"].filter(Boolean).join(" – "))}</span>`, "LinkedIn", li));
+    const edu = (p.estudios || []).map((e) => fact(`${esc([e.titulo, e.centro].filter(Boolean).join(", "))}`, "LinkedIn", li));
+    const topics = (r.temas || []).length ? fact(`Publicas sobre <b>${esc(r.temas.map((t) => t.tema).join(", "))}</b>`, `${r.publicaciones_leidas} publicaciones`, li) : "";
+    const others = (r.candidatos || []).slice(1);
+    return `
+      <div class="vivo-who">
+        ${p.foto ? `<img class="vivo-pic" src="${esc(p.foto)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}
+        <div><h2 class="vivo-name">${esc(p.nombre || r.nombre)}</h2><p class="body">${esc(p.titular || "")}</p>${p.ciudad ? `<p class="label">${esc(p.ciudad)}</p>` : ""}</div>
+      </div>
+      ${others.length ? `<details class="vivo-others"><summary class="linkish">¿No eres tú? Hay ${others.length} más con ese nombre</summary>${others.map((c) =>
+        `<button class="dd-item" type="button" data-li="${esc(c.url)}"><span class="dd-txt"><span class="dd-name">${esc(c.nombre)}</span><span class="dd-sub">${esc(c.titular || c.url)}</span></span></button>`).join("")}</details>` : ""}
+      <h3 class="vivo-h">Lo que hemos leído de ti ahora</h3>
+      <div class="facts">${p.acerca ? fact(esc(p.acerca.slice(0, 220)) + (p.acerca.length > 220 ? "…" : ""), "LinkedIn", li) : ""}${exp.join("")}${edu.join("")}${topics}</div>
+      ${(r.menciones || []).length ? `<h3 class="vivo-h">En la web con tu nombre</h3>
+      <div class="facts">${r.menciones.map((m) => fact(`${esc(m.titulo)}${m.confianza === "doubtful" ? ` <span class="vivo-when">sin verificar: puede ser otra persona</span>` : ""}`, m.sitio, m.url)).join("")}</div>` : ""}`;
+  }
+
+  function outside(root, who) {
+    const { $, $$, esc, toast } = H, box = $("#vivoOut", root);
+    box.innerHTML = `
+      <h3 class="vivo-h">Gente de fuera de la sala para ti</h3>
+      <label class="sr" for="vivoQ">A quién buscas</label>
+      <input class="vivo-q" id="vivoQ" type="text" autocomplete="off" placeholder="A quién buscas (opcional): «fundadores de fintech»">
+      <div class="vivo-goals">${GOALS.map(([k, t]) => `<button class="chip" type="button" data-goal="${k}" aria-pressed="false">${t}</button>`).join("")}</div>
+      <div id="vivoList" aria-live="polite"></div>`;
+    const list = $("#vivoList", box);
+    $$("[data-goal]", box).forEach((b) => b.addEventListener("click", async () => {
+      $$("[data-goal]", box).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      const q = $("#vivoQ", box).value.trim(), t0 = performance.now();
+      list.innerHTML = `<p class="label vivo-wait"><i class="vivo-spin"></i>Buscando en directo…</p>`;
+      try {
+        const args = { objetivo: b.dataset.goal, limite: 5, ...(q ? { consulta: q } : {}), ...(who.persona ? { persona: who.persona } : { perfil: { ...who.ficha, ...(q ? { busca: [q] } : {}) } }) };
+        const r = await tool("buscar_fuera", args);
+        if (!String(r.modo).startsWith("live") && !String(r.modo).startsWith("cached")) { list.innerHTML = `<p class="label">${esc(r.nota || r.modo)}</p>`; return; }
+        list.innerHTML = `<p class="label">${r.gente.length} personas · ${secs(performance.now() - t0)} · búsqueda pública, sin guardar</p>` + (r.gente.map((g, i) => `
+          <div class="vivo-p"><b>${esc(g.nombre)}</b><p class="body">${esc(g.titular || "")}</p>
+            <p class="label">${esc(g.motivos.map((m) => why(m.dato)).join(" · "))}</p>
+            <p class="vivo-acts"><a class="linkish" href="${esc(g.url)}" target="_blank" rel="noopener">Ver perfil</a><button class="linkish" type="button" data-draft="${i}">Escribir primer mensaje</button></p>
+            <div data-msg="${i}"></div></div>`).join("") || `<p class="label">Nadie con un motivo comprobable. Prueba a escribir a quién buscas.</p>`);
+        $$("[data-draft]", list).forEach((d) => d.addEventListener("click", async () => {
+          const g = r.gente[+d.dataset.draft], out = $(`[data-msg="${d.dataset.draft}"]`, list), t1 = performance.now();
+          d.disabled = true;
+          out.innerHTML = `<p class="label vivo-wait"><i class="vivo-spin"></i>Leyendo su perfil y redactando con Claude…</p>`;
+          try {
+            const m = await tool("redactar_mensaje", { url: g.url, objetivo: b.dataset.goal, idioma: "es", ...(who.persona ? { persona: who.persona } : { perfil: { ...who.ficha, ...(q ? { busca: [q] } : {}) } }) });
+            out.innerHTML = m.mensaje
+              ? `<p class="vivo-msg">${esc(m.mensaje)}</p><p class="label">Escrito con Claude en ${secs(performance.now() - t1)} · lo envías tú${m.aviso ? ` · ${esc(m.aviso)}` : ""}</p>`
+              : `<p class="label">${esc(m.nota || m.modo)}</p>`;
+          } catch (e) { out.innerHTML = `<p class="label">${esc(e.message)}</p>`; }
+          d.disabled = false;
+        }));
+      } catch (e) { list.innerHTML = `<p class="label">${esc(e.message)}</p>`; toast("No se pudo buscar", e.message); }
+    }));
+  }
+
+  async function view(kit, name, linkedin) {
+    H = kit;
+    const { $, $$, esc, lu, mount } = H, mine = ++run;
+    mount(`
+      <section class="view vivo">
+        <div class="top flush"><button class="back" type="button" data-go="#/entrar" aria-label="Volver">${lu("chevron-left", 22)}</button></div>
+        <h1 class="title">${esc(name)}</h1>
+        <p class="body">No estabas en la lista: te buscamos ahora, en directo.</p>
+        <div class="tl vivo-tl"><ol class="tl-list">${ROWS.map(([k, t]) => `<li class="tl-row now" data-src="${k}"><span class="tl-ic"><i class="spin"></i>${lu("check", 14, 2.6)}</span><span class="tl-t">${t}</span></li>`).join("")}</ol></div>
+        <div id="vivoBody" aria-live="polite"></div>
+        <div id="vivoOut"></div>
+      </section>`, "connect");
+    const root = $("#app .vivo"), body = $("#vivoBody", root);
+    let r;
+    try { r = await tool("buscar_persona", linkedin ? { nombre: name, linkedin } : { nombre: name }); }
+    catch (e) { if (mine === run) { $$(".tl-row", root).forEach((x) => x.classList.remove("now")); body.innerHTML = `<p class="label">${esc(e.message)}</p>`; } return; }
+    if (mine !== run || !document.contains(root)) return;
+    const by = Object.fromEntries((r.fuentes || []).map((f) => [f.fuente, f]));
+    ROWS.forEach(([k, , ok, ko]) => {
+      const row = $(`[data-src="${k}"]`, root), f = by[k];
+      row.classList.remove("now");
+      if (!f) { row.hidden = true; return; }
+      row.classList.add("ok");
+      $(".tl-t", row).textContent = `${f.ok ? ok : ko} · ${secs(f.ms)}`;
+    });
+    if (String(r.modo).startsWith("room")) {
+      const f = r.ficha_sala;
+      body.innerHTML = `<p class="label">Ya estabas en la sala: esto estaba leído, no se ha llamado a nadie.</p>
+        <div class="vivo-who"><div><h2 class="vivo-name">${esc(f.nombre)}</h2><p class="body">${esc(f.rol || "")}</p></div></div>
+        <div class="facts">${(f.sala.hechos || []).slice(0, 8).map((h) => fact(esc(h.texto), h.fuente || "", h.url)).join("")}</div>`;
+      return outside(root, { persona: r.persona });
+    }
+    if (!r.perfil) { body.innerHTML = `<p class="label">${esc(r.nota || "No hemos encontrado nada público con ese nombre.")}</p>`; return; }
+    body.innerHTML = `<p class="label">Total ${secs(r.ms)} · fuentes públicas, cada dato con su origen</p>` + profile(r);
+    $$("[data-li]", body).forEach((b) => b.addEventListener("click", () => view(kit, name, b.dataset.li)));
+    outside(root, { ficha: r.ficha });
+  }
+
+  return { view };
+})();

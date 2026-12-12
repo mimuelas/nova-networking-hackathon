@@ -368,6 +368,13 @@
             ${tag(p)}
           </button>`).join("")
         : `<p class="dd-none" role="option" aria-disabled="true">Nadie con ese nombre en el reto.</p>`;
+      // not in the list: with a first name and a surname, the engine's real tools look them up live (vivo.js)
+      const typed = q.value.trim().replace(/\s+/g, " ");
+      if (typed.split(" ").length >= 2 && !hits.some((p) => norm(p.nombre) === norm(typed))) res.innerHTML += `
+          <button class="dd-item live" type="button" role="option" data-go="#/vivo/${encodeURIComponent(typed)}">
+            <span class="dd-av live-av">${lu("search", 18)}</span>
+            <span class="dd-txt"><span class="dd-name">${esc(typed)}</span><span class="dd-sub">Buscarme en directo fuera de la sala</span></span>
+          </button>`;
       q.setAttribute("aria-expanded", "true");
       if (res.hidden) { res.hidden = false; res.classList.remove("in"); void res.offsetWidth; res.classList.add("in"); }
     };
@@ -1795,6 +1802,7 @@
     if (view === "inicio") return viewHome(a);
     if (view === "ajustes") return viewSettings(a);
     if (view === "chat") return window.ReiNetChat.view(chatKit(), a);
+    if (view === "vivo") return window.ReiNetVivo.view(chatKit(), decodeURIComponent(a || ""));
     if (view === "ficha") return viewProfile(a, b, c);
     if (view === "generando") return viewGenerating(a);
     if (view === "feed") return viewFeed(a, b);

@@ -1135,3 +1135,27 @@ h1[tabindex="-1"]:focus, .sheet:focus { outline: none; }
 .set-real .key.sm { min-height: 36px; --ledge: 0px; border-color: var(--line); gap: var(--sp-1); }
 .set-real .key.sm.on { background: var(--ok-wash); color: var(--ok-ink); border-color: transparent; }
 @media (prefers-reduced-motion: reduce) { .bubble.wait span, .chat-steps .spin { animation: none; } }
+
+/* ---------- Live lookup of anyone (vivo.js) ---------- */
+.dd-item.live .live-av { display: grid; place-items: center; background: var(--orange); color: var(--ink); }
+.view.vivo { justify-content: flex-start; overflow-y: auto; padding-bottom: var(--sp-10, 40px); }
+.vivo .vivo-tl { margin-top: var(--sp-4); height: auto; max-height: none; overflow: visible; mask-image: none; -webkit-mask-image: none; }
+.vivo .tl-row { height: 44px; }
+.vivo .tl-row[hidden] { display: none; }
+.vivo-who { display: flex; gap: var(--sp-4); align-items: center; margin-top: var(--sp-4); }
+.vivo-pic { flex: none; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
+.vivo-name { margin: 0; font-size: var(--fs-lg, 20px); font-weight: 650; }
+.vivo-who .body, .vivo-who .label, .vivo-p .body, .vivo-p .label { margin: var(--sp-1) 0 0; }
+.vivo-h { margin: var(--sp-6) 0 0; font-size: var(--fs-md); font-weight: 650; }
+.vivo .fact .s a { color: inherit; }
+.vivo-when { color: var(--grey); font-size: var(--fs-xs); }
+.vivo-others { margin-top: var(--sp-3); }
+.vivo-others summary { cursor: pointer; list-style: none; }
+.vivo-q { width: 100%; box-sizing: border-box; margin-top: var(--sp-3); min-height: 44px; padding: 0 var(--sp-4); border: 1px solid var(--hair); border-radius: var(--r-pill); background: var(--surface); font: inherit; font-size: var(--fs-sm); }
+.vivo-goals { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-3); }
+.vivo-p { padding: var(--sp-3) 0; border-top: 1px solid var(--hair); }
+.vivo-acts { display: flex; gap: var(--sp-4); margin: var(--sp-2) 0 0; }
+.vivo-msg { margin: var(--sp-3) 0 var(--sp-1); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-sm); background: var(--surface); white-space: pre-wrap; }
+.vivo-wait { display: flex; align-items: center; gap: var(--sp-2); margin-top: var(--sp-3); }
+.vivo-spin { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--alu-0); border-top-color: var(--ink); animation: spin 0.9s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .vivo-spin { animation: none; } }

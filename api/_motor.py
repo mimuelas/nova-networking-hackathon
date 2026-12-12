@@ -7,6 +7,7 @@ Files starting with "_" are not routes. Each route is one file in api/ (Vercel s
 
 Keys come from the environment (Vercel) or from .env / reinet/.env (local). They are never returned.
 """
+import hmac
 import json
 import os
 import sys
@@ -46,6 +47,7 @@ def signed_in(headers):
     """True if the request carries a valid Supabase session, or if Supabase auth is not configured yet.
 
     The front sends `Authorization: Bearer <supabase access token>`; it is checked against Supabase itself.
+    Other functions of this app may send the service role key instead (it never leaves the server).
     REINET_OPEN_API=1 switches the check off (local development only).
     """
     url, anon = os.environ.get("SUPABASE_URL"), os.environ.get("SUPABASE_ANON_KEY")
@@ -54,6 +56,9 @@ def signed_in(headers):
     auth = headers.get("Authorization") or ""
     if not auth.startswith("Bearer "):
         return False
+    service = os.environ.get("SUPABASE_SERVICE_ROLE_KEY")
+    if service and hmac.compare_digest(auth, f"Bearer {service}"):
+        return True  # server to server: another function of this app (the Telegram webhook has no user token)
     req = urllib.request.Request(url.rstrip("/") + "/auth/v1/user", headers={"Authorization": auth, "apikey": anon})
     try:
         with urllib.request.urlopen(req, timeout=8) as r:
