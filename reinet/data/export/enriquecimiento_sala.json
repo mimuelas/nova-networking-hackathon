@@ -30,6 +30,31 @@
    "total": 70,
    "tope": false,
    "criterios": "AI Engineer, Machine Learning Engineer or LLM Engineer (current) · Spain · employment: Freelance or Self-employed (current) · must: agents OR LLM OR RAG"
+  },
+  "dealflow": {
+   "total": 500,
+   "tope": true,
+   "criterios": "Founder, Co-Founder or CEO (current) · Madrid + 50 km · company of 2-50 people · must: AI OR LLM OR agents OR machine learning"
+  },
+  "clientes_talento": {
+   "total": 500,
+   "tope": true,
+   "criterios": "Head of Talent, Head of Talent Acquisition, Talent Acquisition Manager, Head of People or HR Director (current) · Spain · company of 51-1,000 people"
+  },
+  "ventas_saas": {
+   "total": 500,
+   "tope": true,
+   "criterios": "Account Executive, SDR, BDR or Business Developer (current) · Madrid + 50 km · must: SaaS OR software · nice: B2B, Portuguese or Italian"
+  },
+  "edge_ai": {
+   "total": 500,
+   "tope": true,
+   "criterios": "CTO, Founder, Computer Vision or Robotics Engineer (current) · Spain · must: drones OR edge AI OR embedded vision OR UAV OR computer vision"
+  },
+  "evaluacion_ia": {
+   "total": 146,
+   "tope": false,
+   "criterios": "Head of AI, AI Product Manager, Head of Machine Learning or AI Lead (current) · Spain · company of 1,001+ people · must: chatbot OR conversational AI OR generative AI OR LLM OR assistant"
   }
  },
  "empresas_sin_vacantes": [

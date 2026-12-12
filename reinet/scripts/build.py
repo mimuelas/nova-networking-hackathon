@@ -35,7 +35,9 @@ feeds["EMPRESA"] = emp
 
 # Modo sala: las personas reales del hackathon, enriquecidas con lo que publican (data/sala/enriquecida.json)
 import sala  # noqa: E402
+import oportunidades  # noqa: E402
 S = sala.Sala()
+O = oportunidades.Oportunidades()
 sala_sel = []
 _n = lambda d: sum(len(v) if isinstance(v, list) else 1 for x, v in (d or {}).items() if x != "linkedin")  # datos investigados (LinkedIn completo + web)
 for k, a in S.by.items():
@@ -47,6 +49,7 @@ for k, a in S.by.items():
     if not jur:
         barajas["jurado"] = S.jurado(k)
     barajas["eventos"] = ev
+    barajas["fuera"] = O.mazo(S, k)  # gente y vacantes de fuera de la sala (Nova y páginas de empleo)
     # Para qué buscas gente (contratar, vender, socio, inversión): la persona se rellena en la web desde su ficha, para no repetirla.
     objetivos = {o: S.en_sala(k, objetivo=o) for o in sala.OBJETIVOS} if not jur else {}
     for o, cs in objetivos.items():

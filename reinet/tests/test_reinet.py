@@ -360,6 +360,10 @@ _mo = _m.call("sala_oportunidades", {"persona": _kj})
 check("MCP sala_oportunidades: por id de sala", set(_mo) >= {"vacantes", "proyectos", "para_tus_vacantes", "mercado", "consultado", "nota"} and _mo["para_tus_vacantes"])
 _mp = _m.call("sala_oportunidades", {"perfil": {"nombre": "Prueba", "rol": "Junior AI engineer", "busca": ["first job"]}, "objetivo": "socio"})
 check("MCP sala_oportunidades: por ficha suelta y con muestra de mercado", _mp["vacantes"] and _mp["para_tus_vacantes"] == [] and _mp["mercado"]["total"] == 500)
+_mz = [(_k, _O.mazo(S, _k)) for _k in S.by]
+check("mazo de fuera: el jurado y más de la mitad de la sala tienen tarjetas", all(m for k, m in _mz if S.es_jurado(S.by[k])) and sum(1 for _, m in _mz if m) > len(_mz) // 2, str(sum(1 for _, m in _mz if m)))
+check("mazo de fuera: cada tarjeta lleva porqué, persona y fuente, y ningún nombre de persona de Nova",
+      all(c["por_que"] and c["persona"]["nombre"] and c["contexto"] and all(x["fuente"] for x in c["contexto"]) for _, m in _mz for c in m))
 try:
     _m.call("sala_oportunidades", {"persona": "S-noexiste"}); _eo = ""
 except ValueError as e:

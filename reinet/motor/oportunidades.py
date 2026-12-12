@@ -131,6 +131,50 @@ class Oportunidades:
                 out.append({"vacante": v["titulo"], "lugar": v.get("lugar"), "url": v.get("url"), "personas": [g for _, g in gente[:limite]]})
         return out
 
+    # Qué búsquedas de Nova enseñar a cada persona: por su empresa si es jurado, y por lo que dice que busca si no.
+    POR_EMPRESA = {"Nova": ["dealflow", "clientes_talento"], "Karumi": ["contratar_freelance", "socio"], "Shakers": ["ventas_saas", "contratar_freelance"]}
+    POR_BUSCA = [(r"drone|edge ai|embedded", ["edge_ai", "inversion"], "people in edge AI"),
+                 (r"quality of their ai|evaluat", ["evaluacion_ia"], "companies running AI assistants"),
+                 (r"invest|inversi|raise|funding", ["inversion"], "investment"),
+                 (r"client|compan|business|pilot|commerciali|pharmac|sell|process", ["vender", "clientes_talento"], "clients"),
+                 (r"co-?founder|start business|emprender|socio", ["socio", "inversion"], "a co-founder"),
+                 (r"hire|contratar|talent", ["contratar_freelance"], "people to hire")]
+
+    def mazo(self, sala, k, limite=8):
+        """Baraja «fuera»: gente, vacantes y proyectos de fuera de la sala para esta persona, con el porqué y la fuente.
+        Los perfiles de Nova vienen de una cuenta de pruebas sin nombre: la tarjeta enseña cargo y empresa."""
+        b = sala.by[k]
+        emp = (sala.empresa(b) or {}).get("nombre")
+        busca = " ".join(sala.t(b, "busca", x) or x for x in (b.get("busca") or []))
+        cita = (busca.split(" ; ")[0] or "")[:90]
+        claves, motivo = [], None
+        if sala.es_jurado(b):
+            claves, motivo = self.POR_EMPRESA.get(emp, ["socio"]), f"Outside the room, for {emp}" if emp else "Outside the room"
+        else:
+            for rx, ks, que in self.POR_BUSCA:
+                if re.search(rx, _norm(busca)):
+                    claves, motivo = ks, f"You look for {que}: “{cita}”"
+                    break
+        cards = []
+        for c in claves:
+            m = (self.M.get("busquedas") or {}).get(c) or {}
+            for i, p in enumerate((m.get("perfiles") or [])[:3]):
+                cards.append({"baraja": "fuera", "tipo": "perfil", "id": f"fue-{k}-{c}-{i}",
+                              "persona": {"id": f"N-{c}-{i}", "nombre": p["cargo"], "rol": None, "empresa": p.get("empresa"), "ciudad": p.get("ciudad"), "fuente": "nova"},
+                              "titular": f"{p['cargo']}" + (f" at {p['empresa']}" if p.get("empresa") else ""), "por_que": motivo,
+                              "contexto": [{"tipo": "fuera", "texto": f"One of {m.get('total')}{'+' if m.get('tope') else ''} profiles Nova finds for: {m.get('criterios')}", "fuente": "Nova Recruiter"}]
+                                          + ([{"tipo": "fuera", "texto": f"{p['anos']} years of experience", "fuente": "Nova Recruiter"}] if p.get("anos") else [])
+                                          + [{"tipo": "fuera", "texto": "Name hidden: Nova test account", "fuente": "Nova Recruiter"}]})
+        if not sala.es_jurado(b):
+            texto = " ".join([sala.t(b, "titular") or "", busca])
+            r = self.para(texto, 3, empresa_propia=emp)
+            for i, v in enumerate(r["vacantes"]):
+                cards.append({"baraja": "fuera", "tipo": "vacante", "id": f"fue-{k}-vac-{i}", "url": v.get("url"),
+                              "persona": {"id": f"V-{i}", "nombre": v["empresa"], "rol": v["titulo"], "empresa": None, "ciudad": v.get("lugar"), "fuente": "web"},
+                              "titular": f"{v['titulo']} at {v['empresa']}", "por_que": "Open role that fits what you do",
+                              "contexto": [{"tipo": "fuera", "texto": v["por_que"], "fuente": "role family match"}, {"tipo": "fuera", "texto": v.get("url") or "", "fuente": "company careers page"}]})
+        return cards[:limite]
+
     def mercado(self, objetivo=None):
         b = self.M.get("busquedas") or {}
         if objetivo:
