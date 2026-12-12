@@ -613,16 +613,20 @@ textarea.field { min-height: 150px; margin-top: var(--sp-3_5); }
 }
 .pick[aria-pressed="true"] { background: var(--surface); border-color: var(--orange); }
 .pick[aria-pressed="true"] .pick-c { background: var(--orange); border-color: var(--orange); color: var(--surface); }
-/* tiles: two columns, a Lucide icon on top; an odd last one takes the full row */
-.picks.tiles { grid-template-columns: 1fr 1fr; gap: var(--sp-2_5); }
-.picks.tiles .pick { display: flex; flex-direction: column; align-items: flex-start; padding: var(--sp-3_5); min-height: 132px; background: var(--surface); border-color: transparent; box-shadow: var(--soft); }
-.picks.tiles .pick:last-child:nth-child(odd) { grid-column: 1 / -1; min-height: 0; }
-.pick-ic { width: 44px; height: 44px; border-radius: 14px; background: var(--alu-2); color: var(--ink); display: grid; place-items: center; margin-bottom: var(--sp-3); transition: background 0.2s, color 0.2s; }
-.picks.tiles .pick-c { top: 14px; right: 14px; transform: none; }
-.picks.tiles .pick-t { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1_5); }
-.picks.tiles .sug { margin-left: 0; }
+/* tiles: two even columns, a light outline icon (no box), the name and one short line; quiet until picked */
+.picks.tiles { grid-template-columns: 1fr 1fr; gap: var(--sp-2); }
+.picks.tiles .pick {
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end;
+  min-height: 112px; padding: var(--sp-3_5) var(--sp-3_5) var(--sp-3);
+  background: var(--surface); border-color: transparent;
+}
+.pick-ic { position: absolute; top: var(--sp-3_5); left: var(--sp-3_5); color: var(--ink-2); line-height: 0; }
+.picks.tiles .pick-c { top: 14px; right: 14px; transform: none; width: 20px; height: 20px; border-color: var(--alu-0); }
+.picks.tiles .pick-c svg { width: 12px; height: 12px; }
+.picks.tiles .pick-t { font-size: var(--fs-md); display: flex; align-items: center; gap: var(--sp-1_5); }
+.picks.tiles .pick-d { font-size: var(--fs-2xs); line-height: 1.3; }
+.picks.tiles .sug { margin-left: 0; padding: 2px 6px; font-size: 10.5px; }
 .picks.tiles .pick[aria-pressed="true"] { border-color: var(--orange); }
-.picks.tiles .pick[aria-pressed="true"] .pick-ic { background: var(--orange); color: var(--surface); }
 
 /* thumb zone: the question stays at the top, the options sit at the bottom right above the button
    (the browser scrolls a focused field above the keyboard) */

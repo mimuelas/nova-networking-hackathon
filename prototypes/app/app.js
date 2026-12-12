@@ -456,7 +456,7 @@
 
   const choice = (k, t, d, on, sug, ic) => `
     <button class="pick" type="button" data-k="${k}" aria-pressed="${on}">
-      <span class="pick-ic">${lu(ic, 22)}</span>
+      <span class="pick-ic">${lu(ic, 22, 1.5)}</span>
       <span class="pick-t">${esc(t)}${sug ? '<span class="sug">Sugerido</span>' : ""}</span>
       <span class="pick-d">${esc(d)}</span>
       <span class="pick-c">${CHECK}</span>
