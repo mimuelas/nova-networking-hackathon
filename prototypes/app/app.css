@@ -677,3 +677,17 @@ textarea.field { min-height: 150px; margin-top: 14px; }
 .first-stack { padding-left: 0; padding-right: 0; flex: none; margin-top: 18px; }
 .first-stack .card { animation-delay: 0.15s; }
 .first-act { margin: auto calc(-1 * var(--pad)) 0; }
+
+/* ---------- More tools (mock) ---------- */
+.tool-list { margin-top: 22px; background: #fff; border-radius: 22px; padding: 4px 16px; box-shadow: var(--soft); }
+.tool-row { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-top: 1px solid var(--alu-2); }
+.tool-row:first-child { border-top: 0; }
+.tool-row.in { animation: genIn 0.4s var(--ease) backwards; }
+.tool-ic { flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--alu-1); display: grid; place-items: center; font-weight: 700; font-size: 16px; color: var(--ink-2); }
+.tool-row.ok .tool-ic { background: var(--ink); color: var(--alu-3); }
+.tool-t { flex: 1; min-width: 0; }
+.tool-t b, .tool-t span { display: block; }
+.tool-t b { font-weight: 600; font-size: 15.5px; }
+.tool-t span { font-size: 13px; color: var(--grey); margin-top: 1px; }
+.tool-row .key.sm { flex: none; }
+.tool-more { display: block; margin: 16px auto 0; font-size: 14.5px; }

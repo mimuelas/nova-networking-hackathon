@@ -465,7 +465,7 @@
 
   // ---------- 02a · connecting your tools, before the summary ----------
   // A short history that scrolls: each tool spins, turns into a check, and the next one rises.
-  const TOOLS = [["Claude", "Claude conectado"], ["LinkedIn", "LinkedIn leído"], ["Nova", "Nova conectado"], ["Shakers", "Shakers conectado"]];
+  const TOOLS = [["Claude", "Claude conectado"], ["Nova", "Nova conectado"], ["Shakers", "Shakers conectado"]];
   function viewReading(pid) {
     const f = feedOf(pid);
     if (!f) return go("#/entrar");
@@ -499,9 +499,72 @@
       }, SPIN);
       i++;
       if (i < rows.length) setTimeout(tick, STEP);
-      else setTimeout(() => { if (document.body.contains(list)) go(`#/conectar/${pid}`); }, STEP);
+      else setTimeout(() => { if (document.body.contains(list)) go(`#/herramientas/${pid}`); }, STEP);
     };
     setTimeout(tick, 300);
+  }
+
+  // ---------- 02b · more tools to connect (mock), after the profile loader ----------
+  const MORE_TOOLS = [
+    ["grokbot", "GrokBot", "Tus chats y notas con el bot"],
+    ["notion", "Notion", "Tus documentos y proyectos"],
+    ["gmail", "Gmail", "Con quién te escribes y cada cuánto"],
+  ];
+  const EXTRA_TOOLS = [
+    ["gcal", "Google Calendar", "Tus huecos libres para proponer un café"],
+    ["linkedin", "LinkedIn", "Tu red y tu trayectoria completas"],
+    ["slack", "Slack", "Las comunidades en las que estás"],
+  ];
+  function viewTools(pid) {
+    const f = feedOf(pid);
+    if (!f) return go("#/entrar");
+    const o = onb(pid);
+    o.tools = o.tools || [];
+    const row = ([k, t, d]) => {
+      const on = o.tools.includes(k);
+      return `<div class="tool-row${on ? " ok" : ""}" data-k="${k}">
+        <span class="tool-ic" aria-hidden="true">${esc(t[0])}</span>
+        <span class="tool-t"><b>${esc(t)}</b><span>${esc(d)}</span></span>
+        <button class="key sm${on ? "" : " dark"}" type="button" aria-pressed="${on}" aria-label="${on ? "Desconectar" : "Conectar"} ${esc(t)}">${on ? `<span class="led-dot"></span>Conectado` : "Conectar"}</button>
+      </div>`;
+    };
+    const showExtra = EXTRA_TOOLS.some(([k]) => o.tools.includes(k));
+    mount(`
+      <section class="view onb tools">
+        <div class="top flush"><button class="back" type="button" data-go="#/entrar" aria-label="Volver">${icon.back}</button></div>
+        <h1 class="title">Herramientas</h1>
+        <p class="sub">Ya tenemos Claude, Nova y Shakers. Conecta más si quieres: cuanto más sepamos, mejor afinamos a quién escribir.</p>
+        <div class="tool-list" id="tools">${MORE_TOOLS.map(row).join("")}${showExtra ? EXTRA_TOOLS.map(row).join("") : ""}</div>
+        ${showExtra ? "" : `<button class="linkish tool-more" type="button" id="more">Ver más</button>`}
+        <div class="actions one onb-act"><button class="key primary block" type="button" id="next"></button></div>
+      </section>`, "connect");
+    const next = $("#next");
+    const sync = () => { next.textContent = o.tools.length ? "Seguir" : "Seguir sin conectar"; };
+    const wire = (root) => $$(".tool-row button", root).forEach((b) => b.addEventListener("click", () => {
+      const r = b.closest(".tool-row"), k = r.dataset.k;
+      if (o.tools.includes(k)) {
+        o.tools = o.tools.filter((x) => x !== k);
+        r.classList.remove("ok"); b.classList.add("dark"); b.textContent = "Conectar"; b.setAttribute("aria-pressed", "false");
+        return sync();
+      }
+      b.disabled = true; b.textContent = "Conectando…";
+      setTimeout(() => {
+        o.tools.push(k); vibrate(6);
+        r.classList.add("ok"); b.disabled = false; b.classList.remove("dark");
+        b.innerHTML = '<span class="led-dot"></span>Conectado'; b.setAttribute("aria-pressed", "true");
+        sync();
+      }, 600);
+    }));
+    wire(document);
+    const more = $("#more");
+    if (more) more.addEventListener("click", () => {
+      const list = $("#tools");
+      list.insertAdjacentHTML("beforeend", EXTRA_TOOLS.map(row).join(""));
+      wire(list); more.remove();
+      $$(".tool-row", list).slice(-EXTRA_TOOLS.length).forEach((r) => r.classList.add("in"));
+    });
+    sync();
+    next.addEventListener("click", () => go(`#/conectar/${pid}`));
   }
 
   // ---------- 03 · generating your connections ----------
@@ -1025,6 +1088,7 @@
     const [, view, a, b, c] = location.hash.split("/");
     if (view === "entrar") return viewStart();
     if (view === "leyendo") return viewReading(a);
+    if (view === "herramientas") return viewTools(a);
     if (view === "conectar") return viewSummary(a);
     if (view === "aspira") return viewAim(a);
     if (view === "busca") return viewGoal(a);
