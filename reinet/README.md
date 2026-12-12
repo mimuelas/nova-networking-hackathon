@@ -1,0 +1,54 @@
+# ReiNet
+
+> **MCP habla con MCP, agente con agente; al final, humano con humano.**
+
+ReiNet es un MCP que se conecta a lo que ya usas (Nova, Shakers, LinkedIn, Luma, tu Claude o ChatGPT) y te dice a quién escribir hoy y por qué. Te lo enseña como un feed de tarjetas: deslizas, el agente prepara el primer mensaje y lo envías tú.
+
+Prototipo para el hackathon Claude Community × Nova «Reinventing Networking» (Madrid, 13-dic-2026). Equipo: Alex, Miguel y Angie.
+
+**Estado:** la lógica funciona y tiene tests (34 ok). Las conexiones son simuladas y el diseño es provisional. Detalle en [`docs/ESTADO.md`](docs/ESTADO.md).
+
+## Arrancar
+
+Necesitas Python 3.10 o superior, sin dependencias. Desde esta carpeta:
+
+```powershell
+python -I scripts\serve.py
+```
+
+Genera los datos, saca la IP de la red local y sirve en el puerto 8766. Abre la URL que imprime: a la izquierda sale el QR y a la derecha el móvil. Con `--local` solo escucha en tu ordenador.
+
+- Tests: `python -I tests\test_reinet.py`
+- Atajo de demo: `http://<url>/?p=R004` (persona) y `?p=EMPRESA` (modo empresa).
+- MCP en Claude Code: `claude mcp add reinet -- python -I <ruta>\reinet\motor\mcp_server.py`
+
+## Qué leer
+
+| Si quieres… | Lee |
+|---|---|
+| Entender la idea en 3 minutos | [`docs/IDEA.md`](docs/IDEA.md) |
+| Saber qué funciona, qué es simulado y qué falta | [`docs/ESTADO.md`](docs/ESTADO.md) |
+| Hacer la demo | [`docs/DEMO.md`](docs/DEMO.md) |
+| Ver cómo funciona por dentro | [`docs/TECNICO.md`](docs/TECNICO.md) |
+| La investigación de origen (reto, dataset, Nova, jurado, Luma) | [`docs/investigacion/`](docs/investigacion/) |
+| Ver cómo se ve | [`capturas/`](capturas/) |
+
+## Carpetas
+
+```
+reinet/
+├── motor/        motor.py (decide las tarjetas) y mcp_server.py (MCP por stdio)
+├── web/          la web móvil (HTML, CSS y JS sin frameworks); data.js se genera
+├── scripts/      build.py (genera web/data.js) y serve.py (build + servidor + QR)
+├── tests/        test_reinet.py
+├── data/         kit/ (dataset simulado de la organización), eventos de Luma, perfiles del jurado y del equipo
+├── docs/         idea, estado, demo, técnico e investigación
+├── capturas/     pantallas en móvil y escritorio
+└── archivo/      portero/: primer prototipo, descartado
+```
+
+## Reglas del proyecto
+
+- El código decide qué tarjeta sale y por qué. La IA solo redacta.
+- Cada dato lleva su fuente al lado. De personas reales, solo lo que publican ellas.
+- Nada de claves ni `.env` en el repo. No se suben HAR.

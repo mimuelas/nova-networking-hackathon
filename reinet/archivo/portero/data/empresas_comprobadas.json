@@ -1,0 +1,8 @@
+{
+  "_fuente": "Resultados guardados. BBVA y Pagaro: probados con company_profile_get del MCP de Nova el 12-dic-2026 (investigacion/SPIKE_MCP_NOVA.md). El resto: casos de ejemplo para la demo. En este prototipo no se llama a Nova.",
+  "bbva": {"nombre": "BBVA", "encontrada": true, "origen": "MCP Nova (guardado)", "dominio": "bbva.com", "seguidores": 1768485, "empleados_linkedin": 131172, "fundada": 1857},
+  "pagaro": {"nombre": "Pagaro", "encontrada": false, "origen": "MCP Nova (guardado)", "nota": "Empresa del dataset (ficticia). Nova responde «Company not found»."},
+  "nexora digital assets": {"nombre": "Nexora Digital Assets", "encontrada": false, "origen": "Ejemplo", "nota": "Empresa inventada para el caso tipo Binance. Sin ficha."},
+  "growthly partners": {"nombre": "Growthly Partners", "encontrada": false, "origen": "Ejemplo", "nota": "Empresa inventada. Sin ficha."},
+  "nova": {"nombre": "Nova", "encontrada": true, "origen": "Ejemplo", "dominio": "nova.com", "nota": "Dominio supuesto para la demo; el remitente usa otro."}
+}

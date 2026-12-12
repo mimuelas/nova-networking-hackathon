@@ -1,0 +1,18 @@
+# generados por scripts/build.py y scripts/serve.py
+web/data.js
+web/config.js
+__pycache__/
+*.pyc
+
+# nunca al repo
+.env
+.env.*
+*.har
+*.pem
+*.key
+
+# herramientas locales
+.impeccable/
+.claude/
+.DS_Store
+Thumbs.db
