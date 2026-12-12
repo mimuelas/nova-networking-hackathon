@@ -6,7 +6,7 @@ ReiNet es un MCP que se conecta a lo que ya usas (Nova, Shakers, LinkedIn, Luma,
 
 Prototipo para el hackathon Claude Community × Nova «Reinventing Networking» (Madrid, 13-dic-2026). Equipo: Alex, Miguel y Angie.
 
-**Estado:** la lógica funciona y tiene tests (59 ok). Antes de los resultados hay un onboarding en cuatro pasos (ver `docs/ONBOARDING.md`). La demo y el pitch están en inglés. Las 47 personas del hackathon están precargadas con su ficha enriquecida: bio de BuilderBase, LinkedIn completo con foto, investigación web de Miguel (GitHub, proyectos, hackathons) y coincidencias de universidad o empresa; más de 1.000 datos con fuente. Nova entra como fuente de solo lectura; Shakers sigue simulado en la web. El diseño ya tiene dirección propia: señalética de metro. Detalle en [`docs/ESTADO.md`](docs/ESTADO.md).
+**Estado:** la lógica funciona y tiene tests (61 ok). Antes de los resultados hay un onboarding en cuatro pasos (ver `docs/ONBOARDING.md`). La demo y el pitch están en inglés. Las 47 personas del hackathon están precargadas con su ficha enriquecida: bio de BuilderBase, LinkedIn completo con foto, investigación web de Miguel (GitHub, proyectos, hackathons) y coincidencias de universidad o empresa; más de 1.000 datos con fuente. Nova entra como fuente de solo lectura (empresas, y la trayectoria del jurado y de 12 participantes); Shakers sigue simulado en la web. El diseño ya tiene dirección propia: señalética de metro. Detalle en [`docs/ESTADO.md`](docs/ESTADO.md).
 
 ## Para diseño: abrir sin instalar nada
 
