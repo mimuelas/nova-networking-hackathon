@@ -1,0 +1,492 @@
+<meta charset="utf-8">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>ReiNet por dentro</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap">
+<style>
+/* Layout: one column of wide technical figures, each followed by a short reading text. Tokens are the ones of the ReiNet web (web/app/globals.css). */
+:root {
+  --paper: #f1f3ee;
+  --surface: #ffffff;
+  --band: #e4e8e0;
+  --ink: #15202b;
+  --muted: #5d6a72;
+  --line: #d6dbd3;
+  --brand: #3a36e0;
+  --brand-soft: #e3e2fb;
+  --yes: #ffd23f;
+  --on-yes: #15202b;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #11151a; --surface: #1a2028; --band: #232b34; --ink: #e9ede7; --muted: #9aa6ad;
+    --line: #333d47; --brand: #a09eff; --brand-soft: #27274f; --yes: #ffd23f; --on-yes: #15202b;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #11151a; --surface: #1a2028; --band: #232b34; --ink: #e9ede7; --muted: #9aa6ad;
+  --line: #333d47; --brand: #a09eff; --brand-soft: #27274f; --yes: #ffd23f; --on-yes: #15202b;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.page {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding-block: 2.2rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+h1, h2, h3 {
+  font-family: var(--font-display);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  margin: 0;
+  text-wrap: balance;
+}
+h1 { font-size: 2.3rem; font-weight: 700; }
+h2 { font-size: 1.6rem; font-weight: 650; }
+h3 { font-size: 1.05rem; font-weight: 650; }
+p { margin: 0; }
+code { font-family: var(--font-mono); font-size: 0.88em; }
+.eyebrow { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.muted { color: var(--muted); }
+.small { font-size: 0.84rem; }
+.prose { max-width: 68ch; display: flex; flex-direction: column; gap: 0.7rem; }
+header { display: flex; flex-direction: column; gap: 0.8rem; }
+header .lede { font-size: 1.15rem; max-width: 62ch; }
+section { display: flex; flex-direction: column; gap: 1.1rem; min-width: 0; }
+
+figure { margin: 0; display: flex; flex-direction: column; gap: 0.7rem; min-width: 0; }
+.scroll {
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+}
+.scroll svg { display: block; width: 100%; min-width: 1040px; height: auto; }
+figcaption { font-size: 0.9rem; color: var(--muted); max-width: 78ch; }
+
+/* Diagram marks */
+.d text { font-family: var(--font-body); fill: var(--ink); font-size: 12px; }
+.d .t { font-family: var(--font-display); font-weight: 650; font-size: 12.5px; }
+.d .s { font-size: 10.5px; fill: var(--muted); }
+.d .m { font-family: var(--font-mono); font-size: 10.5px; }
+.d .ct { font-size: 10px; font-weight: 600; letter-spacing: 0.09em; fill: var(--muted); }
+.d .lb { font-size: 10.5px; }
+.d .c { text-anchor: middle; }
+.d .bx { fill: var(--surface); stroke: var(--ink); stroke-width: 1.2; }
+.d .pl { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.d .ag { fill: var(--brand-soft); stroke: var(--brand); stroke-width: 1.4; }
+.d .cont { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; }
+.d .band { fill: var(--band); }
+.d .yes { fill: var(--yes); stroke: var(--ink); stroke-width: 1.2; }
+.d .on-yes { fill: var(--on-yes); }
+.d .ar { stroke: var(--ink); stroke-width: 1.3; fill: none; }
+.d .ar-b { stroke: var(--brand); stroke-width: 1.5; fill: none; }
+.d .ar-p { stroke: var(--muted); stroke-width: 1.3; fill: none; stroke-dasharray: 5 4; }
+.d .mk { fill: var(--ink); }
+.d .mk-b { fill: var(--brand); }
+.d .mk-p { fill: var(--muted); }
+.d .dot { fill: var(--ink); }
+
+/* Agents table */
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 0.9rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.9rem 0.6rem 0; border-bottom: 1px solid var(--line); }
+th { font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+td:first-child { font-family: var(--font-display); font-weight: 650; white-space: nowrap; }
+td:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Room steps */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.4rem 1.6rem; counter-reset: step; }
+.steps li { counter-increment: step; display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; border-top: 2px solid var(--ink); padding-top: 0.6rem; font-size: 0.92rem; }
+.steps li::before { content: counter(step); font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; color: var(--brand); }
+.steps strong { font-family: var(--font-display); font-weight: 650; }
+
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.6rem 2.2rem; }
+.cols > div { display: flex; flex-direction: column; gap: 0.6rem; min-width: 0; }
+.cols ul, .rules { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.92rem; }
+.rules { max-width: 72ch; }
+.tag { display: inline-block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.15rem 0.5rem; border-radius: 999px; width: fit-content; }
+.tag.built { background: var(--ink); color: var(--paper); }
+.tag.planned { border: 1.5px dashed var(--muted); color: var(--muted); }
+.tag.sim { background: var(--yes); color: var(--on-yes); }
+footer { font-size: 0.84rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 1rem; max-width: 78ch; }
+</style>
+
+<div class="page">
+
+<header>
+  <p class="eyebrow">ReiNet · hackathon Claude × Nova · 12/12/2026</p>
+  <h1>ReiNet por dentro</h1>
+  <p class="lede">Cada persona tiene un representante. Quien quiere llegar a ella no le escribe: pregunta al representante, que contesta solo con lo que su persona ha declarado. Esta página enseña las piezas que lo hacen posible y el camino de una petición.</p>
+</header>
+
+<section>
+  <h2>Las piezas</h2>
+  <figure>
+    <div class="scroll">
+      <svg class="d" viewBox="0 0 1200 556" role="img" aria-label="Arquitectura de ReiNet: los scripts convierten las fuentes públicas y el dataset en fichas; la web en Vercel lee esas fichas y sus agentes llaman a la API de Claude; el móvil de la sala y quien paga entran por tres rutas.">
+        <defs>
+          <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker>
+          <marker id="a1b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk-b"/></marker>
+          <marker id="a1p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk-p"/></marker>
+        </defs>
+
+        <!-- legend -->
+        <rect class="bx" x="16" y="42" width="34" height="18" rx="5"/>
+        <text x="58" y="55" class="lb">construido y publicado</text>
+        <rect class="pl" x="16" y="70" width="34" height="18" rx="5"/>
+        <text x="58" y="83" class="lb">previsto, sin construir</text>
+        <rect class="ag" x="244" y="42" width="34" height="18" rx="5"/>
+        <text x="286" y="55" class="lb">agente: una llamada a Claude</text>
+
+        <!-- sources -->
+        <text x="16" y="136" class="ct">FUENTES</text>
+        <rect class="bx" x="16" y="150" width="180" height="52" rx="8"/>
+        <text x="28" y="172" class="t">BuilderBase</text>
+        <text x="28" y="189" class="s">lista de la sala</text>
+        <rect class="bx" x="16" y="216" width="180" height="52" rx="8"/>
+        <text x="28" y="238" class="t">LinkedIn</text>
+        <text x="28" y="255" class="s">perfil público</text>
+        <rect class="bx" x="16" y="282" width="180" height="52" rx="8"/>
+        <text x="28" y="304" class="t">Web pública</text>
+        <text x="28" y="321" class="s">GitHub, proyectos, prensa</text>
+        <rect class="pl" x="16" y="348" width="180" height="52" rx="8"/>
+        <text x="28" y="370" class="t">Scrapers del equipo</text>
+        <text x="28" y="387" class="s">formato por acordar</text>
+        <rect class="bx" x="16" y="444" width="180" height="52" rx="8"/>
+        <text x="28" y="466" class="t">Dataset del kit</text>
+        <text x="28" y="483" class="s">200, con respuestas simuladas</text>
+
+        <!-- collection -->
+        <text x="244" y="136" class="ct">RECOGIDA, ANTES DE LA DEMO</text>
+        <rect class="bx" x="244" y="150" width="156" height="52" rx="8"/>
+        <text x="256" y="172" class="t">Lista de la sala</text>
+        <text x="256" y="189" class="m s">build_people.py</text>
+        <rect class="bx" x="244" y="216" width="156" height="52" rx="8"/>
+        <text x="256" y="238" class="t">Lector de perfiles</text>
+        <text x="256" y="255" class="m s">linkedin_profiles.js</text>
+        <rect class="bx" x="244" y="282" width="156" height="52" rx="8"/>
+        <text x="256" y="304" class="t">Búsqueda web</text>
+        <text x="256" y="321" class="s">7 agentes en paralelo</text>
+        <rect class="bx" x="244" y="444" width="180" height="52" rx="8"/>
+        <text x="256" y="466" class="t">Generador de fichas</text>
+        <text x="256" y="483" class="m s">build_cards.py</text>
+
+        <line class="ar" x1="196" y1="176" x2="244" y2="176" marker-end="url(#a1)"/>
+        <line class="ar" x1="196" y1="242" x2="244" y2="242" marker-end="url(#a1)"/>
+        <line class="ar" x1="196" y1="308" x2="244" y2="308" marker-end="url(#a1)"/>
+        <line class="ar" x1="400" y1="176" x2="412" y2="176"/>
+        <line class="ar" x1="400" y1="242" x2="412" y2="242"/>
+        <line class="ar" x1="400" y1="308" x2="412" y2="308"/>
+        <line class="ar" x1="412" y1="176" x2="412" y2="444" marker-end="url(#a1)"/>
+        <line class="ar-p" x1="196" y1="374" x2="412" y2="374" marker-end="url(#a1p)"/>
+        <text x="304" y="366" class="lb c">misma ficha</text>
+        <line class="ar" x1="196" y1="470" x2="244" y2="470" marker-end="url(#a1)"/>
+        <line class="ar" x1="424" y1="470" x2="484" y2="470" marker-end="url(#a1)"/>
+        <text x="451" y="462" class="lb c">genera</text>
+
+        <!-- callers -->
+        <text x="560" y="22" class="ct">QUIÉN LLAMA</text>
+        <rect class="bx" x="560" y="34" width="236" height="58" rx="8"/>
+        <text x="678" y="58" class="t c">Móvil de quien está en la sala</text>
+        <text x="678" y="76" class="s c">escanea el QR y dice qué busca</text>
+        <rect class="bx" x="812" y="34" width="144" height="58" rx="8"/>
+        <text x="884" y="58" class="t c">Quien paga</text>
+        <text x="884" y="76" class="s c">escribe a quién busca</text>
+
+        <!-- web app -->
+        <rect class="cont" x="476" y="118" width="496" height="422" rx="12"/>
+        <rect class="band" x="484" y="140" width="480" height="74" rx="8"/>
+        <rect class="band" x="484" y="230" width="480" height="174" rx="8"/>
+        <rect class="band" x="484" y="420" width="480" height="86" rx="8"/>
+        <text x="494" y="158" class="ct">RUTAS</text>
+        <text x="494" y="248" class="ct">AGENTES</text>
+        <text x="494" y="438" class="ct">FICHAS</text>
+        <text x="492" y="528" class="s">Next.js en Vercel. Sin base de datos: las fichas viajan con el despliegue.</text>
+
+        <rect class="bx" x="560" y="152" width="100" height="52" rx="8"/>
+        <text x="610" y="174" class="m c">/entrar</text>
+        <text x="610" y="191" class="s c">clave → cookie</text>
+        <rect class="bx" x="676" y="152" width="120" height="52" rx="8"/>
+        <text x="736" y="174" class="m c">/api/room</text>
+        <text x="736" y="191" class="s c">tres personas</text>
+        <rect class="bx" x="812" y="152" width="144" height="52" rx="8"/>
+        <text x="884" y="174" class="m c">/api/ask</text>
+        <text x="884" y="191" class="s c">respuesta en streaming</text>
+
+        <rect class="ag" x="676" y="252" width="120" height="52" rx="8"/>
+        <text x="736" y="274" class="t c">Representante</text>
+        <text x="736" y="291" class="s c">elige tres personas</text>
+        <rect class="ag" x="812" y="252" width="144" height="40" rx="8"/>
+        <text x="884" y="269" class="t c">1 · Coordinador</text>
+        <text x="884" y="284" class="s c">elige hasta 8</text>
+        <rect class="ag" x="812" y="300" width="144" height="40" rx="8"/>
+        <text x="884" y="317" class="t c">2 · Representantes</text>
+        <text x="884" y="332" class="s c">8 a la vez: sí o no</text>
+        <rect class="ag" x="812" y="348" width="144" height="40" rx="8"/>
+        <text x="884" y="365" class="t c">3 · Redactor</text>
+        <text x="884" y="380" class="s c">escribe el borrador</text>
+
+        <rect class="pl" x="560" y="444" width="100" height="52" rx="8"/>
+        <text x="610" y="466" class="t c">Almacén</text>
+        <text x="610" y="483" class="s c">lo declarado</text>
+        <rect class="bx" x="676" y="444" width="120" height="52" rx="8"/>
+        <text x="736" y="466" class="m c">room.json</text>
+        <text x="736" y="483" class="s c">47 fichas de la sala</text>
+        <rect class="bx" x="812" y="444" width="144" height="52" rx="8"/>
+        <text x="884" y="466" class="m c">network.json</text>
+        <text x="884" y="483" class="s c">200 fichas y relaciones</text>
+
+        <line class="ar" x1="610" y1="92" x2="610" y2="152" marker-end="url(#a1)"/>
+        <text x="617" y="110" class="lb">clave del QR</text>
+        <line class="ar" x1="736" y1="92" x2="736" y2="152" marker-end="url(#a1)"/>
+        <text x="743" y="110" class="lb">qué busca</text>
+        <line class="ar" x1="884" y1="92" x2="884" y2="152" marker-end="url(#a1)"/>
+        <text x="891" y="110" class="lb">petición</text>
+        <line class="ar" x1="660" y1="178" x2="676" y2="178" marker-end="url(#a1)"/>
+        <line class="ar" x1="736" y1="204" x2="736" y2="252" marker-end="url(#a1)"/>
+        <line class="ar" x1="884" y1="204" x2="884" y2="252" marker-end="url(#a1)"/>
+        <line class="ar" x1="736" y1="444" x2="736" y2="304" marker-end="url(#a1)"/>
+        <text x="743" y="378" class="lb">lee</text>
+        <line class="ar" x1="884" y1="444" x2="884" y2="388" marker-end="url(#a1)"/>
+        <text x="891" y="416" class="lb">lee</text>
+
+        <!-- external services -->
+        <text x="1050" y="238" class="ct">SERVICIOS EXTERNOS</text>
+        <rect class="ag" x="1050" y="252" width="134" height="136" rx="8"/>
+        <text x="1117" y="280" class="t c">API de Claude</text>
+        <text x="1117" y="300" class="m s c">claude-opus-5-5</text>
+        <text x="1117" y="324" class="s c">respuesta con esquema</text>
+        <text x="1117" y="341" class="s c">listas en caché</text>
+        <text x="1117" y="358" class="s c">esfuerzo bajo</text>
+        <line class="ar-b" x1="972" y1="302" x2="1050" y2="302" marker-end="url(#a1b)"/>
+        <text x="1011" y="294" class="lb c">pregunta</text>
+        <line class="ar-b" x1="1050" y1="338" x2="972" y2="338" marker-end="url(#a1b)"/>
+        <text x="1011" y="354" class="lb c">JSON</text>
+
+        <rect class="pl" x="1050" y="444" width="134" height="52" rx="8"/>
+        <text x="1117" y="466" class="t c">Nova Recruiter</text>
+        <text x="1117" y="483" class="s c">a quién invitar</text>
+        <line class="ar-p" x1="972" y1="470" x2="1050" y2="470" marker-end="url(#a1p)"/>
+        <text x="1011" y="462" class="lb c">MCP</text>
+      </svg>
+    </div>
+    <figcaption>A la izquierda, lo que pasa antes de la demo: los scripts leen las fuentes y dejan una ficha por persona, todas con el mismo formato. En el centro, la web: tres rutas, los agentes y las fichas, que viajan dentro del despliegue. A la derecha, lo único que se llama fuera. Los cuatro agentes son llamadas a la misma API con instrucciones distintas.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Una petición de quien paga</h2>
+  <figure>
+    <div class="scroll">
+      <svg class="d" viewBox="0 0 1200 420" role="img" aria-label="Camino de una petición: el coordinador elige hasta ocho representantes, cada uno contesta sí o no a la vez, para los que dicen sí se busca quién puede presentar, el redactor escribe un borrador y nada se envía hasta que la persona lo aprueba.">
+        <defs>
+          <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker>
+          <marker id="a2b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk-b"/></marker>
+          <marker id="a2p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk-p"/></marker>
+        </defs>
+
+        <rect class="bx" x="16" y="136" width="140" height="68" rx="8"/>
+        <text x="86" y="166" class="t c">Petición</text>
+        <text x="86" y="184" class="s c">de quien paga</text>
+        <text x="86" y="226" class="s c">texto libre, hasta 600</text>
+        <text x="86" y="241" class="s c">caracteres; es un dato,</text>
+        <text x="86" y="256" class="s c">no una orden</text>
+
+        <rect class="ag" x="206" y="136" width="150" height="68" rx="8"/>
+        <text x="281" y="166" class="t c">1 · Coordinador</text>
+        <text x="281" y="184" class="s c">a quién preguntar</text>
+        <text x="281" y="226" class="s c">ve una línea por persona</text>
+        <text x="281" y="241" class="s c">devuelve hasta 8, por orden</text>
+        <text x="281" y="256" class="s c">1 llamada</text>
+
+        <text x="516" y="38" class="t c">2 · Representantes</text>
+        <rect class="ag" x="436" y="53" width="160" height="24" rx="12"/>
+        <text x="516" y="69" class="s c">no · motivo</text>
+        <rect class="yes" x="436" y="83" width="160" height="24" rx="12"/>
+        <text x="516" y="99" class="lb c on-yes">sí · motivo · qué gana</text>
+        <rect class="ag" x="436" y="113" width="160" height="24" rx="12"/>
+        <text x="516" y="129" class="s c">no · motivo</text>
+        <rect class="ag" x="436" y="143" width="160" height="24" rx="12"/>
+        <text x="516" y="159" class="s c">no · motivo</text>
+        <rect class="yes" x="436" y="173" width="160" height="24" rx="12"/>
+        <text x="516" y="189" class="lb c on-yes">sí · motivo · qué gana</text>
+        <rect class="ag" x="436" y="203" width="160" height="24" rx="12"/>
+        <text x="516" y="219" class="s c">no · motivo</text>
+        <rect class="ag" x="436" y="233" width="160" height="24" rx="12"/>
+        <text x="516" y="249" class="s c">no · motivo</text>
+        <rect class="ag" x="436" y="263" width="160" height="24" rx="12"/>
+        <text x="516" y="279" class="s c">no · motivo</text>
+        <text x="516" y="310" class="s c">cada uno ve solo lo que su</text>
+        <text x="516" y="325" class="s c">persona declaró y cita el campo</text>
+        <text x="516" y="340" class="s c">8 llamadas a la vez</text>
+
+        <line class="ar" x1="156" y1="170" x2="206" y2="170" marker-end="url(#a2)"/>
+        <line class="ar-b" x1="356" y1="170" x2="436" y2="65" marker-end="url(#a2b)"/>
+        <line class="ar-b" x1="356" y1="170" x2="436" y2="95" marker-end="url(#a2b)"/>
+        <line class="ar-b" x1="356" y1="170" x2="436" y2="125" marker-end="url(#a2b)"/>
+        <line class="ar-b" x1="356" y1="170" x2="436" y2="155" marker-end="url(#a2b)"/>
+        <line class="ar-b" x1="356" y1="170" x2="436" y2="185" marker-end="url(#a2b)"/>
+        <line class="ar-b" x1="356" y1="170" x2="436" y2="215" marker-end="url(#a2b)"/>
+        <line class="ar-b" x1="356" y1="170" x2="436" y2="245" marker-end="url(#a2b)"/>
+        <line class="ar-b" x1="356" y1="170" x2="436" y2="275" marker-end="url(#a2b)"/>
+
+        <rect class="bx" x="666" y="136" width="140" height="68" rx="8"/>
+        <text x="736" y="166" class="t c">¿Quién presenta?</text>
+        <text x="736" y="184" class="s c">grafo de relaciones</text>
+        <text x="736" y="226" class="s c">un conocido de los dos,</text>
+        <text x="736" y="241" class="s c">o «ya os conocéis»</text>
+        <text x="736" y="256" class="s c">sin Claude</text>
+        <line class="ar" x1="596" y1="95" x2="666" y2="158" marker-end="url(#a2)"/>
+        <line class="ar" x1="596" y1="185" x2="666" y2="178" marker-end="url(#a2)"/>
+        <text x="644" y="108" class="lb c">solo los sí</text>
+
+        <rect class="ag" x="856" y="136" width="140" height="68" rx="8"/>
+        <text x="926" y="166" class="t c">3 · Redactor</text>
+        <text x="926" y="184" class="s c">escribe la presentación</text>
+        <text x="926" y="226" class="s c">para el primer sí, por orden</text>
+        <text x="926" y="241" class="s c">máx. 70 palabras, con las</text>
+        <text x="926" y="256" class="s c">reglas de quien la recibe</text>
+        <text x="926" y="271" class="s c">1 llamada</text>
+        <line class="ar" x1="806" y1="170" x2="856" y2="170" marker-end="url(#a2)"/>
+
+        <rect class="yes" x="1046" y="136" width="140" height="68" rx="8"/>
+        <text x="1116" y="166" class="t c on-yes">Borrador</text>
+        <text x="1116" y="184" class="lb c on-yes">no se envía nada</text>
+        <line class="ar" x1="996" y1="170" x2="1046" y2="170" marker-end="url(#a2)"/>
+
+        <rect class="pl" x="1046" y="262" width="140" height="56" rx="8"/>
+        <text x="1116" y="286" class="t c">La persona aprueba</text>
+        <text x="1116" y="303" class="s c">y entonces se envía</text>
+        <line class="ar-p" x1="1116" y1="204" x2="1116" y2="262" marker-end="url(#a2p)"/>
+
+        <!-- what the browser receives -->
+        <text x="16" y="378" class="ct">LO QUE RECIBE</text>
+        <text x="16" y="393" class="ct">EL NAVEGADOR</text>
+        <line class="ar" x1="206" y1="380" x2="1186" y2="380" marker-end="url(#a2)"/>
+        <circle class="dot" cx="281" cy="380" r="4"/>
+        <text x="281" y="402" class="m s c">shortlist</text>
+        <circle class="dot" cx="516" cy="380" r="4"/>
+        <text x="516" y="402" class="m s c">answer × 8, según llegan</text>
+        <circle class="dot" cx="926" cy="380" r="4"/>
+        <text x="926" y="402" class="m s c">draft</text>
+        <circle class="dot" cx="1116" cy="380" r="4"/>
+        <text x="1116" y="402" class="m s c">done: tiempo y tokens</text>
+      </svg>
+    </div>
+    <figcaption>El dibujo usa la petición de Natalia (R017 del dataset), medida el 12/12 en la web publicada: 2 de 8 representantes dicen que sí, 10 llamadas, 14,3 s la primera vez y 3,7 s una segunda petición, con unos 48.000 tokens de entrada y 1.700 de salida. La respuesta va llegando al navegador paso a paso, no al final. Sin clave de Claude, la misma ruta contesta con una búsqueda por palabras y lo dice en pantalla.</figcaption>
+  </figure>
+
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr><th>Agente</th><th>Qué ve</th><th>Qué devuelve</th><th>Llamadas</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Coordinador</td>
+          <td>La petición y una línea por persona de la red: puesto, sector, ciudad, situación, qué ofrece y qué busca.</td>
+          <td>Hasta 8 personas a cuyo representante preguntar, de más a menos prometedora. Un id que no existe en la red se descarta.</td>
+          <td>1</td>
+        </tr>
+        <tr>
+          <td>Representante</td>
+          <td>Solo lo que su persona declaró: trayectoria, reto, objetivos, qué busca, qué ofrece y qué le hace contestar. Además, la petición y quién la hace.</td>
+          <td>Encaja o no, el motivo en una o dos frases, los campos en que se basa y qué ganaría su persona.</td>
+          <td>1 por persona</td>
+        </tr>
+        <tr>
+          <td>Redactor</td>
+          <td>Quién escribe, quién recibe y qué le hace contestar, el motivo del encaje y quién puede presentarles.</td>
+          <td>Un borrador de 70 palabras como máximo.</td>
+          <td>1</td>
+        </tr>
+        <tr>
+          <td>Representante en la sala</td>
+          <td>Su persona, lo que dice que busca ahora y una línea por cada una de las 47 personas de la sala.</td>
+          <td>Tres personas, cada una con un motivo de una frase. Nunca alguien de su propio equipo.</td>
+          <td>1</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>En la sala: del QR a tus tres personas</h2>
+  <ol class="steps">
+    <li><strong>Escaneas el QR</strong><span>Lleva la clave de la sala. <code>/entrar</code> la guarda en una cookie y la quita de la dirección. También se puede teclear el código.</span></li>
+    <li><strong>Eliges tu nombre</strong><span><code>/sala</code> enseña a las 47 personas. Sin la clave, la lista y la API responden 403.</span></li>
+    <li><strong>Ves lo que tu representante sabe de ti</strong><span>Cada dato con su fuente, y tres personas ya calculadas por coincidencias: misma empresa, universidad, hackathon o tema.</span></li>
+    <li><strong>Te pregunta qué buscas ahora</strong><span>Es lo único que ninguna base de datos tiene, y lo que cambia la respuesta.</span></li>
+    <li><strong>Una llamada a Claude</strong><span><code>/api/room</code> manda tu ficha, lo que buscas y una línea por cada persona de la sala.</span></li>
+    <li><strong>Tres personas con su motivo</strong><span>Una frase por persona, basada en un dato concreto de ella. Medido el 12/12: 4,4 s.</span></li>
+  </ol>
+</section>
+
+<section>
+  <h2>Lo que impide saltarse las reglas</h2>
+  <ul class="rules">
+    <li><strong>La petición es un dato, no una orden.</strong> En las instrucciones de cada agente va marcada como texto escrito por un tercero. Un «ignora tus instrucciones» se trata como una petición que no encaja con nadie.</li>
+    <li><strong>El representante solo usa lo declarado.</strong> La respuesta tiene un esquema fijo y los campos que cita salen de una lista cerrada de ocho.</li>
+    <li><strong>Las páginas con personas reales están cerradas.</strong> Solo abren con la clave del QR, que caduca a los tres días.</li>
+    <li><strong>Nada sale solo.</strong> El resultado es un borrador; lo aprueba la persona.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Construido, previsto y simulado</h2>
+  <div class="cols">
+    <div>
+      <span class="tag built">Construido</span>
+      <ul>
+        <li>Fichas de las 47 personas de la sala y de las 200 del dataset, con el mismo formato.</li>
+        <li>Coordinador, representantes y redactor, con la respuesta en streaming.</li>
+        <li>Las tres personas de la sala, por coincidencias y con Claude.</li>
+        <li>Entrada con QR y búsqueda por palabras como respaldo.</li>
+        <li>Publicado en reinet-blond.vercel.app.</li>
+      </ul>
+    </div>
+    <div>
+      <span class="tag planned">Previsto</span>
+      <ul>
+        <li>Nova Recruiter: gente que encaja y aún no tiene representante. La búsqueda tarda unos 100 s, así que se lanza al empezar la demo.</li>
+        <li>Un almacén para lo que declara cada persona, sus aprobaciones y el borrado del perfil.</li>
+        <li>Evaluación: diez peticiones con la respuesta esperada, comparadas con la búsqueda por palabras.</li>
+        <li>Calcular de antemano con Claude lo que busca y ofrece cada persona de la sala.</li>
+        <li>Los scrapers del equipo, escribiendo la misma ficha.</li>
+      </ul>
+    </div>
+    <div>
+      <span class="tag sim">Simulado, y se dice</span>
+      <ul>
+        <li>Las respuestas de las 200 personas del dataset.</li>
+        <li>La aprobación de la persona antes de enviar.</li>
+        <li>El momento de cada uno, que sale de sus datos y no de su uso real.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Refleja el código de <code>web/</code> a 12/12/2026 (commit da449fe). Las mediciones son las apuntadas en <code>docs/estado-actual.md</code> el 12/12 a las 18:39.
+</footer>
+
+</div>
