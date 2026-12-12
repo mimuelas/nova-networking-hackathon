@@ -49,6 +49,16 @@
     '<svg viewBox="0 0 22 22" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="15" height="13.5" rx="3"/><path d="M3.5 9.5h15M8 3v4M14 3v4"/></svg>',
   ];
 
+  const HOME_ICON = '<svg viewBox="0 0 22 22" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10 11 4l7.5 6"/><path d="M5.5 8.5V18h11V8.5"/><path d="M9 18v-4.5h4V18"/></svg>';
+
+  // Floating bottom menu: Home (your first step) plus one entry per deck. Icons only; the current one shows its name.
+  function navHtml(pid, cur, decks, label) {
+    const items = (pid === "EMPRESA" ? [] : [["home", "Inicio", HOME_ICON, `#/primero/${pid}`]])
+      .concat(decks.map((k, n) => [k, label(k), TAB_ICONS[n % TAB_ICONS.length], `#/feed/${pid}/${k}`]));
+    return `<nav class="tabbar" aria-label="Menú">${items.map(([k, t, ic, href]) =>
+      `<button type="button" data-k="${k}" data-go="${esc(href)}" aria-label="${esc(t)}"${k === cur ? ' aria-current="page"' : ""}>${ic}<span class="t" aria-hidden="true">${esc(t)}</span></button>`).join("")}</nav>`;
+  }
+
   const state = { onb: {}, idx: {}, flows: {}, toastT: 0 };
 
   function toast(text) {
@@ -413,6 +423,7 @@
             ? `<a class="key primary" href="${esc(pr.href)}" target="_blank" rel="noopener">${label} ${icon.out}</a>`
             : `<button class="key primary" type="button" id="primary">${label}</button>`}
         </div>
+        ${navHtml(pid, "home", Object.keys(f.barajas), (k) => DECKS[k].name)}
       </section>`, "done");
     const more = $(".more");
     if (more) more.addEventListener("click", () => { const e = $(".extra"); e.hidden = !e.hidden; more.setAttribute("aria-expanded", String(!e.hidden)); });
@@ -643,12 +654,11 @@
       phone.dataset.mood = mood;
       $(".deck-title").textContent = label(deck);
       $(".deck-hint").textContent = hint;
-      $$(".tabbar button").forEach((b) => b.toggleAttribute("aria-current", b.dataset.deck === deck));
+      $$(".tabbar button").forEach((b) => b.toggleAttribute("aria-current", b.dataset.k === deck));
       $$(".tabbar button[aria-current]").forEach((b) => b.setAttribute("aria-current", "page"));
       window.scrollTo(0, 0);
       return renderCard(pid, deck, true);
     }
-    const tabs = decks.map((k, n) => `<button type="button" data-deck="${k}"${k === deck ? ' aria-current="page"' : ""}><span class="ic">${TAB_ICONS[n % TAB_ICONS.length]}${f.barajas[k].length ? `<span class="c">${f.barajas[k].length}</span>` : ""}</span><span>${esc(label(k))}</span></button>`).join("");
     mount(`
       <section class="view feed" data-pid="${esc(pid)}" style="padding:0">
         <div class="top">
@@ -658,9 +668,8 @@
         <div class="deck-head"><h1 class="title deck-title">${esc(label(deck))}</h1><p class="deck-hint">${esc(hint)}</p></div>
         <div class="stack" id="stack"></div>
         <div class="actions" id="acts"></div>
-        <nav class="tabbar" style="--n:${decks.length}" aria-label="Barajas">${tabs}</nav>
+        ${navHtml(pid, deck, decks, label)}
       </section>`, mood);
-    $$(".tabbar button").forEach((b) => b.addEventListener("click", () => { vibrate(6); go(`#/feed/${pid}/${b.dataset.deck}`); }));
     renderCard(pid, deck, true);
   }
 

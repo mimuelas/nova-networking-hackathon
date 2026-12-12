@@ -400,33 +400,30 @@ p { margin: 0; }
 .deck-hint { margin: 6px 0 0; font-size: 14px; color: var(--grey); min-height: 40px; }
 .feed .actions { bottom: var(--tabbar-h); }
 
-/* bottom menu: one entry per deck */
-.feed { --tabbar-h: calc(70px + env(safe-area-inset-bottom)); }
+/* floating bottom menu: a white pill over the screen; icons only, the current entry opens to show its name */
+.feed, .first { --tabbar-h: calc(86px + env(safe-area-inset-bottom)); }
+.first { padding-bottom: 0; }
+.first .actions { bottom: var(--tabbar-h); }
 .tabbar {
-  position: sticky; bottom: 0; z-index: 6;
-  display: grid; grid-template-columns: repeat(var(--n, 4), 1fr);
-  height: var(--tabbar-h);
-  padding: 6px 6px env(safe-area-inset-bottom);
-  background: var(--alu-3);
-  border-top: 1px solid var(--hair);
+  position: sticky; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 6;
+  align-self: center; display: flex; gap: 2px;
+  margin: 0 auto calc(16px + env(safe-area-inset-bottom));
+  padding: 6px; border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(17, 17, 16, 0.06), 0 14px 34px -12px rgba(17, 17, 16, 0.3);
 }
 .tabbar button {
-  border: 0; background: none; cursor: pointer;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-  font-size: 12.5px; font-weight: 550; color: var(--grey);
-  transition: color 0.25s;
+  display: flex; align-items: center; height: 46px; min-width: 46px; padding: 0 12px;
+  border: 0; border-radius: 999px; background: transparent; color: var(--grey);
+  font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer;
+  transition: background 0.3s var(--ease), color 0.25s, padding 0.35s var(--ease);
 }
-.tabbar .ic { position: relative; width: 52px; height: 30px; border-radius: 15px; display: grid; place-items: center; transition: background 0.3s var(--ease); }
-.tabbar button[aria-current="page"] { color: var(--ink); }
-.tabbar button[aria-current="page"] .ic { background: var(--alu-1); }
-.tabbar .c {
-  position: absolute; top: -3px; right: 4px;
-  min-width: 17px; height: 17px; padding: 0 5px; border-radius: 9px;
-  background: var(--ink); color: var(--alu-2);
-  font-size: 10.5px; font-weight: 650; font-variant-numeric: tabular-nums;
-  display: grid; place-items: center;
-}
-.tabbar button:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; border-radius: 14px; }
+.tabbar button svg { flex: none; }
+.tabbar .t { max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; transition: max-width 0.35s var(--ease), opacity 0.25s, margin 0.35s var(--ease); }
+.tabbar button[aria-current="page"] { background: var(--ink); color: var(--alu-3); padding: 0 18px 0 14px; }
+.tabbar button[aria-current="page"] .t { max-width: 120px; opacity: 1; margin-left: 8px; }
+@media (hover: hover) { .tabbar button:not([aria-current]):hover { color: var(--ink); } }
+.tabbar button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 
 .stack { position: relative; flex: 1; padding: 12px var(--pad) 0; display: flex; flex-direction: column; }
 .card {
