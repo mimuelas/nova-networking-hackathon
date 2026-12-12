@@ -279,6 +279,9 @@ class Sala:
         emp = self.nova.empresa(b.get("titular"))
         if emp:
             hechos = hechos + [self.nova.hecho(emp)]
+        tr = self.nova.hecho_trayectoria(k)
+        if tr:
+            hechos = hechos + [tr]
         return {"id": k, "nombre": b["nombre"], "rol": self.t(b, "titular") or li.get("headline") or "",
                 "empresa": ("team " + b["equipo"].rstrip(".")) if b.get("equipo") else ("jury" if "jurado" in (b.get("roles") or []) else ""),
                 "ciudad": b.get("ciudad") or li.get("ciudad"), "foto": li.get("foto"),

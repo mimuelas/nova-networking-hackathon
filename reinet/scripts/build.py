@@ -86,7 +86,7 @@ sala_cifras = {"personas": len(S.P), "datos": sum(len(feeds[k]["ficha"]["sala"][
                "objetivos": sala.OBJETIVOS}
 # Nova como fuente (solo lectura): empresas reconocidas en la sala y una búsqueda con una frase para contratar fuera de ella.
 _nb = S.nova.busqueda or {}
-nova = {"empresas": sum(1 for k in S.by if S.nova.empresa(S.by[k].get("titular"))),
+nova = {"empresas": sum(1 for k in S.by if S.nova.empresa(S.by[k].get("titular"))), "gente": sum(1 for k in S.by if S.nova.trayectoria(k)),
         "descartadas": S.nova.E.get("descartadas") or {}, "consultado": S.nova.E.get("consultado"), "creditos": S.nova.E.get("creditos"),
         "busqueda": {x: _nb.get(x) for x in ("frase", "criterios", "total", "perfiles", "nota")} if _nb else None}
 data = {"feeds": feeds, "selector": selector, "sala": sala_sel, "sala_cifras": sala_cifras, "nova": nova, "demo": demo, "cifras": M.cifras(),

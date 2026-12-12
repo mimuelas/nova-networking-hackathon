@@ -135,10 +135,12 @@ check("ficha sin emails ni teléfonos", not _re.search(r"[\w.+-]+@[\w-]+\.[a-z]{
 
 print("Nova (fuente de la cascada, solo lectura)")
 NV = S.nova
-nv_txt = (ROOT / "data" / "nova" / "empresas.json").read_text(encoding="utf-8") + (ROOT / "data" / "nova" / "busqueda_contratar.json").read_text(encoding="utf-8")
+nv_txt = "".join((ROOT / "data" / "nova" / f).read_text(encoding="utf-8") for f in ("empresas.json", "busqueda_contratar.json", "jurado.json", "participantes.json"))
 check("datos de Nova sin emails ni enlaces de perfil", not _re.search(r"[\w.+-]+@[\w-]+\.[a-z]{2,}|linkedin\.com/in/|anon-", nv_txt))
 check("Nova no gastó créditos", NV.E["creditos"]["antes"] == NV.E["creditos"]["despues"])
-check("empresa descartada no se usa (Karumi YC ≠ Karumi 2014)", NV.empresa("Founding Full-Stack AI Engineer en Karumi (YC F25)") is None)
+check("Karumi es la de YC F25 (karumi.ai), no la de 2014", (NV.empresa("Founding Full-Stack AI Engineer en Karumi (YC F25)") or {}).get("dominio") == "karumi.ai")
+check("trayectoria de Nova solo con confianza alta", all(v.get("confianza") == "alta" for v in NV.gente.values()) and len(NV.gente) >= 14, len(NV.gente))
+check("el jurado tiene trayectoria de Nova en su ficha", all(any(h["texto"].startswith("Career per Nova") for h in S.persona(S.by[k])["sala"]["hechos"]) for k in S.by if S.es_jurado(S.by[k])))
 check("un equipo llamado Nova no es la empresa Nova", NV.empresa("Participante del equipo D.E.G.eneration Nova") is None)
 check("empresa pasada no cuenta como posible cliente", not NV.con_presupuesto(NV.empresa("Ingeniero con experiencia en Celonis")))
 check("cada hecho de Nova lleva su fuente", all(h.get("fuente") == "Nova" for k in S.by for h in S.persona(S.by[k])["sala"]["hechos"] if "per Nova" in h["texto"]))

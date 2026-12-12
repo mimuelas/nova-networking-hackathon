@@ -25,6 +25,12 @@ class Nova:
         self.E = _load("empresas.json")
         self.emp = self.E.get("empresas") or {}
         self.busqueda = _load("busqueda_contratar.json")
+        # Trayectoria de cada persona sacada de Nova (jurado y participantes), clave «S-<id8>». Solo confianza alta.
+        self.gente = {}
+        for f in ("jurado.json", "participantes.json"):
+            for k, v in (_load(f).get("personas") or {}).items():
+                if v.get("confianza") == "alta" and v.get("experiencia"):
+                    self.gente[k] = v
         # Empleador: «en X», «de X», «at X», «of X» en el titular que escribe la persona. Evita «equipo … Nova» o «hackathon × Nova».
         self._re = {n: re.compile(rf"\b(?:en|de|at|of|in)\s+(?:la\s+|el\s+|the\s+)?{re.escape(n)}\b", re.I) for n in self.emp}
 
@@ -63,3 +69,20 @@ class Nova:
             return False
         grande = bool(re.match(r"(51|201|501|1001|5001|10001)", e.get("tamano") or ""))
         return grande or (e.get("ronda") in FUNDED)
+
+    @staticmethod
+    def _anio(x):
+        return (x or "")[:4]
+
+    def trayectoria(self, k, n=3):
+        """Las n experiencias más recientes según Nova: «Founding Engineer at Evios (2026–)»."""
+        exp = (self.gente.get(k) or {}).get("experiencia") or []
+        out = []
+        for e in exp[:n]:
+            rango = f"{self._anio(e.get('desde'))}–{self._anio(e.get('hasta'))}" if e.get("hasta") else f"{self._anio(e.get('desde'))}–"
+            out.append(f"{e['cargo']} at {e['empresa']} ({rango})")
+        return out
+
+    def hecho_trayectoria(self, k):
+        t = self.trayectoria(k)
+        return {"texto": "Career per Nova: " + " · ".join(t), "fuente": "Nova", "url": None} if t else None
