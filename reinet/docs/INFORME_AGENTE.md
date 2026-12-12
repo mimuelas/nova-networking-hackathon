@@ -131,7 +131,7 @@ python -I reinet/scripts/vigia.py --suscribir S-xxxxxxxx tu@correo --simular 2
 - Reglas: 80 % aluminio (`#f1f0ec` y vecinos), 15 % tinta `#111110`, como mucho 5 % naranja `#ff5a1f`. El naranja es relleno, nunca letra sobre aluminio. Verde `#26c06b` solo como punto de estado. Una familia, Archivo. Logotipo: la palabra con un punto naranja delante; el icono son dos anillos con el punto donde se cruzan.
 - Vocabulario del brand book: no decir «match», «score», «bot», «ranking» ni «automatizar».
 - `web/live.html`, `web/how.html` y `web/site.css` ya siguen esa marca y son móvil primero (comprobado a 375 px y a 1280 px, sin desbordes y sin errores de consola).
-- **Pendiente:** `web/index.html` + `web/app.css` (la demo «Room») siguen con el diseño anterior, azul marino y Overpass. No se ha tocado en este cambio.
+- **Pendiente:** La demo «Room» (`web/index.html` + `web/app.css`) ya va con la misma marca desde el 12/12 por la noche; los logos de terceros salen de Simple Icons (`web/logos.js`) y Nova, Shakers, BuilderBase y Luma siguen con su inicial.
 
 ## 9. Límites que no se tocan
 

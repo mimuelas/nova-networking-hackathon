@@ -39,28 +39,28 @@
 
   // ---------- líneas (barajas) ----------
   const DECKS = {
-    reactivar: { label: 'Reconnect', k: 'R', c: '#E8590C', desc: "People you already know and haven't talked to in a while. Only shown when there is a reason to write today." },
-    conocer: { label: 'Meet', k: 'C', c: '#1D4ED8', desc: 'Who is inside your target company and who can introduce you.' },
-    rutas: { label: 'Paths', k: 'T', c: '#0A8754', desc: 'People who already walked the path you want, stop by stop.' },
-    eventos: { label: 'Events', k: 'E', c: '#B5179E', desc: `Real Luma events in Madrid, checked on ${D.luma.consultado}.` },
-    ficha: { label: 'Your profile', k: 'You', c: '#0B1F3A', desc: 'Everything public about you, each fact with its source. This is what ReiNet uses to recommend people.' },
-    sala: { label: 'Who to message', k: 'S', c: '#E8590C', desc: 'People at the hackathon today worth messaging, with the reason and the first message. Pick what for.' },
-    jurado: { label: 'Jury', k: 'J', c: '#6D28D9', desc: 'What each jury member cares about and what you have in common.' },
+    reactivar: { label: 'Reconnect', k: 'R', c: '#111110', desc: "People you already know and haven't talked to in a while. Only shown when there is a reason to write today." },
+    conocer: { label: 'Meet', k: 'C', c: '#111110', desc: 'Who is inside your target company and who can introduce you.' },
+    rutas: { label: 'Paths', k: 'T', c: '#111110', desc: 'People who already walked the path you want, stop by stop.' },
+    eventos: { label: 'Events', k: 'E', c: '#111110', desc: `Real Luma events in Madrid, checked on ${D.luma.consultado}.` },
+    ficha: { label: 'Your profile', k: 'You', c: '#111110', desc: 'Everything public about you, each fact with its source. This is what ReiNet uses to recommend people.' },
+    sala: { label: 'Who to message', k: 'S', c: '#111110', desc: 'People at the hackathon today worth messaging, with the reason and the first message. Pick what for.' },
+    jurado: { label: 'Jury', k: 'J', c: '#111110', desc: 'What each jury member cares about and what you have in common.' },
   };
   Object.assign(DECKS, {
-    vender: { label: 'Leads', k: 'L', c: '#E8590C', desc: 'People in the room who could buy what you offer, with the reason and the first message.' },
-    contratar: { label: 'Hire', k: 'H', c: '#0B1F3A', desc: 'People in the room who could join you, and Nova for everyone outside it.' },
-    socio: { label: 'Co-founder', k: 'Co', c: '#0A8754', desc: 'People whose skills complement yours and who want to build.' },
-    inversion: { label: 'Investment', k: '€', c: '#6D28D9', desc: 'People in the room who invest or bring founders and money together.' },
-    modelos: { label: 'Role models', k: 'M', c: '#00838F', desc: 'People who already walked a path like yours, stop by stop. Ask them how they did it.' },
+    vender: { label: 'Leads', k: 'L', c: '#111110', desc: 'People in the room who could buy what you offer, with the reason and the first message.' },
+    contratar: { label: 'Hire', k: 'H', c: '#111110', desc: 'People in the room who could join you, and Nova for everyone outside it.' },
+    socio: { label: 'Co-founder', k: 'Co', c: '#111110', desc: 'People whose skills complement yours and who want to build.' },
+    inversion: { label: 'Investment', k: '€', c: '#111110', desc: 'People in the room who invest or bring founders and money together.' },
+    modelos: { label: 'Role models', k: 'M', c: '#111110', desc: 'People who already walked a path like yours, stop by stop. Ask them how they did it.' },
   });
   const SC = D.sala_cifras || { personas: D.sala.length, datos: 0, objetivos: {} };
   const B = (D.feeds.EMPRESA || {}).busquedas || {};
-  const BC = { recruiter: ['#0B1F3A', 'R'], freelance: ['#00838F', 'F'], ponentes: ['#6D28D9', 'P'] };
+  const BC = { recruiter: ['#111110', 'R'], freelance: ['#111110', 'F'], ponentes: ['#111110', 'P'] };
   Object.entries(B).forEach(([k, b]) => (DECKS[k] = { label: b.quien, k: BC[k][1], c: BC[k][0], desc: `Sample search: “${b.consulta}”${b.ciudad ? ' in ' + b.ciudad : ''}. Dataset profiles, with how they prefer to be contacted.` }));
 
   const initials = (n) => (n || '?').split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
-  const hue = (s) => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 360; return `hsl(${h} 42% 38%)`; };
+  const hue = (s) => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 360; return `hsl(48 3% ${26 + (h % 4) * 5}%)`; };
   // Foto si la hay (BuilderBase o LinkedIn); si no, iniciales.
   const avatar = (p, cls = '') => {
     const ini = `<span class="av ${cls}" style="--c:${hue((p && (p.id || p.nombre)) || '?')}">${esc(initials(p && p.nombre))}</span>`;
@@ -68,7 +68,9 @@
   };
   // «hace» viene en español del LinkedIn leído: se traduce al pintarlo.
   const ago = (h) => String(h || '').replace(/semanas?/, (m) => (m.endsWith('s') ? 'weeks' : 'week')).replace(/meses/, 'months').replace(/\bmes\b/, 'month').replace(/d[ií]as?/, (m) => (m.endsWith('s') ? 'days' : 'day')).replace(/años?/, (m) => (m.endsWith('s') ? 'years' : 'year')).replace(/horas?/, (m) => (m.endsWith('s') ? 'hours' : 'hour')) + ' ago';
-  const roundel = (txt, color, cls = '') => `<span class="rd ${cls}" style="--c:${color}">${esc(txt)}</span>`;
+  const LG = window.LOGOS || {};
+  const lg = (t) => LG[t] || esc(t); // logo real si lo hay; si no, la inicial
+  const roundel = (txt, color, cls = '') => `<span class="rd ${cls}${LG[txt] ? ' lg' : ''}" style="--c:${color}">${lg(txt)}</span>`;
   function toast(t) { const el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role', 'status'); el.textContent = t; app.appendChild(el); setTimeout(() => el.remove(), 1900); }
 
   // ---------- panel lateral (escritorio): QR + cifras, como un panel de salidas ----------
@@ -107,9 +109,9 @@
       </section>
       <div class="sign">${LEMA}</div>
       <div class="net" aria-label="How ReiNet fits with what you already use">
-        <div class="nrow">${roundel('S', '#475569')}<span><b>Shakers</b> gives you projects inside its marketplace</span></div>
-        <div class="nrow">${roundel('N', '#475569')}<span><b>Nova</b> gives recruiters candidates</span></div>
-        <div class="nrow hub">${roundel('Rn', '#E8590C', 'big')}<span><b>ReiNet</b> enriches each person with what they publish and tells you who to message and what to say</span></div>
+        <div class="nrow">${roundel('S', '#63625d')}<span><b>Shakers</b> gives you projects inside its marketplace</span></div>
+        <div class="nrow">${roundel('N', '#63625d')}<span><b>Nova</b> gives recruiters candidates</span></div>
+        <div class="nrow hub">${roundel('Rn', '#ff5a1f', 'big')}<span><b>ReiNet</b> enriches each person with what they publish and tells you who to message and what to say</span></div>
       </div>
       <section class="sec"><h2>Or try a simulated person from the dataset</h2>
         <label class="search">${ic('search')}<input id="q" placeholder="Name, role, city or R0xx" autocomplete="off"></label>
@@ -117,7 +119,7 @@
         <p class="hint">${D.selector.length} job seekers, simulated by the hackathon organisers (their data is in Spanish).</p>
       </section>
       <section class="sec biz"><h2>Hiring or sourcing?</h2>
-        ${who({ id: 'EMPRESA', nombre: 'Company, recruiter or organiser' }, 'Find profiles with the reason and how to contact them', roundel('Rn', '#0B1F3A', 'av'))}
+        ${who({ id: 'EMPRESA', nombre: 'Company, recruiter or organiser' }, 'Find profiles with the reason and how to contact them', roundel('Rn', '#111110', 'av'))}
       </section>
       <footer class="note">Only public professional data, each fact with its source. No emails, phones or addresses in this version. <a href="live.html">Live agent</a> · <a href="how.html">How it works</a></footer>
     </div>`;
@@ -192,7 +194,7 @@
       ['W', 'CV and site', 'Firecrawl reads your site and bio', 'sim', 'suma'],
       ['IG', 'Instagram and public profiles', 'Apify', 'sim', 'suma'],
       ['CO', 'Profiles and companies', 'ContactOut, the one Nova uses', 'sim', 'suma']];
-    const stop = ([b, nm, how, kind, g], k) => `<li class="stop ${g}" id="s${k}"><span class="badge">${esc(b)}</span><span class="sx"><b>${esc(nm)}</b><small>${esc(how)}</small></span><span class="st"><i class="k ${kind}">${kind === 'real' ? 'real' : 'simulated'}</i><em></em></span></li>`;
+    const stop = ([b, nm, how, kind, g], k) => `<li class="stop ${g}" id="s${k}"><span class="badge">${lg(b)}</span><span class="sx"><b>${esc(nm)}</b><small>${esc(how)}</small></span><span class="st"><i class="k ${kind}">${kind === 'real' ? 'real' : 'simulated'}</i><em></em></span></li>`;
     const grp = (g) => srcs.map((x, k) => (x[4] === g ? stop(x, k) : '')).join('');
     app.innerHTML = `<div class="screen connect">
       <h1>${emp ? 'Connecting your tools' : 'Enriching your profile'}</h1>
@@ -200,7 +202,7 @@
       <ol class="map">
         <li class="leg">You already use and pay for it · ReiNet talks to its MCP</li>${grp('ya')}
         <li class="leg">What ReiNet adds on top</li>${grp('suma')}
-        <li class="stop end" id="send"><span class="badge">Rn</span><span class="sx"><b>Your feed</b><small id="imp">preparing…</small></span></li>
+        <li class="stop end" id="send"><span class="badge">${lg('Rn')}</span><span class="sx"><b>Your feed</b><small id="imp">preparing…</small></span></li>
       </ol></div>`;
     for (let k = 0; k < srcs.length; k++) {
       const el = app.querySelector('#s' + k), ya = srcs[k][4] === 'ya';
@@ -288,7 +290,7 @@
         <p class="fine">Same pattern as Shakers: one URL or <code>npx shakers-cli mcp install</code>, and the onboarding happens inside your chat.</p>
       </section>
       <section class="obsec"><h2>Choose what it can read</h2>
-        ${Object.entries(GR).map(([g, [t, s]]) => `<h3>${t}<small>${s}</small></h3><ul class="srcs">${SRCS.map((x, i) => x[0] === g ? `<li id="src${i}"><label><input type="checkbox" data-i="${i}"${x[5] ? ' checked' : ''}><span class="badge">${esc(x[1])}</span><span class="sx"><b>${esc(x[2])}</b><small>${esc(x[3])}</small><em>via ${esc(x[4])} ${k(x[6])}</em></span><span class="sw" aria-hidden="true"></span></label></li>` : '').join('')}</ul>`).join('')}
+        ${Object.entries(GR).map(([g, [t, s]]) => `<h3>${t}<small>${s}</small></h3><ul class="srcs">${SRCS.map((x, i) => x[0] === g ? `<li id="src${i}"><label><input type="checkbox" data-i="${i}"${x[5] ? ' checked' : ''}><span class="badge">${lg(x[1])}</span><span class="sx"><b>${esc(x[2])}</b><small>${esc(x[3])}</small><em>via ${esc(x[4])} ${k(x[6])}</em></span><span class="sw" aria-hidden="true"></span></label></li>` : '').join('')}</ul>`).join('')}
         <p class="fine">Composio connects Gmail, Calendar, Notion or your CRM with one sign-in, and the same connection serves every agent you use. You can switch anything off later.</p>
       </section>
       <div class="obbar"><span id="cnt"></span><button class="go" id="read">Read my sources${ic('send')}</button></div>
@@ -651,7 +653,7 @@
     const src = q.fuente === 'dataset' ? 'dataset' : q.grupo === 'jurado' || q.fuente === 'sala' ? 'perfil público' : 'preparado';
     app.innerHTML = `<div class="screen feed">
       <div class="topbar"><button class="iconbtn" id="back" aria-label="Back to start">${ic('back')}</button>
-        ${id === 'EMPRESA' ? '<span class="av sm" style="--c:#0B1F3A">Rn</span>' : avatar(Object.assign({ id }, q), 'sm')}
+        ${id === 'EMPRESA' ? '<span class="av sm" style="--c:#111110">Rn</span>' : avatar(Object.assign({ id }, q), 'sm')}
         <div class="me"><b>${esc(q.nombre)}</b><small>${esc(q.rol || q.cargo || '')}${q.empresa ? ' · ' + esc(q.empresa) : ''}</small></div>${id.startsWith('S-') ? `<button class="iconbtn cnt" id="sig" aria-label="Signals">${ic('bell')}<em>${signals().length}</em></button><button class="iconbtn cnt" id="lst" aria-label="Your list">${ic('list')}<em hidden></em></button>` : tag(src)}</div>
       <nav class="decks" id="decks" aria-label="Lines"></nav>
       <p class="deckdesc" id="desc"></p>
@@ -749,7 +751,7 @@
       <div class="body">${(c._hit || []).length ? `<p class="hit">Matches your answers: ${esc(c._hit.join(' · '))}</p>` : ''}<p class="why">${esc(why)} ${(() => { const m0 = (c.motivos || []).find((m) => same(m.texto)); return m0 ? tag(m0.fuente) : ''; })()}</p>${route}<ul class="proofs">${proofs}</ul>${p ? socialHTML(p) : ''}${ev}</div></article>`;
   }
   function fit(c) {
-    return c.encaje ? `<div class="fit" title="${esc(c.encaje.como)}"><b>${c.encaje.pct}<i>%</i></b><span>${c.debil ? 'weak fit' : 'fit'}</span></div>` : '';
+    return ''; // la marca no enseña puntuaciones de personas (brand book v1)
   }
   // Ficha. Persona real: solo lo que publica ella, con su fuente al lado; si no lo publica, se dice.
   function socialHTML(p) {
