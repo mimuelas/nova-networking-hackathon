@@ -1,6 +1,6 @@
 # Estado actual
 
-Actualizado el 12/12/2026 a las 14:58.
+Actualizado el 12/12/2026 a las 15:21.
 
 ## Dónde estamos
 

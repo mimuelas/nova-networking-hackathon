@@ -101,3 +101,27 @@ En contra
 - Objeción del jurado simulado de Cristian: «Claude haciendo de persona y respondiendo a Claude no valida nada».
 
 Recorte propuesto (HIPÓTESIS): mantener la visión como marco del pitch y construir una sola pieza, la que no hace Jack & Jill: el agente de una persona habla con los agentes de **la gente que ya conoce** para encontrar quién le abre una puerta, si es buen momento y qué puede dar a cambio, y termina en una presentación que manda una persona. Cada agente responde solo con lo que su persona declaró en el dataset (P22, P25, situación) y cita el campo.
+
+## Tercera vuelta: demo con la gente de la sala (12/12, 15:21)
+
+**Fuente**: Miguel, de palabra a Claude el 12/12 hacia las 15:15.
+
+Lo que plantea el equipo
+- La fortaleza sería un motor con conectores que trae información real al momento: Nova Recruiter, LinkedIn, InfoJobs, Shakers, webs, y un buscador de gente que ya hizo el camino que la persona quiere seguir. No usarían Apify ni Firecrawl: un compañero replicaría lo que hacen.
+- La persona no tiene que subir nada ni entrar en LinkedIn: el agente reúne lo público y luego pregunta.
+- **Demo**: dejar creados los agentes de todos los participantes y de los jueces, enseñar un QR, que cada uno entre y vea su agente.
+- Según Miguel, les han dicho que no hace falta usar la API de Nova. Sin apuntar quién lo dijo.
+
+Lo que hay ya en el repo para esa demo
+- Lo que cada participante escribió en su perfil de BuilderBase, con su enlace a LinkedIn o GitHub: 42 personas en 11 equipos el 11/12 a las 20:36 (`participantes.md`, `analisis/builderbase/participants.json`). Hay que refrescarlo.
+- El dossier de los cuatro jueces (`jurado.md`).
+- Con eso se pueden crear los agentes de la sala sin recoger nada de LinkedIn.
+
+Sobre la API de Nova
+- El criterio que rellenan los jueces dice literalmente: «The product works live. Technical depth, good use of Claude, and real use of Nova's dataset and API.» (`builderbase.md`, criterio MVP, 50 %). Que no sea obligatoria no quita que puntúe.
+
+Opinión de Claude
+- La demo con QR es lo mejor que ha salido: convierte a los jueces en usuarios y responde al «hazlo con mi perfil». Dejar los agentes creados de antemano quita el riesgo de que la recogida de datos falle en directo.
+- Lo que la hace networking es lo que los agentes hacen entre sí: que cada persona vea con qué tres personas de la sala debería hablar antes de irse, por qué y qué puede darle a cada una.
+- Sigue sin convencer: montar esta noche varios conectores por ingeniería inversa. No hacen falta para esa demo y es donde se iría la noche.
+- Precedente a comprobar: el emparejamiento de asistentes en eventos ya existe (Brella, Grip, Swapcard; de memoria, sin buscar hoy).
