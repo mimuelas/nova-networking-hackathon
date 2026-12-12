@@ -55,7 +55,8 @@ TOOLS = [
     {"name": "vigia_activar", "title": "Switch on the watcher", "description": "Switches on ReiNet's background watcher for a person: a scheduled job checks for new matches, events and posts and emails them only when there is something new. Stores the email locally, outside git.", "inputSchema": {"type": "object", "properties": {"persona": S_ID, "email": {"type": "string", "description": "Where to send the alerts"}, "objetivo": OBJ, "frecuencia": {"type": "string", "enum": ["daily", "hourly"]}}, "required": ["persona", "email"]}},
     {"name": "vigia_novedades", "title": "What's new since last time", "description": "What the watcher would send right now: new people who fit, upcoming Luma events, contacts who just posted (with a ready hook). Preview only: marks nothing as sent.", "inputSchema": {"type": "object", "properties": {"persona": S_ID}, "required": ["persona"]}},
     {"name": "vigia_desactivar", "title": "Switch off the watcher", "description": "Stops the watcher for a person and removes their email.", "inputSchema": {"type": "object", "properties": {"persona": S_ID}, "required": ["persona"]}},
-    {"name": "buscar_fuera", "title": "People outside the room", "description": "Searches the public web for people OUTSIDE the hackathon room who fit one room person and a goal (contratar, vender, socio, inversion). Returns public professional profiles with the reason, the query that found them and the link. Reads search results only, on demand; stores nothing; no emails or phones. Needs FIRECRAWL_API_KEY or APIFY_TOKEN in reinet/.env; without it returns modo 'not connected'.", "inputSchema": {"type": "object", "properties": {"persona": S_ID, "objetivo": OBJ, "consulta": {"type": "string", "description": "Optional: your own words for who to look for, instead of the person's sectors"}, "ciudad": {"type": "string", "description": "Optional city; default is the person's"}, "limite": {"type": "integer", "description": "Max people (default 8, max 20)"}}, "required": ["persona"]}},
+    {"name": "buscar_fuera", "title": "People outside the room", "description": "Searches the public web for people OUTSIDE the hackathon room who fit one room person and a goal (contratar, vender, socio, inversion). Returns public professional profiles with the reason, the query that found them and the link. Reads search results only, on demand; stores nothing; no emails or phones. Needs FIRECRAWL_API_KEY or APIFY_TOKEN in reinet/.env; without it returns modo 'not connected'.", "inputSchema": {"type": "object", "properties": {"persona": S_ID, "objetivo": OBJ, "consulta": {"type": "string", "description": "Optional: your own words for who to look for, instead of the person's sectors"}, "ciudad": {"type": "string", "description": "Optional city; default is the person's"}, "limite": {"type": "integer", "description": "Max people (default 8, max 20)"}, "pais": {"type": "string", "description": "Two-letter country: drops profile links from other country subdomains"}, "excluir": {"type": "array", "items": {"type": "string"}, "description": "Words that rule a person out if they appear in the headline"}, "min_puntos": {"type": "integer", "description": "Minimum fit points to be listed"}, "comprobar_ciudad": {"type": "boolean", "description": "Read the top profiles (max 6) through the user's LinkedIn and keep only those located in the city"}}, "required": ["persona"]}},
+    {"name": "redactar_mensaje", "title": "Draft the first message", "description": "Claude drafts the first message a room person would send to someone outside the room, using only facts already cited from their profile and posts. Returns the draft, the facts it relied on and a warning if they were thin. Nothing is sent. Needs ANTHROPIC_API_KEY.", "inputSchema": {"type": "object", "properties": {"persona": S_ID, "url": {"type": "string", "description": "linkedin.com/in/… link of the recipient"}, "objetivo": OBJ, "idioma": {"type": "string", "enum": ["es", "en"]}}, "required": ["persona", "url"]}},
     {"name": "enriquecer_perfil", "title": "Enrich someone outside the room", "description": "For one LinkedIn profile link (usually from buscar_fuera): tries providers in order and stops at the first that answers. Unipile with the user's own LinkedIn account (experience, education, posts), then an Apify posts actor, then the public search result. Returns what was found, a hook for the first message when there are posts, and which providers were tried. On demand, nothing stored, no emails or phones.", "inputSchema": {"type": "object", "properties": {"url": {"type": "string", "description": "linkedin.com/in/… link"}}, "required": ["url"]}},
     {"name": "anuncios_marca", "title": "Ads a brand is running", "description": "Active ads of a brand in the Meta Ad Library (Facebook and Instagram): text, start date, platforms and link. Company data, public by law in the EU. Use it as a reason to write: they are spending on ads right now. Needs APIFY_TOKEN; takes about 30 seconds.", "inputSchema": {"type": "object", "properties": {"marca": {"type": "string", "description": "Brand or page name"}, "pais": {"type": "string", "description": "Two-letter country, default ES"}, "limite": {"type": "integer", "description": "Max ads (default 5, max 10)"}}, "required": ["marca"]}},
     {"name": "cifras", "description": "Cifras del kit recalculadas (P1, P26, relaciones, P6, P15).", "inputSchema": {"type": "object", "properties": {}}},
@@ -64,7 +65,9 @@ TOOLS = [
 
 # Anotaciones honestas (spec MCP, ToolAnnotations): qué no cambia nada y qué habla con terceros.
 ESCRIBE = {"vigia_activar", "vigia_desactivar"}
-EXTERNO = {"leer_publicaciones", "buscar_fuera", "enriquecer_perfil", "anuncios_marca"}
+MAX_BODY = 1_000_000  # 1 MB: ninguna llamada legítima se acerca
+FUERA = {"buscar_fuera", "enriquecer_perfil", "anuncios_marca", "redactar_mensaje"}  # no llevan persona del dataset: van por call_sala
+EXTERNO = {"leer_publicaciones", "buscar_fuera", "enriquecer_perfil", "anuncios_marca", "redactar_mensaje"}
 for _t in TOOLS:
     _t["annotations"] = {"readOnlyHint": _t["name"] not in ESCRIBE, "destructiveHint": _t["name"] == "vigia_desactivar",
                          "idempotentHint": True, "openWorldHint": _t["name"] in EXTERNO}
@@ -110,7 +113,7 @@ def call(name, a):
         if not (a.get("consulta") or "").strip():
             raise ValueError("Falta la consulta")
         return slim(M.buscar_perfiles(a["consulta"], a.get("ciudad"), int(a.get("limite") or 8)))
-    if name.startswith(("sala_", "leer_", "vigia_")):
+    if name.startswith(("sala_", "leer_", "vigia_")) or name in FUERA:
         return call_sala(name, a)
     pid = a.get("persona", "")
     check(pid)
@@ -152,7 +155,15 @@ def call_sala(name, a):
         return enriquecer.anuncios(a.get("marca"), a.get("pais") or "ES", a.get("limite") or 5)
     if name == "buscar_fuera":
         import fuera
-        return fuera.buscar(S, a.get("persona", ""), a.get("objetivo"), a.get("consulta"), a.get("limite") or 8, a.get("ciudad"))
+        r = fuera.buscar(S, a.get("persona", ""), a.get("objetivo"), a.get("consulta"), a.get("limite") or 8, a.get("ciudad"),
+                         pais=a.get("pais"), excluir=a.get("excluir"), min_puntos=a.get("min_puntos") or 0)
+        if a.get("comprobar_ciudad") and r.get("gente"):
+            import enriquecer
+            r = enriquecer.en_ciudad(r, a.get("ciudad") or S.persona(S.by[a["persona"]]).get("ciudad") or "")
+        return r
+    if name == "redactar_mensaje":
+        import redactar
+        return redactar.para_perfil(S, a.get("persona", ""), a.get("url") or "", a.get("objetivo"), a.get("idioma") or "es")
     if name == "leer_publicaciones":
         if a.get("persona"):
             return X.analizar(persona=a["persona"])
@@ -274,7 +285,10 @@ class HTTP(BaseHTTPRequestHandler):
         if self.token and not hmac.compare_digest(self.headers.get("Authorization", ""), f"Bearer {self.token}"):
             return self._send(401, {"error": "Missing or wrong bearer token"})
         try:
-            req = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
+            n = int(self.headers.get("Content-Length") or 0)
+            if n > MAX_BODY:
+                raise ValueError("Request body too large")
+            req = json.loads(self.rfile.read(n) or b"{}")
         except json.JSONDecodeError:
             return self._send(400, {"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": "Parse error"}})
         r = handle(req)

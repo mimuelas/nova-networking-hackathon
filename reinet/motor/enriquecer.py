@@ -26,10 +26,13 @@ fuera.PROVEEDORES.update({
     "unipile": ("UNIPILE_API_KEY", "LinkedIn experience and posts, through your own connected account"),
 })
 MAX_POSTS = 8
+_CUENTA = []
 
 
 def _slug(url):
-    m = re.search(r"linkedin\.com/in/([^/?#]+)", url or "")
+    u = urllib.parse.urlparse(url if "://" in (url or "") else "https://" + (url or ""))
+    host = (u.hostname or "").lower()
+    m = re.match(r"/in/([^/?#]+)", u.path or "") if u.scheme in ("http", "https") and (host == "linkedin.com" or host.endswith(".linkedin.com")) else None
     if not m:
         raise ValueError("Pasa el enlace de un perfil: linkedin.com/in/…")
     return urllib.parse.unquote(m.group(1))
@@ -54,10 +57,13 @@ def _unipile(path):
 def _cuenta():
     if os.environ.get("UNIPILE_ACCOUNT_ID"):
         return os.environ["UNIPILE_ACCOUNT_ID"]
+    if _CUENTA:
+        return _CUENTA[0]  # en memoria, para no preguntarlo en cada perfil
     cuentas = _unipile("/accounts").get("data") or []
     li = next((c for c in cuentas if "linkedin" in json.dumps(c).lower()), None)
     if not li:
         raise ValueError("no LinkedIn account is connected in Unipile yet (dashboard → Accounts → connect LinkedIn)")
+    _CUENTA.append(li["id"])
     return li["id"]
 
 
@@ -174,3 +180,28 @@ def anuncios(marca, pais="ES", limite=5, fetch=None):
     propias = [a for a in out if marca.lower() in (a["pagina"] or "").lower()]
     return dict(base, modo="live (apify)", anuncios=out, de_su_pagina=len(propias),
                 gancho=(f"{propias[0]['pagina']} is running ads right now, the latest since {propias[0]['desde']}" if propias else None))
+
+
+# ---------- filtro por ciudad comprobada ----------
+MAX_VERIFICAR = 6  # cada perfil leído es una visita desde el LinkedIn del usuario: tope bajo a propósito
+
+
+def en_ciudad(resultado, ciudad, leer=None):
+    """Sobre una respuesta de fuera.buscar: lee los primeros perfiles y deja solo los que LinkedIn sitúa en esa ciudad.
+    Los que no se pueden comprobar salen aparte, no se dan por buenos."""
+    c = fuera._norm(ciudad or "")
+    if not c:
+        raise ValueError("Falta la ciudad")
+    leer = leer or perfil
+    dentro, fuera_, sin = [], [], []
+    for g in resultado.get("gente", [])[:MAX_VERIFICAR]:
+        r = leer(g["url"])
+        donde = (r.get("perfil") or {}).get("ciudad")
+        if not donde or not r["modo"].startswith("live (unipile"):
+            sin.append(g["nombre"])
+        elif c in fuera._norm(donde):
+            dentro.append(dict(g, ciudad=donde, experiencia=(r["perfil"].get("experiencia") or [])[:2], gancho=r.get("gancho")))
+        else:
+            fuera_.append({"nombre": g["nombre"], "ciudad": donde})
+    return dict(resultado, gente=dentro, ciudad_comprobada=ciudad, en_otra_ciudad=fuera_, sin_comprobar=sin,
+                nota_ciudad=f"Checked {len(dentro) + len(fuera_) + len(sin)} profiles (cap {MAX_VERIFICAR}) against their LinkedIn location.")

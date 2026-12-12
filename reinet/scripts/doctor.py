@@ -9,6 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "motor"))
 import enriquecer  # noqa: E402,F401  (registra Unipile)
 import fuera  # noqa: E402
+import redactar  # noqa: E402,F401  (registra Claude)
 
 for e in fuera.estado():
     print(f"{'OK ' if e['conectado'] else '-- '} {e['proveedor']:<10} {e['variable']:<30} {e['para']}")

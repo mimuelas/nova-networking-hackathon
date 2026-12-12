@@ -48,7 +48,7 @@ fuentes (leídas antes del evento, guardadas en data/)
     social.py  lee publicaciones y saca el gancho del mensaje
     vigia.py   suscripciones, novedades, correo (borrador o SMTP)
         │
-        ├── mcp_server.py   19 herramientas MCP · stdio y HTTP (--http 8767)
+        ├── mcp_server.py   20 herramientas MCP · stdio y HTTP (--http 8767)
         ├── api.py          envoltorio para la web: /api/health, /api/gente, /api/tool, /api/vigia/ronda
         └── scripts/vigia.py  la ronda que lanzaría el cron
         │
@@ -86,7 +86,7 @@ La coincidencia de texto es por raíces de palabra (`_stems`, `_cruce`). Es la p
 
 ### MCP
 
-- 19 herramientas: `buscar_fuera, enriquecer_perfil, anuncios_marca, personas, feed, reactivar, conocer, rutas, eventos, preparar_mensaje, buscar_perfiles, sala_buscar, sala_ficha, sala_recomendaciones, leer_publicaciones, vigia_activar, vigia_novedades, vigia_desactivar, cifras`. Un prompt: `reinet_hoy`.
+- 20 herramientas: `buscar_fuera, enriquecer_perfil, anuncios_marca, redactar_mensaje, personas, feed, reactivar, conocer, rutas, eventos, preparar_mensaje, buscar_perfiles, sala_buscar, sala_ficha, sala_recomendaciones, leer_publicaciones, vigia_activar, vigia_novedades, vigia_desactivar, cifras`. Un prompt: `reinet_hoy`.
 - Protocolo: `initialize` con versiones 2025-11-25, 2025-06-18 y 2025-03-26. `server/discover` responde -32601 para que un cliente más nuevo vuelva a `initialize`.
 - HTTP: POST `/mcp`, Bearer con `REINET_MCP_TOKEN`. Sin token solo acepta 127.0.0.1. Un `Origin` ajeno recibe 403.
 - Anotaciones (`readOnlyHint`…) y `structuredContent`; las listas van como `{"items": [...]}`.
@@ -103,7 +103,7 @@ La coincidencia de texto es por raíces de palabra (`_stems`, `_cruce`). Es la p
 ```
 python -I reinet/scripts/build.py            # regenera web/data.js y web/stats.js
 python -I reinet/scripts/serve.py            # http://127.0.0.1:8766/  (live.html, how.html)
-python -I reinet/tests/test_reinet.py        # 102 ok · 0 fallos (comprobado hoy)
+python -I reinet/tests/test_reinet.py        # 109 ok · 0 fallos (comprobado hoy)
 python -I reinet/motor/mcp_server.py         # MCP por stdio
 python -I reinet/motor/mcp_server.py --http 8767
 python -I reinet/scripts/vigia.py --suscribir S-xxxxxxxx tu@correo --simular 2
@@ -164,7 +164,7 @@ python -I reinet/scripts/vigia.py --suscribir S-xxxxxxxx tu@correo --simular 2
 4. ¿Qué falta para que el MCP funcione como conector remoto en Claude (transporte, OAuth, descripciones de herramientas)? Revisa `mcp_server.py` contra la especificación vigente.
 5. ¿Hay algún agujero en `scripts/serve.py` y en el modo HTTP del MCP (validación de entrada, tamaño de cuerpo, `Origin`, rutas de fichero)?
 6. ¿El vigía debería ser una tarea programada del propio Claude en vez de un cron nuestro?
-7. ¿Qué quitarías? Hay 19 herramientas; ocho son del dataset simulado.
+7. ¿Qué quitarías? Hay 20 herramientas; ocho son del dataset simulado.
 
 ## 12. Cambio de plan del 12/12 por la noche: el motor de datos
 
@@ -191,3 +191,22 @@ El patrón es el de los buscadores de contactos, en pequeño: **buscar → filtr
 3. La cascada es secuencial. Con 8 personas son 8 llamadas seguidas. ¿Paralelo con tope, o caché corta en memoria?
 4. No hay capa de modelo todavía. Idea: Claude solo para redactar el primer mensaje a partir de los datos ya citados, nunca para decidir quién sale. ¿Lo ves?
 5. Coste por consulta sin medir. ¿Dónde pondrías el contador?
+
+## 13. Revisión del agente de NotebookLM (12/12, noche) y qué se hizo
+
+Encontró un fallo que bloqueaba: `mcp_server.call()` no enrutaba las herramientas nuevas y caían en el dataset con «Persona desconocida». Las pruebas anteriores llamaban a los módulos directamente, por eso no saltó.
+
+| Hallazgo | Estado |
+|---|---|
+| Router MCP no enruta `buscar_fuera`, `enriquecer_perfil`, `anuncios_marca` | Arreglado, con test que pasa por `call()` |
+| `_slug()` aceptaba `evil.com/linkedin.com/in/x` | Arreglado: host exacto `linkedin.com` o subdominio, solo http(s) |
+| Duplicados entre `es.linkedin.com` y `www.linkedin.com` | Arreglado: se desduplica por ruta |
+| `Content-Length` sin tope en el MCP por HTTP | Arreglado: 1 MB (`serve.py` ya tenía 16 KB) |
+| `_cuenta()` de Unipile en cada perfil | Arreglado: en memoria |
+| Claude apagado | Hecho: `motor/redactar.py`, tool `redactar_mensaje`, Sonnet 5.5, probado en real |
+| Ruido geográfico | Hecho: filtro `pais` por subdominio y `comprobar_ciudad` con la ubicación de LinkedIn (tope 6 perfiles) |
+| BM25, diccionario ES/EN, penalizaciones | Pendiente |
+| Paralelismo, caché en memoria, contador de coste | Pendiente. Medido: comprobar 6 perfiles tarda 21 s en fila |
+| `--modo demo` con solo las herramientas reales | Pendiente |
+| `scripts/eval_motor.py` con pares etiquetados | Pendiente |
+| Probar el MCP dentro de un cliente (Claude Code o Desktop) | Pendiente |

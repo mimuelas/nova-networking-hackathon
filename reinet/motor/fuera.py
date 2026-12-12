@@ -141,7 +141,7 @@ def puntuar(a, p, objetivo=None):
     return pts, motivos
 
 
-def buscar(sala, persona, objetivo=None, consulta=None, limite=8, ciudad=None, fetch=None):
+def buscar(sala, persona, objetivo=None, consulta=None, limite=8, ciudad=None, fetch=None, pais=None, excluir=None, min_puntos=0):
     """Gente de fuera de la sala para `persona`. `fetch(q, n)` se puede inyectar (tests); si no, usa el buscador con clave."""
     if persona not in sala.by:
         raise ValueError(f"Persona desconocida en la sala: {persona}")
@@ -159,21 +159,32 @@ def buscar(sala, persona, objetivo=None, consulta=None, limite=8, ciudad=None, f
                         nota="Add FIRECRAWL_API_KEY (or APIFY_TOKEN) to reinet/.env to search outside the room. Nothing is made up without it.")
     limite = max(1, min(int(limite or 8), 20))
     en_sala = {_norm(b["nombre"]) for b in sala.P}
-    vistos, gente = set(), []
+    vistos, gente, fuera_filtro = set(), [], 0
+    pais = (pais or "").strip().lower()[:2] or None
+    vetadas = [_norm(x) for x in (excluir or []) if x and x.strip()]
     for q in qs:
         for r in fetch(q, limite + 4):
             p = _persona(r)
-            if not p or p["url"] in vistos or _norm(p["nombre"]) in en_sala:
+            clave = re.sub(r"^https?://[^/]+", "", p["url"]).rstrip("/").lower() if p else None  # es.linkedin y www.linkedin son la misma persona
+            if not p or clave in vistos or _norm(p["nombre"]) in en_sala:
                 continue
             if a["ciudad"] and _norm(p["nombre"]).split()[-1] == _norm(a["ciudad"]):
                 continue  # la ciudad coincidía con su apellido, no con dónde está
-            vistos.add(p["url"])
+            vistos.add(clave)
+            sub = re.match(r"https?://([a-z]{2})\.linkedin\.com", p["url"])
+            if pais and sub and sub.group(1) != pais:
+                fuera_filtro += 1  # el enlace es de otro país (mx., uk.…); «www» no dice nada y se queda
+                continue
+            if any(x in _norm(f"{p['titular'] or ''} {p['extracto']}") for x in vetadas):
+                fuera_filtro += 1
+                continue
             pts, motivos = puntuar(a, p, objetivo)
-            if not motivos:
+            if not motivos or pts < min_puntos:
                 continue  # sin motivo comprobable no sale
             gente.append({"nombre": p["nombre"], "titular": p["titular"], "puntos": pts,
                           "por_que": f"{_first(p['nombre'])} {PORQUE.get(objetivo, PORQUE[None])}: {p['titular'] or p['extracto']}",
                           "motivos": [{"dato": m, "fuente": "public search result"} for m in motivos],
                           "url": p["url"], "encontrado_con": q})
     gente.sort(key=lambda x: (-x["puntos"], x["nombre"]))
-    return dict(base, modo=f"live ({nombre_prov})", gente=gente[:limite], descartados=len(vistos) - len(gente))
+    return dict(base, modo=f"live ({nombre_prov})", gente=gente[:limite], descartados=len(vistos) - len(gente) - fuera_filtro,
+                filtros={"pais": pais, "excluir": vetadas, "min_puntos": min_puntos, "fuera_por_filtro": fuera_filtro})
