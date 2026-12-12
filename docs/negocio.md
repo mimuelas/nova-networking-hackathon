@@ -2,6 +2,8 @@
 
 12/12/2026, 19:10 (segunda versión). Borrador de Claude para que el equipo elija. Material interno.
 
+El modelo que Claude considera mejor (A, con la comunidad como socia y la licencia D después) está contado de corrido en `modelo-negocio.md`.
+
 Qué cambia respecto a la primera versión (18:40): Miguel pidió ver varios modelos para elegir en vez de uno solo, que pueda pagar cualquier tipo de usuario, y las opciones para la comunidad y para el precio. El coste por petición ya es el medido en el prototipo.
 
 Cómo leer las cifras
