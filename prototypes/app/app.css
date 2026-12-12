@@ -701,6 +701,13 @@ textarea.field { min-height: 150px; margin-top: var(--sp-3_5); }
 /* the deck: room under the top card for the two behind it to peek out */
 .first .first-stack { padding-bottom: calc(var(--sp-5) + 24px); }
 .first-stack .card.behind { left: 0; right: 0; top: var(--sp-6); }
+/* one height for the whole deck (set from JS): the link to the full profile sits at the bottom */
+.first-stack .card:not(.first-done) { display: flex; flex-direction: column; }
+.first-stack .card:not(.first-done) > .more { margin-top: auto; padding-top: var(--sp-3); }
+.first-stack .card.measure { position: absolute; left: 0; right: 0; top: 0; visibility: hidden; animation: none; }
+/* the small mark next to the wordmark, as on the start screen */
+.first-brand { gap: var(--sp-2); }
+.first-brand .mark { width: 30px; height: auto; }
 .first-act { display: flex; flex-direction: column; align-items: stretch; gap: var(--sp-1); margin: 0 calc(-1 * var(--pad)); }
 .first-act .first-more { align-self: center; }
 .first-btns { position: static; background: none; padding-bottom: var(--sp-2); }

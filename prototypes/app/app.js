@@ -665,7 +665,7 @@
     state.firstAt = state.firstAt || {};
     mount(`
       <section class="view first">
-        <div class="top flush"><span class="wordmark sm">ReiNet</span></div>
+        <div class="top flush first-brand">${MARK}<span class="wordmark sm">ReiNet</span></div>
         <h1 class="title first-h">¡Tenemos tus primeros pasos hacia tu siguiente ${esc(x)}!</h1>
         <div class="stack first-stack" id="stack"></div>
         <div class="first-act">
@@ -699,8 +699,11 @@
     acts.innerHTML = `<button class="key" type="button" id="pass">${lu("x", 18, 2)} Pasar</button>` +
       `<button class="key primary" type="button" id="primary">${esc(act.label)}</button>`;
     const el = $("#card");
-    const fit = () => $$(".card.behind", stack).forEach((b) => (b.style.height = `${el.offsetHeight}px`));
-    fit();
+    // every card in the deck gets the height of the tallest of the five, so passing one
+    // doesn't make the stack (and the headline centred with it) jump up and down
+    const h = deckHeight(pid, cards, stack);
+    el.style.minHeight = `${h}px`;
+    $$(".card.behind", stack).forEach((b) => (b.style.height = `${h}px`));
     const next = (dir) => {
       el.classList.remove("in");
       el.classList.add(dir === "right" ? "out-right" : "out-left");
@@ -722,6 +725,20 @@
       no.style.opacity = String(Math.max(0, Math.min(1, -dx / 90)));
     });
     if (i === 0) swipeDemo(el);
+  }
+
+  // Measures the cards off-screen at the stack's width and returns the tallest
+  function deckHeight(pid, rest, stack) {
+    const m = document.createElement("article");
+    m.className = "card measure";
+    stack.appendChild(m);
+    let max = 0;
+    rest.forEach(({ deck, card }, k) => {
+      m.innerHTML = cardHtml(pid, deck, card, k, rest.length);
+      max = Math.max(max, m.offsetHeight);
+    });
+    m.remove();
+    return max;
   }
 
   // All five passed: no blame, just "what was off?" with quick reasons (several allowed) and a free line.
