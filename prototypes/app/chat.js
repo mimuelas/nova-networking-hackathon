@@ -20,10 +20,10 @@ window.ReiNetChat = (() => {
   let H = null, busy = false;
 
   // ---------- state ----------
-  const load = (pid) => { try { return JSON.parse(localStorage.getItem(KEY(pid))) || { items: [], transcript: [] }; } catch { return { items: [], transcript: [] }; } };
-  function save(ck, st) {
-    try { localStorage.setItem(KEY(pid), JSON.stringify(st)); }
-    catch { try { localStorage.setItem(KEY(pid), JSON.stringify({ items: st.items.slice(-30), transcript: [] })); } catch { /* storage full: the chat lives until reload */ } }
+  const load = (key) => { try { return JSON.parse(localStorage.getItem(KEY(key))) || { items: [], transcript: [] }; } catch { return { items: [], transcript: [] }; } };
+  function save(key, st) {
+    try { localStorage.setItem(KEY(key), JSON.stringify(st)); }
+    catch { try { localStorage.setItem(KEY(key), JSON.stringify({ items: st.items.slice(-30), transcript: [] })); } catch { /* storage full: the chat lives until reload */ } }
   }
 
   // ---------- Gmail (the person's own Google permission) ----------
