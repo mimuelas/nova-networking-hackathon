@@ -57,7 +57,7 @@ a { color: inherit; }
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  overflow-x: clip;
+  overflow: clip; /* clips sticky bars to the rounded frame without breaking sticky */
   background: var(--alu-2);
 }
 @media (min-width: 560px) {
@@ -232,7 +232,10 @@ p { margin: 0; }
 
 /* ---------- Start: search ---------- */
 /* centred like an app home: wordmark, headline, typing line, search */
-.start-c { padding-top: 18vh; text-align: center; }
+.start-c { padding-top: 14vh; text-align: center; }
+.start-c .mark { display: block; width: 46px; height: auto; margin: 0 auto 12px; }
+.start-c .ring { fill: none; stroke: var(--ink); stroke-width: 7; }
+.start-c .spark { fill: var(--orange); }
 .start-c .wordmark { display: block; font-size: 38px; }
 .start .display { margin-top: 26px; font-size: 23px; line-height: 1.15; letter-spacing: -0.015em; font-variation-settings: "wdth" 104; }
 .typer { margin: 12px auto 0; font-size: 17px; line-height: 1.35; color: var(--ink-2); }
@@ -646,6 +649,13 @@ textarea.field { min-height: 150px; margin-top: 14px; }
 .pick[aria-pressed="true"] .pick-c { background: var(--orange); border-color: var(--orange); color: #fff; }
 .pick:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 .search-box.other { margin-top: 10px; }
+/* Thumb zone: on the onboarding choice screens the question stays at the top and the options
+   sit at the bottom, right above the button (the browser scrolls a focused field above the keyboard). */
+.onb .aim-pills, .onb .picks { margin-top: auto; padding-top: 22px; margin-bottom: 6px; }
+.onb .aim-pills ~ .onb-act, .onb .picks ~ .onb-act { margin-top: 0; }
+/* aim screen: the field moves down with its pills, one block above the button */
+.onb .aim-box { margin-top: auto; }
+.onb .aim-box ~ .aim-pills { margin-top: 14px; padding-top: 0; }
 
 /* ---------- First result ---------- */
 .first .top { justify-content: center; min-height: 62px; }

@@ -77,15 +77,17 @@
     return null;
   }
 
+  // two-ring logo, shared by the splash (animated) and the start screen (still)
+  const MARK = `<svg class="mark" viewBox="0 0 220 140" aria-hidden="true">
+          <circle class="ring l" cx="72.5" cy="70" r="60"/>
+          <circle class="ring r" cx="147.5" cy="70" r="60"/>
+          <circle class="spark" cx="110" cy="70" r="14.5"/>
+        </svg>`;
   // ---------- 00 · splash: the wordmark fades in, then the app opens ----------
   function viewSplash() {
     mount(`
       <section class="view splash" id="splash" aria-label="ReiNet">
-        <svg class="mark" viewBox="0 0 220 140" aria-hidden="true">
-          <circle class="ring l" cx="72.5" cy="70" r="60"/>
-          <circle class="ring r" cx="147.5" cy="70" r="60"/>
-          <circle class="spark" cx="110" cy="70" r="14.5"/>
-        </svg>
+        ${MARK}
         <span class="wordmark">ReiNet</span>
       </section>`, "start");
     const s = $("#splash");
@@ -131,6 +133,7 @@
     mount(`
       <section class="view start">
         <div class="start-c">
+        ${MARK}
         <span class="wordmark">ReiNet</span>
         <h1 class="display">Haz crecer tu red.</h1>
         <p class="typer">En cuestión de segundos, te encontramos a<br><span class="tw"><span id="tw" aria-hidden="true"></span><i class="caret"></i></span><span class="sr">tu próximo cofounder, compañero de trabajo o empleado.</span></p>
