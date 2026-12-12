@@ -82,10 +82,12 @@ const LABEL = {
   gmail_buscar: "Buscando en tu Gmail", telegram_avisar: "Escribiéndote por Telegram",
 };
 
-export function systemPrompt({ perfil, pid, channel, connectors, eventos }) {
+export function systemPrompt({ perfil, pid, channel, connectors, eventos, tarjetas }) {
   const nombre = (perfil && perfil.nombre) || "la persona";
   const hoy = new Date().toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Madrid" });
   const datasetId = /^(R\d{3}|[JT]-[A-Z]+)$/.test(pid || "") ? pid : null;
+  const salaId = /^S-/.test(pid || "") ? pid : null; // someone from the room who signed in through the live lookup
+  const enVivo = /^V-/.test(pid || ""); // someone outside the room, read live: the engine's decks do not know them
   const donde = channel === "telegram"
     ? `Hablas con ${nombre} por Telegram: texto plano, sin Markdown, respuestas breves. Aquí los borradores van como texto en tu respuesta, y ${nombre} los copia y los envía.`
     : `Hablas con ${nombre} en el chat de la app, en el móvil: respuestas cortas y claras, sin tablas ni títulos; como mucho una lista breve.`;
@@ -98,10 +100,13 @@ Hoy es ${hoy} (hora de Madrid). Estamos en el hackathon Claude Community × Nova
 ${eventos && eventos.length ? `
 Eventos reales de Luma en Madrid que la app le enseña esta semana (fuente: Luma; «encaje» dice si el motor ve relación con su perfil o si solo es un evento abierto):
 ${JSON.stringify(eventos)}
+` : ""}${tarjetas && tarjetas.length ? `
+Personas que la app ya le propone en sus barajas (el motor decidió quién y por qué; «simulado» = perfil del dataset):
+${JSON.stringify(tarjetas)}
 ` : ""}
 Qué datos tienes:
-- La sala del hackathon: 47 personas reales (43 participantes y 4 jueces) con su ficha pública (BuilderBase, LinkedIn, web). Herramientas sala_*; sus ids empiezan por S-. Para saber el id de alguien, también el de ${nombre}, usa sala_buscar con su nombre.
-- El dataset del reto: 200 personas SIMULADAS por la organización (ids R001-R200). Herramientas reactivar, conocer, rutas, eventos y buscar_perfiles.${datasetId ? ` El id de ${nombre} para esas herramientas es ${datasetId}.` : ""} Cuando cites a alguien del dataset, di que es un perfil simulado.
+- La sala del hackathon: 47 personas reales (43 participantes y 4 jueces) con su ficha pública (BuilderBase, LinkedIn, web). Herramientas sala_*; sus ids empiezan por S-. Para saber el id de alguien, usa sala_buscar con su nombre.${salaId ? ` El id de sala de ${nombre} es ${salaId}.` : ""}
+- El dataset del reto: 200 personas SIMULADAS por la organización (ids R001-R200). Herramientas reactivar, conocer, rutas, eventos y buscar_perfiles.${datasetId ? ` El id de ${nombre} para esas herramientas es ${datasetId}.` : enVivo || salaId ? ` ${nombre} no está en ese dataset: reactivar, conocer, rutas y eventos no le conocen, así que no las llames con su nombre; usa las tarjetas de abajo y, para buscar más, buscar_fuera y sala_oportunidades pasando su perfil.` : ""} Cuando cites a alguien del dataset, di que es un perfil simulado.
 - Cualquier persona, esté o no en la sala: buscar_persona (nombre y, si lo hay, una pista o su LinkedIn) monta su ficha en vivo con fuentes; tarda 6-9 segundos.
 - Fuera de la sala: buscar_fuera y enriquecer_perfil leen resultados públicos en vivo y tardan unos segundos; anuncios_marca lee la biblioteca de anuncios de Meta.
 - Las herramientas de ${nombre}: Gmail ${connectors.gmail ? "conectado" : "sin conectar"}, Telegram ${connectors.telegram ? "enlazado" : "sin enlazar"}. Se conectan en Configuración › Herramientas; si te piden algo que las necesita y no están, dilo en una frase.

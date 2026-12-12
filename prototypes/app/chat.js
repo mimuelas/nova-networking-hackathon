@@ -138,7 +138,9 @@ window.ReiNetChat = (() => {
     return {
       nombre: s.name && s.name.split(" ").length > 1 && s.name.split(" ")[0] === H.first(q.nombre) ? s.name : q.nombre || s.name || "",
       rol: q.rol || q.cargo || "", empresa: q.empresa || "", ciudad: q.ciudad || "", area: q.area || "", sector: q.sector || "", seniority: q.seniority || "",
-      temas: q.temas || undefined, perfil_simulado_del_dataset: q.fuente === "dataset" ? true : undefined,
+      temas: q.temas || undefined, titular: q.titular || undefined, linkedin: q.linkedin || undefined,
+      perfil_simulado_del_dataset: q.fuente === "dataset" ? true : undefined,
+      leido_en_vivo_de_fuentes_publicas: f && f.importado && f.importado.en_vivo ? true : undefined,
       aspira_a: o.aspira || undefined,
       busca: (o.buscas || [o.busca]).filter(Boolean).map((g) => name(H.GOALS, g) || g),
       prefiere_conectar_por: (o.como || []).map((w) => name(H.WAYS, w) || w),
@@ -268,7 +270,11 @@ window.ReiNetChat = (() => {
       try {
         const g = gmail();
         const eventos = ((f.barajas && f.barajas.eventos) || []).filter((c) => c.evento).slice(0, 6).map((c) => ({ nombre: c.evento.nombre, inicio: c.evento.inicio, lugar: c.evento.lugar || undefined, url: c.evento.url, encaje: c.por_que || undefined }));
-        const r = await api("/api/chat", { message: text, transcript: st.transcript, pid, perfil: perfilOf(pid), eventos, connectors: g ? { gmail: { access_token: g.access_token, email: g.email } } : {} });
+        // the people the app already proposes, so the agent talks about the same ones the screens show
+        const tarjetas = ["reactivar", "conocer", "rutas"].flatMap((d) => ((f.barajas && f.barajas[d]) || []).filter((c) => c.persona).slice(0, 4).map((c) => ({
+          baraja: d, nombre: c.persona.nombre, rol: c.persona.rol || undefined, empresa: c.persona.empresa || undefined, por_que: c.por_que || c.titular || undefined,
+          simulado: c.persona.fuente === "dataset" ? true : undefined })));
+        const r = await api("/api/chat", { message: text, transcript: st.transcript, pid, perfil: perfilOf(pid), eventos, tarjetas, connectors: g ? { gmail: { access_token: g.access_token, email: g.email } } : {} });
         if (!r.ok || !r.body) {
           const j = await r.json().catch(() => ({}));
           handle({ t: "error", message: r.status === 401 ? "Tu sesión ha caducado. Vuelve a entrar para hablar con tu agente." : j.error || "El agente no está disponible ahora mismo." });

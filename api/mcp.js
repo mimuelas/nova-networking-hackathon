@@ -40,7 +40,7 @@ async function rpc(msg, ctx) {
       let out;
       if (name === "mi_perfil") {
         const pid = ctx.me.pid || "";
-        out = { perfil: ctx.me.perfil || {}, id_dataset: /^(R\d{3}|[JT]-[A-Z]+)$/.test(pid) ? pid : null,
+        out = { perfil: ctx.me.perfil || {}, id_dataset: /^(R\d{3}|[JT]-[A-Z]+)$/.test(pid) ? pid : null, id_sala: /^S-/.test(pid) ? pid : null,
           nota: "Para las herramientas sala_* hace falta su id de sala (S-…): búscalo con sala_buscar por su nombre. Si no está en la sala, usa buscar_persona con su nombre." };
       } else if (NAMES.has(name)) out = await engine(ctx, name, args);
       else return { jsonrpc: "2.0", id, error: { code: -32602, message: `Unknown tool: ${name}` } };
