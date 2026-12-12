@@ -1,0 +1,405 @@
+{
+  "fuente": "Nova Recruiter MCP · search_create/search_execute titulada «Nombre · puesto», búsqueda por puesto + empresa, después profile_details (experiences)",
+  "consultado": "2026-12-12",
+  "metodo": "Staging anonimiza nombre y apellido, así que se busca por puesto actual + empresa y se confirma con titular, ciudad y estudios frente a su LinkedIn. Confianza alta = titular o trayectoria coinciden sin duda; media = por descarte. Solo datos profesionales: sin email, teléfono, ids de Nova ni enlaces de perfil.",
+  "personas": {
+    "S-8fd43c92": {
+      "nombre": "Simeón Martín Kupriyenko",
+      "busqueda": 4224,
+      "confianza": "alta",
+      "cotejo": "Titular idéntico (AI Engineer @ Sopra Steria · RAISE Hackathon Winner · MSc AI), Madrid; HORSE Powertrain citado en su LinkedIn",
+      "experiencia": [
+        {
+          "cargo": "AI Engineer (multi-agent AIOps, LangGraph, MCP)",
+          "empresa": "Sopra Steria",
+          "desde": "2026-09"
+        },
+        {
+          "cargo": "Forward Deployed Engineer",
+          "empresa": "Horse Powertrain",
+          "desde": "2025-04",
+          "hasta": "2026-09"
+        }
+      ],
+      "estudios": [
+        "Master's in Artificial Intelligence, UNIR"
+      ]
+    },
+    "S-cb9ee16a": {
+      "nombre": "Enrique Aldama",
+      "busqueda": 4228,
+      "confianza": "alta",
+      "cotejo": "Titular equivalente (AI Research @ JetBrains · Double BSc SWE + Maths @ URJC · Startup Dev), Madrid",
+      "experiencia": [
+        {
+          "cargo": "Research Intern",
+          "empresa": "JetBrains",
+          "desde": "2026-06"
+        },
+        {
+          "cargo": "Front-end lead",
+          "empresa": "Portrip",
+          "desde": "2024-01",
+          "hasta": "2026-07"
+        }
+      ],
+      "estudios": [
+        "Double degree Software Engineering + Mathematics, Universidad Rey Juan Carlos"
+      ]
+    },
+    "S-2f1d5707": {
+      "nombre": "German Parada",
+      "busqueda": 4230,
+      "confianza": "alta",
+      "cotejo": "Co-Fundador & CEO @Finlai, Madrid, Durham University, ex-McKinsey: todo coincide con su LinkedIn",
+      "experiencia": [
+        {
+          "cargo": "Co-founder & CEO",
+          "empresa": "Finlai",
+          "desde": "2026-05"
+        },
+        {
+          "cargo": "AI Engineer / Forward Deployed Engineer",
+          "empresa": "StackAI",
+          "desde": "2025-10",
+          "hasta": "2026-06"
+        },
+        {
+          "cargo": "Senior Data Scientist",
+          "empresa": "McKinsey & Company",
+          "desde": "2024-01",
+          "hasta": "2025-10"
+        },
+        {
+          "cargo": "Analytics and AI Solutions Developer",
+          "empresa": "Opensee (Paris)",
+          "desde": "2022-09",
+          "hasta": "2023-11"
+        }
+      ],
+      "estudios": [
+        "MSci Mathematics and Computer Science, Durham University"
+      ]
+    },
+    "S-d22cce5c": {
+      "nombre": "Juan González Magadalena",
+      "busqueda": 4226,
+      "confianza": "alta",
+      "cotejo": "Data Scientist en Management Solutions, «computer engineer and statistician», máster en Comillas: coincide con su LinkedIn",
+      "experiencia": [
+        {
+          "cargo": "Senior Data Scientist / AI Specialist",
+          "empresa": "Management Solutions",
+          "desde": "2025-09"
+        },
+        {
+          "cargo": "Data Scientist",
+          "empresa": "Management Solutions",
+          "desde": "2023-09",
+          "hasta": "2025-09"
+        },
+        {
+          "cargo": "Research intern (IoT)",
+          "empresa": "AIR Institute (Valladolid)",
+          "desde": "2023-01",
+          "hasta": "2023-05"
+        }
+      ],
+      "estudios": [
+        "Master's in Business Consulting, Universidad Pontificia Comillas ICAI-ICADE"
+      ]
+    },
+    "S-3e64bd82": {
+      "nombre": "Mario Medrano",
+      "busqueda": 4229,
+      "confianza": "alta",
+      "cotejo": "Cofundador de Caudals en Valladolid, MSc Telecom, especialista en deep learning y visión: coincide con su LinkedIn",
+      "experiencia": [
+        {
+          "cargo": "Cofounder",
+          "empresa": "Caudals",
+          "desde": "2025-11"
+        },
+        {
+          "cargo": "Research Intern, deep learning for rehabilitation",
+          "empresa": "ETSIT Universidad de Valladolid",
+          "desde": "2024-10",
+          "hasta": "2026-03"
+        }
+      ],
+      "estudios": [
+        "MSc Telecommunications Engineering, Universidad de Valladolid"
+      ]
+    },
+    "S-6f9be528": {
+      "nombre": "Alonso Sandoval",
+      "busqueda": 4229,
+      "confianza": "media",
+      "cotejo": "Caudals tiene dos cofundadores en Nova, ingenieros de telecomunicación en Valladolid; el otro cuadra con Mario Medrano, así que este es Alonso por descarte",
+      "experiencia": [
+        {
+          "cargo": "Co-Founder",
+          "empresa": "Caudals",
+          "desde": "2025-11"
+        },
+        {
+          "cargo": "R&D engineer, payment systems",
+          "empresa": "INNOPAGO",
+          "desde": "2024-11"
+        },
+        {
+          "cargo": "Member",
+          "empresa": "The Exponential Fellowship",
+          "desde": "2026-09"
+        }
+      ],
+      "estudios": [
+        "Telecommunications Engineering, Universidad de Valladolid"
+      ]
+    },
+    "S-9828acc2": {
+      "nombre": "Álvaro Torró",
+      "busqueda": 4198,
+      "confianza": "alta",
+      "cotejo": "AI Engineer en Shakers, Valencia, UPV. Nova tiene dos fichas con la misma trayectoria (perfil duplicado); las dos dicen lo mismo",
+      "experiencia": [
+        {
+          "cargo": "AI Engineer",
+          "empresa": "Shakers",
+          "desde": "2025-07"
+        },
+        {
+          "cargo": "Junior Ambassador, Innovation and Prototyping",
+          "empresa": "Microsoft",
+          "desde": "2025-01",
+          "hasta": "2025-06"
+        },
+        {
+          "cargo": "Product Intern",
+          "empresa": "Shakers",
+          "desde": "2025-01",
+          "hasta": "2025-06"
+        }
+      ],
+      "estudios": [
+        "Universitat Politècnica de València (UPV)"
+      ]
+    },
+    "S-046e3b47": {
+      "nombre": "Jaime González Casero",
+      "busqueda": 4242,
+      "confianza": "alta",
+      "cotejo": "Forward Deployed Engineer en Alvarez & Marsal, Madrid, «Fintech & Core Banking»; antes lideró el squad de pricing en Julius Baer: coincide con su LinkedIn",
+      "experiencia": [
+        {
+          "cargo": "Forward Deployed Engineer (AI Lab)",
+          "empresa": "Alvarez & Marsal",
+          "desde": "2026-10"
+        },
+        {
+          "cargo": "Tech Lead, pricing app at Julius Baer",
+          "empresa": "UST",
+          "desde": "2026-03",
+          "hasta": "2026-10"
+        },
+        {
+          "cargo": "AI Engineer & Tech Lead (agent framework)",
+          "empresa": "CaixaBank Tech",
+          "desde": "2025-03",
+          "hasta": "2026-03"
+        },
+        {
+          "cargo": "Integration Engineer",
+          "empresa": "SS&C Technologies",
+          "desde": "2024-06",
+          "hasta": "2025-03"
+        },
+        {
+          "cargo": "IT Specialist Solution Designer",
+          "empresa": "Vodafone",
+          "desde": "2023-01",
+          "hasta": "2023-12"
+        }
+      ],
+      "estudios": [
+        "Master's in Actuarial and Financial Sciences, Universidad Rey Juan Carlos"
+      ]
+    },
+    "S-dcdfe41e": {
+      "nombre": "Ramses Contreras",
+      "busqueda": 4243,
+      "confianza": "alta",
+      "cotejo": "Titular idéntico (Builder | USC, Bocconi, UCSC & UC3M), Founding Engineer en Evios, Madrid, ex-Celonis",
+      "experiencia": [
+        {
+          "cargo": "Founding Engineer",
+          "empresa": "Evios",
+          "desde": "2026-04"
+        },
+        {
+          "cargo": "Process Intelligence and AI Consultant",
+          "empresa": "Celonis",
+          "desde": "2024-09",
+          "hasta": "2025-10"
+        },
+        {
+          "cargo": "Data Scientist (internal AI and automation)",
+          "empresa": "Celonis",
+          "desde": "2023-07",
+          "hasta": "2024-09"
+        }
+      ],
+      "estudios": [
+        "Computer Engineering and Business Administration, Universidad Carlos III de Madrid",
+        "University of Southern California",
+        "Bocconi",
+        "UC Santa Cruz"
+      ]
+    },
+    "S-915b21fd": {
+      "nombre": "Luis Garcia Castro",
+      "busqueda": 4244,
+      "confianza": "alta",
+      "cotejo": "Titular «Palantir Forward Deployed Engineer» y empresa actual Igeneris en Madrid: coincide con su LinkedIn",
+      "experiencia": [
+        {
+          "cargo": "Palantir Deployment Strategist",
+          "empresa": "Igeneris",
+          "desde": "2025-12"
+        },
+        {
+          "cargo": "Strategy Associate",
+          "empresa": "EY-Parthenon",
+          "desde": "2024-09",
+          "hasta": "2025-12"
+        },
+        {
+          "cargo": "Global Strategy & Data Analytics",
+          "empresa": "Baker McKenzie",
+          "desde": "2024-02",
+          "hasta": "2024-07"
+        }
+      ],
+      "estudios": []
+    },
+    "S-b27768b4": {
+      "nombre": "Njegos Jankovic",
+      "busqueda": 4246,
+      "confianza": "alta",
+      "cotejo": "Titular idéntico (AI Engineer | PhD, Power Systems Stability | Azure, LLM agents, MCP), Mjølner Informatics, Madrid, PhD en Comillas",
+      "experiencia": [
+        {
+          "cargo": "AI Engineer",
+          "empresa": "Mjølner Informatics",
+          "desde": "2026-04"
+        },
+        {
+          "cargo": "Control Engineer",
+          "empresa": "Mjølner Informatics",
+          "desde": "2024-11",
+          "hasta": "2026-04"
+        },
+        {
+          "cargo": "Control Engineer, power electronics",
+          "empresa": "SepsaMedha",
+          "desde": "2023-09",
+          "hasta": "2024-11"
+        },
+        {
+          "cargo": "Visiting Researcher",
+          "empresa": "SINTEF Energy Research (Norway)",
+          "desde": "2022-09",
+          "hasta": "2022-12"
+        },
+        {
+          "cargo": "Researcher, power system stability",
+          "empresa": "IMDEA Energy",
+          "desde": "2019-09",
+          "hasta": "2023-08"
+        },
+        {
+          "cargo": "Modeling Engineer",
+          "empresa": "Typhoon HIL (Serbia)",
+          "desde": "2018-04",
+          "hasta": "2019-09"
+        }
+      ],
+      "estudios": [
+        "PhD in Electrical Energy, Universidad Pontificia Comillas"
+      ]
+    },
+    "S-e79841cb": {
+      "nombre": "Sergio González",
+      "busqueda": 4253,
+      "confianza": "alta",
+      "cotejo": "IBM Consultant y MarTech Solution Architect, University of York: coincide con su LinkedIn (único resultado)",
+      "experiencia": [
+        {
+          "cargo": "MarTech Solution Architect (pre-sales, IBEX 35 accounts)",
+          "empresa": "IBM",
+          "desde": "2023-09"
+        },
+        {
+          "cargo": "Frontend Developer",
+          "empresa": "Accenture Song",
+          "desde": "2021-09",
+          "hasta": "2022-06"
+        }
+      ],
+      "estudios": [
+        "BSc Interactive Media, University of York"
+      ]
+    },
+    "S-e8958e25": {
+      "nombre": "Emilio Molina Román",
+      "busqueda": 4249,
+      "confianza": "alta",
+      "cotejo": "Fundador de Ercel en Madrid: agentes de IA a medida, seguridad y AI Act. Coincide con su LinkedIn",
+      "experiencia": [
+        {
+          "cargo": "Founder · AI implementation, security and AI Act compliance",
+          "empresa": "Ercel AI",
+          "desde": "2026-01"
+        },
+        {
+          "cargo": "Full stack developer",
+          "empresa": "IRIS Technology Solutions",
+          "desde": "2023-03",
+          "hasta": "2025-12"
+        }
+      ],
+      "estudios": []
+    },
+    "S-7b5de624": {
+      "nombre": "Iñaki Dellibarda",
+      "busqueda": 4247,
+      "confianza": "media",
+      "cotejo": "Robótica de exoesqueletos en CSIC con máster en Ingeniería Biomédica por la UPM, como cuenta su LinkedIn; el titular de Nova es anterior y no nombra los agentes LLM/VLM",
+      "experiencia": [
+        {
+          "cargo": "Robotics Engineer, lower-limb exoskeleton",
+          "empresa": "CSIC",
+          "desde": "2026-02"
+        },
+        {
+          "cargo": "Hardware development engineer",
+          "empresa": "TEMAI Ingenieros",
+          "desde": "2025-04",
+          "hasta": "2025-08"
+        }
+      ],
+      "estudios": [
+        "MEng Biomedical Engineering, Universidad Politécnica de Madrid"
+      ]
+    }
+  },
+  "no_encontrados": {
+    "Danil Miachin": "ambigua: dos fichas de Align Technology en Madrid con el mismo titular y la HSE; no se puede elegir",
+    "Angels Gutierrez": "0 resultados como Product Designer freelance en Barcelona ni en haddock",
+    "Antonio Rivero Toledo": "EDIBS da 90 fichas, ninguna de desarrollo de IA",
+    "Javier Milagro Caro": "Rebotica no aparece como empresa suya en Nova",
+    "ángel martín": "no está entre las 10 fichas de Causa Prima",
+    "Keneth Ruiz": "las fichas de Burlingame Studios son de Guatemala"
+  },
+  "no_buscados": "Estudiantes y perfiles sin empresa o sin bio (no hay con qué cotejar), más Héctor Moyano, Pablo Tuñón, Jorge Asenjo, Tina Azimi y Álvaro Carpintero por tiempo"
+}

@@ -1,0 +1,85 @@
+/* ReiNet · live.html y how.html. Marca: brand book v1 de Angels (docs/producto/brand-book-v1.pdf, dic 2026).
+   80 % aluminio, 15 % tinta, como mucho 5 % naranja. El naranja es relleno, nunca letra sobre aluminio.
+   Una sola familia, Archivo: la jerarquía la dan el peso y la anchura. El verde es solo un punto de estado.
+   Móvil primero: todo cabe en 360 px y crece desde ahí. */
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap");
+:root{
+  --alu-0:#d9d8d3;--alu-1:#e6e5e0;--alu-2:#f1f0ec;--alu-3:#faf9f6;--hair:#e1e0da;--line:#d3d2cc;
+  --ink:#111110;--ink-2:#3b3b38;--grey:#63625d;
+  --orange:#ff5a1f;--orange-press:#d9430c;--orange-pale:#ffd9c9;--orange-wash:#fff3ec;
+  --lcd:#141413;--lcd-ink:#ecebe5;--lcd-dim:#9c9b95;--lcd-rule:#2c2c2a;--led:#26c06b;
+  --f:"Archivo","Helvetica Neue",Helvetica,sans-serif;--code:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --r-card:28px;--r-key:16px;--pad:20px;
+  --ease:cubic-bezier(.22,.8,.24,1);
+  --soft:0 1px 1px rgba(17,17,16,.03),0 18px 40px -24px rgba(17,17,16,.22);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;min-height:100dvh;background:var(--alu-2);color:var(--ink);font:16px/1.45 var(--f);font-variation-settings:"wdth" 100;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+img{max-width:100%}
+code{font-family:var(--code);font-size:.92em}
+.num{font-variant-numeric:tabular-nums}
+.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding-inline:var(--pad)}
+
+/* titulares: Archivo ancha y en negrita */
+.display{font-weight:700;font-size:clamp(34px,7.2vw,64px);line-height:1.02;letter-spacing:-.025em;font-variation-settings:"wdth" 118;text-wrap:balance}
+.title{font-weight:700;font-size:clamp(24px,4.4vw,34px);line-height:1.08;letter-spacing:-.02em;font-variation-settings:"wdth" 112;text-wrap:balance}
+.lede{font-size:clamp(16px,2.2vw,18px);color:var(--ink-2);max-width:56ch}
+.label{font-weight:500;font-size:13.5px;color:var(--grey)}
+
+/* cabecera: aluminio, logotipo con su LED naranja delante */
+.top{position:sticky;top:0;z-index:20;background:rgba(241,240,236,.92);backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--hair)}
+.top .wrap{display:flex;align-items:center;gap:10px;min-height:58px;padding-top:calc(env(safe-area-inset-top));flex-wrap:nowrap}
+.logo{display:inline-flex;align-items:center;gap:9px;text-decoration:none;flex:none}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--orange)}
+.logo b{font-weight:800;font-size:19px;letter-spacing:-.02em;font-variation-settings:"wdth" 118}
+.top nav{display:flex;gap:2px;margin-left:auto;min-width:0}
+.top nav a{text-decoration:none;font-weight:550;font-size:14px;color:var(--grey);padding:8px 11px;border-radius:999px;white-space:nowrap;transition:background .2s,color .2s}
+.top nav a:hover{color:var(--ink)}
+.top nav a[aria-current]{color:var(--ink);background:var(--alu-1)}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--grey);white-space:nowrap}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--line);flex:none}
+.status.on i{background:var(--led)}
+.status.off i{background:var(--orange)}
+
+/* teclas: se hunden 2 px al pulsarlas; solo la principal es naranja */
+.key{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 20px;border:1px solid var(--hair);border-radius:var(--r-key);background:var(--alu-3);color:var(--ink);font-weight:650;font-size:16px;text-decoration:none;white-space:nowrap;box-shadow:0 2px 0 var(--line);transition:transform .08s,box-shadow .08s,background .2s;user-select:none}
+.key:active:not(:disabled){transform:translateY(2px);box-shadow:0 0 0 var(--line)}
+.key.primary{background:var(--orange);border-color:var(--orange);box-shadow:0 2px 0 var(--orange-press)}
+.key.primary:active:not(:disabled){background:var(--orange-press);box-shadow:0 0 0 var(--orange-press)}
+.key.dark{background:var(--ink);color:var(--alu-2);border-color:var(--ink);box-shadow:0 2px 0 #000}
+.key.quiet{background:transparent;box-shadow:none;border-color:transparent;color:var(--grey);min-height:44px;padding:0 10px}
+.key.sm{min-height:44px;padding:0 14px;font-size:14.5px;border-radius:12px}
+.key.block{width:100%}
+
+/* de dónde sale un dato: etiqueta gris, sin color por fuente */
+.src{display:inline-flex;align-items:center;font-size:12px;font-weight:500;padding:3px 9px;border-radius:999px;background:var(--alu-2);color:var(--grey);white-space:nowrap;text-decoration:none}
+a.src:hover{color:var(--ink)}
+
+/* los dos anillos del logotipo: entran de cada lado y el punto se enciende donde se cruzan */
+.rings{display:block;overflow:visible}
+.rings circle{fill:none;stroke:var(--ink);stroke-width:7}
+.rings .spark{fill:var(--orange);stroke:none}
+.rings.play .l{animation:ringL .9s var(--ease) both}
+.rings.play .r{animation:ringR .9s var(--ease) both}
+.rings.play .spark{animation:spark .8s var(--ease) .95s both}
+.rings.busy .spark{animation:breathe 1.6s ease-in-out infinite}
+@keyframes ringL{from{opacity:0;transform:translateX(-58px)}40%{opacity:1}to{opacity:1;transform:none}}
+@keyframes ringR{from{opacity:0;transform:translateX(58px)}40%{opacity:1}to{opacity:1;transform:none}}
+@keyframes spark{from{opacity:0}to{opacity:1}}
+@keyframes breathe{50%{opacity:.25}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+@media(max-width:520px){
+  .top nav a{padding:8px 8px;font-size:13.5px}
+  .top .status span{display:none}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

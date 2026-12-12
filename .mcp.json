@@ -3,6 +3,13 @@
     "nova-recruiter": {
       "type": "http",
       "url": "https://staging-parallax.preview.novatalent.com/recruiter/mcp"
+    },
+    "reinet": {
+      "command": "python",
+      "args": [
+        "-I",
+        "reinet/motor/mcp_server.py"
+      ]
     }
   }
 }

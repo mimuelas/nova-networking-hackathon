@@ -1,0 +1,163 @@
+"""ReiNet · enriquecer en cascada.
+
+El patrón que usan los buscadores de contactos: para cada dato se prueban los proveedores por orden, se para en el
+primero que contesta y se guarda quién lo dijo. Aquí, para una persona de fuera de la sala (un enlace de LinkedIn):
+
+  1. Unipile, con la cuenta de LinkedIn del propio usuario: experiencia, estudios y publicaciones.
+  2. Apify, con un actor de posts de LinkedIn, si hay uno configurado.
+  3. El buscador (Firecrawl): solo titular y extracto públicos.
+
+Y para una marca: sus anuncios activos en la biblioteca de anuncios de Meta (Apify).
+
+Todo bajo demanda y sin guardar. La respuesta dice qué proveedores se probaron y cuál contestó. Sin email ni teléfono.
+"""
+import json
+import os
+import re
+import urllib.error
+import urllib.parse
+import urllib.request
+
+import fuera
+from social import analizar_textos
+
+fuera.PROVEEDORES.update({
+    "unipile": ("UNIPILE_API_KEY", "LinkedIn experience and posts, through your own connected account"),
+})
+MAX_POSTS = 8
+
+
+def _slug(url):
+    m = re.search(r"linkedin\.com/in/([^/?#]+)", url or "")
+    if not m:
+        raise ValueError("Pasa el enlace de un perfil: linkedin.com/in/…")
+    return urllib.parse.unquote(m.group(1))
+
+
+# ---------- 1. Unipile (API v2: dirección fija, la cuenta va en la ruta) ----------
+UNIPILE = "https://api.unipile.com/v2"
+
+
+def _unipile(path):
+    req = urllib.request.Request(UNIPILE + path, headers={"X-API-KEY": os.environ["UNIPILE_API_KEY"], "accept": "application/json",
+                                                          "User-Agent": "reinet/0.1"})
+    try:
+        with urllib.request.urlopen(req, timeout=45) as r:
+            return json.loads(r.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        raise ValueError(f"Unipile answered {e.code}") from None
+    except urllib.error.URLError as e:
+        raise ValueError(f"Unipile could not be reached: {e.reason}") from None
+
+
+def _cuenta():
+    if os.environ.get("UNIPILE_ACCOUNT_ID"):
+        return os.environ["UNIPILE_ACCOUNT_ID"]
+    cuentas = _unipile("/accounts").get("data") or []
+    li = next((c for c in cuentas if "linkedin" in json.dumps(c).lower()), None)
+    if not li:
+        raise ValueError("no LinkedIn account is connected in Unipile yet (dashboard → Accounts → connect LinkedIn)")
+    return li["id"]
+
+
+def _f(d, *claves):
+    return next((d[c] for c in claves if d.get(c)), None)
+
+
+def por_unipile(url):
+    """Experiencia, estudios y posts con la cuenta de LinkedIn del usuario. Rutas de la documentación v2; los nombres de
+    los campos de la respuesta se leen con tolerancia porque no se ha visto una respuesta real (no hay cuenta conectada)."""
+    cuenta = urllib.parse.quote(_cuenta())
+    p = _unipile(f"/{cuenta}/users/{urllib.parse.quote(_slug(url))}?with_sections=linkedin_*_preview")
+    nombre = _f(p, "name", "full_name") or " ".join(x for x in (p.get("first_name"), p.get("last_name")) if x)
+    exp = [{"puesto": _f(e, "position", "title"), "empresa": _f(e, "company", "company_name"), "desde": _f(e, "start", "start_date"),
+            "hasta": _f(e, "end", "end_date")} for e in (_f(p, "work_experience", "experience") or [])[:4] if isinstance(e, dict)]
+    est = [{"centro": _f(e, "school", "school_name"), "titulo": _f(e, "degree", "field_of_study")}
+           for e in (p.get("education") or [])[:3] if isinstance(e, dict)]
+    posts, uid = [], _f(p, "id", "provider_id", "user_id")
+    if uid:
+        r = _unipile(f"/{cuenta}/users/{urllib.parse.quote(str(uid))}/posts?limit={MAX_POSTS}")
+        posts = [{"texto": _f(x, "text", "content") or "", "dias": None, "cuando": _f(x, "date", "created_at", "parsed_datetime"),
+                  "fuente": "LinkedIn post", "url": _f(x, "share_url", "url")} for x in (_f(r, "data", "items") or []) if isinstance(x, dict)]
+    return {"nombre": nombre or None, "titular": p.get("headline"), "ciudad": p.get("location") if isinstance(p.get("location"), str) else None,
+            "experiencia": exp, "estudios": est, "posts": posts}
+
+
+# ---------- 2. Apify (posts) ----------
+def por_apify(url):
+    actor = os.environ["APIFY_LINKEDIN_ACTOR"]
+    rows = fuera._post(f"https://api.apify.com/v2/acts/{actor}/run-sync-get-dataset-items?timeout=60",
+                       {"targetUrls": [url], "maxPosts": MAX_POSTS}, os.environ["APIFY_TOKEN"], timeout=90)
+    posts = [{"texto": x.get("content") or x.get("text") or "", "dias": None, "cuando": x.get("postedAt") if isinstance(x.get("postedAt"), str) else None,
+              "fuente": "LinkedIn post", "url": x.get("linkedinUrl") or x.get("url")} for x in (rows if isinstance(rows, list) else [])[:MAX_POSTS]]
+    if not posts:
+        raise ValueError("The actor returned no posts")
+    return {"nombre": None, "titular": None, "ciudad": None, "experiencia": [], "estudios": [], "posts": posts}
+
+
+# ---------- 3. Buscador ----------
+def por_buscador(url):
+    slug = _slug(url)
+    r = next((x for x in fuera._firecrawl(f'site:linkedin.com/in "{slug}"', 3) if slug.lower() in x["url"].lower()), None)
+    p = fuera._persona(r) if r else None
+    if not p:
+        raise ValueError("The search engine has no public result for that profile")
+    return {"nombre": p["nombre"], "titular": p["titular"], "ciudad": None, "experiencia": [], "estudios": [], "posts": [], "extracto": p["extracto"]}
+
+
+CASCADA = [("unipile", ("UNIPILE_API_KEY",), por_unipile),
+           ("apify", ("APIFY_TOKEN", "APIFY_LINKEDIN_ACTOR"), por_apify),
+           ("firecrawl", ("FIRECRAWL_API_KEY",), por_buscador)]
+
+
+def perfil(url, cascada=None):
+    """Enriquece un perfil de fuera probando proveedores por orden. Devuelve lo encontrado y la traza de quién contestó."""
+    fuera.cargar_env()
+    _slug(url)
+    traza, datos = [], None
+    for nombre, claves, fn in cascada or CASCADA:
+        faltan = [c for c in claves if not os.environ.get(c)]
+        if faltan:
+            traza.append({"proveedor": nombre, "ok": False, "nota": "not connected: add " + ", ".join(faltan)})
+            continue
+        try:
+            datos = fn(url)
+            traza.append({"proveedor": nombre, "ok": True, "nota": f"{len(datos['experiencia'])} roles, {len(datos['posts'])} posts"})
+            break
+        except ValueError as e:
+            traza.append({"proveedor": nombre, "ok": False, "nota": str(e)})
+    out = {"url": url.split("?")[0], "probados": traza, "aviso": fuera.AVISO}
+    if not datos:
+        return dict(out, modo="not connected" if all("not connected" in t["nota"] for t in traza) else "nothing found")
+    lectura = analizar_textos(datos.pop("posts"), datos.get("nombre") or "") if datos.get("posts") else {}
+    datos.pop("posts", None)
+    return dict(out, modo=f"live ({traza[-1]['proveedor']})", perfil=datos, **lectura)
+
+
+# ---------- anuncios de una marca ----------
+def anuncios(marca, pais="ES", limite=5, fetch=None):
+    """Anuncios activos de una marca en la biblioteca de anuncios de Meta. Dato de empresa, público por ley en la UE."""
+    marca = (marca or "").strip()
+    if len(marca) < 2:
+        raise ValueError("Falta la marca o el nombre de la página")
+    fuera.cargar_env()
+    base = {"marca": marca, "pais": pais, "fuente": "Meta Ad Library"}
+    if fetch is None:
+        if not os.environ.get("APIFY_TOKEN"):
+            return dict(base, modo="not connected", anuncios=[], nota="Add APIFY_TOKEN to reinet/.env to read the ad library.")
+        actor = os.environ.get("APIFY_ADS_ACTOR", "apify~facebook-ads-scraper")
+        fetch = lambda u, n: fuera._post(f"https://api.apify.com/v2/acts/{actor}/run-sync-get-dataset-items?timeout=110",  # noqa: E731
+                                         {"startUrls": [{"url": u}], "resultsLimit": n}, os.environ["APIFY_TOKEN"], timeout=130)
+    limite = max(1, min(int(limite or 5), 10))
+    u = ("https://www.facebook.com/ads/library/?active_status=active&ad_type=all&media_type=all&search_type=keyword_unordered"
+         f"&country={urllib.parse.quote(pais)}&q={urllib.parse.quote(marca)}")
+    out = []
+    for r in fetch(u, limite) or []:
+        s = r.get("snapshot") or {}
+        texto = (s.get("body") or {}).get("text") if isinstance(s.get("body"), dict) else None
+        out.append({"pagina": r.get("pageName") or s.get("pageName"), "texto": (texto or "")[:280], "desde": (r.get("startDateFormatted") or "")[:10],
+                    "plataformas": r.get("publisherPlatform") or [], "formato": s.get("displayFormat"), "enlace": s.get("linkUrl"),
+                    "url": f"https://www.facebook.com/ads/library/?id={r.get('adArchiveID')}" if r.get("adArchiveID") else None})
+    propias = [a for a in out if marca.lower() in (a["pagina"] or "").lower()]
+    return dict(base, modo="live (apify)", anuncios=out, de_su_pagina=len(propias),
+                gancho=(f"{propias[0]['pagina']} is running ads right now, the latest since {propias[0]['desde']}" if propias else None))
