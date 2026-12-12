@@ -1,0 +1,14 @@
+{
+  "name": "ReiNet",
+  "short_name": "ReiNet",
+  "description": "Presentaciones cálidas a través de tu red, hechas por personas.",
+  "lang": "es",
+  "start_url": "./app/index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1f0ec",
+  "theme_color": "#f1f0ec",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

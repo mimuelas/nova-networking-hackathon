@@ -34,6 +34,9 @@ Hackathon Claude Community × Nova «Reinventing Networking in the AI Era» (Mad
 | `docs/investigacion/lecciones-hackiamm.md` | Qué funcionó y qué no en el hackathon anterior, y piezas reutilizables |
 | `docs/investigacion/ideas.md` | Brainstorming del 12/12: las 10 ideas candidatas, votos de los ideadores, notas y preguntas del jurado simulado, lo que ya existe para cada una y las tres finalistas |
 | `docs/investigacion/propuesta-equipo.md` | La propuesta de valor que el equipo está perfilando (correo de Angels del 12/12): qué dice, qué problemas ataca con su dato, con qué candidatas coincide y qué le falta |
+| `docs/producto/brand-book-v1.pdf` | **Brand book v1 de ReiNet** (12/12): claim, creencias, personalidad, posicionamiento, logotipo, color y contraste, tipografía (solo Archivo), los tres controles, voz, tono, vocabulario, microcopy, deck, vídeo y post. Lo marcado «Propuesta» está sin validar; los tokens en código están en `prototypes/app/app.css` (`:root`) |
+| `docs/producto/brief-marca.md` | Encargo con el que se hizo el brand book. Su sección 8 está superada: IBM Plex Mono se retiró, manda el brand book |
+| `docs/producto/flujos.md` | ReiNet: decisiones de producto, usuarios, flujos numerados, caso de demo (Claudia G., R097) y las tres variantes de prototipo |
 | `docs/post-linkedin.md` | Borradores del post de LinkedIn (sin publicar) |
 | `kit/` | Kit del reto tal cual lo dan los organizadores: diapositivas (`Nova_Hackathon_The_Challenge.pdf`), `LEEME.md`, frase de entrevista y el dataset en Excel, `csv/` y `json/` |
 | `analisis/scripts/` | Scripts de Python que producen las cifras de los tres análisis del dataset (solo librería estándar) |
@@ -45,6 +48,8 @@ Hackathon Claude Community × Nova «Reinventing Networking in the AI Era» (Mad
 | `web/` | **Prototipo de ReiNet** (Next.js, pensado para móvil; se publica en Vercel). Pantallas: inicio, lista de la sala, tu representante y tus tres personas, búsqueda de quien paga y QR. Cómo arrancarlo y qué variables necesita: `web/README.md`. Los datos van en `web/data/` |
 | `analisis/nova-mcp/` | Lista completa de herramientas del MCP de Nova Recruiter con sus parámetros (`tools.json`, `herramientas.md`), instrucciones del servidor y respuestas reales de ejemplo |
 | `analisis/scripts/nova-mcp/` | Script que genera `herramientas.md` a partir de `tools.json` |
+| `prototypes/` | Prototipos de front de ReiNet (HTML, CSS y JS sin dependencias, PWA). **`app/`**: la UI actual, con el flujo de Alex (rama `reinet-prototipo`) y el brand book v1; `app/data.js` sale de su motor con `app/build_data.py`. Las fotos del jurado y del equipo salen de los datos de la sala de Alex con `app/build_photos.py` (`app/fotos.js` y `app/fotos/`); la gente del dataset es simulada y no lleva foto. La exploración anterior (RUTA, PUENTE y RADAR) se quitó el 12/12 y sigue en el historial de git. Se sirve con `python3 -m http.server 4173 --directory prototypes` en `http://localhost:4173/app/` |
+| `.impeccable/config.json` | Excepciones del revisor de diseño para los prototipos, cada una con su motivo |
 | `.mcp.json` | Conexión del MCP de Nova Recruiter para Claude Code en este repo; cada persona entra con su cuenta con `/mcp` |
 | `.gitattributes` | Marca los PDF como binarios para que git no les cambie los saltos de línea |
 | `local/` | Solo en el portátil, no se sube: PDF de créditos de Claude (enlace personal) y el zip original del kit |

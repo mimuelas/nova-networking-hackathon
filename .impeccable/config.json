@@ -1,0 +1,116 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "prototypes/ruta/index.html"
+        ],
+        "createdAt": "2026-12-12T14:20:52.902Z",
+        "reason": "Intentional: spec-sheet header (screen number + label + title) of the TE/knob direction Angels chose in chat on 12/12"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "prototypes/ruta/index.html"
+        ],
+        "createdAt": "2026-12-12T14:20:52.917Z",
+        "reason": "Intentional: aluminium grey background (#d9d8d3) of the hardware direction from Angels' TE/knob references"
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "prototypes/puente/index.html"
+        ],
+        "createdAt": "2026-12-12T14:20:52.930Z",
+        "reason": "Intentional: spec-sheet header (screen number + label + title) of the TE/knob direction Angels chose in chat on 12/12"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "prototypes/puente/index.html"
+        ],
+        "createdAt": "2026-12-12T14:20:52.944Z",
+        "reason": "Intentional: aluminium grey background (#d9d8d3) of the hardware direction from Angels' TE/knob references"
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "prototypes/radar/index.html"
+        ],
+        "createdAt": "2026-12-12T14:20:52.958Z",
+        "reason": "Intentional: spec-sheet header (screen number + label + title) of the TE/knob direction Angels chose in chat on 12/12"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "prototypes/radar/index.html"
+        ],
+        "createdAt": "2026-12-12T14:20:52.971Z",
+        "reason": "Intentional: aluminium grey background (#d9d8d3) of the hardware direction from Angels' TE/knob references"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "prototypes/index.html"
+        ],
+        "createdAt": "2026-12-12T14:22:21.961Z",
+        "reason": "Intentional: aluminium grey background (#d9d8d3) of the hardware direction from Angels' TE/knob references"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "prototypes/shared/reinet.css"
+        ],
+        "createdAt": "2026-12-12T14:26:02.921Z",
+        "reason": "Intentional: 4px bottom edge is the keycap depth of the physical-key gesture (TE/knob direction Angels chose on 12/12); it collapses on press"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "prototypes/puente/index.html"
+        ],
+        "createdAt": "2026-12-12T14:26:02.946Z",
+        "reason": "Intentional: keypad module (plate with keys) is the physical control of the PUENTE variant"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "prototypes/radar/index.html"
+        ],
+        "createdAt": "2026-12-12T14:26:02.963Z",
+        "reason": "Intentional: hardware-panel modules (count cells, balance plate) of the RADAR variant"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "prototypes/app/index.html"
+        ],
+        "createdAt": "2026-12-12T15:12:13.087Z",
+        "reason": "Brand book v1 (Angels, 12/12): aluminium #e6e5e0/#f1f0ec is the brand background"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "prototypes/app/index.html"
+        ],
+        "createdAt": "2026-12-12T15:12:13.103Z",
+        "reason": "Intentional: on desktop the app sits in a phone frame; the feed card is inside that frame"
+      }
+    ]
+  }
+}
