@@ -76,7 +76,7 @@
       `<button type="button" data-k="${k}" data-go="${esc(href)}" aria-label="${esc(t)}"${k === cur ? ' aria-current="page"' : ""}>${lu(ic, 22)}<span class="t" aria-hidden="true">${esc(t)}</span></button>`).join("")}</nav>`;
   }
   // In-app header: the module's name and the settings key (no back arrow, no profile)
-  const appTop = (pid, title, cls = "") => `<div class="app-top"><h1 class="title ${cls}">${esc(title)}</h1><button class="icon-btn" type="button" data-go="#/ajustes/${esc(pid)}" aria-label="Configuración">${lu("settings", 22)}</button></div>`;
+  const appTop = (pid, title, cls = "") => `<div class="app-top"><h1 class="title ${cls}">${esc(title)}</h1><span class="top-keys">${pid === "EMPRESA" ? "" : `<button class="icon-btn" type="button" data-go="#/chat/${esc(pid)}" aria-label="Tu agente">${lu("sparkles", 22)}</button>`}<button class="icon-btn" type="button" data-go="#/ajustes/${esc(pid)}" aria-label="Configuración">${lu("settings", 22)}</button></span></div>`;
 
   const state = { onb: {}, idx: {}, flows: {}, sent: [], toastT: 0 };
 
@@ -1658,6 +1658,7 @@
       <section class="view home">
         ${appTop(pid, "Inicio")}
         <p class="home-hi">Hola, ${esc(first(q.nombre))}. Esto es lo que tienes hoy.</p>
+        <button class="ask-row" type="button" data-go="#/chat/${esc(pid)}"><span>Pregunta a tu agente…</span><i>${lu("sparkles", 18)}</i></button>
         ${nx ? sec("Tu siguiente paso", `<div class="next-card">
             <button class="next-who" type="button" data-deck="${nx.d}" data-i="${nx.i}">${face(nx.c.persona.id, nx.c.persona.nombre, "avatar")}<span class="row-t"><b>${esc(nx.c.persona.nombre)}</b><span>${esc(why(nx.c))}</span></span></button>
             <button class="key primary block" type="button" id="homeAct">${esc(act.label)}</button>
@@ -1722,6 +1723,7 @@
     });
     $("#notify").addEventListener("change", (e) => (o.notify = e.target.checked));
     $("#resetDemo").addEventListener("click", resetDemo);
+    if (pid !== "EMPRESA") window.ReiNetChat.settings(chatKit(), pid, $("#setTools"));
   }
 
   // ---------- mini onboarding: coach marks, each shown once ----------
@@ -1762,6 +1764,9 @@
     requestAnimationFrame(show);
   }
 
+  // ---------- chat with your agent (chat.js draws it; these are the helpers it borrows) ----------
+  const chatKit = () => ({ $, $$, esc, lu, first, mount, redirect, toast, vibrate, session, feedOf, onb, DB, loadGoogle, GOOGLE_CLIENT_ID, GOALS, WAYS });
+
   // ---------- router ----------
   document.addEventListener("click", (e) => {
     const g = e.target.closest("[data-go]");
@@ -1789,6 +1794,7 @@
     if (view === "primero") return viewFirst(a);
     if (view === "inicio") return viewHome(a);
     if (view === "ajustes") return viewSettings(a);
+    if (view === "chat") return window.ReiNetChat.view(chatKit(), a);
     if (view === "ficha") return viewProfile(a, b, c);
     if (view === "generando") return viewGenerating(a);
     if (view === "feed") return viewFeed(a, b);

@@ -1,0 +1,336 @@
+// ReiNet · chat with your agent. Loaded before app.js; exposes window.ReiNetChat.
+// app.js owns the router and hands over its helpers (H): this file only draws the chat screen
+// (#/chat/<pid>) and the real tool rows of Settings (Gmail, Telegram).
+//
+// The agent runs on the server (POST /api/chat, streamed as one JSON object per line). The browser keeps
+// the conversation (localStorage) and sends it back on every turn. Product rule: the agent prepares,
+// the person sends. The Gmail permission is the person's own Google token, kept for this tab only.
+window.ReiNetChat = (() => {
+  const KEY = (pid) => `reinet:chat:${pid}`;
+  const GM = "reinet:gmail"; // sessionStorage: { access_token, expires_at, email }
+  const GM_ON = "reinet:gmail-on"; // localStorage: the Gmail address that was connected, to offer reconnecting
+  const SCOPES = "https://www.googleapis.com/auth/gmail.compose https://www.googleapis.com/auth/gmail.readonly";
+  const CHANNEL = { gmail: ["mail", "Correo"], linkedin: ["linkedin", "LinkedIn"], telegram: ["send", "Telegram"], otro: ["message-circle", "Mensaje"] };
+  const IDEAS = [
+    "¿Con quién de la sala debería hablar hoy?",
+    "Busca fuera de la sala a alguien que encaje con lo que busco",
+    "¿Qué eventos de esta semana me convienen?",
+    "Prepárame un mensaje para alguien del jurado",
+  ];
+  let H = null, busy = false;
+
+  // ---------- state ----------
+  const load = (pid) => { try { return JSON.parse(localStorage.getItem(KEY(pid))) || { items: [], transcript: [] }; } catch { return { items: [], transcript: [] }; } };
+  function save(pid, st) {
+    try { localStorage.setItem(KEY(pid), JSON.stringify(st)); }
+    catch { try { localStorage.setItem(KEY(pid), JSON.stringify({ items: st.items.slice(-30), transcript: [] })); } catch { /* storage full: the chat lives until reload */ } }
+  }
+
+  // ---------- Gmail (the person's own Google permission) ----------
+  function gmail() {
+    try { const g = JSON.parse(sessionStorage.getItem(GM)); return g && g.expires_at > Date.now() ? g : null; } catch { return null; }
+  }
+  const gmailWas = () => localStorage.getItem(GM_ON) || "";
+  async function connectGmail() {
+    try { await H.loadGoogle(); } catch { H.toast("No se pudo cargar Google", "Revisa la conexión y vuelve a intentarlo"); return null; }
+    if (!(window.google && google.accounts && google.accounts.oauth2)) return null;
+    return new Promise((resolve) => {
+      const s = H.session() || {};
+      google.accounts.oauth2.initTokenClient({
+        client_id: H.GOOGLE_CLIENT_ID, scope: SCOPES, hint: gmailWas() || s.email || undefined,
+        callback: async (resp) => {
+          if (!resp || !resp.access_token) return resolve(null);
+          if (!google.accounts.oauth2.hasGrantedAnyScope(resp, ...SCOPES.split(" "))) { H.toast("Falta el permiso de Gmail", "Marca la casilla de Gmail al conectar"); return resolve(null); }
+          const g = { access_token: resp.access_token, expires_at: Date.now() + (Number(resp.expires_in || 3600) - 60) * 1000, email: "" };
+          try {
+            const r = await fetch("https://gmail.googleapis.com/gmail/v1/users/me/profile", { headers: { Authorization: `Bearer ${g.access_token}` } });
+            if (r.ok) g.email = (await r.json()).emailAddress || "";
+          } catch { /* the address is only used to open the right mailbox */ }
+          sessionStorage.setItem(GM, JSON.stringify(g));
+          localStorage.setItem(GM_ON, g.email || "1");
+          resolve(g);
+        },
+        error_callback: () => resolve(null),
+      }).requestAccessToken();
+    });
+  }
+  function disconnectGmail() {
+    const g = gmail();
+    if (g && window.google && google.accounts && google.accounts.oauth2) google.accounts.oauth2.revoke(g.access_token, () => {});
+    sessionStorage.removeItem(GM); localStorage.removeItem(GM_ON);
+  }
+  const gmailUrl = (g, messageId) => `https://mail.google.com/mail/${g && g.cuenta ? `?authuser=${encodeURIComponent(g.cuenta)}` : ""}#drafts${messageId ? `?compose=${encodeURIComponent(messageId)}` : ""}`;
+
+  async function api(path, body, method = "POST") {
+    const token = H.DB ? await H.DB.token() : null;
+    return fetch(path, {
+      method, headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+      body: method === "GET" ? undefined : JSON.stringify(body || {}),
+    });
+  }
+
+  // ---------- drawing ----------
+  // Small subset of Markdown, on escaped text: bold, links, bullet and numbered lists, paragraphs.
+  function md(text) {
+    const inline = (s) => H.esc(s)
+      .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
+      .replace(/`([^`]+)`/g, "$1")
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+      .replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>');
+    const out = []; let list = null;
+    const close = () => { if (list) { out.push(`</${list}>`); list = null; } };
+    String(text || "").split(/\n/).forEach((line) => {
+      const b = line.match(/^\s*[-•*]\s+(.*)$/), n = line.match(/^\s*\d+[.)]\s+(.*)$/);
+      if (b || n) { const tag = b ? "ul" : "ol"; if (list !== tag) { close(); out.push(`<${tag}>`); list = tag; } out.push(`<li>${inline((b || n)[1])}</li>`); return; }
+      close();
+      if (line.trim()) out.push(`<p>${inline(line.replace(/^#+\s*/, ""))}</p>`);
+    });
+    close();
+    return out.join("");
+  }
+  const secs = (ms) => (ms < 950 ? "" : ` · ${(ms / 1000).toLocaleString("es-ES", { maximumFractionDigits: 1 })} s`);
+
+  function itemHtml(it) {
+    const { esc, lu } = H;
+    if (it.k === "user") return `<div class="cm user"><div class="bubble">${esc(it.text).replace(/\n/g, "<br>")}</div></div>`;
+    if (it.k === "text") return `<div class="cm agent"><div class="bubble">${md(it.text)}</div></div>`;
+    if (it.k === "error") return `<div class="cm agent"><div class="bubble err">${esc(it.text)}</div></div>`;
+    if (it.k === "steps") return `<ul class="chat-steps">${it.steps.map((s) =>
+      `<li class="${s.ok === undefined ? "run" : s.ok ? "ok" : "fail"}">${s.ok === undefined ? '<span class="spin"></span>' : lu(s.ok ? "check" : "x", 13, 2.6)}<span>${esc(s.label)}${s.ok === false ? " · no respondió" : secs(s.ms || 0)}</span></li>`).join("")}</ul>`;
+    if (it.k === "peer") {
+      const p = it.persona || {}, photo = /^https?:\/\//.test(p.foto || "") ? p.foto : "";
+      const ini = esc(String(p.nombre || "").split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase());
+      return `<article class="chat-card peer">
+        <header>${photo ? `<span class="rt-av"><img src="${esc(photo)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='${ini}'"></span>` : `<span class="rt-av">${ini}</span>`}
+          <span class="cc-t"><b>Agente de ${esc(p.nombre)}</b><span>Simulado · solo conoce sus datos públicos</span></span></header>
+        <p class="cc-q"><span>Tu agente le preguntó</span>${esc(it.pregunta)}</p>
+        <div class="cc-a">${md(it.respuesta)}</div>
+        <p class="note">${esc(H.first(p.nombre))} no ha intervenido: es una estimación a partir de lo que publica.</p>
+      </article>`;
+    }
+    if (it.k === "draft") {
+      const d = it.draft, [ic, name] = CHANNEL[d.canal] || CHANNEL.otro, saved = d.gmail && d.gmail.ok;
+      const to = d.canal === "gmail" ? d.para_email || "sin dirección: la añades tú" : d.canal === "linkedin" ? "por LinkedIn" : "";
+      const acts = saved
+        ? `<a class="key sm primary" href="${esc(gmailUrl(d.gmail, d.gmail.message_id))}" target="_blank" rel="noopener">${lu("mail", 16)} Abrir en Gmail</a>`
+        : d.canal === "gmail" ? `<button class="key sm primary" type="button" data-act="gmail">${lu("mail", 16)} Guardar en mi Gmail</button>`
+        : d.canal === "linkedin" && d.para_linkedin ? `<button class="key sm primary" type="button" data-act="linkedin">${lu("linkedin", 16)} Copiar y abrir LinkedIn</button>` : "";
+      return `<article class="chat-card draft" data-id="${esc(d.id)}">
+        <header><span class="rt-ic">${lu(ic, 16)}</span><span class="cc-t"><b>Borrador para ${esc(d.para_nombre)}</b><span>${esc(name)}${to ? ` · ${esc(to)}` : ""}</span></span></header>
+        ${d.asunto ? `<p class="cc-q"><span>Asunto</span>${esc(d.asunto)}</p>` : ""}
+        <textarea class="field cc-text" aria-label="Texto del borrador" ${saved ? "readonly" : ""}>${esc(d.texto)}</textarea>
+        ${d.basado_en && d.basado_en.length ? `<details class="cc-facts"><summary>En qué se basa (${d.basado_en.length})</summary>${d.basado_en.map((f) => `<div class="fact"><span class="v">${esc(f.dato)}</span><span class="s">${esc(f.fuente)}</span></div>`).join("")}</details>` : ""}
+        <div class="cc-act">${acts}<button class="key sm" type="button" data-act="copy">Copiar</button></div>
+        <p class="note">${saved ? "Guardado en tus borradores de Gmail. " : ""}Lo envías tú: ReiNet no envía nada en tu nombre.</p>
+      </article>`;
+    }
+    return "";
+  }
+
+  function perfilOf(pid) {
+    const f = H.feedOf(pid), q = (f && f.quien) || {}, o = H.onb(pid), s = H.session() || {};
+    const name = (list, k) => (list.find((x) => x[0] === k) || [])[1];
+    return {
+      nombre: s.name && s.name.split(" ").length > 1 && s.name.split(" ")[0] === H.first(q.nombre) ? s.name : q.nombre || s.name || "",
+      rol: q.rol || q.cargo || "", empresa: q.empresa || "", ciudad: q.ciudad || "", area: q.area || "", sector: q.sector || "", seniority: q.seniority || "",
+      temas: q.temas || undefined, perfil_simulado_del_dataset: q.fuente === "dataset" ? true : undefined,
+      aspira_a: o.aspira || undefined,
+      busca: (o.buscas || [o.busca]).filter(Boolean).map((g) => name(H.GOALS, g) || g),
+      prefiere_conectar_por: (o.como || []).map((w) => name(H.WAYS, w) || w),
+    };
+  }
+
+  // ---------- the screen ----------
+  function view(h, pid) {
+    H = h;
+    const f = H.feedOf(pid);
+    if (!f || pid === "EMPRESA") return H.redirect("#/entrar");
+    const { $, $$, esc, lu } = H;
+    const st = load(pid);
+    const hello = `Hola, ${H.first(f.quien.nombre)}. Soy tu agente: conozco a la gente de la sala, el dataset del reto y puedo buscar fuera. Dime qué necesitas y te preparo el paso; enviarlo es cosa tuya.`;
+    H.mount(`
+      <section class="view chat">
+        <div class="chat-top">
+          <button class="back" type="button" data-go="#/inicio/${esc(pid)}" aria-label="Volver">${lu("chevron-left", 22)}</button>
+          <div class="chat-h"><h1 class="title">Tu agente</h1><p class="chat-sub"><span class="led-dot"></span>Con Claude · prepara, tú envías</p></div>
+          <button class="icon-btn" type="button" id="chatNew" aria-label="Nueva conversación">${lu("rotate-ccw", 20)}</button>
+        </div>
+        <div class="chat-tools" id="chatTools"></div>
+        <div class="chat-list" id="chatList" role="log" aria-live="polite" aria-label="Conversación con tu agente"></div>
+        <form class="chat-box" id="chatBox">
+          <textarea id="chatIn" rows="1" placeholder="Escribe a tu agente…" aria-label="Mensaje para tu agente" maxlength="4000"></textarea>
+          <button class="chat-send" type="submit" aria-label="Enviar">${lu("send", 18)}</button>
+        </form>
+      </section>`, "done");
+    const list = $("#chatList"), input = $("#chatIn"), box = $("#chatBox"), tools = $("#chatTools");
+    const bottom = () => { list.scrollTop = list.scrollHeight; };
+    // a draft shows whole: its field grows to the text, up to about half a screen
+    const fit = () => $$(".cc-text", list).forEach((t) => { t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight + 2, 340) + "px"; });
+    const add = (it) => { list.insertAdjacentHTML("beforeend", itemHtml(it)); fit(); bottom(); return list.lastElementChild; };
+
+    function drawTools() {
+      const g = gmail(), was = gmailWas();
+      tools.innerHTML = g
+        ? `<span class="chat-pill on">${lu("check", 13, 2.6)} Gmail${g.email ? ` · ${esc(g.email)}` : ""}</span>`
+        : `<button class="chat-pill" type="button" id="chatGmail">${lu("mail", 14)} ${was ? "Reconectar Gmail" : "Conectar Gmail"}</button>`;
+      const b = $("#chatGmail");
+      if (b) b.addEventListener("click", async () => { const ok = await connectGmail(); if (ok) H.toast("Gmail conectado", "Tu agente puede dejarte borradores y buscar en tu correo", "check"); if (list.isConnected) drawTools(); });
+    }
+    function drawAll() {
+      list.innerHTML = `<div class="cm agent"><div class="bubble">${md(hello)}</div></div>` + st.items.map(itemHtml).join("") +
+        (st.items.length ? "" : `<div class="chat-ideas">${IDEAS.map((t) => `<button class="chip" type="button">${esc(t)}</button>`).join("")}</div>`);
+      fit(); bottom();
+    }
+    drawTools(); drawAll();
+
+    const grow = () => { input.style.height = "auto"; input.style.height = Math.min(input.scrollHeight, 132) + "px"; };
+    input.addEventListener("input", grow);
+    input.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); box.requestSubmit(); } });
+    box.addEventListener("submit", (e) => { e.preventDefault(); send(input.value); });
+    $("#chatNew").addEventListener("click", () => { if (busy) return; st.items = []; st.transcript = []; save(pid, st); drawAll(); input.focus(); });
+
+    // draft cards and idea chips: one delegated listener
+    list.addEventListener("click", async (e) => {
+      const idea = e.target.closest(".chat-ideas .chip");
+      if (idea) return send(idea.textContent);
+      const b = e.target.closest("[data-act]"); if (!b) return;
+      const card = b.closest(".chat-card"), it = st.items.find((x) => x.k === "draft" && x.draft.id === card.dataset.id);
+      if (!it) return;
+      const d = it.draft, text = $(".cc-text", card).value;
+      const copy = async () => { try { await navigator.clipboard.writeText(text); return true; } catch { return false; } };
+      if (b.dataset.act === "copy") { H.toast((await copy()) ? "Copiado" : "No se pudo copiar"); H.vibrate(6); }
+      if (b.dataset.act === "linkedin") { await copy(); H.toast("Copiado", "Pégalo en el mensaje de LinkedIn", "check"); window.open(d.para_linkedin, "_blank", "noopener"); }
+      if (b.dataset.act === "gmail") {
+        b.disabled = true;
+        const g = gmail() || (await connectGmail());
+        if (list.isConnected) drawTools();
+        if (!g) { b.disabled = false; return; }
+        try {
+          const r = await api("/api/gmail", { access_token: g.access_token, to: d.para_email, subject: d.asunto, text, name: d.para_nombre });
+          const j = await r.json();
+          if (!r.ok) throw new Error(j.error || "");
+          d.texto = text; d.gmail = { ok: true, message_id: j.message_id || "", cuenta: g.email || "" };
+          save(pid, st);
+          if (card.isConnected) { card.outerHTML = itemHtml(it); fit(); }
+          H.toast("Guardado en tus borradores", "Ábrelo en Gmail, revísalo y envíalo tú", "check");
+        } catch { b.disabled = false; H.toast("No se pudo guardar en Gmail", "Vuelve a conectar Gmail e inténtalo otra vez"); }
+      }
+    });
+    // edits to a draft that is still only here are kept
+    list.addEventListener("change", (e) => {
+      const ta = e.target.closest(".cc-text"); if (!ta) return;
+      const it = st.items.find((x) => x.k === "draft" && x.draft.id === ta.closest(".chat-card").dataset.id);
+      if (it) { it.draft.texto = ta.value; save(pid, st); }
+    });
+
+    async function send(raw) {
+      const text = String(raw || "").trim();
+      if (!text || busy) return;
+      busy = true; box.classList.add("busy");
+      input.value = ""; grow();
+      const ideas = $(".chat-ideas", list); if (ideas) ideas.remove();
+      const push = (it) => { st.items.push(it); return list.isConnected ? add(it) : null; };
+      push({ k: "user", text });
+      list.insertAdjacentHTML("beforeend", `<div class="cm agent" id="chatWait"><div class="bubble wait"><span></span><span></span><span></span></div></div>`); bottom();
+      const waiting = (on) => { const w = $("#chatWait"); if (w) w.hidden = !on; if (w && on) { list.appendChild(w); bottom(); } };
+      let cur = null, curEl = null; // the item being written and its node
+      const handle = (ev) => {
+        if (ev.t === "text") {
+          if (!cur || cur.k !== "text") { cur = { k: "text", text: "" }; curEl = push(cur); }
+          cur.text += ev.d; waiting(false);
+          if (curEl && curEl.isConnected) { $(".bubble", curEl).innerHTML = md(cur.text); bottom(); }
+        } else if (ev.t === "tool") {
+          if (!cur || cur.k !== "steps") { cur = { k: "steps", steps: [] }; curEl = push(cur); }
+          cur.steps.push({ id: ev.id, label: ev.label });
+          redrawSteps(cur);
+          waiting(true);
+        } else if (ev.t === "tool_done") {
+          const owner = st.items.slice().reverse().find((x) => x.k === "steps" && x.steps.some((s) => s.id === ev.id));
+          if (owner) { Object.assign(owner.steps.find((s) => s.id === ev.id), { ok: ev.ok, ms: ev.ms }); redrawSteps(owner); }
+        } else if (ev.t === "agent") { cur = { k: "peer", persona: ev.persona, pregunta: ev.pregunta, respuesta: ev.respuesta }; curEl = push(cur); waiting(true); }
+        else if (ev.t === "draft") { cur = { k: "draft", draft: ev.draft }; curEl = push(cur); waiting(true); }
+        else if (ev.t === "done") { st.transcript = ev.transcript; }
+        else if (ev.t === "error") { cur = { k: "error", text: ev.message || "Algo falló. Vuelve a intentarlo." }; curEl = push(cur); }
+      };
+      // steps lists are redrawn in place, matched by their position among the steps lists
+      const redrawSteps = (owner) => {
+        if (!list.isConnected) return;
+        const nth = st.items.filter((x) => x.k === "steps").indexOf(owner), el = $$(".chat-steps", list)[nth];
+        if (el) el.outerHTML = itemHtml(owner);
+      };
+      try {
+        const g = gmail();
+        const r = await api("/api/chat", { message: text, transcript: st.transcript, pid, perfil: perfilOf(pid), connectors: g ? { gmail: { access_token: g.access_token, email: g.email } } : {} });
+        if (!r.ok || !r.body) {
+          const j = await r.json().catch(() => ({}));
+          handle({ t: "error", message: r.status === 401 ? "Tu sesión ha caducado. Vuelve a entrar para hablar con tu agente." : j.error || "El agente no está disponible ahora mismo." });
+        } else {
+          const reader = r.body.getReader(), dec = new TextDecoder();
+          let buf = "";
+          for (;;) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            buf += dec.decode(value, { stream: true });
+            let i;
+            while ((i = buf.indexOf("\n")) >= 0) { const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1); if (line) { try { handle(JSON.parse(line)); } catch { /* a broken line is skipped */ } } }
+          }
+        }
+      } catch { handle({ t: "error", message: "Se cortó la conexión con tu agente. Vuelve a intentarlo." }); }
+      // a tool left spinning (the stream broke) is closed as failed
+      st.items.forEach((x) => { if (x.k === "steps" && x.steps.some((s) => s.ok === undefined)) { x.steps.forEach((s) => { if (s.ok === undefined) s.ok = false; }); redrawSteps(x); } });
+      const w = $("#chatWait"); if (w) w.remove();
+      save(pid, st);
+      busy = false;
+      if (box.isConnected) { box.classList.remove("busy"); if (matchMedia("(hover: hover)").matches) input.focus(); }
+    }
+    if (matchMedia("(hover: hover)").matches) setTimeout(() => input.isConnected && input.focus(), 400);
+  }
+
+  // ---------- Settings › Herramientas: the real rows ----------
+  // Replaces the mock Gmail row with the real connection and adds Telegram. `host` is #setTools.
+  function settings(h, pid, host) {
+    H = h;
+    const { $, esc, lu } = H, CHECK = lu("check", 14, 2.6);
+    const mock = host.querySelector('.set-tool[data-k="gmail"]');
+    if (mock) mock.closest(".set-row").remove();
+    const wrap = document.createElement("div");
+    wrap.className = "set-real";
+    host.prepend(wrap);
+    const draw = async () => {
+      const g = gmail();
+      wrap.innerHTML = `
+        <div class="set-row"><span class="set-logo"><img src="tools/gmail.png" alt="" width="22" height="22"></span>
+          <span class="set-t"><b>Gmail</b><span>${g ? esc(g.email || "Conectado") : "Tu agente deja borradores en tu correo; los envías tú"}</span></span>
+          <button class="key sm${g ? " on" : ""}" type="button" id="realGmail">${g ? `${CHECK} Conectado` : gmailWas() ? "Reconectar" : "Conectar"}</button></div>
+        <div class="set-row"><span class="set-logo">${lu("send", 18)}</span>
+          <span class="set-t"><b>Telegram</b><span id="realTgSub">Habla con tu agente desde Telegram</span></span>
+          <button class="key sm" type="button" id="realTg" disabled>…</button></div>`;
+      $("#realGmail", wrap).addEventListener("click", async () => { if (gmail()) disconnectGmail(); else await connectGmail(); if (wrap.isConnected) draw(); });
+      const tg = $("#realTg", wrap), sub = $("#realTgSub", wrap);
+      const paint = (s) => {
+        if (!wrap.isConnected) return;
+        tg.disabled = !s.available;
+        tg.classList.toggle("on", !!s.linked);
+        tg.innerHTML = !s.available ? "Pronto" : s.linked ? `${CHECK} Enlazado` : "Enlazar";
+        sub.textContent = s.linked ? `Enlazado${s.username ? ` como @${s.username}` : ""}. Escribe al bot cuando quieras.` : "Habla con tu agente desde Telegram";
+        tg.onclick = async () => {
+          if (s.linked) { await api("/api/telegram-link", null, "DELETE"); return status(); }
+          const r = await api("/api/telegram-link", { pid, perfil: perfilOf(pid) });
+          const j = await r.json().catch(() => ({}));
+          if (!r.ok || !j.url) return H.toast("No se pudo enlazar Telegram", j.error || "Inténtalo de nuevo");
+          window.open(j.url, "_blank", "noopener");
+          sub.textContent = "Pulsa «Iniciar» en Telegram y vuelve aquí.";
+          let n = 0; const t = setInterval(async () => { if (!wrap.isConnected || ++n > 40) return clearInterval(t); const x = await status(true); if (x && x.linked) clearInterval(t); }, 3000);
+        };
+      };
+      const status = async (quiet) => {
+        try { const r = await api("/api/telegram-link", null, "GET"); const s = r.ok ? await r.json() : { available: false }; if (!quiet || s.linked) paint(s); return s; }
+        catch { paint({ available: false }); return null; }
+      };
+      status();
+    };
+    draw();
+  }
+
+  return { view, settings };
+})();
