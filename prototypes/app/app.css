@@ -1055,17 +1055,18 @@ h1[tabindex="-1"]:focus, .sheet:focus { outline: none; }
 .ficha-acts { margin-top: var(--sp-5); display: flex; flex-direction: column; gap: var(--sp-1); }
 
 /* ---------- first-time menu intro: a "what's new" sheet with the menu drawn small ---------- */
-.sheet.intro-sheet { padding-top: var(--sp-2); overflow: visible; background: var(--surface); }
+.sheet.intro-sheet { padding-top: var(--sp-2); background: var(--surface); }
 .intro-sheet .grab { display: none; }
 .intro { position: relative; text-align: center; }
-.intro-mark { position: absolute; left: 50%; top: -70px; width: 46px; transform: translateX(-50%); }
+/* the mark sits inside the sheet, centred on the close button's row (it used to float above the sheet) */
+.intro-mark { position: absolute; left: 50%; top: calc(var(--sp-2) + 22px); z-index: 2; width: 40px; transform: translate(-50%, -50%); }
 .intro-mark .mark { display: block; width: 100%; height: auto; }
 .intro-x {
   position: absolute; top: var(--sp-2); left: 0; z-index: 2; width: 44px; height: 44px; border-radius: 50%;
   border: 1px solid var(--hair); background: var(--surface); color: var(--ink); display: grid; place-items: center; cursor: pointer;
 }
 .intro-art {
-  margin: 0 calc(-1 * var(--pad)); padding: var(--sp-6) var(--sp-6) 0; overflow: hidden;
+  margin: 0 calc(-1 * var(--pad)); padding: 64px var(--sp-6) 0; overflow: hidden;
   border-radius: var(--r-card) var(--r-card) 0 0;
   background: linear-gradient(180deg, var(--surface) 0%, #fff1e8 45%, #ffe2d1 100%);
 }
