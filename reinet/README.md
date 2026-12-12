@@ -6,7 +6,7 @@ ReiNet es un MCP que se conecta a lo que ya usas (Nova, Shakers, LinkedIn, Luma,
 
 Prototipo para el hackathon Claude Community × Nova «Reinventing Networking» (Madrid, 13-dic-2026). Equipo: Alex, Miguel y Angie.
 
-**Estado:** la lógica funciona y tiene tests (59 ok). La demo y el pitch están en inglés. Las 47 personas del hackathon están precargadas con su ficha enriquecida: bio de BuilderBase, LinkedIn completo con foto, investigación web de Miguel (GitHub, proyectos, hackathons) y coincidencias de universidad o empresa; más de 1.000 datos con fuente. Nova entra como fuente de solo lectura; Shakers sigue simulado en la web. El diseño ya tiene dirección propia: señalética de metro. Detalle en [`docs/ESTADO.md`](docs/ESTADO.md).
+**Estado:** la lógica funciona y tiene tests (59 ok). Antes de los resultados hay un onboarding en cuatro pasos (ver `docs/ONBOARDING.md`). La demo y el pitch están en inglés. Las 47 personas del hackathon están precargadas con su ficha enriquecida: bio de BuilderBase, LinkedIn completo con foto, investigación web de Miguel (GitHub, proyectos, hackathons) y coincidencias de universidad o empresa; más de 1.000 datos con fuente. Nova entra como fuente de solo lectura; Shakers sigue simulado en la web. El diseño ya tiene dirección propia: señalética de metro. Detalle en [`docs/ESTADO.md`](docs/ESTADO.md).
 
 ## Para diseño: abrir sin instalar nada
 
@@ -42,6 +42,7 @@ Genera los datos, saca la IP de la red local y sirve en el puerto 8766. Abre la 
 | Entender el diseño (líneas de color, trayecto, tipografía) | [`docs/DISENO.md`](docs/DISENO.md) |
 | El pitch nuevo: enriquecimiento para una persona, fuentes y límites | [`docs/ENRIQUECIMIENTO.md`](docs/ENRIQUECIMIENTO.md) |
 | El pitch y el guion de la demo, en inglés | [`docs/PITCH_EN.md`](docs/PITCH_EN.md) |
+| El onboarding: conectar, confirmar, tres preguntas; lo de Apollo y el RGPD | [`docs/ONBOARDING.md`](docs/ONBOARDING.md) |
 | Hacer la demo | [`docs/DEMO.md`](docs/DEMO.md) |
 | Ver cómo funciona por dentro | [`docs/TECNICO.md`](docs/TECNICO.md) |
 | La investigación de origen (reto, dataset, Nova, jurado, Luma) | [`docs/investigacion/`](docs/investigacion/) |

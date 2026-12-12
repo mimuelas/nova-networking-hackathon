@@ -30,11 +30,12 @@ Result: **1,090 sourced facts**, each with a link to where it came from. 9 peopl
 ## Demo script (2 minutes)
 
 1. **Scan the QR, tap your team, tap your name.** People are grouped by team, plus a Jury group, so nobody scrolls a list of 47.
-2. **"Your profile".** Everything public about you, each fact with its source: LinkedIn, GitHub, your site, your bio. "This is what ReiNet knows. If something is wrong, you fix it or delete it."
-3. **"Who to message".** Eight people in this room, ranked by fit, each with one reason you can check: *"You're looking for X and Jorge offers Y"*, *"You both studied at Comillas"*. Filter by goal: Hire, Sell, Co-founder, Investment.
-4. **"Write message".** A first message, drafted from that reason. You send it. The agent never writes on your behalf.
-5. **"Jury".** What each judge cares about and what you have in common with them.
-6. **Incomplete profile.** Open someone who doesn't say what they look for: ReiNet warns that matches are weaker and still finds real ones from shared history.
+2. **Connect once.** Add ReiNet to the AI you already use, like Shakers does: one URL for Claude or ChatGPT, one command for Claude Code. Then switch on what it can read, grouped as your people (Gmail, Calendar, LinkedIn connections, CRM), your work (LinkedIn, GitHub, site, Nova, Shakers), your events (tickets in your inbox, Luma) and your voice. One Composio sign-in serves every agent. "Read my sources" ticks them off one by one.
+3. **"This is what we understood about you."** Role, sectors, what you offer and what you look for, each with its source. You fix anything in place. If something is missing, it asks for one line.
+4. **Three questions, as chips.** What for (clients and leads, hire, co-founder, investment, events and afterworks, role models), who, and when and where. Or say it in one sentence and the chips fill themselves.
+5. **Your people, one line per goal.** Leads, Role models with their path stop by stop, Events this week, Hire with Nova's 500 profiles outside the room. Cards that match your answers say so.
+6. **"Write message".** A first message from that reason, with where you found them and an easy way out (GDPR art. 14), a follow-up reminder, and the work email only on request. You send it.
+7. **What Apollo has and we didn't:** your list with follow-ups and CSV export, signals from real posts ("we're looking for…"), and "enrich a list you already have".
 
 ## Why this isn't "Firecrawl plus a prompt"
 
@@ -51,8 +52,8 @@ Karumi (YC F25) runs its own isolated browsers (Daytona, Unikraft) and does **no
 
 - Only professional data that the person or their work publishes. No personal email, phone or home address in this version.
 - LinkedIn was read through our own logged-in browser, one profile at a time, for the people in this room, who agreed to the challenge. At scale this needs the person's consent or an official API: LinkedIn's terms don't allow automated reading.
-- Contact details (email, phone) are the next phase, and only opt-in: each person adds their own.
-- Open risk, said before they ask: enriching public profiles for commercial use still needs a legal basis under GDPR (legitimate interest) and a notice to the person.
+- Work email only on request, when you are about to write, verified. Personal email and phone only if the person gives them.
+- GDPR, done the way cold-email tools that survive in Europe do it: B2B only, legitimate interest with a written assessment, who you are and why in the first lines, where you found them and an easy way out in every first message, a do-not-contact list that is forever, one by one and never automated, and deletion after 90 days without a reply.
 
 ## Who builds it
 
