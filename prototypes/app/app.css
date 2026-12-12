@@ -25,6 +25,7 @@
   --orange: #ff5a1f;
   --orange-pale: #ffd9c9;
   --orange-wash: #fff3ec;
+  --sand: #ece5da; /* warm hover for quiet keys */
   --led: #26c06b;
   --ok-wash: #e1f4e8;
   --ok-ink: #17603a; /* on --ok-wash, about 6.5:1 */
@@ -267,6 +268,9 @@ main#app { flex: 1; display: flex; flex-direction: column; }
 .key.block { width: 100%; }
 .key.sm { --ledge: 3px; min-height: 40px; padding: 0 var(--sp-4); font-size: var(--fs-sm); }
 .key.quiet { --ledge: 0px; background: transparent; box-shadow: none; color: var(--grey); min-height: 44px; }
+/* quiet keys have no ledge: on hover and press they only take a warm fill, never a line or a lift */
+@media (hover: hover) { .key.quiet:hover:not(:disabled) { transform: none; box-shadow: none; background: var(--sand); } }
+.key.quiet:active:not(:disabled) { transform: none; box-shadow: none; background: var(--sand); }
 .key svg { width: 18px; height: 18px; }
 .linkish {
   background: none; border: 0; padding: var(--sp-1) 0; cursor: pointer;
@@ -535,7 +539,7 @@ textarea.field { min-height: 150px; margin-top: var(--sp-3_5); }
 }
 .tool-card[aria-pressed="true"] .tool-tick { background: var(--ink); border-color: var(--ink); color: #fff; }
 .tool-card.ok .tool-tick { background: var(--led); border-color: var(--led); }
-.tool-act { gap: var(--sp-1); }
+.tool-act { gap: var(--sp-3); }
 .key.ghost { border-color: transparent; color: var(--ink); }
 .key.primary.busy:disabled { opacity: 1; }
 .tool-more { display: block; margin: var(--sp-4) auto 0; font-size: var(--fs-sm); }
