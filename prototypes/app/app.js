@@ -487,7 +487,9 @@
       if (!document.body.contains(list)) return;
       rows.forEach((r, k) => r.classList.toggle("next", k === i + 1));
       rows[i].classList.add("now");
-      list.style.transform = `translateY(${-i * ROW}px)`;
+      // the active row sits at the top for the first step, then in the middle with the history above it
+      list.style.transform = `translateY(${-Math.max(0, i - 1) * ROW}px)`;
+      pb.classList.toggle("scrolled", i >= 2);
       const pct = Math.round(((i + 1) / rows.length) * 100);
       pb.setAttribute("aria-valuenow", String(pct));
       const cur = i;
