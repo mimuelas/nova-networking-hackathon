@@ -210,14 +210,32 @@
     if (isPrepId(pid)) return "network";
     return "trabajo";
   }
+  // Aim suggestions: first the roles real people in your routes reached, then the usual next steps for your field.
+  // Sector names (e.g. "Tecnología") end some routes but are not a profile, so they are skipped.
+  const AREAS = new Set(["Ciencia e investigación", "Cultura, medios y diseño", "Educación", "Finanzas y seguros",
+    "Hostelería, turismo y ocio", "Industria y energía", "Logística", "Marketing y RR. HH.", "Retail y moda", "Salud", "Tecnología"]);
+  const LADDERS = [
+    [/dise|ux|ui\b|producto|product/i, ["Product designer sénior", "Design lead", "Head of Design", "Product manager", "Head of Product"]],
+    [/datos|data|cient[ií]fic|anal[ií]tic/i, ["Senior data scientist", "Data lead", "Machine learning engineer", "Analytics manager", "Head of Data"]],
+    [/ingenier|desarroll|programad|software|backend|frontend|full.?stack|devops|segur/i, ["Senior engineer", "Tech lead", "Engineering manager", "Staff engineer", "CTO"]],
+    [/marketing|comunicaci|contenid|brand|publicidad|periodis/i, ["Marketing manager", "Growth lead", "Brand manager", "Content lead", "Head of Marketing"]],
+    [/rr\.? ?hh|recursos humanos|talent|selecci|people/i, ["HR business partner", "Talent acquisition lead", "People manager", "Employer branding lead", "Head of People"]],
+    [/venta|comercial|cuentas|account|customer/i, ["Key account manager", "Sales manager", "Customer success lead", "Partnerships manager", "Head of Sales"]],
+    [/finanz|banca|audit|contab|fintech|sap/i, ["Finance manager", "Controller financiero", "FP&A lead", "Consultoría sénior", "CFO"]],
+  ];
+  const LADDER_DEFAULT = ["Team lead", "Project manager", "Product manager", "Operations manager", "Head of Operations"];
   function suggestAims(pid) {
-    const f = feedOf(pid);
+    const f = feedOf(pid), q = f.quien || {};
     const out = [];
+    const add = (r) => { if (r && !AREAS.has(r) && !out.some((x) => x.toLowerCase() === r.toLowerCase())) out.push(r); };
     (f.barajas.rutas || []).forEach((c) => {
       const m = String(c.por_que || "").match(/→\s*(.+)$/);
-      if (m) { const r = m[1].replace(/\s*\(.*\)\s*$/, "").trim(); if (!out.includes(r)) out.push(r); }
+      if (m) add(m[1].replace(/\s*\(.*\)\s*$/, "").trim());
     });
-    return out.slice(0, 3);
+    const me = [q.rol, q.cargo, q.area, q.sector].filter(Boolean).join(" ");
+    const ladder = (LADDERS.find(([re]) => re.test(me)) || [, LADDER_DEFAULT])[1];
+    ladder.forEach(add);
+    return out.slice(0, 5);
   }
   const steps3 = (n) => `<div class="onb-steps" aria-label="Paso ${n} de 3">${[1, 2, 3].map((i) => `<i class="${i <= n ? "on" : ""}"></i>`).join("")}</div>`;
   const onbTop = (back, n) => `<div class="top flush"><button class="back" type="button" data-go="${back}" aria-label="Volver">${icon.back}</button>${n ? steps3(n) : ""}</div>`;
@@ -241,15 +259,17 @@
     mount(`
       <section class="view onb">
         ${onbTop("#/entrar", 0)}
-        <div class="sum-head">${face(pid, q.nombre, "avatar lg")}<div><h1 class="title">Hola, ${esc(first(q.nombre))}</h1><p class="muted">Esto es lo que ya sabemos de ti</p></div></div>
-        <div class="sum-list">${rows.map(([k, v]) => `<div class="sum-row"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`).join("")}</div>
-        <p class="sum-src">${esc(srcLine)}</p>
-        ${missingCv
-          ? `<div class="sum-miss ${o.cv ? "ok" : ""}" id="miss">
-               <div><b>${o.cv ? "CV añadido" : "Nos falta tu CV"}</b><span>${o.cv ? "Con él afinamos a quién escribir." : "Solo vemos 2 de tus puestos. Con el CV afinamos a quién escribir."}</span></div>
-               <button class="key sm" type="button" id="cv">${o.cv ? CHECK + " Listo" : "Subir CV"}</button>
-             </div>`
-          : `<div class="sum-ok"><span class="led-dot"></span>Tenemos tu información completa</div>`}
+        <div class="sum-card">
+          <div class="sum-id">${face(pid, q.nombre, "avatar xl")}<h1 class="title">Hola, ${esc(first(q.nombre))}</h1><p class="muted">Esto es lo que ya sabemos de ti</p></div>
+          <div class="sum-list">${rows.map(([k, v]) => `<div class="sum-row"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`).join("")}</div>
+          ${missingCv
+            ? `<div class="sum-miss ${o.cv ? "ok" : ""}" id="miss">
+                 <div><b>${o.cv ? "CV añadido" : "Nos falta tu CV"}</b><span>${o.cv ? "Con él afinamos a quién escribir." : "Solo vemos 2 de tus puestos. Con el CV afinamos a quién escribir."}</span></div>
+                 <button class="key sm" type="button" id="cv">${o.cv ? CHECK + " Listo" : "Subir CV"}</button>
+               </div>`
+            : `<div class="sum-ok"><span class="led-dot"></span>Tenemos tu información completa</div>`}
+          <p class="sum-src">${esc(srcLine)}</p>
+        </div>
         <div class="actions one onb-act">
           <button class="key primary block" type="button" data-go="#/aspira/${esc(pid)}">${missingCv && !o.cv ? "Seguir sin CV" : "Seguir"}</button>
         </div>
@@ -271,7 +291,7 @@
         ${onbTop(`#/conectar/${esc(pid)}`, 1)}
         <h1 class="title">¿A qué perfil aspiras?</h1>
         <p class="sub">Lo que te gustaría ser en uno o dos años. Buscamos gente que ya hizo ese camino.</p>
-        ${sugg.length ? `<div class="chips onb-chips" id="aims">${sugg.map((s, i) => `<button class="chip" type="button" data-v="${esc(s)}" aria-pressed="${s === o.aspira}">${esc(s)}${i === 0 ? '<span class="sug">Sugerido</span>' : ""}</button>`).join("")}</div>` : ""}
+        ${sugg.length ? `<div class="chips aim-pills" id="aims">${sugg.map((s) => `<button class="chip" type="button" data-v="${esc(s)}" aria-pressed="${s === o.aspira}">${esc(s)}</button>`).join("")}</div>` : ""}
         <label class="label onb-l" for="aim">O escríbelo a tu manera</label>
         <div class="search-box"><input id="aim" type="text" autocomplete="off" placeholder="Por ejemplo, Engineering manager" value="${esc(sugg.includes(o.aspira) ? "" : o.aspira)}"></div>
         <div class="actions one onb-act"><button class="key primary block" type="button" id="next">Seguir</button></div>
@@ -302,21 +322,29 @@
     const f = feedOf(pid);
     if (!f) return go("#/entrar");
     const o = onb(pid), sug = suggestGoal(pid);
-    if (!o.busca) o.busca = sug;
+    // several goals can be picked; o.busca keeps the first one for the screens that name a single goal
+    if (!Array.isArray(o.buscas)) o.buscas = [o.busca || sug];
+    const syncGoals = () => { o.busca = o.buscas[0] || ""; };
+    syncGoals();
     mount(`
       <section class="view onb">
         ${onbTop(`#/aspira/${esc(pid)}`, 2)}
         <h1 class="title">¿Qué buscas?</h1>
-        <p class="sub">Te marcamos lo que encaja con tu perfil. Cámbialo si no.</p>
-        <div class="picks" id="picks">${GOALS.map(([k, t, d]) => choice(k, t, d, k === o.busca, k === sug)).join("")}</div>
-        <div class="search-box other" id="otherBox" ${o.busca === "otro" ? "" : "hidden"}><input id="other" type="text" autocomplete="off" placeholder="¿Qué buscas?" value="${esc(o.otro || "")}"></div>
-        <div class="actions one onb-act"><button class="key primary block" type="button" data-go="#/como/${esc(pid)}">Seguir</button></div>
+        <p class="sub">Te marcamos lo que encaja con tu perfil. Puedes elegir más de una.</p>
+        <div class="picks" id="picks">${GOALS.map(([k, t, d]) => choice(k, t, d, o.buscas.includes(k), k === sug)).join("")}</div>
+        <div class="search-box other" id="otherBox" ${o.buscas.includes("otro") ? "" : "hidden"}><input id="other" type="text" autocomplete="off" placeholder="¿Qué buscas?" value="${esc(o.otro || "")}"></div>
+        <div class="actions one onb-act"><button class="key primary block" type="button" id="goalNext" data-go="#/como/${esc(pid)}">Seguir</button></div>
       </section>`, "connect");
+    const next = $("#goalNext");
+    next.disabled = !o.buscas.length;
     $$("#picks .pick").forEach((b) => b.addEventListener("click", () => {
-      o.busca = b.dataset.k; vibrate(6);
-      $$("#picks .pick").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-      $("#otherBox").hidden = o.busca !== "otro";
-      if (o.busca === "otro") $("#other").focus();
+      const k = b.dataset.k, on = !o.buscas.includes(k);
+      o.buscas = on ? o.buscas.concat(k) : o.buscas.filter((x) => x !== k);
+      syncGoals(); vibrate(6);
+      b.setAttribute("aria-pressed", String(on));
+      next.disabled = !o.buscas.length;
+      $("#otherBox").hidden = !o.buscas.includes("otro");
+      if (on && k === "otro") $("#other").focus();
     }));
     $("#other").addEventListener("input", (e) => (o.otro = e.target.value));
   }
@@ -349,7 +377,10 @@
   function pickFirst(pid) {
     const f = feedOf(pid), o = onb(pid), B = f.barajas;
     const has = (d) => B[d] && B[d].length;
-    let order = { trabajo: ["conocer", "rutas", "reactivar"], clientes: ["conocer", "reactivar"], inversor: ["conocer", "reactivar"], network: ["reactivar", "conocer", "eventos"], otro: ["reactivar", "conocer"] }[o.busca] || ["conocer", "reactivar"];
+    const ORDER = { trabajo: ["conocer", "rutas", "reactivar"], clientes: ["conocer", "reactivar"], inversor: ["conocer", "reactivar"], network: ["reactivar", "conocer", "eventos"], otro: ["reactivar", "conocer"] };
+    const goals = (o.buscas && o.buscas.length) ? o.buscas : [o.busca];
+    let order = [...new Set(goals.flatMap((g) => ORDER[g] || []))];
+    if (!order.length) order = ["conocer", "reactivar"];
     if ((o.como || []).length === 1 && o.como[0] === "eventos") order = ["eventos"].concat(order);
     if (pid === "EMPRESA") order = Object.keys(B);
     const deck = order.find(has) || Object.keys(B).find(has);

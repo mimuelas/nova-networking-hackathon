@@ -576,25 +576,36 @@ textarea.field { min-height: 150px; margin-top: 14px; }
 .onb .sub { margin-top: 8px; color: var(--grey); }
 .onb-act { margin: auto calc(-1 * var(--pad)) 0; }
 
-.sum-head { display: flex; align-items: center; gap: 14px; margin-top: 10px; }
-.sum-head .title { margin: 0; }
-.sum-head .muted { margin: 4px 0 0; }
-.sum-list { margin-top: 22px; background: #fff; border-radius: 20px; padding: 4px 16px; box-shadow: 0 1px 2px rgba(17, 17, 16, 0.05), 0 10px 28px -16px rgba(17, 17, 16, 0.2); }
+/* Summary: one verification card, centred in the view (photo, greeting, data, status, source) */
+.sum-card {
+  margin: auto 0; padding: 28px 20px 18px;
+  background: #fff; border-radius: var(--r-card); box-shadow: var(--soft);
+  text-align: center;
+}
+.sum-card ~ .onb-act { margin-top: 24px; }
+.sum-id { display: flex; flex-direction: column; align-items: center; }
+.avatar.xl { width: 84px; height: 84px; border-radius: 50%; font-size: 24px; overflow: hidden; }
+.sum-id .title { margin: 14px 0 0; }
+.sum-id .muted { margin: 4px 0 0; }
+.sum-list { margin-top: 20px; text-align: left; }
 .sum-row { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--alu-2); font-size: 15px; }
-.sum-row:first-child { border-top: 0; }
 .sum-row .k { color: var(--grey); }
 .sum-row .v { text-align: right; font-weight: 500; }
-.sum-src { margin: 10px 4px 0; font-size: 12.5px; color: var(--grey); }
-.sum-miss { display: flex; align-items: center; gap: 14px; margin-top: 16px; padding: 14px 14px 14px 16px; border-radius: 18px; background: var(--orange-wash); border: 1px solid var(--orange-pale); }
+.sum-src { margin: 14px 0 0; font-size: 12.5px; color: var(--grey); }
+.sum-miss { display: flex; align-items: center; gap: 14px; margin-top: 8px; padding: 14px 14px 14px 16px; border-radius: 20px; background: var(--orange-wash); text-align: left; }
 .sum-miss > div { flex: 1; min-width: 0; }
 .sum-miss b, .sum-miss span { display: block; }
 .sum-miss span { font-size: 13.5px; color: var(--ink-2); margin-top: 2px; }
-.sum-miss.ok { background: #fff; border-color: var(--hair); }
+.sum-miss.ok { background: var(--alu-2); }
 .sum-miss .key svg { margin-right: -2px; }
-.sum-ok { display: flex; align-items: center; gap: 10px; margin-top: 16px; padding: 0 4px; font-size: 14.5px; }
+.sum-ok { display: inline-flex; align-items: center; gap: 10px; margin-top: 8px; padding: 9px 16px; border-radius: 999px; background: var(--alu-2); font-size: 14px; font-weight: 500; }
 .led-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--led); }
 
 .onb-chips { margin-top: 22px; flex-direction: column; align-items: stretch; }
+/* aim suggestions: about five pills that wrap; white on aluminium, no resting border, ink when picked */
+.aim-pills { margin-top: 22px; gap: 8px; }
+.aim-pills .chip { min-height: 44px; padding: 10px 17px; font-size: 15px; border-color: transparent; }
+.aim-pills .chip[aria-pressed="true"] { border-color: var(--ink); }
 .onb-chips .chip { display: flex; justify-content: space-between; align-items: center; min-height: 52px; padding: 0 16px; border-radius: 16px; font-size: 15.5px; text-align: left; }
 .sug { margin-left: 8px; font-size: 11.5px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: var(--orange-pale); color: var(--ink); white-space: nowrap; }
 .onb-chips .chip[aria-pressed="true"] { background: #fff; color: var(--ink); border-color: var(--orange-pale); box-shadow: 0 0 0 3px var(--orange-wash); font-weight: 600; }
