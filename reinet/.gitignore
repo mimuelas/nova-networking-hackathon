@@ -1,6 +1,6 @@
-# generados por scripts/build.py y scripts/serve.py
-web/data.js
+# generado por scripts/serve.py (la IP de la red local)
 web/config.js
+# web/data.js sí va al repo: así la web se abre con doble clic, sin Python (para diseño). Regenerar con scripts/build.py
 __pycache__/
 *.pyc
 

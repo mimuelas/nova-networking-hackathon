@@ -6,7 +6,18 @@ ReiNet es un MCP que se conecta a lo que ya usas (Nova, Shakers, LinkedIn, Luma,
 
 Prototipo para el hackathon Claude Community × Nova «Reinventing Networking» (Madrid, 13-dic-2026). Equipo: Alex, Miguel y Angie.
 
-**Estado:** la lógica funciona y tiene tests (53 ok). La demo y el pitch están en inglés. Las 47 personas del hackathon están precargadas con su ficha enriquecida: bio de BuilderBase, LinkedIn completo con foto, investigación web de Miguel (GitHub, proyectos, hackathons) y coincidencias de universidad o empresa; 1.090 datos con fuente. Nova y Shakers siguen simulados en la web. El diseño ya tiene dirección propia: señalética de metro. Detalle en [`docs/ESTADO.md`](docs/ESTADO.md).
+**Estado:** la lógica funciona y tiene tests (59 ok). La demo y el pitch están en inglés. Las 47 personas del hackathon están precargadas con su ficha enriquecida: bio de BuilderBase, LinkedIn completo con foto, investigación web de Miguel (GitHub, proyectos, hackathons) y coincidencias de universidad o empresa; más de 1.000 datos con fuente. Nova entra como fuente de solo lectura; Shakers sigue simulado en la web. El diseño ya tiene dirección propia: señalética de metro. Detalle en [`docs/ESTADO.md`](docs/ESTADO.md).
+
+## Para diseño: abrir sin instalar nada
+
+Rama `reinet-prototipo`. Abre `reinet/web/index.html` con doble clic en Chrome o Edge: no hace falta Python ni servidor, porque `web/data.js` ya va en el repo con los datos construidos.
+
+- Estilos: `web/app.css`. Estructura: `web/index.html`. Textos y pantallas: `web/app.js` (todo en inglés).
+- Dirección visual y decisiones: [`docs/DISENO.md`](docs/DISENO.md).
+- Para ver el móvil: DevTools (F12) → modo dispositivo → 375 × 812.
+- Atajos: `index.html?p=S-629745d0` abre la ficha de una persona de la sala; `?p=EMPRESA`, el modo empresa.
+- Fotos: unas vienen de internet y 5 están en `web/fotos/`. Sin conexión salen las iniciales.
+- Si alguien cambia los datos o el motor, se regenera `data.js` con `python -I scripts\build.py` y se vuelve a subir.
 
 ## Arrancar
 
