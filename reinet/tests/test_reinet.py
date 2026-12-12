@@ -112,6 +112,26 @@ check("no recomienda a su propio equipo ni al jurado", all(S.by[c["persona"]["id
       and not any(S.es_jurado(S.by[c["persona"]["id"]]) for c in c1))
 check("cada tarjeta de sala tiene motivo y encaje", all(c["por_que"] and 0 < c["encaje"]["pct"] <= 99 for k in S.by for c in S.en_sala(k)))
 check("el mensaje de sala no lleva email", all("@" not in S.mensaje(k, c) for k in list(S.by)[:10] for c in S.en_sala(k)))
+no_jur = [k for k in S.by if not S.es_jurado(S.by[k])]
+check("objetivos deterministas", all([c["id"] for c in S.en_sala(k, objetivo=o)] == [c["id"] for c in S.en_sala(k, objetivo=o)] for k in no_jur[:5] for o in _sala.OBJETIVOS))
+check("cada tarjeta de objetivo trae su motivo y un encaje válido", all(c.get("objetivo") == o and c["por_que"] and 0 < c["encaje"]["pct"] <= 99
+      for k in no_jur for o in _sala.OBJETIVOS for c in S.en_sala(k, objetivo=o)))
+check("contratar solo propone perfiles que se fichan", all(set(S.by[c["persona"]["id"]].get("roles") or []) & _sala.FICHAJE for k in no_jur for c in S.en_sala(k, objetivo="contratar")))
+check("inversión no confunde investigar con invertir", not _sala.RE_INVIERTE.search("Investigación aplicada en IA · investigadores"))
+check("inversión sin inventar: solo quien publica que invierte", all(
+      "inversor" in (S.by[c["persona"]["id"]].get("roles") or []) or any(_sala.RE_INVIERTE.search(y) for y in (S.by[c["persona"]["id"]].get("ofrece") or []) + [S.by[c["persona"]["id"]].get("titular") or ""])
+      for k in no_jur for c in S.en_sala(k, objetivo="inversion")))
+
+# Demo en inglés, con foto de LinkedIn, y aviso a quien tiene el perfil incompleto
+check("mensaje de sala en inglés", all(S.mensaje(k, c).startswith("Hi ") and "hackathon" in S.mensaje(k, c) for k in list(S.by)[:10] for c in S.en_sala(k)))
+check("motivos de sala en inglés", all(not _re.search(r"\b(Buscas|Os complementáis|Los dos en|Le puedes ayudar)\b", c["por_que"]) for k in S.by for c in S.en_sala(k)))
+incompletos = [k for k in no_jur if S.incompleto(k)]
+check("hay perfiles incompletos y aun así tienen demo", incompletos and all(len(S.en_sala(k)) >= 3 for k in incompletos), len(incompletos))
+check("las tarjetas de relleno se marcan como débiles", all(c.get("debil") or c["score"] >= 2 for k in incompletos for c in S.en_sala(k)))
+fichas = [S.persona(S.by[k]) for k in S.by]
+check("fotos para casi toda la sala", sum(1 for f in fichas if f.get("foto")) >= 40, sum(1 for f in fichas if f.get("foto")))
+check("ficha con datos de LinkedIn y su enlace", sum(1 for f in fichas if any(h.get("fuente") == "LinkedIn" and h.get("url") for h in f["sala"]["hechos"])) >= 40)
+check("ficha sin emails ni teléfonos", not _re.search(r"[\w.+-]+@[\w-]+\.[a-z]{2,}|\+?\d[\d ]{8,}\d", _re.sub(r"https?://\S+?(?=[\"\s])", "", json.dumps(fichas, ensure_ascii=False))))
 
 print(f"\n{ok} ok · {fail} fallos")
 sys.exit(1 if fail else 0)

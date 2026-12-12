@@ -19,7 +19,7 @@ Al jurado le encendió una palabra: **scraping**. Lo que vendemos es el resultad
 ## Límites que nos ponemos (y que contamos)
 
 - Solo datos **profesionales y publicados por la propia persona o sobre su trabajo**. La ciudad sí; la dirección exacta, nunca. Nada de email personal ni teléfono.
-- **LinkedIn no se scrapea:** solo se enseña el enlace que la persona publica.
+- **LinkedIn, solo para la sala y a ritmo humano:** por decisión de Alex (12-dic), se leyeron los 46 perfiles de la sala uno a uno con la sesión propia del navegador. Los participantes dieron el visto bueno al reto. A escala no vale: los términos de LinkedIn no permiten la lectura automática (ver el riesgo de Proxycurl en `FUENTES_ENRIQUECIMIENTO.md`). La foto sale primero de BuilderBase (44 de 47); solo 5 son capturas de LinkedIn.
 - **Sin proxies ni saltarse logins.** En producción hablaríamos de Apify, Bright Data y similares, siempre con fuentes públicas y respetando sus términos.
 - Si la identidad no está clara, **no se pone**. Ejemplo: quitamos 2 GitHub dudosos. Mejor nada que inventar.
 - 5 perfiles casi vacíos no reciben recomendaciones. En su lugar, la app les dice qué completar en BuilderBase.

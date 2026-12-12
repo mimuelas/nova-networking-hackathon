@@ -37,6 +37,7 @@ feeds["EMPRESA"] = emp
 import sala  # noqa: E402
 S = sala.Sala()
 sala_sel = []
+_n = lambda d: sum(len(v) if isinstance(v, list) else 1 for x, v in (d or {}).items() if x != "linkedin")  # datos investigados (LinkedIn completo + web)
 for k, a in S.by.items():
     jur = S.es_jurado(a)
     M.prep[k] = {"temas": [S.temas_evento(k)], "cargo": a.get("titular") or "", "ciudad": "Madrid"}
@@ -46,21 +47,31 @@ for k, a in S.by.items():
     if not jur:
         barajas["jurado"] = S.jurado(k)
     barajas["eventos"] = ev
+    # Para qué buscas gente (contratar, vender, socio, inversión): la persona se rellena en la web desde su ficha, para no repetirla.
+    objetivos = {o: S.en_sala(k, objetivo=o) for o in sala.OBJETIVOS} if not jur else {}
+    for o, cs in objetivos.items():
+        for c in cs:
+            c["primer_paso"] = {"mensaje": S.mensaje(k, c), "redactado_por": "plantilla determinista",
+                                "claude": {"activo": False, "nota": "In the real version Claude rewrites it in your voice; it never changes who or why."}}
+            c["persona"] = {"id": c["persona"]["id"]}
     for deck in ("sala", "jurado"):
         for c in barajas.get(deck, []):
             c["primer_paso"] = {"mensaje": S.mensaje(k, c), "redactado_por": "plantilla determinista",
-                                "claude": {"activo": False, "nota": "En la versión real Claude lo reescribe con tu tono; no cambia a quién ni por qué."}}
+                                "claude": {"activo": False, "nota": "In the real version Claude rewrites it in your voice; it never changes who or why."}}
     for c in ev:
         e = c["evento"]
-        c["primer_paso"] = {"mensaje": f"Me apunto a «{e['nombre']}» ({e['inicio'][:10]}). Enlace: {e['url']}", "redactado_por": "plantilla determinista",
+        c["primer_paso"] = {"mensaje": f"I'm going to “{e['nombre']}” ({e['inicio'][:10]}). Link: {e['url']}", "redactado_por": "plantilla determinista",
                             "claude": {"activo": False, "nota": ""}}
-    hechos = a.get("hechos") or []
+    ficha = S.persona(a)
+    hechos = ficha["sala"]["hechos"]
     fuera = sum(1 for h in hechos if h.get("fuente") != "bio BuilderBase")
-    feeds[k] = {"quien": {"id": k, "nombre": a["nombre"], "rol": a.get("titular") or "", "empresa": ("equipo " + a["equipo"]) if a.get("equipo") else ("jurado" if jur else ""),
+    feeds[k] = {"quien": {"id": k, "nombre": a["nombre"], "rol": ficha["rol"], "empresa": ficha["empresa"], "foto": ficha["foto"],
                           "fuente": "sala", "grupo": "jurado" if jur else "sala"},
-                "importado": {"sala": True, "hechos": len(hechos), "fuera_bio": fuera, "enlaces": len(a.get("enlaces") or [])},
-                "ficha": S.persona(a), "barajas": barajas}
-    sala_sel.append({"id": k, "nombre": a["nombre"], "rol": a.get("titular") or "", "equipo": a.get("equipo"), "jurado": jur})
+                "importado": {"sala": True, "hechos": len(hechos) + _n(ficha.get("profundo")), "fuera_bio": fuera + _n(ficha.get("profundo")), "linkedin": sum(1 for h in hechos if h.get("fuente") == "LinkedIn") + sum(len(ficha.get("profundo", {}).get(x) or []) for x in ("trayectoria", "estudios", "skills", "posts")),
+                              "enlaces": len(a.get("enlaces") or [])},
+                "incompleto": (not jur) and S.incompleto(k),
+                "ficha": ficha, "barajas": barajas, "objetivos": objetivos}
+    sala_sel.append({"id": k, "nombre": a["nombre"], "rol": ficha["rol"], "equipo": (a.get("equipo") or "").rstrip(".") or None, "jurado": jur, "foto": ficha["foto"]})
 sala_sel.sort(key=lambda x: (not x["jurado"], sala._norm(x["nombre"])))
 
 
@@ -71,7 +82,9 @@ buscan = [r for r in M.R.values() if r["p01_situacion_laboral"] in ("Empleado/a 
 selector = sorted(({"id": r["id"], "nombre": r["nombre_ficticio"], "rol": r["rol_actual"], "ciudad": r["ciudad"], "barajas": full(r["id"])}
                    for r in buscan), key=lambda x: (-x["barajas"], x["id"]))
 demo = selector[0]["id"]
-data = {"feeds": feeds, "selector": selector, "sala": sala_sel, "demo": demo, "cifras": M.cifras(),
+sala_cifras = {"personas": len(S.P), "datos": sum(len(feeds[k]["ficha"]["sala"]["hechos"]) + _n(feeds[k]["ficha"].get("profundo")) for k in S.by),
+               "objetivos": sala.OBJETIVOS}
+data = {"feeds": feeds, "selector": selector, "sala": sala_sel, "sala_cifras": sala_cifras, "demo": demo, "cifras": M.cifras(),
         "prep": [{"id": p["id"], "grupo": p["grupo"], "nombre": p["nombre"], "cargo": p["cargo"], "empresa": p["empresa"]} for p in M.prep.values()],
         "luma": {"fuente": M.luma["fuente"], "consultado": M.luma["consultado"]}}
 out = ROOT / "web" / "data.js"

@@ -10,15 +10,21 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SALA = ROOT / "data" / "sala" / "enriquecida.json"
+EN = ROOT / "data" / "sala" / "en.json"            # la misma ficha traducida al inglés (la demo se enseña en inglés)
+LINKEDIN = ROOT / "data" / "sala" / "linkedin.json"  # titular, empresa, estudios, extracto y foto, leídos de su LinkedIn
+# Investigación de Miguel (analisis/sala): LinkedIn completo, web, GitHub, hackathons y coincidencias. En inglés si ya está traducida.
+PROFUNDO = next((f for f in (ROOT / "data" / "sala" / "profundo_en.json", ROOT / "data" / "sala" / "profundo.json") if f.exists()), None)
+COIN = {"school": ("You both studied at {}", "we both studied at {}", 2), "company": ("You both worked at {}", "we both worked at {}", 2),
+        "event": ("You were both at {}", "we were both at {}", 1)}
 
-SECTOR = {"ia-llm": "IA", "agentes": "agentes", "salud": "salud", "educacion": "educación", "fintech": "fintech", "legal": "legal",
-          "talento-rrhh": "talento", "marketing-growth": "marketing", "ecommerce": "e-commerce", "industria": "industria",
-          "movilidad": "movilidad", "clima-energia": "clima", "ciberseguridad": "ciberseguridad", "datos": "datos",
-          "apps-moviles": "apps", "devtools": "herramientas para desarrolladores", "saas-b2b": "SaaS B2B", "creadores": "creadores",
-          "investigacion": "investigación", "impacto-social": "impacto social", "inmobiliario": "inmobiliario", "deporte": "deporte",
-          "musica-cultura": "cultura", "turismo": "turismo"}
-ROL = {"fundador": "fundador", "ingeniero": "ingeniería", "diseño": "diseño", "producto": "producto", "datos-ia": "datos e IA",
-       "estudiante": "estudiante", "inversor": "inversión", "negocio": "negocio", "investigador": "investigación", "jurado": "jurado"}
+SECTOR = {"ia-llm": "AI", "agentes": "agents", "salud": "health", "educacion": "education", "fintech": "fintech", "legal": "legal",
+          "talento-rrhh": "talent", "marketing-growth": "marketing", "ecommerce": "e-commerce", "industria": "industry",
+          "movilidad": "mobility", "clima-energia": "climate", "ciberseguridad": "cybersecurity", "datos": "data",
+          "apps-moviles": "apps", "devtools": "developer tools", "saas-b2b": "B2B SaaS", "creadores": "creators",
+          "investigacion": "research", "impacto-social": "social impact", "inmobiliario": "real estate", "deporte": "sport",
+          "musica-cultura": "culture", "turismo": "tourism"}
+ROL = {"fundador": "founder", "ingeniero": "engineering", "diseño": "design", "producto": "product", "datos-ia": "data & AI",
+       "estudiante": "student", "inversor": "investing", "negocio": "business", "investigador": "research", "jurado": "jury"}
 # Quién completa a quién (de A hacia B): el que construye con el que vende, el que funda con el que programa...
 COMPLEMENTA = {"fundador": {"ingeniero", "diseño", "producto", "datos-ia", "negocio", "inversor"},
                "ingeniero": {"fundador", "producto", "diseño", "negocio"},
@@ -41,16 +47,25 @@ GENERICO = {"softw", "siste", "medid", "madri", "remot", "equip", "produ", "tecn
             "proye", "busco", "quien", "quier", "ideas", "tiemp", "gran", "mejor", "forma", "parte", "hacer", "mundo", "cosas",
             "inter", "perso", "pequ", "rapid", "nivel", "mismo", "puede", "estan", "tener", "sobre", "ayuda", "build"}
 # Cómo se dice cada rol en la tarjeta (tercera persona) y en el mensaje (yo / tú).
-ROL3 = {"fundador": "monta empresa", "ingeniero": "construye software", "datos-ia": "trabaja con datos e IA", "diseño": "diseña producto",
-        "producto": "lleva producto", "negocio": "vende y hace crecer negocio", "estudiante": "está estudiando", "investigador": "investiga",
-        "inversor": "invierte"}
-ROL_YO = {"fundador": "monto empresa", "ingeniero": "construyo software", "datos-ia": "trabajo con datos e IA", "diseño": "diseño producto",
-          "producto": "llevo producto", "negocio": "vendo y hago crecer negocio", "estudiante": "estoy estudiando", "investigador": "investigo",
-          "inversor": "invierto"}
-ROL_TU = {"fundador": "montas empresa", "ingeniero": "construyes software", "datos-ia": "trabajas con datos e IA", "diseño": "diseñas producto",
-          "producto": "llevas producto", "negocio": "vendes y haces crecer negocio", "estudiante": "estás estudiando", "investigador": "investigas",
-          "inversor": "inviertes"}
+ROL3 = {"fundador": "is building a company", "ingeniero": "builds software", "datos-ia": "works with data and AI", "diseño": "designs product",
+        "producto": "runs product", "negocio": "sells and grows business", "estudiante": "is studying", "investigador": "does research",
+        "inversor": "invests"}
+ROL_YO = {"fundador": "I'm building a company", "ingeniero": "I build software", "datos-ia": "I work with data and AI", "diseño": "I design product",
+          "producto": "I run product", "negocio": "I sell and grow business", "estudiante": "I'm studying", "investigador": "I do research",
+          "inversor": "I invest"}
+ROL_TU = {"fundador": "you're building a company", "ingeniero": "you build software", "datos-ia": "you work with data and AI", "diseño": "you design product",
+          "producto": "you run product", "negocio": "you sell and grow business", "estudiante": "you're studying", "investigador": "you do research",
+          "inversor": "you invest"}
 MAX = 9   # 3 (busca ↔ ofrece) + 2 (le puedes ayudar) + 2 (perfiles que se complementan) + 2 (sectores en común)
+
+# Para qué buscas gente. Cada objetivo suma hasta 3 puntos con un motivo comprobable y filtra a quien no lo cumple.
+# Un founder sin equipo hace estos cuatro trabajos él solo.
+OBJETIVOS = {"contratar": "Hire", "vender": "Sell", "socio": "Co-founder", "inversion": "Investment"}
+MAX_OBJ = MAX + 3
+FICHAJE = {"ingeniero", "diseño", "producto", "datos-ia"}
+RE_EMPLEO = re.compile(r"trabaj|emple|practic|oportunid|unirme|incorpor|equipo|job|role", re.I)
+RE_SOCIO = re.compile(r"cofund|co-?found|socio|partner|\bcto\b|\bceo\b", re.I)
+RE_INVIERTE = re.compile(r"inversi[oó]n|inversor|invierte|invertir|\binvest(or|ors|ing|ment|ments)?\b|financiaci|capital riesgo|venture|\bvc\b|business angel|ronda de", re.I)
 
 
 def _norm(s):
@@ -68,7 +83,7 @@ def _cruce(x, y):
 
 
 def _limpio(t):
-    return re.sub(r"^probable:\s*", "", t or "", flags=re.I).strip().rstrip(".")
+    return re.sub(r"^(probable|likely):\s*", "", t or "", flags=re.I).strip().rstrip(".")
 
 
 def _bajo(t):
@@ -82,7 +97,7 @@ def _first(n):
 
 def _lista(xs):
     xs = list(xs)
-    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " y " + xs[-1]
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
 
 
 def sid(pid):
@@ -96,6 +111,32 @@ class Sala:
         if Path(path).exists():
             self.P = json.loads(Path(path).read_text(encoding="utf-8"))
         self.by = {sid(p["id"]): p for p in self.P}
+        self.en = json.loads(EN.read_text(encoding="utf-8")) if EN.exists() else {}
+        self.li = json.loads(LINKEDIN.read_text(encoding="utf-8")) if LINKEDIN.exists() else {}
+        prof = json.loads(PROFUNDO.read_text(encoding="utf-8")) if PROFUNDO else {}
+        self.deep = prof.get("personas") or {}
+        self.coin = {}
+        for c in prof.get("coincidencias") or []:
+            for x in c["ids"]:
+                for y in c["ids"]:
+                    if x != y:
+                        self.coin.setdefault((x, y), []).append(c)
+
+    def t(self, p, campo, x=None):
+        """El texto en inglés de un campo (o de un elemento de una lista) si existe; si no, el original."""
+        e = self.en.get(p["id"]) or {}
+        if x is None:
+            return e.get(campo) or p.get(campo)
+        orig = p.get(campo) or []
+        try:
+            return (e.get(campo) or [])[orig.index(x)]
+        except (ValueError, IndexError):
+            return x
+
+    def incompleto(self, k):
+        """Perfil sin «busca» ni «ofrece»: las recomendaciones salen peores y se le dice."""
+        a = self.by[k]
+        return not (a.get("busca") or a.get("ofrece"))
 
     # A cuánto encaja B para A, con los motivos (cada uno con su fuente).
     def encaje(self, a, b):
@@ -107,9 +148,10 @@ class Sala:
                 if y and _cruce(x, y):
                     score += 3
                     es_tit = y == b.get("titular")
-                    mot.append({"texto": f"Buscas «{_limpio(x)}» y {fb} " + ("es: " if es_tit else "ofrece ") + f"«{_limpio(y)}»",
-                                "fuente": "perfil público", "peso": 3,
-                                "msg": f"busco {_bajo(x)}, y he visto " + (f"tu perfil: {_bajo(y)}" if es_tit else f"que ofreces {_bajo(y)}")})
+                    xe, ye = self.t(a, "busca", x), (self.t(b, "titular") if es_tit else self.t(b, "ofrece", y))
+                    mot.append({"texto": f"You're looking for “{_limpio(xe)}” and {fb} " + ("is: " if es_tit else "offers ") + f"“{_limpio(ye)}”",
+                                "fuente": "public profile", "peso": 3,
+                                "msg": f"I'm looking for “{_limpio(xe)}”, and I saw " + (f"your profile: “{_limpio(ye)}”" if es_tit else f"you offer “{_limpio(ye)}”")})
                     break
             if score:
                 break
@@ -118,26 +160,86 @@ class Sala:
             hit = next((y for y in (a.get("ofrece") or []) + [a.get("titular") or ""] if y and _cruce(x, y)), None)
             if hit:
                 score += 2
-                mot.append({"texto": f"Le puedes ayudar: busca «{_limpio(x)}»", "fuente": "perfil público", "peso": 2,
-                            "msg": f"buscas {_bajo(x)} y creo que te puedo echar una mano"})
+                xe = self.t(b, "busca", x)
+                mot.append({"texto": f"You can help: {fb} is looking for “{_limpio(xe)}”", "fuente": "public profile", "peso": 2,
+                            "msg": f"you're looking for “{_limpio(xe)}” and I think I can help"})
                 break
         # 3) Perfiles que se complementan
         ra, rb = [r for r in a.get("roles") or [] if r != "jurado"], [r for r in b.get("roles") or [] if r != "jurado"]
         par = next(((x, y) for x in ra for y in rb if y in COMPLEMENTA.get(x, ())), None)
         if par:
             score += 2
-            mot.append({"texto": f"Os complementáis: tú {ROL_TU[par[0]]} y {fb} {ROL3[par[1]]}", "fuente": "perfil público", "peso": 2,
-                        "msg": f"nos complementamos: yo {ROL_YO[par[0]]} y tú {ROL_TU[par[1]]}"})
+            mot.append({"texto": f"You complement each other: {ROL_TU[par[0]]} and {fb} {ROL3[par[1]]}", "fuente": "public profile", "peso": 2,
+                        "msg": f"we complement each other: {ROL_YO[par[0]]} and {ROL_TU[par[1]]}"})
         # 4) Sectores en común
         com = [s for s in a.get("sectores") or [] if s in (b.get("sectores") or [])][:2]
         if com:
             score += len(com)
-            mot.append({"texto": f"Los dos en {_lista(SECTOR.get(s, s) for s in com)}", "fuente": "perfil público", "peso": len(com),
-                        "msg": f"los dos trabajamos en {_lista(SECTOR.get(s, s) for s in com)}"})
+            mot.append({"texto": f"Both in {_lista(SECTOR.get(s, s) for s in com)}", "fuente": "public profile", "peso": len(com),
+                        "msg": f"we both work in {_lista(SECTOR.get(s, s) for s in com)}"})
+        # Lo que compartís de verdad (misma universidad, misma empresa, mismo evento): el mejor motivo para presentarse en frío.
+        for c in (self.coin.get((sid(a["id"]), sid(b["id"]))) or [])[:2]:
+            txt, msg, peso = COIN.get(c["tipo"], COIN["event"])
+            score += peso
+            mot.append({"texto": txt.format(c["nombre"]), "fuente": "LinkedIn", "peso": peso, "msg": msg.format(c["nombre"])})
+        mot.sort(key=lambda m: -m["peso"])
         return score, mot
 
+    def objetivo(self, a, b, obj):
+        """Puntos extra (0-3) y motivo según para qué busca gente A. Determinista y con fuente."""
+        fb = _first(b["nombre"])
+        rb = [r for r in b.get("roles") or [] if r != "jurado"]
+        busca_b, ofrece_b = b.get("busca") or [], (b.get("ofrece") or []) + [b.get("titular") or ""]
+        if obj == "contratar":
+            r = next((r for r in rb if r in FICHAJE), None)
+            if not r:
+                return 0, None
+            quiere = next((x for x in busca_b if RE_EMPLEO.search(x)), None)
+            txt = f"A profile for your team: {fb} {ROL3[r]}" + (f" and is looking for “{_limpio(self.t(b, 'busca', quiere))}”" if quiere else "")
+            return (3 if quiere else 2), {"texto": txt, "fuente": "public profile", "peso": 3 if quiere else 2,
+                                          "msg": f"I'm building a team and your profile fits: {ROL_TU[r]}"}
+        if obj == "vender":
+            for x in busca_b:
+                hit = next((y for y in (a.get("ofrece") or []) + [a.get("titular") or ""] if y and _cruce(x, y)), None)
+                if hit:
+                    xe = self.t(b, "busca", x)
+                    return 3, {"texto": f"Potential client: looking for “{_limpio(xe)}”, which is what you do", "fuente": "public profile", "peso": 3,
+                               "msg": f"you're looking for {_bajo(xe)} and that's exactly what I do"}
+            if {"fundador", "negocio"} & set(rb):
+                return 1, {"texto": f"Potential client: {fb} {ROL3['fundador' if 'fundador' in rb else 'negocio']}", "fuente": "public profile", "peso": 1,
+                           "msg": "I think what I do could be useful for your company"}
+            return 0, None
+        if obj == "socio":
+            x = next((x for x in busca_b if RE_SOCIO.search(x)), None)
+            if x:
+                xe = self.t(b, "busca", x)
+                return 3, {"texto": f"Looking for a co-founder: “{_limpio(xe)}”", "fuente": "public profile", "peso": 3,
+                           "msg": f"I saw you're looking for {_bajo(xe)}, and I'm also looking for someone to build with"}
+            ra = [r for r in a.get("roles") or [] if r != "jurado"]
+            par = next(((p, q) for p in ra for q in rb if q in COMPLEMENTA.get(p, ())), None)
+            if par and "fundador" in set(ra) | set(rb):
+                return 1, {"texto": f"You could build something together: {ROL_TU[par[0]]} and {fb} {ROL3[par[1]]}", "fuente": "public profile",
+                           "peso": 1, "msg": f"{ROL_YO[par[0]]} and {ROL_TU[par[1]]}: we could build something together"}
+            return 0, None
+        if obj == "inversion":
+            if "inversor" in rb:
+                return 3, {"texto": f"{fb} invests", "fuente": "public profile", "peso": 3,
+                           "msg": "I'm raising and I saw you invest"}
+            y = next((y for y in ofrece_b if y and RE_INVIERTE.search(y)), None)
+            if y:
+                ye = _limpio(self.t(b, "ofrece", y)) if y in (b.get("ofrece") or []) else _limpio(self.t(b, "titular"))
+                return 2, {"texto": f"Could open the door to investment: “{ye}”", "fuente": "public profile", "peso": 2,
+                           "msg": f"I'm raising and I saw you work in “{ye}”"}
+            return 0, None
+        return 0, None
+
     def afinidad(self, a, b):
-        t = lambda p: " ".join([p.get("titular") or ""] + (p.get("ofrece") or []) + (p.get("busca") or []) + [h.get("texto", "") for h in p.get("hechos") or []])
+        li = lambda p: self.li.get(sid(p["id"])) or {}
+        dp = lambda p: self.deep.get(sid(p["id"])) or {}
+        t = lambda p: " ".join([p.get("titular") or "", li(p).get("headline") or "", li(p).get("about") or ""]
+                               + (dp(p).get("skills") or []) + [x.get("titulo") or "" for x in dp(p).get("trayectoria") or []]
+                               + [x.get("resumen") or "" for x in dp(p).get("proyectos") or []] + (p.get("ofrece") or [])
+                               + (p.get("busca") or []) + [h.get("texto", "") for h in p.get("hechos") or []])
         return len((_stems(t(a)) & _stems(t(b))) - GENERICO)
 
     def _card(self, a, b, deck):
@@ -146,34 +248,70 @@ class Sala:
         equipo = b.get("equipo")
         return {"baraja": deck, "id": f"{deck}-{sid(a['id'])}-{sid(b['id'])}", "score": score,
                 "encaje": {"pct": min(99, round(100 * score / MAX)), "puntos": score, "max": MAX,
-                           "como": "busca↔ofrece 3 · le puedes ayudar 2 · os complementáis 2 · sectores 1 c/u"},
+                           "como": "looking for ↔ offers 3 · you can help 2 · complementary roles 2 · same school or company 2 · sectors 1 each"},
                 "persona": self.persona(b),
-                "titular": b.get("titular") or "",
-                "por_que": mot[0]["texto"] if mot else f"{fb} está hoy en la sala",
-                "motivos": mot[1:] + ([{"texto": f"Equipo {equipo}: búscale en su mesa", "fuente": "perfil público", "peso": 0}] if equipo else []),
+                "titular": self.t(b, "titular") or "",
+                "por_que": mot[0]["texto"] if mot else f"{fb} is in the room today",
+                "motivos": mot[1:] + ([{"texto": f"Team {equipo.rstrip('.')}: find them at their table", "fuente": "public profile", "peso": 0}] if equipo else []),
                 "contexto": [],
-                "msg": mot[0].get("msg") if mot else "coincidimos hoy en la sala"}
+                "msg": mot[0].get("msg") if mot else "we're both in the room today"}
 
     def persona(self, b):
         """Lo que se enseña de B: solo lo que publica, cada hecho con su fuente. Sin email, teléfono ni dirección."""
-        return {"id": sid(b["id"]), "nombre": b["nombre"], "rol": b.get("titular") or "",
-                "empresa": ("equipo " + b["equipo"]) if b.get("equipo") else ("jurado" if "jurado" in (b.get("roles") or []) else ""),
-                "ciudad": b.get("ciudad"),
-                "sala": {"hechos": b.get("hechos") or [], "enlaces": b.get("enlaces") or [], "ofrece": b.get("ofrece") or [],
-                         "busca": b.get("busca") or [], "sectores": [SECTOR.get(s, s) for s in b.get("sectores") or []],
+        k = sid(b["id"])
+        li = self.li.get(k) or {}
+        e = self.en.get(b["id"]) or {}
+        hechos = [dict(h, texto=(e.get("hechos") or [])[i]) if i < len(e.get("hechos") or []) else h for i, h in enumerate(b.get("hechos") or [])]
+        if li.get("leido") and li.get("url"):
+            pieza = " · ".join(x for x in (li.get("headline"), li.get("org"), li.get("estudios")) if x)
+            hechos = ([{"texto": li["about"], "fuente": "LinkedIn", "url": li["url"]}] if li.get("about") else []) + \
+                     ([{"texto": pieza, "fuente": "LinkedIn", "url": li["url"]}] if pieza else []) + hechos
+        return {"id": k, "nombre": b["nombre"], "rol": self.t(b, "titular") or li.get("headline") or "",
+                "empresa": ("team " + b["equipo"].rstrip(".")) if b.get("equipo") else ("jury" if "jurado" in (b.get("roles") or []) else ""),
+                "ciudad": b.get("ciudad") or li.get("ciudad"), "foto": li.get("foto"),
+                "profundo": {x: v for x, v in (self.deep.get(k) or {}).items() if x not in ("id",) and v},
+                "sala": {"hechos": hechos, "enlaces": b.get("enlaces") or [], "ofrece": e.get("ofrece") or b.get("ofrece") or [],
+                         "busca": e.get("busca") or b.get("busca") or [], "sectores": [SECTOR.get(s, s) for s in b.get("sectores") or []],
                          "roles": [ROL.get(r, r) for r in b.get("roles") or []]}}
 
     def es_jurado(self, p):
         return "jurado" in (p.get("roles") or []) or p.get("id", "").startswith("judge-")
 
-    def en_sala(self, k, limite=8):
+    def en_sala(self, k, limite=8, objetivo=None):
         a = self.by[k]
         otros = [b for b in self.P if b["id"] != a["id"] and not self.es_jurado(b)
                  and not (a.get("equipo") and b.get("equipo") == a.get("equipo"))]
-        cards = [c for c in (self._card(a, b, "sala") for b in otros) if c["score"] >= 2]
+        if objetivo:
+            cards = []
+            for b in otros:
+                pts, mot = self.objetivo(a, b, objetivo)
+                if not pts:
+                    continue
+                c = self._card(a, b, "sala")
+                c["score"] += pts
+                c["objetivo"] = objetivo
+                c["id"] = f"{c['id']}-{objetivo}"
+                c["encaje"].update(pct=min(99, round(100 * c["score"] / MAX_OBJ)), puntos=c["score"], max=MAX_OBJ,
+                                   como=f"{OBJETIVOS[objetivo].lower()} 1-3 · " + c["encaje"]["como"])
+                if c["por_que"] and not c["por_que"].endswith("está hoy en la sala"):
+                    c["motivos"] = [{"texto": c["por_que"], "fuente": "perfil público", "peso": 0}] + c["motivos"]
+                c["por_que"], c["msg"] = mot["texto"], mot["msg"]
+                cards.append(c)
+        else:
+            todas = [self._card(a, b, "sala") for b in otros]
+            cards = [c for c in todas if c["score"] >= 2]
+            if len(cards) < 3:
+                # Perfil incompleto: no hay motivo fuerte, así que se rellena por afinidad y se marca como débil.
+                for c in todas:
+                    if c["score"] < 2:
+                        b = self.by[c["persona"]["id"]]
+                        c["debil"] = True
+                        c["por_que"] = f"Weaker match (your profile is incomplete): {_first(b['nombre'])} — {_limpio(c['titular'])}"
+                        c["encaje"]["pct"] = max(5, min(c["encaje"]["pct"], 25))
+                        cards.append(c)
         for c, b in ((c, self.by[c["persona"]["id"]]) for c in cards):
             c["afinidad"] = self.afinidad(a, b)
-        cards.sort(key=lambda c: (-c["score"], -c["afinidad"], c["persona"]["nombre"]))
+        cards.sort(key=lambda c: (c.get("debil", False), -c["score"], -c["afinidad"], c["persona"]["nombre"]))
         return cards[:limite]
 
     def jurado(self, k):
@@ -183,7 +321,7 @@ class Sala:
         cards = []
         for b in (p for p in self.P if self.es_jurado(p)):
             c = self._card(a, b, "jurado")
-            c["por_que"] = (f"Qué le importa: {_limpio((b.get('ofrece') or [''])[0])}" if b.get("ofrece") else c["por_que"])
+            c["por_que"] = (f"What they care about: {_limpio(self.t(b, 'ofrece', b['ofrece'][0]))}" if b.get("ofrece") else c["por_que"])
             cards.append(c)
         cards.sort(key=lambda c: (-c["score"], c["persona"]["nombre"]))
         return cards
@@ -197,7 +335,8 @@ class Sala:
 
     def mensaje(self, k, card):
         a, b = self.by[k], card["persona"]
-        de = f", del equipo {a['equipo'].rstrip('.')}" if a.get("equipo") else ""
-        return (f"Hola {_first(b['nombre'])}, soy {_first(a['nombre'])}{de}. "
-                f"Estamos los dos en el hackathon de Claude Community × Nova: {card.get('msg') or 'coincidimos hoy en la sala'}. "
-                "¿Te robo cinco minutos en el próximo descanso?")
+        de = f" from team {a['equipo'].rstrip('.')}" if a.get("equipo") else ""
+        b = self.by.get(card["persona"]["id"]) or card["persona"]
+        return (f"Hi {_first(b['nombre'])}, I'm {_first(a['nombre'])}{de}. "
+                f"We're both at the Claude Community × Nova hackathon: {card.get('msg') or 'we are both in the room today'}. "
+                "Could I steal five minutes at the next break?")
