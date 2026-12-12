@@ -296,7 +296,7 @@
             ${missingCv ? `<p class="muted">Esto es lo que ya sabemos de ti</p>` : `<div class="sum-ok">Tenemos tu información completa</div>`}</div>
           <div class="sum-list">${rows.map(([k, v]) => Array.isArray(v)
             // topics as pills under their label: a list of tags reads better than one long line
-            ? `<div class="sum-row tags"><span class="k">${esc(k)}</span><span class="v">${v.map((t) => `<span class="sum-tag">${esc(t)}</span>`).join("")}</span></div>`
+            ? `<div class="sum-row tags"><span class="k">${esc(k)}</span><span class="v">${v.map((t) => `<span class="sum-tag" title="${esc(t)}">${esc(t.replace(/\s*\([A-Z0-9]{2,6}\)$/, ""))}</span>`).join("")}</span></div>`
             : `<div class="sum-row"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`).join("")}</div>
           ${missingCv
             ? `<div class="sum-miss ${o.cv ? "ok" : ""}" id="miss">

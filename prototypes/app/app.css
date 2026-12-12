@@ -560,9 +560,9 @@ textarea.field { min-height: 150px; margin-top: var(--sp-3_5); }
 .sum-row .v { text-align: right; font-weight: 500; }
 /* topics: label on the left, pills on the same row aligned right like the other values, wrapping right */
 .sum-row.tags { align-items: flex-start; }
-.sum-row.tags .k { padding-top: var(--sp-1_5); }
-.sum-row.tags .v { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--sp-1_5); }
-.sum-tag { padding: var(--sp-1_5) var(--sp-3); border-radius: var(--r-pill); background: var(--alu-2); font-size: var(--fs-sm); font-weight: 500; }
+.sum-row.tags .k { flex: none; padding-top: var(--sp-1_5); }
+.sum-row.tags .v { min-width: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--sp-1_5); }
+.sum-tag { max-width: 100%; padding: var(--sp-1_5) var(--sp-3); border-radius: var(--r-pill); background: var(--alu-2); font-size: var(--fs-sm); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } /* one line per pill; only a pill wider than the row is cut */
 .sum-src { margin: var(--sp-4) 0 0; font-size: var(--fs-2xs); color: var(--grey); }
 .sum-miss { display: flex; align-items: center; gap: var(--sp-3_5); margin-top: var(--sp-2); padding: var(--sp-3_5) var(--sp-3_5) var(--sp-3_5) var(--sp-4); border-radius: var(--r-md); background: var(--orange-wash); text-align: left; }
 .sum-miss.ok { background: var(--alu-2); }
