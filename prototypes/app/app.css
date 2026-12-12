@@ -637,12 +637,14 @@ textarea.field { min-height: 150px; margin-top: var(--sp-3_5); }
 
 /* onboarding art: fills the space between the question and the options with a super-soft preview.
    Logo on top, a white mini card on a peach wash; picked icons turn ink, the rest stay pale. */
-.onb-art { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; padding: var(--sp-6) 0 var(--sp-2); }
+/* it only takes the space left over (flex-basis 0), so it never pushes the options; as a size container
+   it drops the logo when tight and hides itself when there is no room */
+.onb-art { flex: 1 1 0; min-height: 0; overflow: hidden; container-type: size; display: flex; align-items: center; justify-content: center; }
 .art {
   position: relative; width: 100%; max-width: 320px;
   padding: 52px var(--sp-5) var(--sp-5);
-  border-radius: var(--r-card);
-  background: linear-gradient(180deg, rgba(255, 243, 236, 0) 0%, rgba(255, 233, 220, 0.75) 62%, #ffe4d4 100%);
+  /* a peach glow that fades out on every side: no visible edge */
+  background: radial-gradient(ellipse 72% 66% at 50% 62%, #ffdcc8 0%, rgba(255, 224, 206, 0.6) 46%, rgba(255, 233, 220, 0) 80%);
   animation: genIn 0.6s var(--ease) 0.1s both;
 }
 .art-mark { position: absolute; top: var(--sp-3); left: 50%; transform: translateX(-50%); width: 38px; }
@@ -663,8 +665,8 @@ textarea.field { min-height: 150px; margin-top: var(--sp-3_5); }
 .art-ics { display: flex; justify-content: space-around; margin-top: var(--sp-4); color: #cfccc4; }
 .art-ics span { line-height: 0; transition: color 0.25s, transform 0.3s var(--ease); }
 .art-ics span.on { color: var(--ink); transform: translateY(-2px); }
-/* short phones: the options and the button come first */
-@media (max-height: 720px) { .onb-art { display: none; } }
+@container (max-height: 230px) { .art { padding-top: var(--sp-3); padding-bottom: var(--sp-3); } .art-mark { display: none; } }
+@container (max-height: 150px) { .art { display: none; } }
 
 /* ---------- 04 · First result ---------- */
 .first { padding-bottom: 0; }

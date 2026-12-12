@@ -130,6 +130,22 @@
   }
 
   function feedOf(pid) { return D.feeds[pid]; }
+
+  // Nobody is left without events: when the engine matched none to someone (the team, for one),
+  // they get this week's real Luma events in Madrid, sorted by date, with no claim that they fit.
+  (function fillEvents() {
+    const pool = new Map();
+    Object.values(D.feeds).forEach((f) => (f.barajas.eventos || []).forEach((c) => { if (c.evento && !pool.has(c.evento.url)) pool.set(c.evento.url, c); }));
+    const general = [...pool.values()].sort((a, b) => a.evento.inicio.localeCompare(b.evento.inicio)).slice(0, 3);
+    Object.entries(D.feeds).forEach(([pid, f]) => {
+      if (pid === "EMPRESA" || !("eventos" in f.barajas) || f.barajas.eventos.length) return;
+      f.barajas.eventos = general.map((c) => Object.assign({}, c, {
+        id: `eve-${pid}-${c.evento.url.split("/").pop()}`,
+        motivos: [{ texto: "Evento abierto de esta semana en Madrid", fuente: "luma", campo: c.evento.url }],
+        por_que: "Evento real de esta semana en Madrid",
+      }));
+    });
+  })();
   function cardOf(pid, cardId) {
     const f = feedOf(pid);
     for (const list of Object.values(f.barajas)) for (const c of list) if (c.id === cardId) return c;
@@ -340,6 +356,36 @@
   ];
   const GOAL_ICON = { trabajo: "briefcase", clientes: "handshake", inversor: "trending-up", network: "network", otro: "sparkles" };
   const WAY_ICON = { eventos: "calendar-days", cafe: "coffee", mensajes: "message-circle" };
+
+  // Onboarding art: a super-soft preview of what you will get. A white mini card floats on a peach
+  // wash under the logo; its line says what the answer brings and its icons light up as you pick.
+  const ART_LINE = {
+    eventos: "Un evento esta semana en Madrid",
+    cafe: "Un café de 20 min con tu red",
+    mensajes: "Un mensaje ya escrito, de tu parte",
+    trabajo: "Gente dentro de tus empresas",
+    clientes: "Gente que puede contratarte",
+    inversor: "Gente que invierte en lo tuyo",
+    network: "Gente con la que compartir y aprender",
+    otro: "Gente para lo que nos cuentes",
+  };
+  const ART_AIM = [["user", "user"], ["route", "route"], ["aim", "briefcase"]];
+  function artHtml(icons, on, line) {
+    return `<div class="onb-art" aria-hidden="true"><div class="art">
+      <div class="art-mark">${MARK}</div>
+      <div class="art-card">
+        <div class="art-bar"><span id="artLine">${esc(line)}</span></div>
+        <div class="art-ics">${icons.map(([k, ic]) => `<span data-k="${k}" class="${on.includes(k) ? "on" : ""}">${lu(ic, 26, 1.6)}</span>`).join("")}</div>
+      </div></div></div>`;
+  }
+  function setArt(on, line) {
+    $$(".art-ics [data-k]", app).forEach((s) => s.classList.toggle("on", on.includes(s.dataset.k)));
+    const l = $("#artLine", app);
+    if (!l || l.textContent === line) return;
+    l.classList.add("swap");
+    setTimeout(() => { l.textContent = line; l.classList.remove("swap"); }, 160);
+  }
+  const lineFor = (picked, fallback) => (picked.length ? ART_LINE[picked[0]] : fallback);
   const isPrepId = (pid) => pid.startsWith("J-") || pid.startsWith("T-");
   function suggestGoal(pid) {
     if (pid === "EMPRESA") return "clientes";
@@ -429,18 +475,21 @@
     if (!f) return redirect("#/entrar");
     const o = onb(pid), sugg = suggestAims(pid);
     if (o.aspira == null) o.aspira = sugg[0] || "";
+    const aimOn = () => (o.aspira.trim() ? ["user", "route", "aim"] : ["user", "route"]);
+    const aimLine = () => (o.aspira.trim() ? `Gente que ya llegó a ${o.aspira.trim()}` : "Gente que ya hizo ese camino");
     mount(`
       <section class="view onb">
         ${onbTop(`#/conectar/${esc(pid)}`, 1)}
         <h1 class="title">¿A qué perfil aspiras?</h1>
         <p class="sub">Lo que te gustaría ser en uno o dos años. Buscamos gente que ya hizo ese camino.</p>
+        ${artHtml(ART_AIM, aimOn(), aimLine())}
         <label class="sr" for="aim">Escribe el perfil al que aspiras</label>
         <div class="search-box aim-box"><input id="aim" type="text" autocomplete="off" placeholder="Escríbelo a tu manera" value="${esc(sugg.includes(o.aspira) ? "" : o.aspira)}"></div>
         ${sugg.length ? `<div class="chips aim-pills" id="aims">${sugg.map((s) => `<button class="chip" type="button" data-v="${esc(s)}" aria-pressed="${s === o.aspira}">${esc(s)}</button>`).join("")}</div>` : ""}
         <div class="actions one onb-act"><button class="key primary block" type="button" id="next">Seguir</button></div>
       </section>`, "connect");
     const input = $("#aim"), next = $("#next");
-    const sync = () => { next.disabled = !o.aspira.trim(); };
+    const sync = () => { next.disabled = !o.aspira.trim(); setArt(aimOn(), aimLine()); };
     $$("#aims .chip").forEach((b) => b.addEventListener("click", () => {
       o.aspira = b.dataset.v; input.value = "";
       $$("#aims .chip").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); sync();
@@ -475,6 +524,7 @@
         ${onbTop(`#/aspira/${esc(pid)}`, 2)}
         <h1 class="title">¿Qué buscas?</h1>
         <p class="sub">Te marcamos lo que encaja con tu perfil. Puedes elegir más de una.</p>
+        ${artHtml(GOALS.map(([k]) => [k, GOAL_ICON[k]]), o.buscas, lineFor(o.buscas, "Elige qué buscas"))}
         <div class="picks tiles" id="picks">${GOALS.map(([k, t, d]) => choice(k, t, d, o.buscas.includes(k), k === sug, GOAL_ICON[k])).join("")}</div>
         <div class="search-box other" id="otherBox" ${o.buscas.includes("otro") ? "" : "hidden"}><input id="other" type="text" autocomplete="off" aria-label="Qué buscas" placeholder="¿Qué buscas?" value="${esc(o.otro || "")}"></div>
         <div class="actions one onb-act"><button class="key primary block" type="button" id="goalNext" data-go="#/como/${esc(pid)}">Seguir</button></div>
@@ -487,6 +537,7 @@
       syncGoals(); vibrate(6);
       b.setAttribute("aria-pressed", String(on));
       next.disabled = !o.buscas.length;
+      setArt(o.buscas, lineFor(o.buscas, "Elige qué buscas"));
       $("#otherBox").hidden = !o.buscas.includes("otro");
       if (on && k === "otro") $("#other").focus();
     }));
@@ -503,11 +554,12 @@
         ${onbTop(`#/busca/${esc(pid)}`, 3)}
         <h1 class="title">¿Cómo te gusta conectar?</h1>
         <p class="sub">Elige una o varias. Así te proponemos el primer paso que más te va.</p>
+        ${artHtml(WAYS.map(([k]) => [k, WAY_ICON[k]]), o.como, lineFor(o.como, "Elige cómo te gusta conectar"))}
         <div class="picks tiles" id="picks">${WAYS.map(([k, t, d]) => choice(k, t, d, o.como.includes(k), false, WAY_ICON[k])).join("")}</div>
         <div class="actions one onb-act"><button class="key primary block" type="button" id="next">Buscar</button></div>
       </section>`, "connect");
     const next = $("#next");
-    const sync = () => { next.disabled = !o.como.length; };
+    const sync = () => { next.disabled = !o.como.length; setArt(o.como, lineFor(o.como, "Elige cómo te gusta conectar")); };
     $$("#picks .pick").forEach((b) => b.addEventListener("click", () => {
       const k = b.dataset.k; vibrate(6);
       o.como = o.como.includes(k) ? o.como.filter((x) => x !== k) : o.como.concat(k);
