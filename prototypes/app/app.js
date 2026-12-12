@@ -80,6 +80,30 @@
 
   function go(hash) { location.hash = hash; }
 
+  // ---------- account (prototype) ----------
+  // The email is the account. It lives in this browser's localStorage and is never sent anywhere:
+  // "reinet:cuentas" maps email -> profile id, "reinet:sesion" is who is signed in now.
+  const ACC = "reinet:cuentas", SES = "reinet:sesion";
+  const readJson = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+  const accounts = () => readJson(ACC, {});
+  const session = () => readJson(SES, null);
+  // Returns the profile already linked to that email, or null when the account is new.
+  function signIn(email) {
+    const pid = accounts()[email] || null;
+    localStorage.setItem(SES, JSON.stringify({ email, pid }));
+    return pid;
+  }
+  // Called when the signed-in person picks who they are: from then on the email opens that profile.
+  function bindProfile(pid) {
+    const s = session();
+    if (!s || pid === "EMPRESA" || s.pid === pid) return;
+    const a = accounts();
+    a[s.email] = pid;
+    localStorage.setItem(ACC, JSON.stringify(a));
+    localStorage.setItem(SES, JSON.stringify({ email: s.email, pid }));
+  }
+  const signOut = () => localStorage.removeItem(SES);
+
   function feedOf(pid) { return D.feeds[pid]; }
   function cardOf(pid, cardId) {
     const f = feedOf(pid);
@@ -106,10 +130,50 @@
       if (done || !document.body.contains(s)) return;
       done = true;
       s.classList.add("out");
-      setTimeout(() => go("#/entrar"), 220);
+      const me = session();
+      setTimeout(() => go(me && me.pid && feedOf(me.pid) ? `#/primero/${me.pid}` : me ? "#/entrar" : "#/acceso"), 220);
     };
     s.addEventListener("click", leave);
     setTimeout(leave, 2000);
+  }
+
+  // ---------- 00b · login: your email first; a new email creates the account ----------
+  const MAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function viewLogin() {
+    const prev = session();
+    mount(`
+      <section class="view start login">
+        <div class="start-c">
+        ${MARK}
+        <span class="wordmark">ReiNet</span>
+        <h1 class="display">Entra con tu correo.</h1>
+        <p class="login-lede">Si es la primera vez, creamos tu cuenta ahora. Sin contraseña.</p>
+        <form class="search" id="login" novalidate>
+          <label class="sr" for="email">Tu correo</label>
+          <div class="search-box">
+            <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2.5"/><path d="m3.5 6 6.5 5 6.5-5"/></svg>
+            <input id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="tu@correo.com" value="${esc(prev ? prev.email : "")}" aria-describedby="email-err">
+          </div>
+          <p class="login-err" id="email-err" role="alert" hidden>Escribe un correo completo, como nombre@empresa.com.</p>
+          <button class="key primary block" type="submit">Seguir</button>
+        </form>
+        </div>
+        <p class="foot note">Prototipo: tu correo se guarda solo en este dispositivo. No te escribimos ni lo compartimos.</p>
+      </section>`, "start");
+    const form = $("#login"), input = $("#email"), err = $("#email-err");
+    input.addEventListener("input", () => { err.hidden = true; });
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = input.value.trim().toLowerCase();
+      if (!MAIL_RE.test(email)) { err.hidden = false; input.focus(); return; }
+      const pid = signIn(email);
+      vibrate(8);
+      if (pid && feedOf(pid)) {
+        toast(`Hola de nuevo, ${first(feedOf(pid).quien.nombre)}`);
+        return go(`#/primero/${pid}`);
+      }
+      go("#/entrar");
+    });
   }
 
   // ---------- 01 · start: search yourself among the challenge people ----------
@@ -139,6 +203,8 @@
   }
 
   function viewStart() {
+    const acct = session();
+    if (!acct) return go("#/acceso");
     const all = people();
     mount(`
       <section class="view start">
@@ -158,6 +224,7 @@
         </div>
         </div>
         <p class="foot"><button class="linkish" type="button" data-go="#/generando/EMPRESA">Buscar perfiles como empresa</button></p>
+        <p class="foot acct">Cuenta: <b>${esc(acct.email)}</b> <button class="linkish" type="button" data-go="#/salir">Cambiar</button></p>
         <p class="foot note">Datos del reto con respuestas simuladas. Eventos de Luma reales, consultados el 12/12.</p>
       </section>`, "start");
     typewriter($("#tw"));
@@ -1086,8 +1153,10 @@
   function route() {
     closeSheet(true);
     const [, view, a, b, c] = location.hash.split("/");
+    if (view === "acceso") return viewLogin();
+    if (view === "salir") { signOut(); return go("#/acceso"); }
     if (view === "entrar") return viewStart();
-    if (view === "leyendo") return viewReading(a);
+    if (view === "leyendo") { bindProfile(a); return viewReading(a); }
     if (view === "herramientas") return viewTools(a);
     if (view === "conectar") return viewSummary(a);
     if (view === "aspira") return viewAim(a);

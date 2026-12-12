@@ -1,6 +1,6 @@
 # Estado actual
 
-Actualizado el 12/12/2026 a las 19:29.
+Actualizado el 12/12/2026 a las 19:39.
 
 ## Dónde estamos
 
@@ -48,6 +48,7 @@ Actualizado el 12/12/2026 a las 19:29.
 - 12/12, noche: se quita el front antiguo (RUTA, PUENTE, RADAR, `shared/` y la portada `prototypes/index.html`); solo queda `prototypes/app/`, que se abre en `http://localhost:4173/app/`. Lo quitado sigue en el historial de git.
 - 12/12, 19:15: la rama de Angels (`angelsgutierrezd/reinet-front`, hasta a1af633) entra en `main`: su front está en `prototypes/app/` (HTML, CSS y JS sin servidor) y su documentación en `docs/producto/`. Miguel prefiere partir de ese front y no del de `web/`. Desde las 19:10 es lo que se ve en https://reinet-blond.vercel.app (redirige a `/app/`); se publica copiando `prototypes/` a una carpeta aparte con un `vercel.json` (sin compilación, con `noindex`). Ese front enseña a 7 personas del dataset, a los 4 jueces y a los tres del equipo; los correos que lleva son inventados (`ejemplo.invalid`). El front de `web/` ya no está publicado, pero su código y sus llamadas a Claude siguen en el repo.
 - 12/12, 19:29: tres bocetos de diseño sobre el front de Angels, pedidos por Miguel (más dinámico, con knob.design y teenage.engineering como referencia), en `prototypes/bocetos/` y publicados en https://reinet-blond.vercel.app/bocetos/. Los tres enseñan los mismos cuatro momentos con el caso de demo (Rafael C., R004): entrar, lo que el agente sabe de ti, tu agente hablando con otros agentes (lo que le falta al front actual) y a quién escribir hoy, con la rutina de las 9:00. A «consola»: el móvil como aparato, con pantalla ámbar, tres teclas y una rueda que se gira para pasar de persona. B «ficha»: claro, títulos que cambian de anchura al hacer scroll, fichas técnicas y teclas. C «escenario»: fondo negro y una tarjeta bajo el foco que se inclina con el móvil. La conversación entre agentes está guionizada en los tres y lo dice en pantalla («simulado»). Cada uno es un solo HTML que lee `prototypes/app/data.js`. Revisados con capturas a 390 px; sin probar en un móvil real. Falta que Miguel elija.
+- 12/12, 19:39: la app (`prototypes/app/`) empieza ahora por una pantalla de acceso con correo (`#/acceso`, `viewLogin` en `app.js`), pedida por Miguel; después sigue el flujo que había. Correo nuevo: crea la cuenta y pasa a «Escribe tu nombre»; al elegir quién eres, ese correo queda unido a ese perfil. Correo ya conocido: entra directo a su inicio («Hola de nuevo»). Si ya había sesión, al abrir la app se salta el acceso. En la pantalla del nombre sale la cuenta y «Cambiar». Es un prototipo sin servidor: no hay contraseña ni verificación, y el correo se guarda solo en el navegador (`localStorage`, claves `reinet:cuentas` y `reinet:sesion`); la pantalla lo dice. El botón de reiniciar también borra la cuenta. Comprobado en navegador a 390 px: correo mal escrito, cuenta nueva, volver a abrir, cambiar de cuenta y volver a entrar con el mismo correo. Los bocetos quedan aparcados. Entran además en `main` los últimos cambios de Angels (hasta 86cf453).
 
 ## Pendiente
 
