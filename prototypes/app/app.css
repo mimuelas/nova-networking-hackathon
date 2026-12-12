@@ -861,16 +861,19 @@ h1[tabindex="-1"]:focus, .sheet:focus { outline: none; }
 /* ---------- login: the search, then "o conéctate con" three sign-in keys like every other key ---------- */
 .social { margin-top: var(--sp-8); text-align: center; }
 .social .or { display: block; font-size: var(--fs-xs); color: var(--grey); }
-.social-row { margin-top: var(--sp-3); display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-2_5); }
-.soc-slot { position: relative; min-width: 0; }
-.key.soc { width: 100%; min-height: 52px; padding: 0 var(--sp-3); gap: var(--sp-2); background: var(--surface); font-size: var(--fs-sm); }
-/* flat: no ledge under the sign-in keys, just a hairline so they hold on the light backdrop */
-.key.soc, .key.soc:active { --ledge: 0px; box-shadow: none; margin-bottom: 0; transform: none; border: 1px solid var(--line); }
+/* ghost: just the three logos, no fill or border, so the search stays the main thing (names stay as aria-label) */
+.social-row { margin-top: var(--sp-2); display: flex; justify-content: center; gap: var(--sp-5); }
+.soc-slot { position: relative; }
+.key.soc, .key.soc:active {
+  --ledge: 0px; width: 52px; height: 52px; min-height: 0; padding: 0; margin-bottom: 0; border: 0; border-radius: 50%;
+  background: transparent; box-shadow: none; transform: none;
+}
+@media (hover: hover) { .key.soc:hover { background: var(--alu-1); } }
 .key.soc:active { background: var(--alu-1); }
-.key.soc svg { flex: none; width: 18px; height: 18px; }
-.key.soc span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.key.soc svg { flex: none; width: 26px; height: 26px; }
+.key.soc span { display: none; }
 /* Google's real button, invisible on top of our key (it must receive the click to sign in) */
-.gsi-over { position: absolute; inset: 0; bottom: 4px; overflow: hidden; border-radius: var(--r-pill); opacity: 0; pointer-events: none; }
+.gsi-over { position: absolute; inset: 0; overflow: hidden; border-radius: 50%; opacity: 0; pointer-events: none; }
 .gsi-over.on { opacity: 0.01; pointer-events: auto; }
 .gsi-over > div, .gsi-over iframe { width: 100% !important; height: 100% !important; margin: 0 !important; }
 .start .social + .foot { margin-top: var(--sp-5); }
