@@ -612,7 +612,9 @@ textarea.field { min-height: 150px; margin-top: var(--sp-3_5); }
 .first .top { justify-content: center; min-height: 62px; }
 .first-h { margin-top: var(--sp-1); padding: 0 var(--sp-2); text-align: center; font-size: var(--fs-h2); line-height: 1.15; animation: viewIn 0.4s var(--ease) both; }
 /* the card sits in the middle, between the heading and the actions */
-.first .first-stack { flex: none; margin: auto 0; padding: var(--sp-5) 0; }
+/* logo, headline and card travel together, centred above the action: the headline sits right over the card */
+.first .top { margin-top: auto; }
+.first .first-stack { flex: none; margin: 0 0 auto; padding: var(--sp-6) 0 var(--sp-5); }
 .first-stack .card { animation-delay: 0.15s; }
 .first-act { display: flex; flex-direction: column; align-items: center; gap: var(--sp-2); margin: 0 calc(-1 * var(--pad)); }
 .first-more { padding: var(--sp-2) var(--sp-4); font-size: 15px; }
