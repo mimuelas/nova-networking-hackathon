@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e6e5e0">
+  <title>ReiNet · RUTA</title>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared/reinet.css">
+  <style>
+    /* ---- profile strip ---- */
+    .me { display: flex; align-items: center; gap: 12px; padding: 14px 0 0; }
+    .avatar {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--ink); color: var(--alu-2);
+      display: grid; place-items: center;
+      font-family: var(--mono); font-size: 12px; font-weight: 600;
+    }
+    .me b { display: block; font-size: 14px; }
+
+    /* ---- destination keys ---- */
+    .targets { display: grid; gap: 10px; }
+    .targets .key { min-height: 68px; }
+    .targets .key small { display: block; font-weight: 400; font-size: 12px; color: var(--mute); }
+
+    /* ---- path readout ---- */
+    .route { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 13px; }
+    .route .node { padding: 2px 7px; border: 1px solid #3a3a37; border-radius: 4px; }
+    .route .node.me { border-color: var(--lcd-ink); color: var(--lcd-ink); }
+    .route .node.dest { border-color: var(--orange); color: var(--orange); }
+    .route .wire { flex: 0 0 18px; height: 1px; background: var(--lcd-mute); position: relative; }
+    .route .wire.warm { background: var(--orange); height: 2px; }
+    .route .wire::after { content: attr(data-t); position: absolute; top: -13px; left: 50%; transform: translateX(-50%); font-size: 11px; color: var(--lcd-mute); white-space: nowrap; }
+
+    /* ---- dial ---- */
+    .dial-wrap { display: grid; place-items: center; padding: 34px 0 30px; }
+    .dial {
+      --dial: 168px;
+      position: relative;
+      width: calc(var(--dial) + 90px);
+      height: calc(var(--dial) + 70px);
+      display: grid; place-items: center;
+      outline: none;
+    }
+    .dial:focus-visible .dial-cap { box-shadow: 0 0 0 3px var(--orange), 0 14px 26px -10px rgba(0,0,0,0.45); }
+    .dial-ring { position: absolute; inset: 0; }
+    .dial-tick {
+      position: absolute; left: 50%; top: 50%;
+      width: 2px; height: 10px; margin: -5px 0 0 -1px;
+      background: var(--line); border-radius: 2px;
+      transform-origin: 50% 50%;
+    }
+    .dial-tick.on { background: var(--orange); height: 14px; }
+    .dial-num {
+      position: absolute; transform: translate(-50%, -50%);
+      font-family: var(--mono); font-size: 11px; color: var(--mute);
+      cursor: pointer; padding: 4px;
+    }
+    .dial-num.on { color: var(--ink); font-weight: 600; }
+    .dial-cap {
+      width: var(--dial); height: var(--dial); border-radius: 50%;
+      position: relative; cursor: grab; touch-action: none;
+      background:
+        repeating-conic-gradient(from 0deg, rgba(0,0,0,0.05) 0 2deg, rgba(255,255,255,0.35) 2deg 4deg),
+        radial-gradient(circle at 35% 30%, #ffffff 0%, #e8e7e2 38%, #c9c8c2 100%);
+      box-shadow:
+        0 0 0 1px #aeada6,
+        0 0 0 9px var(--alu-2),
+        0 0 0 10px var(--line),
+        0 14px 26px -10px rgba(0,0,0,0.45),
+        inset 0 -6px 12px rgba(0,0,0,0.12);
+      transition: transform 0.18s var(--ease);
+    }
+    .dial-cap:active { cursor: grabbing; }
+    .dial-cap::before {
+      content: ""; position: absolute; left: 50%; top: 12px;
+      width: 6px; height: 26px; margin-left: -3px; border-radius: 3px;
+      background: var(--orange);
+    }
+    .dial-cap::after {
+      content: ""; position: absolute; inset: 32%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 35%, #f7f6f2, #d4d3cd);
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.18);
+    }
+    .dial-hint { margin-top: -6px; text-align: center; }
+
+    /* ---- request ---- */
+    .give { display: grid; gap: 8px; }
+    .checks { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+    /* ---- recalculating ---- */
+    .lcd-log { min-height: 128px; }
+  </style>
+</head>
+<body>
+<div class="device">
+  <header class="bar">
+    <a class="brand" href="../index.html">Rei<i>•</i>Net</a>
+    <span class="mode">RUTA</span>
+    <span class="spacer"></span>
+    <span class="pts"><span class="led"></span>PTS <b data-points>120</b></span>
+    <button class="icon-btn" data-sound type="button">SND</button>
+  </header>
+
+  <main>
+    <!-- 10 · DESTINO -->
+    <section class="screen" id="s10">
+      <div class="me">
+        <div class="avatar">CG</div>
+        <div><b>Claudia G.</b><span class="lbl">Programadora de videojuegos · Madrid · perfil cargado</span></div>
+      </div>
+      <div class="head">
+        <span class="num">10</span>
+        <span class="lbl">Destino</span>
+        <h1>¿A quién quieres llegar?</h1>
+      </div>
+      <input class="field" id="q" type="text" placeholder="Una empresa, una persona o un tipo de persona" autocomplete="off">
+      <div class="chips" style="margin-top:10px">
+        <button class="chip on" type="button">Empresa</button>
+        <button class="chip" type="button">Persona</button>
+        <button class="chip" type="button">Tipo de persona</button>
+      </div>
+      <div class="section">
+        <span class="lbl">Tus empresas objetivo</span>
+        <div class="targets">
+          <button class="key" type="button" data-target="E235">
+            <span>Estudio Linmovia<small>Estudio de audio y podcasts · Madrid · &lt; 50</small></span><span class="k">E235</span>
+          </button>
+          <button class="key" type="button" data-target="E045">
+            <span>Pléyade Games<small>Estudio de videojuegos mediano · 50-250</small></span><span class="k">E045</span>
+          </button>
+        </div>
+      </div>
+      <p class="note">Sale de tu perfil: lo que buscas y las empresas que nos dijiste.</p>
+      <div class="actions">
+        <button class="key orange block" type="button" id="search"><span>Buscar camino</span><span class="k">→ 11</span></button>
+      </div>
+    </section>
+
+    <!-- 11 · BUSCANDO -->
+    <section class="screen" id="s11">
+      <div class="head">
+        <span class="num">11</span>
+        <span class="lbl">Buscando</span>
+        <h1 id="s11-title">Leyendo tu red</h1>
+      </div>
+      <div class="lcd lcd-log" id="log"></div>
+      <div id="nopath" hidden>
+        <div class="section">
+          <span class="lbl">En tu red no hay nadie dentro</span>
+          <p class="lead">Nadie de tu red, ni de la de tus contactos, ha trabajado en <b id="np-name">Pléyade Games</b>. Podemos buscar fuera.</p>
+          <dl class="spec">
+            <div><dt>Fuera de tu red</dt><dd>Gente del estudio y quien ya hizo tu salto <span class="tag dash mute">API · pendiente</span></dd></div>
+            <div><dt>Mientras tanto</dt><dd>Adrián L. contrata en 6 meses en Estudio Quarnovia</dd></div>
+          </dl>
+        </div>
+        <div class="actions two">
+          <button class="key" type="button" data-go="s10"><span>Volver</span></button>
+          <button class="key ink" type="button" id="np-adrian"><span>Ir por Adrián</span><span class="k">→ 12</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 · CAMINOS -->
+    <section class="screen" id="s12">
+      <div class="head">
+        <span class="num">12</span>
+        <span class="lbl" id="s12-count">3 caminos · Estudio Linmovia</span>
+        <h1>Gira para ver cada camino</h1>
+      </div>
+      <div class="lcd">
+        <div class="m" style="font-size:11px;letter-spacing:.08em">CAMINO <span id="p-idx">01</span> / <span id="p-tot">03</span></div>
+        <div class="route" id="p-route" style="margin-top:14px"></div>
+      </div>
+      <div class="dial-wrap">
+        <div class="dial" id="dial" aria-label="Elegir camino">
+          <div class="dial-ring"></div>
+          <div class="dial-cap"></div>
+        </div>
+        <p class="lbl dial-hint">Gira · o pulsa 01 02 03</p>
+      </div>
+      <dl class="spec">
+        <div><dt>Puente</dt><dd id="p-bridge"></dd></div>
+        <div><dt>Dentro</dt><dd id="p-insider"></dd></div>
+        <div><dt>Confianza</dt><dd id="p-trust"></dd></div>
+        <div><dt>Últ. contacto</dt><dd id="p-last"></dd></div>
+        <div><dt>Temperatura</dt><dd><span class="meter" id="p-heat"></span></dd></div>
+        <div><dt>Momentum</dt><dd id="p-mom"></dd></div>
+        <div><dt>Por qué</dt><dd id="p-why"></dd></div>
+      </dl>
+      <div class="actions">
+        <button class="key orange block" type="button" id="ask"><span id="ask-label">Pedírselo a Sergio</span><span class="k">→ 13</span></button>
+      </div>
+    </section>
+
+    <!-- 13 · PETICIÓN -->
+    <section class="screen" id="s13">
+      <div class="head">
+        <span class="num">13</span>
+        <span class="lbl" id="s13-to">Para Sergio T.</span>
+        <h1>Qué pides y qué das</h1>
+      </div>
+      <div class="section" style="margin-top:0">
+        <span class="lbl">Pides</span>
+        <div class="chips" data-single>
+          <button class="chip on" type="button">Presentación a quien decide</button>
+          <button class="chip" type="button">20 min para la prueba técnica</button>
+        </div>
+      </div>
+      <div class="section">
+        <span class="lbl">Das a cambio · de lo que tú ofreces</span>
+        <div class="chips" data-single>
+          <button class="chip on" type="button">Revisar su portfolio</button>
+          <button class="chip" type="button">Mentoría: entrar sin carrera</button>
+        </div>
+      </div>
+      <dl class="spec section">
+        <div><dt>Gana el puente</dt><dd><b>+40 pts</b> <span class="sep">/</span> más visibilidad <span class="sep">/</span> sin crear cuenta</dd></div>
+        <div><dt>Le funciona</dt><dd id="s13-p25"></dd></div>
+      </dl>
+      <div class="section">
+        <span class="lbl">Borrador · en tu voz, edítalo</span>
+        <textarea class="field" id="draft"></textarea>
+        <div class="checks">
+          <span class="tag">2-3 líneas ✓</span>
+          <span class="tag">Qué y para cuándo ✓</span>
+          <span class="tag">Algo a cambio ✓</span>
+          <span class="tag">Sin frases hechas ✓</span>
+        </div>
+      </div>
+      <div class="actions two">
+        <button class="key" type="button" data-go="s12"><span>Atrás</span></button>
+        <button class="key orange" type="button" id="send"><span>Enviar enlace</span><span class="k">→ 14</span></button>
+      </div>
+    </section>
+
+    <!-- 14 · ENVIADO -->
+    <section class="screen" id="s14">
+      <div class="head">
+        <span class="num orange">14</span>
+        <span class="lbl">Enviado por WhatsApp</span>
+        <h1 id="s14-title">Esperando a Sergio</h1>
+      </div>
+      <ul class="steps" id="steps">
+        <li class="done"><span class="dot"></span><span>Enlace enviado</span><span class="t">12:41</span></li>
+        <li class="now"><span class="dot"></span><span>Sergio lo abre</span><span class="t">—</span></li>
+        <li><span class="dot"></span><span>Sergio responde</span><span class="t">—</span></li>
+        <li><span class="dot"></span><span>Presentación enviada</span><span class="t">—</span></li>
+        <li><span class="dot"></span><span>Doble sí · contacto compartido</span><span class="t">—</span></li>
+      </ul>
+      <p class="note">Nadie recibe tus datos sin decir que sí. Sergio responde desde el enlace, sin cuenta.</p>
+      <div class="section">
+        <span class="lbl">Prototipo · simular respuesta</span>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <button class="key" type="button" id="sim-yes"><span>Sergio: sí</span><span class="k">1</span></button>
+          <button class="key" type="button" id="sim-no"><span>Ahora no</span><span class="k">2</span></button>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="key ink block" href="../puente/index.html"><span>Ver lo que ve Sergio</span><span class="k">PUENTE →</span></a>
+      </div>
+    </section>
+
+    <!-- 15 · RECALCULANDO -->
+    <section class="screen" id="s15">
+      <div class="head">
+        <span class="num">15</span>
+        <span class="lbl">Recalculando</span>
+        <h1>Sergio no puede ahora</h1>
+      </div>
+      <div class="lcd lcd-log" id="log2"></div>
+      <div class="section" id="s15-opts" hidden>
+        <span class="lbl">Siguiente movimiento</span>
+        <div style="display:grid;gap:10px">
+          <button class="key" type="button" id="wait"><span>Recordármelo en 2 semanas<small style="display:block;font-weight:400;font-size:12px;color:var(--mute)">Sergio dijo «ahora no», no «no»</small></span><span class="k">⏲</span></button>
+          <button class="key ink" type="button" id="go-adrian"><span>Ir por Adrián · Estudio Quarnovia</span><span class="k">→ 12</span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="../shared/data.js"></script>
+<script src="../shared/reinet.js"></script>
+<script>
+  const D = window.REINET;
+  const { $, $$ } = RN;
+  let target = "E235";
+  let paths = D.paths.E235;
+  let current = 0;
+  let dialCtl = null;
+
+  // single-select chip groups
+  $$("[data-single], .chips").forEach((g) => g.addEventListener("click", (e) => {
+    const c = e.target.closest(".chip"); if (!c) return;
+    $$(".chip", g).forEach((x) => x.classList.toggle("on", x === c));
+  }));
+
+  // 10 · destination
+  $$("[data-target]").forEach((b) => b.addEventListener("click", () => {
+    target = b.dataset.target;
+    $("#q").value = D.targets.find((t) => t.id === target).name;
+    runSearch();
+  }));
+  $("#search").addEventListener("click", () => {
+    const q = $("#q").value.trim().toLowerCase();
+    const hit = D.targets.find((t) => q && t.name.toLowerCase().includes(q));
+    target = hit ? hit.id : (q ? "OTHER" : "E235");
+    if (!q) $("#q").value = "Estudio Linmovia";
+    runSearch();
+  });
+
+  function runSearch() {
+    RN.go("s11");
+    const name = target === "OTHER" ? $("#q").value : D.targets.find((t) => t.id === target).name;
+    const found = (D.paths[target] || []).length;
+    $("#s11-title").textContent = "Leyendo tu red";
+    $("#nopath").hidden = true;
+    const lines = [
+      `<span class="m">&gt;</span> destino <span class="o">${name}</span>`,
+      `<span class="m">&gt;</span> tu red: <b>9</b> contactos`,
+      `<span class="m">&gt;</span> sus redes: <b>41</b> personas a 2 saltos`,
+      `<span class="m">&gt;</span> historiales laborales cruzados`,
+      found
+        ? `<span class="g">✓</span> <b>${found}</b> caminos · todos llegan a alguien de dentro`
+        : `<span class="o">✕</span> 0 personas de dentro a 1 o 2 saltos`,
+    ];
+    RN.typeLines($("#log"), lines, {
+      delay: 480,
+      done: () => setTimeout(() => {
+        if (found) { paths = D.paths[target]; current = 0; RN.go("s12"); }
+        else {
+          $("#s11-title").textContent = "Sin camino en tu red";
+          $("#np-name").textContent = name;
+          $("#nopath").hidden = false;
+          RN.thunk();
+        }
+      }, 500),
+    });
+  }
+  $("#np-adrian").addEventListener("click", adrianPath);
+
+  // 12 · paths with dial
+  function renderPath(i) {
+    current = i;
+    const p = paths[i];
+    const contact = D.contacts.find((c) => c.id === p.bridge);
+    $("#p-idx").textContent = String(i + 1).padStart(2, "0");
+    $("#p-tot").textContent = String(paths.length).padStart(2, "0");
+    const route = $("#p-route");
+    route.innerHTML = "";
+    p.hops.forEach((h, k) => {
+      if (k > 0) {
+        const w = document.createElement("span");
+        w.className = "wire" + (p.trust[k - 1] === "Sí" ? " warm" : "");
+        w.dataset.t = p.trust[k - 1].toLowerCase();
+        route.appendChild(w);
+      }
+      const n = document.createElement("span");
+      n.className = "node" + (k === 0 ? " me" : "");
+      n.textContent = h;
+      route.appendChild(n);
+    });
+    const w = document.createElement("span"); w.className = "wire warm"; w.dataset.t = "dentro"; route.appendChild(w);
+    const dest = document.createElement("span"); dest.className = "node dest";
+    dest.textContent = p.dest || "Linmovia"; route.appendChild(dest);
+
+    $("#p-bridge").textContent = `${contact.name} · ${contact.role}`;
+    $("#p-insider").textContent = p.insider;
+    $("#p-trust").innerHTML = p.trust.map((t) => `<b>${t}</b>`).join('<span class="sep">→</span>');
+    $("#p-last").textContent = p.last;
+    $("#p-heat").innerHTML = Array.from({ length: 5 }, (_, k) => `<i class="${k < p.heat ? "on orange" : ""}"></i>`).join("");
+    $("#p-mom").textContent = p.momentum;
+    $("#p-why").textContent = p.why;
+    $("#ask-label").textContent = `Pedírselo a ${contact.name.split(" ")[0]}`;
+  }
+  document.addEventListener("screen", (e) => {
+    if (e.detail === "s12") {
+      $("#s12-count").textContent = `${paths.length} camino${paths.length > 1 ? "s" : ""} · ${paths[0].destName || "Estudio Linmovia"}`;
+      const dialEl = $("#dial");
+      if (!dialCtl || dialEl.dataset.count !== String(paths.length)) {
+        $(".dial-ring", dialEl).innerHTML = "";
+        dialEl.dataset.count = paths.length;
+        dialCtl = RN.dial(dialEl, paths.length, renderPath, 0);
+      }
+      dialCtl.set(current, true);
+      renderPath(current);
+    }
+    if (e.detail === "s13") renderRequest();
+    if (e.detail === "s10") { paths = D.paths.E235; }
+  });
+  $("#ask").addEventListener("click", () => RN.go("s13"));
+
+  // 13 · request
+  function renderRequest() {
+    const p = paths[current];
+    const c = D.contacts.find((x) => x.id === p.bridge);
+    const first = c.name.split(" ")[0];
+    $("#s13-to").textContent = `Para ${c.name}`;
+    $("#s13-p25").textContent = c.answers || "—";
+    const drafts = {
+      R076: `Hola Sergio: ¿me presentarías a quien decide en Linmovia? Busco jornada completa como programadora de Unreal y quiero preparar bien su prueba técnica, antes de enero. A cambio te reviso el portfolio, que he visto que estás disponible.`,
+      R081: `Hola Joaquín: ¿le pedirías a Sergio que me presente a quien decide en Linmovia? Busco jornada completa como programadora de Unreal. Es solo reenviarle esto; si te sirve, te reviso cualquier perfil o portfolio de tu equipo.`,
+      R095: `Hola Adrián, ¡cuánto tiempo! Sigo con Unreal y busco jornada completa. Me han dicho que contratáis en unos meses: ¿me cuentas qué buscáis? Y si quieres te paso feedback de la demo del juego.`,
+    };
+    $("#draft").value = drafts[p.bridge] || drafts.R076;
+    $("#send").querySelector("span").textContent = `Enviar a ${first}`;
+  }
+  $("#send").addEventListener("click", () => {
+    RN.thunk();
+    resetSteps();
+    RN.go("s14");
+  });
+
+  // 14 · sent + simulation
+  function resetSteps() {
+    const li = $$("#steps li");
+    li.forEach((l, k) => { l.className = k === 0 ? "done" : k === 1 ? "now" : ""; $(".t", l).textContent = k === 0 ? "12:41" : "—"; });
+    const first = D.contacts.find((x) => x.id === paths[current].bridge).name.split(" ")[0];
+    $("#s14-title").textContent = `Esperando a ${first}`;
+    li[1].children[1].textContent = `${first} lo abre`;
+    li[2].children[1].textContent = `${first} responde`;
+  }
+  function advance(from, times, finish) {
+    const li = $$("#steps li");
+    let k = from;
+    const step = () => {
+      if (k >= li.length) { finish && finish(); return; }
+      li[k].className = "done";
+      $(".t", li[k]).textContent = times[k - from];
+      if (li[k + 1]) li[k + 1].className = "now";
+      RN.tick();
+      k++;
+      setTimeout(step, 700);
+    };
+    step();
+  }
+  $("#sim-yes").addEventListener("click", () => {
+    advance(1, ["12:52", "12:55", "13:03", "16:20"], () => {
+      $("#s14-title").textContent = "Doble sí: ya tienes el contacto";
+      RN.addPoints(10, "camino completado");
+    });
+  });
+  $("#sim-no").addEventListener("click", () => {
+    RN.go("s15");
+    $("#s15-opts").hidden = true;
+    RN.typeLines($("#log2"), [
+      `<span class="m">&gt;</span> Sergio: <span class="o">ahora no</span> · «en un par de semanas sí»`,
+      `<span class="m">&gt;</span> los caminos 02 y 03 también pasan por Sergio`,
+      `<span class="m">&gt;</span> busco otro destino que te acerque`,
+      `<span class="g">✓</span> Adrián L. contrata en 6 meses · 1 salto`,
+    ], { done: () => { $("#s15-opts").hidden = false; } });
+  });
+
+  // 15 · next move
+  $("#wait").addEventListener("click", () => { RN.toast("Te aviso el <b>26/12</b>"); RN.go("s10"); });
+  $("#go-adrian").addEventListener("click", adrianPath);
+  function adrianPath() {
+    paths = [{
+      hops: ["Claudia", "Adrián L."], bridge: "R095", insider: "Adrián L. — cofundador",
+      trust: ["Quizá"], last: "Hace 6-12 meses", heat: 3, dest: "Quarnovia", destName: "Estudio Quarnovia",
+      why: "Es dev indie como tú, decide él y contrata en 6 meses. Retomar el contacto ya es el primer paso.",
+      momentum: "Están terminando su primer juego: ofrécele probar la demo.",
+    }];
+    current = 0;
+    RN.go("s12");
+  }
+
+  RN.boot("s10");
+</script>
+</body>
+</html>

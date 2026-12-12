@@ -1,0 +1,71 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "prototypes/ruta/index.html"
+        ],
+        "createdAt": "2026-12-12T14:20:52.902Z",
+        "reason": "Intentional: spec-sheet header (screen number + label + title) of the TE/knob direction Angels chose in chat on 12/12"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "prototypes/ruta/index.html"
+        ],
+        "createdAt": "2026-12-12T14:20:52.917Z",
+        "reason": "Intentional: aluminium grey background (#d9d8d3) of the hardware direction from Angels' TE/knob references"
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "prototypes/puente/index.html"
+        ],
+        "createdAt": "2026-12-12T14:20:52.930Z",
+        "reason": "Intentional: spec-sheet header (screen number + label + title) of the TE/knob direction Angels chose in chat on 12/12"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "prototypes/puente/index.html"
+        ],
+        "createdAt": "2026-12-12T14:20:52.944Z",
+        "reason": "Intentional: aluminium grey background (#d9d8d3) of the hardware direction from Angels' TE/knob references"
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "prototypes/radar/index.html"
+        ],
+        "createdAt": "2026-12-12T14:20:52.958Z",
+        "reason": "Intentional: spec-sheet header (screen number + label + title) of the TE/knob direction Angels chose in chat on 12/12"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "prototypes/radar/index.html"
+        ],
+        "createdAt": "2026-12-12T14:20:52.971Z",
+        "reason": "Intentional: aluminium grey background (#d9d8d3) of the hardware direction from Angels' TE/knob references"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "prototypes/index.html"
+        ],
+        "createdAt": "2026-12-12T14:22:21.961Z",
+        "reason": "Intentional: aluminium grey background (#d9d8d3) of the hardware direction from Angels' TE/knob references"
+      }
+    ]
+  }
+}

@@ -30,6 +30,7 @@ Hackathon Claude Community × Nova «Reinventing Networking in the AI Era» (Mad
 | `docs/investigacion/lecciones-hackiamm.md` | Qué funcionó y qué no en el hackathon anterior, y piezas reutilizables |
 | `docs/investigacion/ideas.md` | Brainstorming del 12/12: las 10 ideas candidatas, votos de los ideadores, notas y preguntas del jurado simulado, lo que ya existe para cada una y las tres finalistas |
 | `docs/investigacion/propuesta-equipo.md` | La propuesta de valor que el equipo está perfilando (correo de Angels del 12/12): qué dice, qué problemas ataca con su dato, con qué candidatas coincide y qué le falta |
+| `docs/producto/flujos.md` | ReiNet: decisiones de producto, usuarios, flujos numerados, caso de demo (Claudia G., R097) y las tres variantes de prototipo |
 | `docs/post-linkedin.md` | Borradores del post de LinkedIn (sin publicar) |
 | `kit/` | Kit del reto tal cual lo dan los organizadores: diapositivas (`Nova_Hackathon_The_Challenge.pdf`), `LEEME.md`, frase de entrevista y el dataset en Excel, `csv/` y `json/` |
 | `analisis/scripts/` | Scripts de Python que producen las cifras de los tres análisis del dataset (solo librería estándar) |
@@ -37,6 +38,8 @@ Hackathon Claude Community × Nova «Reinventing Networking in the AI Era» (Mad
 | `analisis/builderbase/` | Listas de equipos y participantes en JSON y el script que genera `participantes.md`; en `panel/`, los datos en bruto del panel (evento, criterios, entrega, horario, jurado, recursos) |
 | `analisis/nova-mcp/` | Lista completa de herramientas del MCP de Nova Recruiter con sus parámetros (`tools.json`, `herramientas.md`), instrucciones del servidor y respuestas reales de ejemplo |
 | `analisis/scripts/nova-mcp/` | Script que genera `herramientas.md` a partir de `tools.json` |
+| `prototypes/` | Prototipos de front de ReiNet (HTML, CSS y JS sin dependencias, PWA): portada en `index.html` y variantes `ruta/`, `puente/` y `radar/`, que comparten `shared/`. Se sirven con `python3 -m http.server 4173 --directory prototypes` |
+| `.impeccable/config.json` | Excepciones del revisor de diseño para los prototipos, cada una con su motivo |
 | `.mcp.json` | Conexión del MCP de Nova Recruiter para Claude Code en este repo; cada persona entra con su cuenta con `/mcp` |
 | `.gitattributes` | Marca los PDF como binarios para que git no les cambie los saltos de línea |
 | `local/` | Solo en el portátil, no se sube: PDF de créditos de Claude (enlace personal) y el zip original del kit |

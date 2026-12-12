@@ -1,6 +1,6 @@
 # Estado actual
 
-Actualizado el 12/12/2026 a las 14:14.
+Actualizado el 12/12/2026 por la tarde (prototipos de front).
 
 ## Dónde estamos
 
@@ -27,10 +27,11 @@ Actualizado el 12/12/2026 a las 14:14.
 - 12/12, 11:38: invitados al repo de GitHub, con permiso de escritura, `angelsgutierrezd` (Angels Gutierrez) y `alexaguirrebuild` (Alex Aguirre, la cuenta cuyo correo público es el que dio Miguel). Invitaciones pendientes de aceptar.
 - 12/12, 14:02: charla de Karumi (sábado 12:00, Tony, cofundador) guardada y resumida. Angels la grabó y transcribió con Granola: la transcripción y el PDF del resumen están en `docs/charlas/2026-12-12-karumi-agent-to-agent/` y lo que nos sirve, en `docs/investigacion/charlas.md`. No hay audio. Añadido `.gitattributes` para que git trate los PDF como binarios.
 - 12/12, 14:14: leída y guardada la propuesta de valor que mandó Angels (`docs/investigacion/propuesta-equipo.md`). Según un correo de BuilderBase («Alex Aguirre joined ReiNet»), Alex ya está en el equipo: serían 3 de 4; sin comprobar en el panel.
+- 12/12, tarde: Angels cierra con Claude los usuarios y flujos de ReiNet y hay tres prototipos de front: RUTA (quien busca, con dial), PUENTE (quien presenta sin cuenta y doble sí, con teclas) y RADAR (2 conexiones, 2 eventos y 3 empleos al momento, red en anillos y REC). Caso de demo: Claudia G. (R097), con tres caminos a Estudio Linmovia y ninguno a Pléyade Games. Decisiones y flujos en `docs/producto/flujos.md`; código en `prototypes/`, en HTML sin servidor. Se ven con `python3 -m http.server 4173 --directory prototypes` en `http://localhost:4173`. Nova Recruiter queda fuera del front por decisión de Angels, aunque el criterio MVP lo pide.
 
 ## Pendiente
 
-- Elegir la idea y escribir el guion de la demo (un usuario del dataset, tres acciones) antes de programar.
+- Elegir la idea y escribir el guion de la demo (un usuario del dataset, tres acciones) antes de programar. Hay prototipos de ReiNet para elegir variante (`docs/producto/flujos.md`); falta decidir qué da la visibilidad, la tabla de puntos, qué API dará eventos y empleos, y si Nova Recruiter entra.
 - Charlas de Cristian (sábado 15:30) y de Eduardo (domingo 12:00): apuntar lo que digan en `docs/investigacion/charlas.md`. La del reto del viernes y la de Karumi ya están apuntadas.
 - Check-in de sábado y domingo en BuilderBase (abre a las 07:00). El del viernes está hecho.
 - Sin fuente todavía: proyectos ganadores de la edición de octubre.
