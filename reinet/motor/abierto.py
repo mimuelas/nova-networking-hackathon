@@ -10,6 +10,8 @@ The room has 47 people already read. This is what happens when somebody else typ
      source took.
 
 Code decides what is shown; no model is called here. Professional public data and city only: never email or phone.
+With REINET_GUARDAR_FUERA=1 (decided for the demo on 13/12/2026) the result is kept in the database and the answer says so;
+a second lookup of the same person is then answered from there, unless `refrescar` asks for a new read.
 Web mentions match by name only, so they are returned apart and marked as not verified unless they also name the
 person's company.
 """
@@ -26,8 +28,10 @@ from sala import _norm
 
 AVISO = ("Public professional data, read on demand from a search engine and public profiles. Each fact carries its source. "
          "Web mentions match by name and may belong to someone else with the same name.")
+AVISO_GUARDADO = " Kept in ReiNet's database for this demo only; it is deleted on request."
 MAX_CANDIDATOS = 5
 MAX_MENCIONES = 6
+LECTURA = "reinet_lookup"  # sources.kind of the whole answer, so the next lookup of the same person needs no provider
 TIPOS = (("github.com", "GitHub"), ("x.com", "X"), ("twitter.com", "X"), ("youtube.com", "YouTube"), ("medium.com", "article"),
          ("substack.com", "article"), ("dev.to", "article"), ("crunchbase.com", "company profile"), ("instagram.com", "Instagram"))
 NO_WEB = ("linkedin.com", "facebook.com", "tiktok.com", "pinterest.", "rocketreach.", "zoominfo.", "signalhire.", "contactout.",
@@ -137,14 +141,34 @@ def _guardar(r, crudo):
         f2 = bd.guardar_fuente(p["id"], "firecrawl", "", raw=crudo.get("menciones"), herramienta="abierto.py · web search by name")
         n += bd.guardar_datos(p["id"], [{"categoria": "web", "texto": m["titulo"], "detalle": m["extracto"], "url": m["url"], "evidencia": m["evidencia"],
                                          "confianza": m["confianza"]} for m in r["menciones"]], fuente_id=f2["id"])
+    foto = {"perfil": dict(r["perfil"])}
+    bd.guardar_fuente(p["id"], LECTURA, "", raw={**{k: v for k, v in r.items() if k not in ("fuentes", "meta", "ms", "guardado")}, **foto}, herramienta="abierto.py")
     return {"guardado": True, "persona_id": p["id"], "datos": n}
 
 
-def persona(sala, nombre, pista=None, linkedin=None, guardar=None, fetch=None, leer=None):
+def _guardado(nombre, linkedin):
+    """The stored answer of an earlier live lookup of this person, with when it was read; None if there is none."""
+    import bd
+    if not bd.conectado():
+        return None
+    try:
+        if linkedin:
+            p = bd.leer_persona(linkedin, con_datos=False)
+        else:
+            p = next((x for x in bd.buscar_personas(nombre, 8) if x.get("kind") == "external" and _es(nombre, x.get("full_name") or "")
+                      and len(_palabras(x.get("full_name") or "")) == len(_palabras(nombre))), None)
+        f = next((x for x in (bd.leer_persona(p["id"]) or {}).get("sources") or [] if x["kind"] == LECTURA), None) if p else None
+        fila = bd.leer_fuente(f["id"]) if f else None
+    except ValueError:
+        return None  # the database not answering never breaks a lookup: it is read live instead
+    return (fila["raw"], fila["fetched_at"]) if fila and isinstance(fila.get("raw"), dict) and fila["raw"].get("perfil") else None
+
+
+def persona(sala, nombre, pista=None, linkedin=None, guardar=None, fetch=None, leer=None, refrescar=False):
     """A live profile for `nombre`. `pista` narrows the search (company, city, role). `linkedin` skips the name search.
 
-    `fetch(q, n)` and `leer(url)` can be injected (tests). `guardar`: True stores the result in the database;
-    None follows REINET_GUARDAR_FUERA=1.
+    `fetch(q, n)` and `leer(url)` can be injected (tests). `guardar`: True stores the result in the database and
+    answers from it the next time; None follows REINET_GUARDAR_FUERA=1. `refrescar` reads live even if it is stored.
     """
     nombre = re.sub(r"\s+", " ", str(nombre or "")).strip()[:80]
     pista = re.sub(r"\s+", " ", str(pista or "")).strip()[:80] or None
@@ -160,6 +184,12 @@ def persona(sala, nombre, pista=None, linkedin=None, guardar=None, fetch=None, l
         return dict(base, modo="room (already read, no network call)", persona=sid, ficha_sala=sala.persona(sala.by[sid]),
                     fuentes=[{"fuente": "room data", "proveedor": "none", "ok": True, "ms": round((time.perf_counter() - t0) * 1000), "nota": "stored profile"}],
                     ms=round((time.perf_counter() - t0) * 1000))
+    guardar = guardar if guardar is not None else os.environ.get("REINET_GUARDAR_FUERA") == "1"
+    antes = _guardado(nombre, linkedin) if guardar and not refrescar else None
+    if antes:
+        ms = round((time.perf_counter() - t0) * 1000)
+        return dict(antes[0], modo=f"stored (read live on {antes[1][:16].replace('T', ' ')} UTC)", leido=antes[1], ms=ms, meta=medir.meta(),
+                    fuentes=[{"fuente": "ReiNet database", "proveedor": "supabase", "ok": True, "ms": ms, "nota": f"read live on {antes[1][:10]}"}])
     if fetch is None:
         prov, fetch = fuera.buscador()
         if not fetch and not linkedin:
@@ -203,7 +233,8 @@ def persona(sala, nombre, pista=None, linkedin=None, guardar=None, fetch=None, l
              # ready to pass as `perfil` to buscar_fuera, sala_oportunidades and redactar_mensaje
              ficha={"nombre": pf.get("nombre") or nombre, "rol": pf.get("titular"), "empresa": actual, "ciudad": pf.get("ciudad"), "texto": texto[:2000]},
              fuentes=fuentes, ms=round((time.perf_counter() - t0) * 1000), meta=medir.meta())
-    if guardar if guardar is not None else os.environ.get("REINET_GUARDAR_FUERA") == "1":
+    if guardar:
+        r["aviso"] = AVISO + AVISO_GUARDADO
         try:
             r["guardado"] = _guardar(r, crudo)
         except ValueError as e:  # the lookup still answers if the database does not

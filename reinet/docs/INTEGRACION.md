@@ -116,4 +116,4 @@ Tres avisos. El cruce es por familia de rol (IA, full-stack, ventas…) y va exp
 - Poner claves en el repo, en el front o en un chat.
 - Llamar al motor desde el navegador cuando está en público: el token quedaría a la vista.
 - Enseñar un resultado inventado cuando `modo` no es `live` ni `cached`.
-- Guardar en una base de datos lo que devuelven `buscar_fuera` o `enriquecer_perfil`: son personas que no nos han dado sus datos (RGPD art. 14). Se lee a petición y se enseña.
+- Guardar en una base de datos lo que devuelven `buscar_fuera` o `enriquecer_perfil`: son personas que no nos han dado sus datos (RGPD art. 14). Se lee a petición y se enseña. Excepción (Miguel, 13/12/2026, solo para la demo): la ficha que lee `buscar_persona` sí se guarda en Supabase cuando `REINET_GUARDAR_FUERA=1`, y su `aviso` lo dice; la segunda búsqueda de la misma persona sale de ahí (`modo: stored…`) salvo `refrescar: true`.

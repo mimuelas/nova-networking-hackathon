@@ -11,6 +11,7 @@ window.ReiNetVivo = (() => {
     ["LinkedIn profiles with that name", "Buscando tu perfil público…", "Perfil público encontrado", "Sin perfil público con ese nombre"],
     ["LinkedIn profile and posts", "Leyendo tu LinkedIn y tus publicaciones…", "LinkedIn y publicaciones leídos", "No se pudo leer el perfil"],
     ["open web by name", "Buscando qué se dice de ti en la web…", "Menciones en la web", "Sin menciones en la web"],
+    ["ReiNet database", "", "Ya te habíamos leído: sale de la base de ReiNet", ""], // only when an earlier live read was kept
   ];
   const GOALS = [["vender", "Clientes"], ["contratar", "Equipo"], ["socio", "Socio"], ["inversion", "Inversión"]];
   const secs = (ms) => `${(ms / 1000).toFixed(1).replace(".", ",")} s`;
@@ -85,7 +86,7 @@ window.ReiNetVivo = (() => {
     }));
   }
 
-  async function view(kit, name, linkedin) {
+  async function view(kit, name, linkedin, fresh) {
     H = kit;
     const { $, $$, esc, lu, mount } = H, mine = ++run;
     mount(`
@@ -93,20 +94,21 @@ window.ReiNetVivo = (() => {
         <div class="top flush"><button class="back" type="button" data-go="#/entrar" aria-label="Volver">${lu("chevron-left", 22)}</button></div>
         <h1 class="title">${esc(name)}</h1>
         <p class="body">No estabas en la lista: te buscamos ahora, en directo.</p>
-        <div class="tl vivo-tl"><ol class="tl-list">${ROWS.map(([k, t]) => `<li class="tl-row now" data-src="${k}"><span class="tl-ic"><i class="spin"></i>${lu("check", 14, 2.6)}</span><span class="tl-t">${t}</span></li>`).join("")}</ol></div>
+        <div class="tl vivo-tl"><ol class="tl-list">${ROWS.map(([k, t]) => `<li class="tl-row now" data-src="${k}"${t ? "" : " hidden"}><span class="tl-ic"><i class="spin"></i>${lu("check", 14, 2.6)}</span><span class="tl-t">${t}</span></li>`).join("")}</ol></div>
         <div id="vivoBody" aria-live="polite"></div>
         <div id="vivoOut"></div>
       </section>`, "connect");
     const root = $("#app .vivo"), body = $("#vivoBody", root);
     let r;
-    try { r = await tool("buscar_persona", linkedin ? { nombre: name, linkedin } : { nombre: name }); }
+    try { r = await tool("buscar_persona", { nombre: name, ...(linkedin ? { linkedin } : {}), ...(fresh ? { refrescar: true } : {}) }); }
     catch (e) { if (mine === run) { $$(".tl-row", root).forEach((x) => x.classList.remove("now")); body.innerHTML = `<p class="label">${esc(e.message)}</p>`; } return; }
     if (mine !== run || !document.contains(root)) return;
     const by = Object.fromEntries((r.fuentes || []).map((f) => [f.fuente, f]));
     ROWS.forEach(([k, , ok, ko]) => {
       const row = $(`[data-src="${k}"]`, root), f = by[k];
       row.classList.remove("now");
-      if (!f) { row.hidden = true; return; }
+      row.hidden = !f;
+      if (!f) return;
       row.classList.add("ok");
       $(".tl-t", row).textContent = `${f.ok ? ok : ko} · ${secs(f.ms)}`;
     });
@@ -118,7 +120,12 @@ window.ReiNetVivo = (() => {
       return outside(root, { persona: r.persona });
     }
     if (!r.perfil) { body.innerHTML = `<p class="label">${esc(r.nota || "No hemos encontrado nada público con ese nombre.")}</p>`; return; }
-    body.innerHTML = `<p class="label">Total ${secs(r.ms)} · fuentes públicas, cada dato con su origen</p>` + profile(r);
+    const kept = String(r.modo).startsWith("stored");
+    const when = kept && r.leido ? new Date(r.leido).toLocaleString("es-ES", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "";
+    body.innerHTML = (kept
+      ? `<p class="label">Leído en directo el ${esc(when)} · guardado solo para esta demo · <button class="linkish" type="button" id="vivoFresh">Volver a leer ahora</button></p>`
+      : `<p class="label">Total ${secs(r.ms)} · fuentes públicas, cada dato con su origen${r.guardado && r.guardado.guardado ? " · guardado solo para esta demo" : ""}</p>`) + profile(r);
+    if (kept) $("#vivoFresh", body).addEventListener("click", () => view(kit, name, linkedin, true));
     $$("[data-li]", body).forEach((b) => b.addEventListener("click", () => view(kit, name, b.dataset.li)));
     outside(root, { ficha: r.ficha });
   }

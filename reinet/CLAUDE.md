@@ -36,6 +36,6 @@ Sin dependencias: librería estándar de Python 3.10 o superior. Solo `anthropic
 2. Cada dato que se enseña lleva su fuente. Sin fuente, no sale.
 3. De personas reales, solo datos profesionales públicos y ciudad. Ni email, ni teléfono, ni dirección, aunque el proveedor los devuelva.
 4. Nada se envía desde ReiNet: los mensajes son borradores que copia la persona.
-5. Lo leído de fuera de la sala no se guarda en disco.
+5. Lo leído de fuera de la sala no se guarda en disco. Excepción decidida por Miguel el 13/12/2026 para la demo: lo que lee `buscar_persona` (la ficha de quien se busca a sí mismo) se guarda en Supabase con `REINET_GUARDAR_FUERA=1`, y la respuesta lo dice en `aviso`. `buscar_fuera`, `enriquecer_perfil` y `redactar_mensaje` siguen sin guardar nada.
 6. Una herramienta nueva se añade en `TOOLS`, en `call_sala()`, en `FUERA` si no lleva persona del dataset, en `DEMO` si es real, y con un test que pase por `call()`.
 7. Sin nombres, ids ni enlaces de personas reales en tests ni en docs.
