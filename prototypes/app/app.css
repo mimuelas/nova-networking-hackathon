@@ -136,9 +136,11 @@ p { margin: 0; }
 }
 .back {
   width: 38px; height: 38px; border-radius: 50%;
-  border: 1px solid var(--hair); background: rgba(250, 249, 246, 0.8);
+  border: 0; background: transparent; color: var(--ink);
+  margin-left: -11px; /* no background now: line the chevron up with the content edge, keep the 38px target */
   display: grid; place-items: center; cursor: pointer;
 }
+.back:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .back svg { width: 16px; height: 16px; }
 .who { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .who .name { font-weight: 650; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -454,10 +456,10 @@ p { margin: 0; }
   min-width: 0; padding: 6px 12px; border-radius: 14px; background: var(--alu-2);
   font-size: 13px; color: var(--ink-2); line-height: 1.3;
 }
-.who { display: flex; align-items: center; gap: 16px; margin-top: 18px; }
+.card .who { display: flex; align-items: center; gap: 16px; margin-top: 18px; }
 .who-t { min-width: 0; }
-.who .title { margin: 0; }
-.who .meta { margin-top: 4px; }
+.card .who .title { margin: 0; }
+.card .who .meta { margin-top: 4px; }
 .avatar.face { width: 72px; height: 72px; border-radius: 50%; font-size: 22px; overflow: hidden; }
 .avatar.face:not(.has-photo) { background: var(--alu-1); color: var(--ink-2); }
 
