@@ -2,6 +2,8 @@
 Uso: python -I reinet/scripts/serve.py            (red local, para escanear el QR con el móvil)
      python -I reinet/scripts/serve.py --local    (solo este ordenador)
 """
+import hmac
+import os
 import functools
 import http.server
 import json
@@ -42,11 +44,20 @@ url = f"http://{ip}:{PORT}/"
 bind = "127.0.0.1" if local else "0.0.0.0"
 import api  # noqa: E402  (después del build: carga los mismos datos que la web)
 
+CORS = os.environ.get("REINET_CORS_ORIGIN", "").rstrip("/")
+TOKEN = os.environ.get("REINET_MCP_TOKEN")
+
 
 class SinCache(http.server.SimpleHTTPRequestHandler):
     """Web estática sin caché + /api/*: la web llama a las mismas herramientas que el MCP."""
     def end_headers(self):
         self.send_header("Cache-Control", "no-store")
+        o = self.headers.get("Origin") or ""
+        if o.startswith(("http://localhost", "http://127.0.0.1")) or (CORS and o == CORS):  # el front, si vive en otro dominio
+            self.send_header("Access-Control-Allow-Origin", o)
+            self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization")
+            self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+            self.send_header("Vary", "Origin")
         super().end_headers()
 
     def log_message(self, *a):
@@ -70,6 +81,10 @@ class SinCache(http.server.SimpleHTTPRequestHandler):
             return self._json(404, {"error": "No existe"})
         return super().do_GET()
 
+    def do_OPTIONS(self):
+        self.send_response(204)
+        self.end_headers()
+
     def do_POST(self):
         ruta = self.path.split("?")[0]
         n = int(self.headers.get("Content-Length") or 0)
@@ -80,12 +95,17 @@ class SinCache(http.server.SimpleHTTPRequestHandler):
             if ruta == "/api/tool":
                 return self._json(200, api.tool(body.get("name"), body.get("arguments")))
             if ruta == "/api/vigia/ronda":
-                return self._json(200, api.ronda(body.get("persona"), body.get("simular"), bool(body.get("reiniciar"))))
+                reiniciar = bool(body.get("reiniciar"))
+                if reiniciar and not local and not (TOKEN and hmac.compare_digest(self.headers.get("Authorization", ""), f"Bearer {TOKEN}")):
+                    return self._json(403, {"error": "Reiniciar solo en --local o con Authorization: Bearer <REINET_MCP_TOKEN>"})
+                return self._json(200, api.ronda(body.get("persona"), body.get("simular"), reiniciar))
             return self._json(404, {"error": "No existe"})
         except (ValueError, KeyError, TypeError) as e:  # error de uso: se explica; nunca una traza
             return self._json(400, {"error": str(e)})
 
 
+import redactar  # noqa: E402
+redactar.calentar()
 Handler = functools.partial(SinCache, directory=str(WEB))
 print(f"ReiNet en {url}  (escuchando en {bind}:{PORT}; Ctrl+C para parar)")
 if not local:

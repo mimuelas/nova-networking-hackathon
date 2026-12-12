@@ -103,7 +103,7 @@ La coincidencia de texto es por raíces de palabra (`_stems`, `_cruce`). Es la p
 ```
 python -I reinet/scripts/build.py            # regenera web/data.js y web/stats.js
 python -I reinet/scripts/serve.py            # http://127.0.0.1:8766/  (live.html, how.html)
-python -I reinet/tests/test_reinet.py        # 109 ok · 0 fallos (comprobado hoy)
+python -I reinet/tests/test_reinet.py        # 115 ok · 0 fallos (comprobado hoy)
 python -I reinet/motor/mcp_server.py         # MCP por stdio
 python -I reinet/motor/mcp_server.py --http 8767
 python -I reinet/scripts/vigia.py --suscribir S-xxxxxxxx tu@correo --simular 2
@@ -210,3 +210,39 @@ Encontró un fallo que bloqueaba: `mcp_server.call()` no enrutaba las herramient
 | `--modo demo` con solo las herramientas reales | Pendiente |
 | `scripts/eval_motor.py` con pares etiquetados | Pendiente |
 | Probar el MCP dentro de un cliente (Claude Code o Desktop) | Pendiente |
+
+## 14. Segunda revisión (12/12, noche): velocidad, orden y modo demo
+
+| Hallazgo | Estado |
+|---|---|
+| `redactar.para_perfil` pasaba `titular` (no existe); la ficha da `rol` | Arreglado: Claude recibe a qué se dedica el remitente y su empresa |
+| `do_POST` del MCP lanzaba `ValueError` en vez de 413 | Arreglado |
+| Latencia | Caché en memoria (30 min, nada a disco), 3 lecturas de LinkedIn a la vez, consultas al buscador en paralelo y SDK de Claude precargado al arrancar |
+| Orden de la gente de fuera | Sinónimos ES/EN por sector, descarte de estudiantes y de quien busca trabajo (vender, inversión), punto por ciudad, búsqueda en `es.linkedin.com` si la ciudad es española. Sin BM25: con título y extracto de un buscador no hay corpus que lo justifique |
+| Contador de coste | `motor/medir.py`; cada herramienta de fuera devuelve `meta` con llamadas, caché, ms y dólares (solo Claude y anuncios de Apify tienen tarifa leída) |
+| CORS y `reiniciar` sin proteger | `REINET_CORS_ORIGIN`; reiniciar exige `--local` o el token |
+| `--modo demo` | Hecho: anuncia 11 herramientas reales |
+| `scripts/eval_motor.py` | Hecho: 18 casos inventados y etiquetados a mano |
+
+Medido con la misma persona, objetivo vender, Madrid:
+
+| Paso | Antes | Ahora |
+|---|---|---|
+| Buscar y comprobar ciudad de 6 perfiles | 21 s | 16,2 s y 4,4 s en dos pasadas (el buscador varía) |
+| Redactar el primer mensaje (perfil ya leído) | 31 s | 6,8 s |
+| Redactar para otra persona de la lista | — | 3,8 s |
+| Coste de Claude por mensaje | — | 0,007 $ (1.274 tokens de entrada, 458 de salida) |
+
+La causa de los 31 s no era Claude ni LinkedIn: importar el SDK `anthropic` en frío tarda unos 15 s en este Windows.
+
+Evaluación (`eval_motor.py`), mismo conjunto contra el código anterior y el actual:
+
+| Métrica | Commit 2d773b8 | Ahora |
+|---|---|---|
+| Precisión de los 3 primeros | 0,33 | 1,0 |
+| Descartes acertados | 0,45 | 1,0 |
+| Buenos que salen | 1,0 | 1,0 |
+
+Los casos los escribió quien escribió las reglas: sirve para no empeorar, no como cifra de calidad.
+
+Pendiente: probar el MCP dentro de Claude Code o Claude Desktop, y enchufar el front de Angie a `/api/tool`.

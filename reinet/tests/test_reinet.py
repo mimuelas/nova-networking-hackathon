@@ -286,5 +286,36 @@ check("enlace: solo vale linkedin.com de verdad", all(_err("enriquecer_perfil", 
 _dup = [dict(_res[0]), dict(_res[0], url="https://www.linkedin.com/in/ejemplo-uno/")]
 check("fuera: la misma persona en es. y www. sale una vez", len(_fuera.buscar(S, "S-84e428d3", "vender", fetch=lambda q, n: _dup)["gente"]) == 1)
 
+_n = {"n": 0}
+def _lee(u):
+    _n["n"] += 1
+    return {"nombre": "X", "experiencia": [], "educacion": [], "posts": []}
+_enr._CACHE.clear()
+_cas = [("unipile", (), _lee)]
+_o = _enr.CASCADA; _enr.CASCADA = _cas
+_a = _enr.perfil("https://www.linkedin.com/in/cache-uno"); _b = _enr.perfil("https://es.linkedin.com/in/Cache-Uno/")
+_enr.CASCADA = _o; _enr._CACHE.clear()
+check("caché en memoria: el mismo perfil no se vuelve a pedir", _n["n"] == 1 and _a["modo"].startswith("live") and _b["modo"].startswith("cached"), f"{_n} {_b.get('modo')}")
+_p = lambda t, e="": {"titular": t, "extracto": e}
+_yo = {"sectores": ["agents", "marketing"], "busca": []}
+check("orden: estudiante o buscando trabajo no es a quien vender", _fuera.puntuar(_yo, _p("Estudiante de marketing", "Open to work"), "vender")[0] == 0
+      and _fuera.puntuar(_yo, _p("CEO", "Marketing"), "vender")[0] > 0)
+check("orden: el sector cruza en español", _fuera.puntuar(_yo, _p("Fundadora", "Agentes de IA para ventas"), "vender")[0] >= 3
+      and _fuera.puntuar(_yo, _p("Agente inmobiliario", "Real estate agent"), "vender")[0] == 0)
+import mcp_server as _m
+_m.MODO_DEMO = True
+_dl = [t["name"] for t in _m.handle({"jsonrpc": "2.0", "id": 1, "method": "tools/list"})["result"]["tools"]]
+_m.MODO_DEMO = False
+check("modo demo: solo se anuncian las herramientas reales", set(_dl) == _m.DEMO and len(_dl) == 11, str(sorted(set(_dl) ^ _m.DEMO)))
+import medir as _med
+_med.inicio(); _med.llamada("claude", 0.004); _med.cache()
+check("medidor: llamadas, caché y coste", _med.meta()["llamadas"] == {"claude": 1} and _med.meta()["cache_hits"] == 1 and _med.meta()["coste_est_usd"] == 0.004)
+import importlib.util as _iu
+_sp = _iu.spec_from_file_location("eval_motor", str(Path(__file__).resolve().parent.parent / "scripts" / "eval_motor.py")); _ev = _iu.module_from_spec(_sp); _sp.loader.exec_module(_ev)
+import io as _io, contextlib as _cl
+with _cl.redirect_stdout(_io.StringIO()):
+    _er = _ev.main()
+check("evaluación: los 3 primeros son buenos y no se cuela nadie de sobra", _er["precision_3"] == 1.0 and _er["descartes_acertados"] == 1.0 and _er["duplicados"] == 0 and _er["motivos_con_fuente"] == 1.0, str(_er))
+
 print(f"\n{ok} ok · {fail} fallos")
 sys.exit(1 if fail else 0)

@@ -9,6 +9,7 @@ import json
 import os
 
 import fuera
+import medir
 
 fuera.PROVEEDORES.update({"anthropic": ("ANTHROPIC_API_KEY", "Claude writes the first message from facts already cited")})
 MODELO = os.environ.get("REINET_MODELO", "claude-sonnet-5-5")
@@ -23,6 +24,7 @@ source. Those facts are everything you know. A message built on a wrong fact emb
   company is news about their company, not a new job for them), describe it as it is.
 - Open with the one fact that makes this message specific to this person, the most recent and concrete one.
 - Say in one sentence why the sender is writing, tied to what the sender does or looks for. Do not invent an offer.
+- Say in passing where the sender found them (their public LinkedIn profile or posts), so it is clear how they got to them.
 - End with one small, easy question or ask. No meeting link, no pitch.
 - Sound like a person: 50 to 90 words, plain sentences, no greeting formulas, no flattery, no emojis, no exclamation
   marks, no bullet points.
@@ -51,9 +53,10 @@ def mensaje(remitente, destinatario, hechos, objetivo=None, idioma="es", cliente
     entrada = {"language": IDIOMAS[idioma], "goal": objetivo, "sender": remitente, "recipient": destinatario, "facts": [{k: v for k, v in h.items() if k != "url"} for h in hechos[:12]]}  # sin el enlace: de su texto no se deduce nada
     r = cliente.beta.messages.create(
         model=MODELO, max_tokens=2000, system=SISTEMA,
-        output_config={"effort": "low"},
+        output_config={"effort": "low"}, thinking={"type": "between_tools"},  # texto corto: sin razonar antes, responde en segundos
         betas=["server-side-fallback-2026-07-01"], fallbacks="default",
         messages=[{"role": "user", "content": json.dumps(entrada, ensure_ascii=False)}])
+    medir.llamada("claude", (r.usage.input_tokens * medir.TARIFAS["claude_entrada_mtok"] + r.usage.output_tokens * medir.TARIFAS["claude_salida_mtok"]) / 1e6)
     if r.stop_reason == "refusal":
         return dict(base, modo="declined", mensaje=None, nota="The model declined to write this message.")
     texto = "".join(b.text for b in r.content if b.type == "text").strip()
@@ -65,6 +68,20 @@ def mensaje(remitente, destinatario, hechos, objetivo=None, idioma="es", cliente
         d = {"mensaje": texto, "datos_usados": [], "aviso": "The model did not return the expected format."}
     return dict(base, modo="live (claude)", modelo=r.model, mensaje=d.get("mensaje"), datos_usados=d.get("datos_usados") or [],
                 aviso=d.get("aviso"), tokens={"entrada": r.usage.input_tokens, "salida": r.usage.output_tokens})
+
+
+def calentar():
+    """Carga el SDK en segundo plano al arrancar. En frío tarda unos 15 s en importarse; así no lo paga la primera petición."""
+    import threading
+
+    def _carga():
+        try:
+            fuera.cargar_env()
+            if os.environ.get("ANTHROPIC_API_KEY"):
+                import anthropic  # noqa: F401
+        except Exception:
+            pass
+    threading.Thread(target=_carga, daemon=True).start()
 
 
 def para_perfil(sala, persona, url, objetivo=None, idioma="es", leer=None, cliente=None):
@@ -81,6 +98,6 @@ def para_perfil(sala, persona, url, objetivo=None, idioma="es", leer=None, clien
     hechos += [{"dato": f"Post: {h['texto']}", "fuente": h["fuente"], "cuando": h.get("cuando"), "url": h.get("url")} for h in (r.get("faceta_humana") or []) + (r.get("senales") or []) if h.get("texto")][:4]
     if pf.get("extracto"):
         hechos.append({"dato": pf["extracto"], "fuente": "public search result"})
-    rem = {"nombre": f["nombre"], "titular": f.get("titular"), "ofrece": f["sala"].get("ofrece"), "busca": f["sala"].get("busca")}
+    rem = {"nombre": f["nombre"], "a_que_se_dedica": f.get("rol"), "empresa": f.get("empresa"), "ofrece": f["sala"].get("ofrece"), "busca": f["sala"].get("busca")}
     out = mensaje(rem, {"nombre": pf.get("nombre"), "titular": pf.get("titular"), "ciudad": pf.get("ciudad")}, hechos, objetivo, idioma, cliente)
     return dict(out, para=pf.get("nombre"), url=r.get("url"), leido_con=r.get("modo"), hechos=hechos, aviso_datos=fuera.AVISO)

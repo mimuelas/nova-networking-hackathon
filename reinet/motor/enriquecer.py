@@ -19,7 +19,11 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+import concurrent.futures
+import time
+
 import fuera
+import medir
 from social import analizar_textos
 
 fuera.PROVEEDORES.update({
@@ -27,6 +31,9 @@ fuera.PROVEEDORES.update({
 })
 MAX_POSTS = 8
 _CUENTA = []
+_CACHE = {}      # slug → (cuándo, respuesta). Solo en memoria: se pierde al parar el proceso, nada va a disco
+CACHE_TTL = 1800
+HILOS_LINKEDIN = 3  # lecturas a la vez con la cuenta del usuario: pocas, para no parecer un robot
 
 
 def _slug(url):
@@ -43,6 +50,7 @@ UNIPILE = "https://api.unipile.com/v2"
 
 
 def _unipile(path):
+    medir.llamada("unipile")
     req = urllib.request.Request(UNIPILE + path, headers={"X-API-KEY": os.environ["UNIPILE_API_KEY"], "accept": "application/json",
                                                           "User-Agent": "reinet/0.1"})
     try:
@@ -132,7 +140,11 @@ CASCADA = [("unipile", ("UNIPILE_API_KEY",), por_unipile),
 def perfil(url, cascada=None):
     """Enriquece un perfil de fuera probando proveedores por orden. Devuelve lo encontrado y la traza de quién contestó."""
     fuera.cargar_env()
-    _slug(url)
+    clave = _slug(url).lower()
+    if cascada is None and clave in _CACHE and time.time() - _CACHE[clave][0] < CACHE_TTL:
+        medir.cache()
+        r = _CACHE[clave][1]
+        return dict(r, modo=r["modo"].replace("live", "cached", 1))
     traza, datos = [], None
     for nombre, claves, fn in cascada or CASCADA:
         faltan = [c for c in claves if not os.environ.get(c)]
@@ -150,7 +162,10 @@ def perfil(url, cascada=None):
         return dict(out, modo="not connected" if all("not connected" in t["nota"] for t in traza) else "nothing found")
     lectura = analizar_textos(datos.pop("posts"), datos.get("nombre") or "") if datos.get("posts") else {}
     datos.pop("posts", None)
-    return dict(out, modo=f"live ({traza[-1]['proveedor']})", perfil=datos, **lectura)
+    r = dict(out, modo=f"live ({traza[-1]['proveedor']})", perfil=datos, **lectura)
+    if cascada is None:
+        _CACHE[clave] = (time.time(), r)
+    return r
 
 
 # ---------- anuncios de una marca ----------
@@ -170,8 +185,9 @@ def anuncios(marca, pais="ES", limite=5, fetch=None):
     limite = max(1, min(int(limite or 5), 10))
     u = ("https://www.facebook.com/ads/library/?active_status=active&ad_type=all&media_type=all&search_type=keyword_unordered"
          f"&country={urllib.parse.quote(pais)}&q={urllib.parse.quote(marca)}")
-    out = []
-    for r in fetch(u, limite) or []:
+    out, filas = [], fetch(u, limite) or []
+    medir._E["usd"] += len(filas) * medir.TARIFAS["apify_anuncio"]
+    for r in filas:
         s = r.get("snapshot") or {}
         texto = (s.get("body") or {}).get("text") if isinstance(s.get("body"), dict) else None
         out.append({"pagina": r.get("pageName") or s.get("pageName"), "texto": (texto or "")[:280], "desde": (r.get("startDateFormatted") or "")[:10],
@@ -193,15 +209,18 @@ def en_ciudad(resultado, ciudad, leer=None):
     if not c:
         raise ValueError("Falta la ciudad")
     leer = leer or perfil
-    dentro, fuera_, sin = [], [], []
-    for g in resultado.get("gente", [])[:MAX_VERIFICAR]:
-        r = leer(g["url"])
+    dentro, fuera_, sin, porque = [], [], [], []
+    candidatos = resultado.get("gente", [])[:MAX_VERIFICAR]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=HILOS_LINKEDIN) as ex:
+        leidos = list(ex.map(lambda g: leer(g["url"]), candidatos))
+    for g, r in zip(candidatos, leidos):
         donde = (r.get("perfil") or {}).get("ciudad")
-        if not donde or not r["modo"].startswith("live (unipile"):
+        if not donde or "(unipile" not in r["modo"]:
             sin.append(g["nombre"])
+            porque.append({"nombre": g["nombre"], "motivo": "; ".join(f"{t['proveedor']}: {t['nota']}" for t in r.get("probados") or [] if not t.get("ok")) or "LinkedIn shows no location"})
         elif c in fuera._norm(donde):
             dentro.append(dict(g, ciudad=donde, experiencia=(r["perfil"].get("experiencia") or [])[:2], gancho=r.get("gancho")))
         else:
             fuera_.append({"nombre": g["nombre"], "ciudad": donde})
-    return dict(resultado, gente=dentro, ciudad_comprobada=ciudad, en_otra_ciudad=fuera_, sin_comprobar=sin,
+    return dict(resultado, gente=dentro, ciudad_comprobada=ciudad, en_otra_ciudad=fuera_, sin_comprobar=sin, sin_comprobar_por=porque,
                 nota_ciudad=f"Checked {len(dentro) + len(fuera_) + len(sin)} profiles (cap {MAX_VERIFICAR}) against their LinkedIn location.")

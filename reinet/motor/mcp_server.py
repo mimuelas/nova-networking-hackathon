@@ -65,6 +65,10 @@ TOOLS = [
 
 # Anotaciones honestas (spec MCP, ToolAnnotations): qué no cambia nada y qué habla con terceros.
 ESCRIBE = {"vigia_activar", "vigia_desactivar"}
+# --modo demo: solo lo que es real (sala, fuera y vigía). Las del dataset simulado siguen existiendo, pero no se anuncian.
+DEMO = {"sala_buscar", "sala_ficha", "sala_recomendaciones", "buscar_fuera", "enriquecer_perfil", "anuncios_marca", "redactar_mensaje",
+        "leer_publicaciones", "vigia_activar", "vigia_novedades", "vigia_desactivar"}
+MODO_DEMO = "--modo" in sys.argv and sys.argv[sys.argv.index("--modo") + 1:][:1] == ["demo"]
 MAX_BODY = 1_000_000  # 1 MB: ninguna llamada legítima se acerca
 FUERA = {"buscar_fuera", "enriquecer_perfil", "anuncios_marca", "redactar_mensaje"}  # no llevan persona del dataset: van por call_sala
 EXTERNO = {"leer_publicaciones", "buscar_fuera", "enriquecer_perfil", "anuncios_marca", "redactar_mensaje"}
@@ -113,7 +117,12 @@ def call(name, a):
         if not (a.get("consulta") or "").strip():
             raise ValueError("Falta la consulta")
         return slim(M.buscar_perfiles(a["consulta"], a.get("ciudad"), int(a.get("limite") or 8)))
-    if name.startswith(("sala_", "leer_", "vigia_")) or name in FUERA:
+    if name in FUERA:
+        import medir
+        medir.inicio()
+        r = call_sala(name, a)
+        return dict(r, meta=medir.meta()) if isinstance(r, dict) else r
+    if name.startswith(("sala_", "leer_", "vigia_")):
         return call_sala(name, a)
     pid = a.get("persona", "")
     check(pid)
@@ -218,7 +227,7 @@ def handle(req):
                    "capabilities": {"tools": {}, "prompts": {}}, "serverInfo": {"name": "reinet", "title": "ReiNet", "version": "0.2.0"},
                    "instructions": INSTRUCCIONES})
     if m == "tools/list":
-        return ok({"tools": TOOLS})
+        return ok({"tools": [t for t in TOOLS if t["name"] in DEMO] if MODO_DEMO else TOOLS})
     if m == "prompts/list":
         return ok({"prompts": PROMPTS})
     if m == "prompts/get":
@@ -287,7 +296,7 @@ class HTTP(BaseHTTPRequestHandler):
         try:
             n = int(self.headers.get("Content-Length") or 0)
             if n > MAX_BODY:
-                raise ValueError("Request body too large")
+                return self._send(413, {"error": "Request body too large"})
             req = json.loads(self.rfile.read(n) or b"{}")
         except json.JSONDecodeError:
             return self._send(400, {"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": "Parse error"}})
@@ -302,6 +311,8 @@ def serve_http(port):
 
 
 if __name__ == "__main__":
+    import redactar
+    redactar.calentar()
     if "--http" in sys.argv:
         serve_http(int(sys.argv[sys.argv.index("--http") + 1]) if len(sys.argv) > sys.argv.index("--http") + 1 else 8767)
     else:
