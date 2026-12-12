@@ -35,8 +35,8 @@ Hackathon Claude Community × Nova «Reinventing Networking in the AI Era» (Mad
 | `analisis/scripts/` | Scripts de Python que producen las cifras de los tres análisis del dataset (solo librería estándar) |
 | `analisis/salidas/` | Salidas en bruto de esos scripts y extractos de las 200 respuestas |
 | `analisis/builderbase/` | Listas de equipos y participantes en JSON y el script que genera `participantes.md`; en `panel/`, los datos en bruto del panel (evento, criterios, entrega, horario, jurado, recursos) |
-| `analisis/sala/` | **La gente de la sala para la demo**: `personas.json` y `personas.csv` con los 43 participantes y los 4 jueces (nombre, equipo, enlace de LinkedIn y GitHub, foto y bio de BuilderBase). `extra.json` es la parte escrita a mano (jueces y equipo propio) |
-| `analisis/scripts/sala/` | Script que genera `personas.json` y `personas.csv` a partir de las listas de BuilderBase y de `extra.json` |
+| `analisis/sala/` | **La gente de la sala para la demo**: `personas.json` y `personas.csv` con los 43 participantes y los 4 jueces (nombre, equipo, enlace de LinkedIn y GitHub, foto y bio de BuilderBase). `extra.json` es la parte escrita a mano (jueces y equipo propio). En `linkedin/raw/`, el texto visible del perfil de LinkedIn de cada persona, un archivo por persona |
+| `analisis/scripts/sala/` | `build_people.py` genera `personas.json` y `personas.csv` a partir de las listas de BuilderBase y de `extra.json`; `linkedin_profiles.js` lee los perfiles de LinkedIn uno a uno con el Chrome dedicado |
 | `analisis/nova-mcp/` | Lista completa de herramientas del MCP de Nova Recruiter con sus parámetros (`tools.json`, `herramientas.md`), instrucciones del servidor y respuestas reales de ejemplo |
 | `analisis/scripts/nova-mcp/` | Script que genera `herramientas.md` a partir de `tools.json` |
 | `.mcp.json` | Conexión del MCP de Nova Recruiter para Claude Code en este repo; cada persona entra con su cuenta con `/mcp` |
