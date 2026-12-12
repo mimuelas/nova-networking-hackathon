@@ -136,9 +136,11 @@ p { margin: 0; }
 }
 .back {
   width: 38px; height: 38px; border-radius: 50%;
-  border: 1px solid var(--hair); background: rgba(250, 249, 246, 0.8);
+  border: 0; background: transparent; color: var(--ink);
+  margin-left: -11px; /* no background now: line the chevron up with the content edge, keep the 38px target */
   display: grid; place-items: center; cursor: pointer;
 }
+.back:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .back svg { width: 16px; height: 16px; }
 .who { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .who .name { font-weight: 650; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -339,12 +341,14 @@ p { margin: 0; }
 .loader { height: 4px; border-radius: 4px; background: var(--alu-0); overflow: hidden; margin-top: 26px; }
 .loader i { display: block; height: 100%; width: 0; background: var(--ink); border-radius: 4px; transition: width 2s linear; }
 .gen-in { text-align: center; }
+/* profile loader: title and history share one left-aligned column */
+.gen.reading .gen-in { width: 100%; max-width: 330px; margin: 0 auto; text-align: left; }
 .gen .title { animation: genIn 0.7s var(--ease) both; }
 .gen .loader { animation: genIn 0.7s var(--ease) 0.12s both; }
 
 /* tool history: three rows tall, fading out at the top and bottom */
 .tl {
-  position: relative; height: 168px; margin: 26px auto 0; max-width: 300px; overflow: hidden; text-align: left;
+  position: relative; height: 168px; margin: 26px auto 0; max-width: 330px; overflow: hidden; text-align: left;
   -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 34%, #000 66%, transparent 100%);
           mask-image: linear-gradient(180deg, transparent 0, #000 34%, #000 66%, transparent 100%);
   animation: genIn 0.7s var(--ease) 0.2s both;
@@ -400,33 +404,30 @@ p { margin: 0; }
 .deck-hint { margin: 6px 0 0; font-size: 14px; color: var(--grey); min-height: 40px; }
 .feed .actions { bottom: var(--tabbar-h); }
 
-/* bottom menu: one entry per deck */
-.feed { --tabbar-h: calc(70px + env(safe-area-inset-bottom)); }
+/* floating bottom menu: a white pill over the screen; icons only, the current entry opens to show its name */
+.feed, .first { --tabbar-h: calc(86px + env(safe-area-inset-bottom)); }
+.first { padding-bottom: 0; }
+.first .actions { bottom: var(--tabbar-h); }
 .tabbar {
-  position: sticky; bottom: 0; z-index: 6;
-  display: grid; grid-template-columns: repeat(var(--n, 4), 1fr);
-  height: var(--tabbar-h);
-  padding: 6px 6px env(safe-area-inset-bottom);
-  background: var(--alu-3);
-  border-top: 1px solid var(--hair);
+  position: sticky; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 6;
+  align-self: center; display: flex; gap: 2px;
+  margin: 0 auto calc(16px + env(safe-area-inset-bottom));
+  padding: 6px; border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(17, 17, 16, 0.06), 0 14px 34px -12px rgba(17, 17, 16, 0.3);
 }
 .tabbar button {
-  border: 0; background: none; cursor: pointer;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-  font-size: 12.5px; font-weight: 550; color: var(--grey);
-  transition: color 0.25s;
+  display: flex; align-items: center; height: 46px; min-width: 46px; padding: 0 12px;
+  border: 0; border-radius: 999px; background: transparent; color: var(--grey);
+  font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer;
+  transition: background 0.3s var(--ease), color 0.25s, padding 0.35s var(--ease);
 }
-.tabbar .ic { position: relative; width: 52px; height: 30px; border-radius: 15px; display: grid; place-items: center; transition: background 0.3s var(--ease); }
-.tabbar button[aria-current="page"] { color: var(--ink); }
-.tabbar button[aria-current="page"] .ic { background: var(--alu-1); }
-.tabbar .c {
-  position: absolute; top: -3px; right: 4px;
-  min-width: 17px; height: 17px; padding: 0 5px; border-radius: 9px;
-  background: var(--ink); color: var(--alu-2);
-  font-size: 10.5px; font-weight: 650; font-variant-numeric: tabular-nums;
-  display: grid; place-items: center;
-}
-.tabbar button:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; border-radius: 14px; }
+.tabbar button svg { flex: none; }
+.tabbar .t { max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; transition: max-width 0.35s var(--ease), opacity 0.25s, margin 0.35s var(--ease); }
+.tabbar button[aria-current="page"] { background: var(--ink); color: var(--alu-3); padding: 0 18px 0 14px; }
+.tabbar button[aria-current="page"] .t { max-width: 120px; opacity: 1; margin-left: 8px; }
+@media (hover: hover) { .tabbar button:not([aria-current]):hover { color: var(--ink); } }
+.tabbar button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 
 .stack { position: relative; flex: 1; padding: 12px var(--pad) 0; display: flex; flex-direction: column; }
 .card {
@@ -457,10 +458,10 @@ p { margin: 0; }
   min-width: 0; padding: 6px 12px; border-radius: 14px; background: var(--alu-2);
   font-size: 13px; color: var(--ink-2); line-height: 1.3;
 }
-.who { display: flex; align-items: center; gap: 16px; margin-top: 18px; }
+.card .who { display: flex; align-items: center; gap: 16px; margin-top: 18px; }
 .who-t { min-width: 0; }
-.who .title { margin: 0; }
-.who .meta { margin-top: 4px; }
+.card .who .title { margin: 0; }
+.card .who .meta { margin-top: 4px; }
 .avatar.face { width: 72px; height: 72px; border-radius: 50%; font-size: 22px; overflow: hidden; }
 .avatar.face:not(.has-photo) { background: var(--alu-1); color: var(--ink-2); }
 
@@ -629,7 +630,8 @@ textarea.field { min-height: 150px; margin-top: 14px; }
 .sum-miss span { font-size: 13.5px; color: var(--ink-2); margin-top: 2px; }
 .sum-miss.ok { background: var(--alu-2); }
 .sum-miss .key svg { margin-right: -2px; }
-.sum-ok { display: inline-flex; align-items: center; gap: 10px; margin-top: 8px; padding: 9px 16px; border-radius: 999px; background: var(--alu-2); font-size: 14px; font-weight: 500; }
+/* status badge: green fill, dark green text (contrast about 6.5:1), no dot */
+.sum-ok { display: inline-flex; align-items: center; margin-top: 8px; padding: 9px 16px; border-radius: 999px; background: #e1f4e8; color: #17603a; font-size: 14px; font-weight: 600; }
 .led-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--led); }
 
 .onb-chips { margin-top: 22px; flex-direction: column; align-items: stretch; }
@@ -676,3 +678,17 @@ textarea.field { min-height: 150px; margin-top: 14px; }
 .first-stack { padding-left: 0; padding-right: 0; flex: none; margin-top: 18px; }
 .first-stack .card { animation-delay: 0.15s; }
 .first-act { margin: auto calc(-1 * var(--pad)) 0; }
+
+/* ---------- More tools (mock) ---------- */
+.tool-list { margin-top: 22px; background: #fff; border-radius: 22px; padding: 4px 16px; box-shadow: var(--soft); }
+.tool-row { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-top: 1px solid var(--alu-2); }
+.tool-row:first-child { border-top: 0; }
+.tool-row.in { animation: genIn 0.4s var(--ease) backwards; }
+.tool-ic { flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--alu-1); display: grid; place-items: center; font-weight: 700; font-size: 16px; color: var(--ink-2); }
+.tool-row.ok .tool-ic { background: var(--ink); color: var(--alu-3); }
+.tool-t { flex: 1; min-width: 0; }
+.tool-t b, .tool-t span { display: block; }
+.tool-t b { font-weight: 600; font-size: 15.5px; }
+.tool-t span { font-size: 13px; color: var(--grey); margin-top: 1px; }
+.tool-row .key.sm { flex: none; }
+.tool-more { display: block; margin: 16px auto 0; font-size: 14.5px; }

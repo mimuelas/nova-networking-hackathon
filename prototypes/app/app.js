@@ -49,6 +49,16 @@
     '<svg viewBox="0 0 22 22" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="15" height="13.5" rx="3"/><path d="M3.5 9.5h15M8 3v4M14 3v4"/></svg>',
   ];
 
+  const HOME_ICON = '<svg viewBox="0 0 22 22" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10 11 4l7.5 6"/><path d="M5.5 8.5V18h11V8.5"/><path d="M9 18v-4.5h4V18"/></svg>';
+
+  // Floating bottom menu: Home (your first step) plus one entry per deck. Icons only; the current one shows its name.
+  function navHtml(pid, cur, decks, label) {
+    const items = (pid === "EMPRESA" ? [] : [["home", "Inicio", HOME_ICON, `#/primero/${pid}`]])
+      .concat(decks.map((k, n) => [k, label(k), TAB_ICONS[n % TAB_ICONS.length], `#/feed/${pid}/${k}`]));
+    return `<nav class="tabbar" aria-label="Menú">${items.map(([k, t, ic, href]) =>
+      `<button type="button" data-k="${k}" data-go="${esc(href)}" aria-label="${esc(t)}"${k === cur ? ' aria-current="page"' : ""}>${ic}<span class="t" aria-hidden="true">${esc(t)}</span></button>`).join("")}</nav>`;
+  }
+
   const state = { onb: {}, idx: {}, flows: {}, toastT: 0 };
 
   function toast(text) {
@@ -141,7 +151,7 @@
           <label class="sr" for="q">Entra como alguien del reto: busca tu nombre</label>
           <div class="search-box">
             <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg>
-            <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Busca tu nombre, rol o empresa" aria-controls="res" aria-autocomplete="list">
+            <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Escribe tu nombre" aria-controls="res" aria-autocomplete="list">
             <button class="clear" type="button" id="clear" aria-label="Borrar" hidden><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg></button>
           </div>
           <div class="dd" id="res" role="listbox" aria-label="Personas del reto" hidden></div>
@@ -261,7 +271,7 @@
       // a verification card, not a CV: the five most telling facts, in this order
       .sort((x, y) => SUM_ORDER.indexOf(x[0]) - SUM_ORDER.indexOf(y[0])).slice(0, 5);
     const missingCv = !isPrepId(pid) && pid !== "EMPRESA" && (imp.experiencias || 0) < 3;
-    const srcLine = isPrepId(pid) ? "Perfil público y lo que nos contaste" : "Nova · LinkedIn · Datos del reto (simulado)";
+    const srcLine = isPrepId(pid) ? "Perfil público y lo que conectaste" : "Nova · LinkedIn · Datos del reto (simulado)";
     mount(`
       <section class="view onb">
         ${onbTop("#/entrar", 0)}
@@ -273,7 +283,7 @@
                  <div><b>${o.cv ? "CV añadido" : "Nos falta tu CV"}</b><span>${o.cv ? "Con él afinamos a quién escribir." : "Solo vemos 2 de tus puestos. Con el CV afinamos a quién escribir."}</span></div>
                  <button class="key sm" type="button" id="cv">${o.cv ? CHECK + " Listo" : "Subir CV"}</button>
                </div>`
-            : `<div class="sum-ok"><span class="led-dot"></span>Tenemos tu información completa</div>`}
+            : `<div class="sum-ok">Tenemos tu información completa</div>`}
           <p class="sum-src">${esc(srcLine)}</p>
         </div>
         <div class="actions one onb-act">
@@ -413,6 +423,7 @@
             ? `<a class="key primary" href="${esc(pr.href)}" target="_blank" rel="noopener">${label} ${icon.out}</a>`
             : `<button class="key primary" type="button" id="primary">${label}</button>`}
         </div>
+        ${navHtml(pid, "home", Object.keys(f.barajas), (k) => DECKS[k].name)}
       </section>`, "done");
     const more = $(".more");
     if (more) more.addEventListener("click", () => { const e = $(".extra"); e.hidden = !e.hidden; more.setAttribute("aria-expanded", String(!e.hidden)); });
@@ -454,15 +465,15 @@
 
   // ---------- 02a · connecting your tools, before the summary ----------
   // A short history that scrolls: each tool spins, turns into a check, and the next one rises.
-  const TOOLS = [["Claude", "Claude conectado"], ["LinkedIn", "LinkedIn leído"], ["Nova", "Nova conectado"], ["Shakers", "Shakers conectado"], ["Luma", "Eventos de Luma cruzados"]];
+  const TOOLS = [["Claude", "Claude conectado"], ["Nova", "Nova conectado"], ["Shakers", "Shakers conectado"]];
   function viewReading(pid) {
     const f = feedOf(pid);
     if (!f) return go("#/entrar");
     const STEP = 2000, SPIN = 1300, ROW = 56;
     mount(`
-      <section class="view gen">
+      <section class="view gen reading">
         <div class="gen-in">
-          <h1 class="title">Conectando tus herramientas</h1>
+          <h1 class="title">Creando tu perfil</h1>
           <div class="tl" id="tlw" role="progressbar" aria-label="Progreso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="--fill:${STEP - SPIN}ms">
             <ol class="tl-list" id="tl">${TOOLS.map(([t]) => `
               <li class="tl-row"><span class="tl-ic"><i class="spin"></i>${CHECK}</span><span class="tl-t" data-done="">Conectando con ${esc(t)}…</span></li>`).join("")}
@@ -488,9 +499,72 @@
       }, SPIN);
       i++;
       if (i < rows.length) setTimeout(tick, STEP);
-      else setTimeout(() => { if (document.body.contains(list)) go(`#/conectar/${pid}`); }, STEP);
+      else setTimeout(() => { if (document.body.contains(list)) go(`#/herramientas/${pid}`); }, STEP);
     };
     setTimeout(tick, 300);
+  }
+
+  // ---------- 02b · more tools to connect (mock), after the profile loader ----------
+  const MORE_TOOLS = [
+    ["grokbot", "GrokBot", "Tus chats y notas con el bot"],
+    ["notion", "Notion", "Tus documentos y proyectos"],
+    ["gmail", "Gmail", "Con quién te escribes y cada cuánto"],
+  ];
+  const EXTRA_TOOLS = [
+    ["gcal", "Google Calendar", "Tus huecos libres para proponer un café"],
+    ["linkedin", "LinkedIn", "Tu red y tu trayectoria completas"],
+    ["slack", "Slack", "Las comunidades en las que estás"],
+  ];
+  function viewTools(pid) {
+    const f = feedOf(pid);
+    if (!f) return go("#/entrar");
+    const o = onb(pid);
+    o.tools = o.tools || [];
+    const row = ([k, t, d]) => {
+      const on = o.tools.includes(k);
+      return `<div class="tool-row${on ? " ok" : ""}" data-k="${k}">
+        <span class="tool-ic" aria-hidden="true">${esc(t[0])}</span>
+        <span class="tool-t"><b>${esc(t)}</b><span>${esc(d)}</span></span>
+        <button class="key sm${on ? "" : " dark"}" type="button" aria-pressed="${on}" aria-label="${on ? "Desconectar" : "Conectar"} ${esc(t)}">${on ? `<span class="led-dot"></span>Conectado` : "Conectar"}</button>
+      </div>`;
+    };
+    const showExtra = EXTRA_TOOLS.some(([k]) => o.tools.includes(k));
+    mount(`
+      <section class="view onb tools">
+        <div class="top flush"><button class="back" type="button" data-go="#/entrar" aria-label="Volver">${icon.back}</button></div>
+        <h1 class="title">Herramientas</h1>
+        <p class="sub">Ya tenemos Claude, Nova y Shakers. Conecta más si quieres: cuanto más sepamos, mejor afinamos a quién escribir.</p>
+        <div class="tool-list" id="tools">${MORE_TOOLS.map(row).join("")}${showExtra ? EXTRA_TOOLS.map(row).join("") : ""}</div>
+        ${showExtra ? "" : `<button class="linkish tool-more" type="button" id="more">Ver más</button>`}
+        <div class="actions one onb-act"><button class="key primary block" type="button" id="next"></button></div>
+      </section>`, "connect");
+    const next = $("#next");
+    const sync = () => { next.textContent = o.tools.length ? "Seguir" : "Seguir sin conectar"; };
+    const wire = (root) => $$(".tool-row button", root).forEach((b) => b.addEventListener("click", () => {
+      const r = b.closest(".tool-row"), k = r.dataset.k;
+      if (o.tools.includes(k)) {
+        o.tools = o.tools.filter((x) => x !== k);
+        r.classList.remove("ok"); b.classList.add("dark"); b.textContent = "Conectar"; b.setAttribute("aria-pressed", "false");
+        return sync();
+      }
+      b.disabled = true; b.textContent = "Conectando…";
+      setTimeout(() => {
+        o.tools.push(k); vibrate(6);
+        r.classList.add("ok"); b.disabled = false; b.classList.remove("dark");
+        b.innerHTML = '<span class="led-dot"></span>Conectado'; b.setAttribute("aria-pressed", "true");
+        sync();
+      }, 600);
+    }));
+    wire(document);
+    const more = $("#more");
+    if (more) more.addEventListener("click", () => {
+      const list = $("#tools");
+      list.insertAdjacentHTML("beforeend", EXTRA_TOOLS.map(row).join(""));
+      wire(list); more.remove();
+      $$(".tool-row", list).slice(-EXTRA_TOOLS.length).forEach((r) => r.classList.add("in"));
+    });
+    sync();
+    next.addEventListener("click", () => go(`#/conectar/${pid}`));
   }
 
   // ---------- 03 · generating your connections ----------
@@ -643,12 +717,11 @@
       phone.dataset.mood = mood;
       $(".deck-title").textContent = label(deck);
       $(".deck-hint").textContent = hint;
-      $$(".tabbar button").forEach((b) => b.toggleAttribute("aria-current", b.dataset.deck === deck));
+      $$(".tabbar button").forEach((b) => b.toggleAttribute("aria-current", b.dataset.k === deck));
       $$(".tabbar button[aria-current]").forEach((b) => b.setAttribute("aria-current", "page"));
       window.scrollTo(0, 0);
       return renderCard(pid, deck, true);
     }
-    const tabs = decks.map((k, n) => `<button type="button" data-deck="${k}"${k === deck ? ' aria-current="page"' : ""}><span class="ic">${TAB_ICONS[n % TAB_ICONS.length]}${f.barajas[k].length ? `<span class="c">${f.barajas[k].length}</span>` : ""}</span><span>${esc(label(k))}</span></button>`).join("");
     mount(`
       <section class="view feed" data-pid="${esc(pid)}" style="padding:0">
         <div class="top">
@@ -658,9 +731,8 @@
         <div class="deck-head"><h1 class="title deck-title">${esc(label(deck))}</h1><p class="deck-hint">${esc(hint)}</p></div>
         <div class="stack" id="stack"></div>
         <div class="actions" id="acts"></div>
-        <nav class="tabbar" style="--n:${decks.length}" aria-label="Barajas">${tabs}</nav>
+        ${navHtml(pid, deck, decks, label)}
       </section>`, mood);
-    $$(".tabbar button").forEach((b) => b.addEventListener("click", () => { vibrate(6); go(`#/feed/${pid}/${b.dataset.deck}`); }));
     renderCard(pid, deck, true);
   }
 
@@ -1016,6 +1088,7 @@
     const [, view, a, b, c] = location.hash.split("/");
     if (view === "entrar") return viewStart();
     if (view === "leyendo") return viewReading(a);
+    if (view === "herramientas") return viewTools(a);
     if (view === "conectar") return viewSummary(a);
     if (view === "aspira") return viewAim(a);
     if (view === "busca") return viewGoal(a);
