@@ -1,182 +1,324 @@
 {
-  "fuente": "Nova Recruiter MCP · taxonomy_get experience/companies + company_profile_get",
-  "consultado": "2026-12-12",
-  "creditos": {
-    "antes": 300,
-    "despues": 300
+ "fuente": "Nova Recruiter MCP · taxonomy_get experience/companies + company_profile_get",
+ "consultado": "2026-12-12",
+ "creditos": {
+  "antes": 300,
+  "despues": 300
+ },
+ "nota": "Solo lectura. Se acepta una empresa solo si el dominio o el perfil de Nova cuadra con lo que publica la persona; si no, va a 'descartadas' con el motivo.",
+ "empresas": {
+  "Nova": {
+   "nova_id": 9509,
+   "dominio": "novatalent.com",
+   "tamano": "11-50 employees",
+   "empleados_linkedin": 7047,
+   "pais": "ES",
+   "fundada": 2020,
+   "ronda": "Series A",
+   "modelo": [
+    "B2B",
+    "B2C"
+   ],
+   "lema": "Nova Recruiter is the world's most advanced agentic platform to find, contact and recruit top talent.",
+   "solo_titular": true
   },
-  "nota": "Solo lectura. Se acepta una empresa solo si el dominio o el perfil de Nova cuadra con lo que publica la persona; si no, va a 'descartadas' con el motivo.",
-  "empresas": {
-    "Nova": {
-      "nova_id": 9509,
-      "dominio": "novatalent.com",
-      "tamano": "11-50 employees",
-      "empleados_linkedin": 7047,
-      "pais": "ES",
-      "fundada": 2020,
-      "ronda": "Series A",
-      "modelo": [
-        "B2B",
-        "B2C"
-      ],
-      "lema": "Nova Recruiter is the world's most advanced agentic platform to find, contact and recruit top talent."
-    },
-    "Shakers": {
-      "nova_id": 18864375,
-      "dominio": "shakersworks.com",
-      "tamano": "51-200 employees",
-      "empleados_linkedin": 203,
-      "pais": "ES",
-      "fundada": 2021,
-      "ronda": "Series A",
-      "modelo": [
-        "B2B",
-        "B2C"
-      ],
-      "lema": "Home of Europe's AI builders."
-    },
-    "Caudals": {
-      "nova_id": 109769441,
-      "dominio": "caudals.com",
-      "tamano": "2-10 employees",
-      "empleados_linkedin": 2,
-      "pais": "ES",
-      "fundada": 2025,
-      "ronda": null,
-      "modelo": null,
-      "lema": "We find where your AI fails and work with domain experts to create the data that fixes it."
-    },
-    "Finlai": {
-      "nova_id": 129443930,
-      "dominio": "finlai.es",
-      "tamano": "2-10 employees",
-      "empleados_linkedin": 6,
-      "pais": "ES",
-      "fundada": 2026,
-      "ronda": null,
-      "modelo": null,
-      "lema": "La gestoría online que hace fácil ser autónomo."
-    },
-    "haddock": {
-      "nova_id": 24138161,
-      "dominio": "haddock.app",
-      "tamano": "11-50 employees",
-      "empleados_linkedin": 73,
-      "pais": "ES",
-      "fundada": 2021,
-      "ronda": "Debt Financing",
-      "modelo": [
-        "B2B"
-      ],
-      "lema": "Shaping the future of restaurants with AI."
-    },
-    "Sopra Steria": {
-      "nova_id": 3054,
-      "dominio": "soprasteria.com",
-      "tamano": "10001+ employees",
-      "empleados_linkedin": 48802,
-      "pais": "FR",
-      "fundada": 1968,
-      "ronda": null,
-      "modelo": [
-        "B2B"
-      ],
-      "lema": "The world is how we shape it"
-    },
-    "Palantir": {
-      "nova_id": 20708,
-      "dominio": "palantir.com",
-      "tamano": "1001-5000 employees",
-      "empleados_linkedin": 6068,
-      "pais": "US",
-      "fundada": null,
-      "ronda": "IPO",
-      "modelo": [
-        "B2B",
-        "B2G"
-      ],
-      "lema": "Stay Sovereign."
-    },
-    "Management Solutions": {
-      "nova_id": 11888,
-      "dominio": "managementsolutions.com",
-      "tamano": "1001-5000 employees",
-      "empleados_linkedin": 5094,
-      "pais": "ES",
-      "fundada": 2002,
-      "ronda": "Other Financing",
-      "modelo": [
-        "B2B"
-      ],
-      "lema": "Making things happen"
-    },
-    "Celonis": {
-      "nova_id": 3118913,
-      "dominio": "celonis.com",
-      "tamano": "1001-5000 employees",
-      "empleados_linkedin": 4275,
-      "pais": "US",
-      "fundada": 2011,
-      "ronda": "Other Financing",
-      "modelo": [
-        "B2B"
-      ],
-      "lema": "AI needs context. Celonis provides it."
-    },
-    "JetBrains": {
-      "nova_id": 12515,
-      "dominio": "jetbrains.com",
-      "tamano": "1001-5000 employees",
-      "empleados_linkedin": 3041,
-      "pais": "NL",
-      "fundada": 2000,
-      "ronda": null,
-      "modelo": [
-        "B2B"
-      ],
-      "lema": "Code your way. Ship with confidence."
-    },
-    "Julius Baer": {
-      "nova_id": 7660,
-      "dominio": "juliusbaer.com",
-      "tamano": "5001-10000 employees",
-      "empleados_linkedin": 8402,
-      "pais": "CH",
-      "fundada": 1890,
-      "ronda": "IPO",
-      "modelo": [
-        "B2B"
-      ],
-      "lema": "Julius Baer is the international reference in wealth management."
-    },
-    "Align Technology": {
-      "nova_id": 6867,
-      "dominio": "aligntech.com",
-      "tamano": "10001+ employees",
-      "empleados_linkedin": 13469,
-      "pais": "US",
-      "fundada": 1997,
-      "ronda": "Series D",
-      "modelo": [
-        "B2B"
-      ],
-      "lema": "Improving the journey to a healthy, beautiful smile."
-    },
-    "Karumi": {
-      "nova_id": "karumi-ai",
-      "dominio": "karumi.ai",
-      "tamano": "11-50 employees",
-      "empleados_linkedin": 16,
-      "pais": "US",
-      "fundada": null,
-      "ronda": "Seed",
-      "modelo": null,
-      "lema": "24/7 AI demo agent"
-    }
+  "Shakers": {
+   "nova_id": 18864375,
+   "dominio": "shakersworks.com",
+   "tamano": "51-200 employees",
+   "empleados_linkedin": 203,
+   "pais": "ES",
+   "fundada": 2021,
+   "ronda": "Series A",
+   "modelo": [
+    "B2B",
+    "B2C"
+   ],
+   "lema": "Home of Europe's AI builders."
   },
-  "descartadas": {
-    "Nova Talent": "id 81904876 es una agencia de selección de EE. UU. (nova-talent.com), no Nova. Se usa el id 9509 (novatalent.com).",
-    "Rebotica": "Nova devuelve reboticaschool.com; no cuadra con Rebotica (IA para farmacias). No se usa."
+  "Caudals": {
+   "nova_id": 109769441,
+   "dominio": "caudals.com",
+   "tamano": "2-10 employees",
+   "empleados_linkedin": 2,
+   "pais": "ES",
+   "fundada": 2025,
+   "ronda": null,
+   "modelo": null,
+   "lema": "We find where your AI fails and work with domain experts to create the data that fixes it."
   },
-  "nota_karumi": "La Karumi de YC F25 no sale buscando por nombre (el id 3591984 es otro estudio de 2014). Se encontró por el perfil de Javier Sánchez Vadillo: su empresa enlaza a linkedin.com/company/karumi-ai."
+  "Finlai": {
+   "nova_id": 129443930,
+   "dominio": "finlai.es",
+   "tamano": "2-10 employees",
+   "empleados_linkedin": 6,
+   "pais": "ES",
+   "fundada": 2026,
+   "ronda": null,
+   "modelo": null,
+   "lema": "La gestoría online que hace fácil ser autónomo."
+  },
+  "haddock": {
+   "nova_id": 24138161,
+   "dominio": "haddock.app",
+   "tamano": "11-50 employees",
+   "empleados_linkedin": 73,
+   "pais": "ES",
+   "fundada": 2021,
+   "ronda": "Debt Financing",
+   "modelo": [
+    "B2B"
+   ],
+   "lema": "Shaping the future of restaurants with AI."
+  },
+  "Sopra Steria": {
+   "nova_id": 3054,
+   "dominio": "soprasteria.com",
+   "tamano": "10001+ employees",
+   "empleados_linkedin": 48802,
+   "pais": "FR",
+   "fundada": 1968,
+   "ronda": null,
+   "modelo": [
+    "B2B"
+   ],
+   "lema": "The world is how we shape it"
+  },
+  "Palantir": {
+   "nova_id": 20708,
+   "dominio": "palantir.com",
+   "tamano": "1001-5000 employees",
+   "empleados_linkedin": 6068,
+   "pais": "US",
+   "fundada": null,
+   "ronda": "IPO",
+   "modelo": [
+    "B2B",
+    "B2G"
+   ],
+   "lema": "Stay Sovereign."
+  },
+  "Management Solutions": {
+   "nova_id": 11888,
+   "dominio": "managementsolutions.com",
+   "tamano": "1001-5000 employees",
+   "empleados_linkedin": 5094,
+   "pais": "ES",
+   "fundada": 2002,
+   "ronda": "Other Financing",
+   "modelo": [
+    "B2B"
+   ],
+   "lema": "Making things happen"
+  },
+  "Celonis": {
+   "nova_id": 3118913,
+   "dominio": "celonis.com",
+   "tamano": "1001-5000 employees",
+   "empleados_linkedin": 4275,
+   "pais": "US",
+   "fundada": 2011,
+   "ronda": "Other Financing",
+   "modelo": [
+    "B2B"
+   ],
+   "lema": "AI needs context. Celonis provides it."
+  },
+  "JetBrains": {
+   "nova_id": 12515,
+   "dominio": "jetbrains.com",
+   "tamano": "1001-5000 employees",
+   "empleados_linkedin": 3041,
+   "pais": "NL",
+   "fundada": 2000,
+   "ronda": null,
+   "modelo": [
+    "B2B"
+   ],
+   "lema": "Code your way. Ship with confidence."
+  },
+  "Julius Baer": {
+   "nova_id": 7660,
+   "dominio": "juliusbaer.com",
+   "tamano": "5001-10000 employees",
+   "empleados_linkedin": 8402,
+   "pais": "CH",
+   "fundada": 1890,
+   "ronda": "IPO",
+   "modelo": [
+    "B2B"
+   ],
+   "lema": "Julius Baer is the international reference in wealth management."
+  },
+  "Align Technology": {
+   "nova_id": 6867,
+   "dominio": "aligntech.com",
+   "tamano": "10001+ employees",
+   "empleados_linkedin": 13469,
+   "pais": "US",
+   "fundada": 1997,
+   "ronda": "Series D",
+   "modelo": [
+    "B2B"
+   ],
+   "lema": "Improving the journey to a healthy, beautiful smile."
+  },
+  "Karumi": {
+   "nova_id": "karumi-ai",
+   "dominio": "karumi.ai",
+   "tamano": "11-50 employees",
+   "empleados_linkedin": 16,
+   "pais": "US",
+   "fundada": null,
+   "ronda": "Seed",
+   "modelo": null,
+   "lema": "24/7 AI demo agent"
+  },
+  "IBM": {
+   "nova_id": 1009,
+   "dominio": "ibm.com",
+   "tamano": "10001+ employees",
+   "empleados_linkedin": 346875,
+   "pais": "US",
+   "fundada": null,
+   "ronda": null,
+   "modelo": [
+    "B2B",
+    "B2G"
+   ],
+   "lema": null
+  },
+  "CSIC": {
+   "nova_id": 13732,
+   "dominio": "csic.es",
+   "tamano": "10001+ employees",
+   "empleados_linkedin": 5773,
+   "pais": "ES",
+   "fundada": 1939,
+   "ronda": null,
+   "modelo": [
+    "B2G"
+   ],
+   "lema": "Spain's leading Research Performing Organisation."
+  },
+  "Igeneris": {
+   "nova_id": 2463263,
+   "dominio": "igeneris.com",
+   "tamano": "51-200 employees",
+   "empleados_linkedin": 68,
+   "pais": "ES",
+   "fundada": 2011,
+   "ronda": null,
+   "modelo": [
+    "B2B"
+   ],
+   "lema": "Growth & New Ventures · Data & AI · Partners oficiales de Palantir Foundry"
+  },
+  "Alvarez & Marsal": {
+   "nova_id": 162399,
+   "dominio": "alvarezandmarsal.com",
+   "tamano": "10001+ employees",
+   "empleados_linkedin": 14526,
+   "pais": "US",
+   "fundada": 1983,
+   "ronda": null,
+   "modelo": [
+    "B2B"
+   ],
+   "lema": null
+  },
+  "EDIBS": {
+   "nova_id": 100810244,
+   "dominio": null,
+   "tamano": "51-200 employees",
+   "empleados_linkedin": 116,
+   "pais": "ES",
+   "fundada": null,
+   "ronda": null,
+   "modelo": null,
+   "lema": "Forjando líderes digitales, impulsando el futuro de los negocios."
+  },
+  "Evios": {
+   "nova_id": 129864412,
+   "dominio": "evioshq.com",
+   "tamano": "11-50 employees",
+   "empleados_linkedin": 4,
+   "pais": "US",
+   "fundada": null,
+   "ronda": null,
+   "modelo": null,
+   "lema": "We'll build the fix."
+  },
+  "Burlingame Studios": {
+   "nova_id": 79162939,
+   "dominio": "bgamestudios.com",
+   "tamano": "11-50 employees",
+   "empleados_linkedin": 59,
+   "pais": "US",
+   "fundada": null,
+   "ronda": "Other Financing",
+   "modelo": null,
+   "lema": "Mobile Games"
+  },
+  "Causa Prima": {
+   "nova_id": 111593666,
+   "dominio": "causaprima.com",
+   "tamano": "11-50 employees",
+   "empleados_linkedin": 26,
+   "pais": "ES",
+   "fundada": null,
+   "ronda": "Seed",
+   "modelo": null,
+   "lema": "The Agent-to-Agent Platform for Enterprise Finance."
+  },
+  "Mjølner Informatics": {
+   "nova_id": 22780,
+   "dominio": "mjolner.dk",
+   "tamano": "201-500 employees",
+   "empleados_linkedin": 315,
+   "pais": "DK",
+   "fundada": 1988,
+   "ronda": null,
+   "modelo": null,
+   "lema": "We develop your business through IT – together",
+   "nombre_nova": "Mjølner, part of Accenture"
+  },
+  "Indra": {
+   "nova_id": 4230,
+   "dominio": "indragroup.com",
+   "tamano": "10001+ employees",
+   "empleados_linkedin": 40320,
+   "pais": "ES",
+   "fundada": 1993,
+   "ronda": "IPO",
+   "modelo": null,
+   "lema": "Tech for the future",
+   "nombre_nova": "Indra Group"
+  },
+  "Amazon Web Services": {
+   "nova_id": 2382910,
+   "dominio": "aws.amazon.com",
+   "tamano": "10001+ employees",
+   "empleados_linkedin": 147234,
+   "pais": "US",
+   "fundada": 2006,
+   "ronda": "Other Financing",
+   "modelo": [
+    "B2B"
+   ],
+   "lema": null,
+   "nombre_nova": "Amazon Web Services (AWS)"
+  }
+ },
+ "descartadas": {
+  "Nova Talent": "id 81904876 es una agencia de selección de EE. UU. (nova-talent.com), no Nova. Se usa el id 9509 (novatalent.com).",
+  "Rebotica": "Nova devuelve reboticaschool.com; no cuadra con Rebotica (IA para farmacias). No se usa.",
+  "Respondo": "id 81949267 es una agencia de Ruby on Rails de Serbia (respondohub.com); no cuadra con el Respondo de un freelance de IA de Madrid. No se usa.",
+  "WhiteBox": "Nova devuelve cuatro empresas con ese nombre (whiteboxtech.net, whiteboxml.com, thewhitebox.io, whitebox.pl) y no hay dato para elegir. No se usa.",
+  "Nextbit": "Nova devuelve tres empresas con ese nombre (dos italianas y nextbit256.com) y no hay dato para elegir. No se usa.",
+  "Ercel": "No está en el catálogo de empresas de Nova.",
+  "Tangent Scholars": "No está en el catálogo de empresas de Nova."
+ },
+ "nota_karumi": "La Karumi de YC F25 no sale buscando por nombre (el id 3591984 es otro estudio de 2014). Se encontró por el perfil de Javier Sánchez Vadillo: su empresa enlaza a linkedin.com/company/karumi-ai.",
+ "nota_segunda_pasada": "12-dic, segunda pasada: 11 empresas más, sacadas del titular, de la trayectoria de Nova o del LinkedIn ya leído de cada persona. Créditos antes y después: 300."
 }

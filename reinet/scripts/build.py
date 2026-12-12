@@ -35,7 +35,9 @@ feeds["EMPRESA"] = emp
 
 # Modo sala: las personas reales del hackathon, enriquecidas con lo que publican (data/sala/enriquecida.json)
 import sala  # noqa: E402
+import oportunidades  # noqa: E402
 S = sala.Sala()
+O = oportunidades.Oportunidades()
 sala_sel = []
 _n = lambda d: sum(len(v) if isinstance(v, list) else 1 for x, v in (d or {}).items() if x != "linkedin")  # datos investigados (LinkedIn completo + web)
 for k, a in S.by.items():
@@ -47,6 +49,7 @@ for k, a in S.by.items():
     if not jur:
         barajas["jurado"] = S.jurado(k)
     barajas["eventos"] = ev
+    barajas["fuera"] = O.mazo(S, k)  # gente y vacantes de fuera de la sala (Nova y páginas de empleo)
     # Para qué buscas gente (contratar, vender, socio, inversión): la persona se rellena en la web desde su ficha, para no repetirla.
     objetivos = {o: S.en_sala(k, objetivo=o) for o in sala.OBJETIVOS} if not jur else {}
     for o, cs in objetivos.items():
@@ -86,7 +89,7 @@ sala_cifras = {"personas": len(S.P), "datos": sum(len(feeds[k]["ficha"]["sala"][
                "objetivos": sala.OBJETIVOS}
 # Nova como fuente (solo lectura): empresas reconocidas en la sala y una búsqueda con una frase para contratar fuera de ella.
 _nb = S.nova.busqueda or {}
-nova = {"empresas": sum(1 for k in S.by if S.nova.empresa(S.by[k].get("titular"))), "gente": sum(1 for k in S.by if S.nova.trayectoria(k)),
+nova = {"empresas": sum(1 for k in S.by if S.empresa(S.by[k])), "gente": sum(1 for k in S.by if S.nova.trayectoria(k)),
         "descartadas": S.nova.E.get("descartadas") or {}, "consultado": S.nova.E.get("consultado"), "creditos": S.nova.E.get("creditos"),
         "busqueda": {x: _nb.get(x) for x in ("frase", "criterios", "total", "perfiles", "nota")} if _nb else None}
 data = {"feeds": feeds, "selector": selector, "sala": sala_sel, "sala_cifras": sala_cifras, "nova": nova, "demo": demo, "cifras": M.cifras(),

@@ -175,7 +175,7 @@ check("initialize negocia la versión que pide el cliente", o2[1]["result"]["pro
 nombres = {t["name"]: t for t in o2[2]["result"]["tools"]}
 check("el MCP trae sala, publicaciones y vigía", {"sala_buscar", "sala_ficha", "sala_recomendaciones", "leer_publicaciones", "vigia_activar", "vigia_novedades", "vigia_desactivar"} <= set(nombres))
 check("anotaciones honestas: solo el vigía escribe, solo leer_publicaciones y buscar_fuera salen fuera",
-      all(t["annotations"]["readOnlyHint"] == (n not in ("vigia_activar", "vigia_desactivar")) and t["annotations"]["openWorldHint"] == (n in ("leer_publicaciones", "buscar_fuera", "enriquecer_perfil", "anuncios_marca")) for n, t in nombres.items()))
+      all(t["annotations"]["readOnlyHint"] == (n not in ("vigia_activar", "vigia_desactivar")) and t["annotations"]["openWorldHint"] == (n in ("leer_publicaciones", "buscar_fuera", "enriquecer_perfil", "anuncios_marca", "redactar_mensaje")) for n, t in nombres.items()))
 check("sala_buscar encuentra al equipo", len(o2[3]["result"]["structuredContent"]["items"]) == 3)
 rec = o2[4]["result"]["structuredContent"]["items"]
 check("recomendaciones por objetivo con motivo, fuente y mensaje", rec and all(r["por_que"] and r["primer_mensaje"].startswith("Hi ") for r in rec))
@@ -250,6 +250,125 @@ check("cascada: sin ninguna clave dice not connected", _enr.perfil(_u, cascada=[
 _ads = _enr.anuncios("Acme", fetch=lambda u, n: [{"pageName": "Acme Academy", "adArchiveID": "1", "startDateFormatted": "2026-10-05T07:00:00.000Z", "publisherPlatform": ["INSTAGRAM"], "snapshot": {"body": {"text": "Aprende a vender"}, "displayFormat": "VIDEO"}},
                                                  {"pageName": "Otra marca", "adArchiveID": "2", "startDateFormatted": "2026-11-01T07:00:00.000Z", "snapshot": {"body": {"text": "Como Acme pero mejor"}}}])
 check("anuncios: separa los de su página de los que solo la nombran, con fecha y enlace", _ads["de_su_pagina"] == 1 and _ads["anuncios"][0]["desde"] == "2026-10-05" and _ads["anuncios"][0]["url"].endswith("id=1") and "Acme Academy" in _ads["gancho"])
+
+_res2 = _res + [{"titulo": "Marta Gil Ro - Founder, online courses", "extracto": "Marketing for creators", "url": "https://mx.linkedin.com/in/ejemplo-cuatro"},
+               {"titulo": "Luis Paz Ser - Founder, casino affiliate marketing", "extracto": "Marketing", "url": "https://es.linkedin.com/in/ejemplo-cinco"}]
+_ff = _fuera.buscar(S, "S-84e428d3", "vender", fetch=lambda q, n: _res2, pais="es", excluir=["casino"])
+check("filtros: fuera el enlace de otro país y la palabra vetada, y lo cuenta", [g["nombre"] for g in _ff["gente"]] == ["Laura Prieto Sanz"] and _ff["filtros"]["fuera_por_filtro"] == 2)
+_ec = _enr.en_ciudad({"gente": [{"nombre": "A", "url": "u1"}, {"nombre": "B", "url": "u2"}, {"nombre": "C", "url": "u3"}]}, "Madrid",
+                     leer=lambda u: {"u1": {"modo": "live (unipile)", "perfil": {"ciudad": "Madrid, Community of Madrid, Spain"}},
+                                     "u2": {"modo": "live (unipile)", "perfil": {"ciudad": "United States"}},
+                                     "u3": {"modo": "live (firecrawl)", "perfil": {"ciudad": None}}}[u])
+check("ciudad comprobada: dentro, en otra ciudad y sin comprobar van por separado", [g["nombre"] for g in _ec["gente"]] == ["A"] and _ec["en_otra_ciudad"][0]["nombre"] == "B" and _ec["sin_comprobar"] == ["C"])
+import redactar as _red
+class _Falso:
+    class beta:
+        class messages:
+            @staticmethod
+            def create(**k):
+                _Falso.visto = k
+                return _types.SimpleNamespace(stop_reason="end_turn", model="m", usage=_types.SimpleNamespace(input_tokens=1, output_tokens=1),
+                                              content=[_types.SimpleNamespace(type="text", text='{"mensaje": "Hola", "datos_usados": ["x"], "aviso": null}')])
+import types as _types
+_m = _red.para_perfil(S, "S-84e428d3", _u, "vender", leer=lambda u: {"url": u, "modo": "live (unipile)", "perfil": {"nombre": "Laura", "titular": "Founder", "experiencia": [{"puesto": "Founder", "empresa": "Academia"}]}, "temas": [], "faceta_humana": []}, cliente=_Falso)
+check("mensaje: Claude recibe solo hechos citados y devuelve borrador con los datos usados", _m["mensaje"] == "Hola" and _m["datos_usados"] == ["x"] and "Founder at Academia" in _Falso.visto["messages"][0]["content"] and "@" not in _Falso.visto["messages"][0]["content"])
+check("mensaje: sin hechos no se escribe nada", _red.mensaje({}, {}, [])["mensaje"] is None)
+
+def _err(n, a):
+    try:
+        _api.mcp.call(n, a); return "ok"
+    except ValueError as e:
+        return str(e)
+check("router MCP: las 4 herramientas de fuera llegan a su código, no al dataset", all("Persona desconocida: " not in _err(n, a) and _err(n, a) != "ok" for n, a in
+      [("buscar_fuera", {"persona": "nadie"}), ("enriquecer_perfil", {"url": "no es un enlace"}), ("anuncios_marca", {"marca": ""}), ("redactar_mensaje", {"persona": "nadie", "url": "x"})]))
+check("enlace: solo vale linkedin.com de verdad", all(_err("enriquecer_perfil", {"url": u}) != "ok" for u in
+      ["https://evil.com/linkedin.com/in/x", "https://linkedin.com.evil.com/in/x", "ftp://www.linkedin.com/in/x"]) and _enr._slug("es.linkedin.com/in/ana-p?x=1") == "ana-p")
+_dup = [dict(_res[0]), dict(_res[0], url="https://www.linkedin.com/in/ejemplo-uno/")]
+check("fuera: la misma persona en es. y www. sale una vez", len(_fuera.buscar(S, "S-84e428d3", "vender", fetch=lambda q, n: _dup)["gente"]) == 1)
+
+_n = {"n": 0}
+def _lee(u):
+    _n["n"] += 1
+    return {"nombre": "X", "experiencia": [], "educacion": [], "posts": []}
+_enr._CACHE.clear()
+_cas = [("unipile", (), _lee)]
+_o = _enr.CASCADA; _enr.CASCADA = _cas
+_a = _enr.perfil("https://www.linkedin.com/in/cache-uno"); _b = _enr.perfil("https://es.linkedin.com/in/Cache-Uno/")
+_enr.CASCADA = _o; _enr._CACHE.clear()
+check("caché en memoria: el mismo perfil no se vuelve a pedir", _n["n"] == 1 and _a["modo"].startswith("live") and _b["modo"].startswith("cached"), f"{_n} {_b.get('modo')}")
+_p = lambda t, e="": {"titular": t, "extracto": e}
+_yo = {"sectores": ["agents", "marketing"], "busca": []}
+check("orden: estudiante o buscando trabajo no es a quien vender", _fuera.puntuar(_yo, _p("Estudiante de marketing", "Open to work"), "vender")[0] == 0
+      and _fuera.puntuar(_yo, _p("CEO", "Marketing"), "vender")[0] > 0)
+check("orden: el sector cruza en español", _fuera.puntuar(_yo, _p("Fundadora", "Agentes de IA para ventas"), "vender")[0] >= 3
+      and _fuera.puntuar(_yo, _p("Agente inmobiliario", "Real estate agent"), "vender")[0] == 0)
+import mcp_server as _m
+_m.MODO_DEMO = True
+_dl = [t["name"] for t in _m.handle({"jsonrpc": "2.0", "id": 1, "method": "tools/list"})["result"]["tools"]]
+_m.MODO_DEMO = False
+check("modo demo: solo se anuncian las herramientas reales", set(_dl) == _m.DEMO and len(_dl) == 12, str(sorted(set(_dl) ^ _m.DEMO)))
+import medir as _med
+_med.inicio(); _med.llamada("claude", 0.004); _med.cache()
+check("medidor: llamadas, caché y coste", _med.meta()["llamadas"] == {"claude": 1} and _med.meta()["cache_hits"] == 1 and _med.meta()["coste_est_usd"] == 0.004)
+import importlib.util as _iu
+_sp = _iu.spec_from_file_location("eval_motor", str(Path(__file__).resolve().parent.parent / "scripts" / "eval_motor.py")); _ev = _iu.module_from_spec(_sp); _sp.loader.exec_module(_ev)
+import io as _io, contextlib as _cl
+with _cl.redirect_stdout(_io.StringIO()):
+    _er = _ev.main()
+check("evaluación: los 3 primeros son buenos y no se cuela nadie de sobra", _er["precision_3"] == 1.0 and _er["descartes_acertados"] == 1.0 and _er["duplicados"] == 0 and _er["motivos_con_fuente"] == 1.0, str(_er))
+
+_suelta = {"nombre": "Persona Suelta", "rol": "Founder de una agencia de marketing", "ciudad": "Madrid", "busca": "clientes para agentes de IA"}
+_fs = _fuera.ficha_de(S, _suelta)
+check("ficha suelta: sin id de la sala, los sectores salen del texto", set(_fs["sala"]["sectores"]) >= {"marketing", "agents"} and _fs["sala"]["busca"] == ["clientes para agentes de IA"], str(_fs["sala"]))
+check("ficha suelta: buscar fuera funciona con ella", _fuera.buscar(S, _suelta, "vender", fetch=lambda q, n: _res)["persona"] == "Persona Suelta"
+      and "perfil" in _err("buscar_fuera", {"perfil": {"nombre": "Sin Nada"}}))
+_enr._LEIDOS["n"] = _enr.MAX_LINKEDIN
+try:
+    _enr.por_unipile("https://www.linkedin.com/in/tope"); _tope = "leyó"
+except ValueError as e:
+    _tope = str(e)
+_enr._LEIDOS["n"] = 0
+check("LinkedIn: pasado el tope no se lee ni un perfil más", "budget" in _tope and _enr.linkedin_restantes() == _enr.MAX_LINKEDIN, _tope)
+
+# --- Empresas por trayectoria y LinkedIn, vacantes, proyectos y mercado (datos con fecha, sin red)
+import oportunidades as _op
+check("empresa: el titular manda sobre la organización de LinkedIn", NV.empresa_de("S-x", "Engineer en Palantir", "Igeneris")["nombre"] == "Palantir")
+check("empresa: sin titular, vale la organización de LinkedIn ya leída", (NV.empresa_de("S-x", "Participante", "Amazon Web Services (AWS)") or {}).get("nombre") == "Amazon Web Services")
+check("empresa: Nova como organización no basta si la persona no la nombra", NV.empresa_de("S-x", "Estudiante de ingeniería", "Nova") is None)
+check("empresa: una empresa dudosa no entra", all(n not in NV.emp for n in ("Respondo", "WhiteBox", "Nextbit")))
+_lee = lambda f: (ROOT / "data" / f).read_text(encoding="utf-8")  # noqa: E731
+check("datos nuevos sin emails ni enlaces de perfil",
+      not _re.search(r"[\w.+-]+@[\w-]+\.[a-z]{2,}|linkedin\.com/in/|anon-", _lee("nova/mercado.json") + _lee("vacantes.json") + _lee("shakers_proyectos.json")))
+check("proyectos de Shakers y mercado de Nova: sin ids, sin empresa enmascarada y sin el encaje de quien consultó",
+      not _re.search(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-|\*\*\*|positionId|\"match\"|novaUrl|profileId", _lee("nova/mercado.json") + _lee("shakers_proyectos.json")))
+_O = _op.Oportunidades()
+check("mercado: la muestra de fuera no guarda nombre ni titular", all(set(p) == {"cargo", "empresa", "ciudad", "anos"} for b in _O.M["busquedas"].values() for p in b["perfiles"]))
+check("vacantes: un puesto comercial es comercial aunque diga AI o Developer", _op.familias_puesto("AI Sales Developer - UK Market") == ["sales"])
+_pv = _O.para("AI engineer building agents and RAG")
+check("oportunidades: cada vacante lleva enlace, fuente y la familia que coincide",
+      _pv["vacantes"] and all(v["url"] and v["fuente"] and v["por_que"].startswith("Role family in common") for v in _pv["vacantes"]))
+check("oportunidades: los proyectos no llevan empresa ni id", _pv["proyectos"] and all(set(p) == {"titulo", "horas_mes", "modo", "pais", "idiomas", "por_que", "fuente"} for p in _pv["proyectos"]))
+check("oportunidades: a un perfil comercial no le salen puestos de ingeniería primero", "sales" in _O.para("Ventas y emprendimiento")["vacantes"][0]["por_que"])
+_kj = next(k for k, b in S.by.items() if S.es_jurado(b) and (S.empresa(b) or {}).get("nombre") == "Karumi")
+_cj = _O.candidatos(S, _kj)
+check("jurado: su empresa tiene vacantes en España y sale gente de la sala con motivo", _cj and all(x["url"] and x["personas"] for x in _cj))
+check("jurado: no sale jurado ni gente de su misma empresa",
+      all(not S.es_jurado(S.by[p["id"]]) and (S.empresa(S.by[p["id"]]) or {}).get("nombre") != "Karumi" for x in _cj for p in x["personas"]))
+check("jurado: sin vacantes abiertas no se inventa nada", _O.candidatos(S, next(k for k, b in S.by.items() if (S.empresa(b) or {}).get("nombre") == "Nova")) == []
+      and any(e["empresa"] == "Nova" for e in _O.sin_vacantes()))
+_mo = _m.call("sala_oportunidades", {"persona": _kj})
+check("MCP sala_oportunidades: por id de sala", set(_mo) >= {"vacantes", "proyectos", "para_tus_vacantes", "mercado", "consultado", "nota"} and _mo["para_tus_vacantes"])
+_mp = _m.call("sala_oportunidades", {"perfil": {"nombre": "Prueba", "rol": "Junior AI engineer", "busca": ["first job"]}, "objetivo": "socio"})
+check("MCP sala_oportunidades: por ficha suelta y con muestra de mercado", _mp["vacantes"] and _mp["para_tus_vacantes"] == [] and _mp["mercado"]["total"] == 500)
+_mz = [(_k, _O.mazo(S, _k)) for _k in S.by]
+check("mazo de fuera: el jurado y más de la mitad de la sala tienen tarjetas", all(m for k, m in _mz if S.es_jurado(S.by[k])) and sum(1 for _, m in _mz if m) > len(_mz) // 2, str(sum(1 for _, m in _mz if m)))
+check("mazo de fuera: cada tarjeta lleva porqué, persona y fuente, y ningún nombre de persona de Nova",
+      all(c["por_que"] and c["persona"]["nombre"] and c["contexto"] and all(x["fuente"] for x in c["contexto"]) for _, m in _mz for c in m))
+try:
+    _m.call("sala_oportunidades", {"persona": "S-noexiste"}); _eo = ""
+except ValueError as e:
+    _eo = str(e)
+check("MCP sala_oportunidades: persona desconocida da error claro", "Persona desconocida" in _eo, _eo)
 
 print(f"\n{ok} ok · {fail} fallos")
 sys.exit(1 if fail else 0)

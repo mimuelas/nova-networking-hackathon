@@ -1,0 +1,385 @@
+{
+ "fuente": "Nova Recruiter MCP · search_create + search_execute",
+ "consultado": "2026-12-12",
+ "creditos": {
+  "antes": 300,
+  "despues": 300
+ },
+ "nota": "Cuánta gente hay fuera de la sala para cada objetivo. 500 es el tope que devuelve Nova. Cuenta de staging: Nova anonimiza los nombres y no da enlace; aquí no se guarda ni el nombre ni el titular, solo cargo, empresa, ciudad y años. No se reveló ningún contacto ni se gastó ningún crédito.",
+ "busquedas": {
+  "socio": {
+   "search_id": 4356,
+   "criterios": "CTO, Co-Founder or Technical Co-Founder (current or past) · Madrid + 50 km · must: AI OR machine learning OR LLM OR agents · nice: company of 2-50 people",
+   "total": 500,
+   "tope": true,
+   "perfiles": [
+    {
+     "cargo": "Co-Founder & CTO",
+     "empresa": "SourcePilot",
+     "ciudad": "Madrid",
+     "anos": 24
+    },
+    {
+     "cargo": "Co-founder & CTO",
+     "empresa": "Laborai",
+     "ciudad": "Madrid",
+     "anos": 24
+    },
+    {
+     "cargo": "Co-founder & CTO",
+     "empresa": "Kejumy",
+     "ciudad": "Madrid",
+     "anos": 7
+    },
+    {
+     "cargo": "Co-founder & CTO",
+     "empresa": "Evening Labs",
+     "ciudad": "Madrid",
+     "anos": 6
+    },
+    {
+     "cargo": "Co-Founder",
+     "empresa": "Criterian Software",
+     "ciudad": "Madrid",
+     "anos": 17
+    },
+    {
+     "cargo": "Co-Founder",
+     "empresa": "Valuat",
+     "ciudad": "Madrid",
+     "anos": 22
+    }
+   ]
+  },
+  "inversion": {
+   "search_id": 4357,
+   "criterios": "Investor, Venture Capital Partner, Investment Principal or Angel Investor (current) · Spain · must: seed OR pre-seed OR early stage OR business angel · nice: AI, SaaS, software",
+   "total": 427,
+   "tope": false,
+   "perfiles": [
+    {
+     "cargo": "Venture Partner",
+     "empresa": "Mastertech Capital SCR",
+     "ciudad": "Barcelona",
+     "anos": 30
+    },
+    {
+     "cargo": "Angel Investor",
+     "empresa": "BADideas.fund",
+     "ciudad": "Barcelona",
+     "anos": 20
+    },
+    {
+     "cargo": "Angel Investor & Board Advisor",
+     "empresa": null,
+     "ciudad": "Madrid",
+     "anos": 27
+    },
+    {
+     "cargo": "Angel Investor & Advisor",
+     "empresa": null,
+     "ciudad": "Madrid",
+     "anos": 28
+    }
+   ],
+   "aviso": "Dos de los seis primeros resultados no eran inversores (un product manager y un cofundador): se han quitado de la muestra."
+  },
+  "vender": {
+   "search_id": 4358,
+   "criterios": "Head of AI, Head of Innovation, Chief Innovation Officer, Head of Digital Transformation or Chief Data Officer (current) · Spain · company of 51-1,000 people",
+   "total": 500,
+   "tope": true,
+   "perfiles": [
+    {
+     "cargo": "Chief Innovation Officer",
+     "empresa": "Zumex Group",
+     "ciudad": "Valencia",
+     "anos": 19
+    },
+    {
+     "cargo": "Chief Innovation Officer",
+     "empresa": "Salvat",
+     "ciudad": "Spain",
+     "anos": 25
+    },
+    {
+     "cargo": "Chief Innovation Officer",
+     "empresa": "IESE Business School",
+     "ciudad": "Madrid",
+     "anos": 27
+    },
+    {
+     "cargo": "Chief Innovation Officer",
+     "empresa": "Cash Credit",
+     "ciudad": "Madrid",
+     "anos": 16
+    },
+    {
+     "cargo": "Chief Innovation Officer",
+     "empresa": "Sofistic Cybersecurity",
+     "ciudad": "Spain",
+     "anos": 20
+    },
+    {
+     "cargo": "Chief Innovation Officer",
+     "empresa": "Green World Compounding",
+     "ciudad": "Spain",
+     "anos": 10
+    }
+   ]
+  },
+  "contratar_freelance": {
+   "search_id": 4359,
+   "criterios": "AI Engineer, Machine Learning Engineer or LLM Engineer (current) · Spain · employment: Freelance or Self-employed (current) · must: agents OR LLM OR RAG",
+   "total": 70,
+   "tope": false,
+   "perfiles": [
+    {
+     "cargo": "Artificial Intelligence Engineer",
+     "empresa": "Freelance",
+     "ciudad": "Madrid",
+     "anos": 14
+    },
+    {
+     "cargo": "Applied AI Engineer",
+     "empresa": "La Javaness",
+     "ciudad": "Spain",
+     "anos": 9
+    },
+    {
+     "cargo": "Senior Machine Learning Engineer",
+     "empresa": "SPD Technology",
+     "ciudad": "Spain",
+     "anos": 10
+    },
+    {
+     "cargo": "Machine Learning Engineer",
+     "empresa": null,
+     "ciudad": "Valencia",
+     "anos": 13
+    },
+    {
+     "cargo": "Machine Learning Engineer",
+     "empresa": "Andersen Lab",
+     "ciudad": "Spain",
+     "anos": 4
+    }
+   ]
+  },
+  "dealflow": {
+   "search_id": 4360,
+   "criterios": "Founder, Co-Founder or CEO (current) · Madrid + 50 km · company of 2-50 people · must: AI OR LLM OR agents OR machine learning",
+   "total": 500,
+   "tope": true,
+   "perfiles": [
+    {
+     "cargo": "Chief Executive Officer",
+     "empresa": "BRAVALTA",
+     "ciudad": "Madrid",
+     "anos": 12
+    },
+    {
+     "cargo": "Chief Executive Officer",
+     "empresa": "Visiora",
+     "ciudad": "Madrid",
+     "anos": 8
+    },
+    {
+     "cargo": "Co-Founder",
+     "empresa": "FireCMS",
+     "ciudad": "Madrid",
+     "anos": 14
+    },
+    {
+     "cargo": "Co-Founder and CEO",
+     "empresa": "Ararat IT School",
+     "ciudad": "Madrid",
+     "anos": 8
+    },
+    {
+     "cargo": "Chief Executive Officer",
+     "empresa": "Langifi Spain",
+     "ciudad": "Madrid",
+     "anos": 19
+    },
+    {
+     "cargo": "Co Founder & Chief Executive Officer",
+     "empresa": "Lyra Sports",
+     "ciudad": "Madrid",
+     "anos": 17
+    }
+   ]
+  },
+  "clientes_talento": {
+   "search_id": 4361,
+   "criterios": "Head of Talent, Head of Talent Acquisition, Talent Acquisition Manager, Head of People or HR Director (current) · Spain · company of 51-1,000 people",
+   "total": 500,
+   "tope": true,
+   "perfiles": [
+    {
+     "cargo": "Head of Talent Acquisition",
+     "empresa": "Multiverse Computing",
+     "ciudad": "Donostia / San Sebastián",
+     "anos": 14
+    },
+    {
+     "cargo": "Head of Talent Acquisition",
+     "empresa": "Shapr3D",
+     "ciudad": "Spain",
+     "anos": 21
+    },
+    {
+     "cargo": "Head of Talent Acquisition",
+     "empresa": "Codeway",
+     "ciudad": "Barcelona",
+     "anos": 14
+    },
+    {
+     "cargo": "Head of Talent Acquisition",
+     "empresa": "Coderland",
+     "ciudad": "Spain",
+     "anos": 12
+    },
+    {
+     "cargo": "Head of Talent Acquisition",
+     "empresa": "VANTURE ESS",
+     "ciudad": "Zaragoza",
+     "anos": 17
+    },
+    {
+     "cargo": "Head of Talent Acquisition",
+     "empresa": "MAI Group",
+     "ciudad": "Madrid",
+     "anos": null
+    },
+    {
+     "cargo": "Head of Talent Acquisition",
+     "empresa": "Hanbai.io",
+     "ciudad": "Málaga",
+     "anos": 14
+    }
+   ]
+  },
+  "ventas_saas": {
+   "search_id": 4362,
+   "criterios": "Account Executive, SDR, BDR or Business Developer (current) · Madrid + 50 km · must: SaaS OR software · nice: B2B, Portuguese or Italian",
+   "total": 500,
+   "tope": true,
+   "perfiles": [
+    {
+     "cargo": "Account Executive",
+     "empresa": "SKEEPERS",
+     "ciudad": "Madrid",
+     "anos": 8
+    },
+    {
+     "cargo": "Sales Development Representative",
+     "empresa": "ALLPLAN España",
+     "ciudad": "Madrid",
+     "anos": 11
+    },
+    {
+     "cargo": "Business Development Representative, Iberia",
+     "empresa": "UNIGIS",
+     "ciudad": "Madrid",
+     "anos": 4
+    },
+    {
+     "cargo": "Business Development Representative",
+     "empresa": "Speexx",
+     "ciudad": "Madrid",
+     "anos": 22
+    },
+    {
+     "cargo": "Account Executive",
+     "empresa": "Rentger by idealista",
+     "ciudad": "Madrid",
+     "anos": 16
+    },
+    {
+     "cargo": "Account Executive",
+     "empresa": "Amazon Web Services (AWS)",
+     "ciudad": "Madrid",
+     "anos": 6
+    }
+   ]
+  },
+  "edge_ai": {
+   "search_id": 4367,
+   "criterios": "CTO, Founder, Computer Vision or Robotics Engineer (current) · Spain · must: drones OR edge AI OR embedded vision OR UAV OR computer vision",
+   "total": 500,
+   "tope": true,
+   "perfiles": [
+    {
+     "cargo": "CTO & Co-Founder",
+     "empresa": "AllRead Machine Learning Technologies",
+     "ciudad": "Barcelona",
+     "anos": 23
+    },
+    {
+     "cargo": "Co-Founder & Chief Technology Officer",
+     "empresa": "SPAICE",
+     "ciudad": "Spain",
+     "anos": 8
+    },
+    {
+     "cargo": "Chief Technology Officer & Co-Founder",
+     "empresa": "Pronos AI",
+     "ciudad": "Madrid",
+     "anos": 4
+    },
+    {
+     "cargo": "CEO, CTO",
+     "empresa": "VisioForge",
+     "ciudad": "Bilbao",
+     "anos": 20
+    },
+    {
+     "cargo": "Chief Technology Officer & Co-founder",
+     "empresa": "Pruple Dye",
+     "ciudad": "Barcelona",
+     "anos": 11
+    }
+   ]
+  },
+  "evaluacion_ia": {
+   "search_id": 4369,
+   "criterios": "Head of AI, AI Product Manager, Head of Machine Learning or AI Lead (current) · Spain · company of 1,001+ people · must: chatbot OR conversational AI OR generative AI OR LLM OR assistant",
+   "total": 146,
+   "tope": false,
+   "perfiles": [
+    {
+     "cargo": "Generative AI Product Manager",
+     "empresa": "Siemens Energy",
+     "ciudad": "Barcelona",
+     "anos": 10
+    },
+    {
+     "cargo": "AI Product Manager",
+     "empresa": "Sage",
+     "ciudad": "Barcelona",
+     "anos": 15
+    },
+    {
+     "cargo": "AI Product Manager",
+     "empresa": "Insud Pharma",
+     "ciudad": "Madrid",
+     "anos": 13
+    },
+    {
+     "cargo": "AI Lead",
+     "empresa": "Hitachi Energy",
+     "ciudad": "Barcelona",
+     "anos": 27
+    },
+    {
+     "cargo": "Semantic & AI Product Manager",
+     "empresa": "Shiji Group",
+     "ciudad": "Barcelona",
+     "anos": 8
+    }
+   ]
+  }
+ },
+ "nota_segunda_pasada": "12-dic, noche: cinco búsquedas más (dealflow, clientes_talento, ventas_saas, edge_ai, evaluacion_ia). Otras cinco se crearon y Nova devolvió tiempo de espera agotado al ejecutarlas; no se reintentó. Créditos: 300."
+}

@@ -1,0 +1,1725 @@
+{
+ "fuente": "Shakers MCP · find_projects (proyectos abiertos que ve un freelance con sesión)",
+ "consultado": "2026-12-12",
+ "nota": "Solo rol, horas al mes, modalidad, país e idiomas. No se guarda la empresa (Shakers la oculta), ni la descripción, ni los ids, ni el encaje personal de quien consultó. Uso interno de la demo: confirmar con Shakers antes de enseñarlo fuera del equipo.",
+ "total": 181,
+ "resumen": {
+  "horas_mes": {
+   "160": 167,
+   "100": 5,
+   "80": 4,
+   "120": 3,
+   "None": 1,
+   "40": 1
+  },
+  "modo": {
+   "REMOTE": 88,
+   "HYBRID": 81,
+   "IN_PERSON": 7,
+   "None": 5
+  },
+  "pais": {
+   "None": 86,
+   "ES": 57,
+   "PT": 26,
+   "IT": 9,
+   "FR": 2,
+   "CO": 1
+  },
+  "idiomas": {
+   "EN": 101,
+   "ES": 86,
+   "IT": 28,
+   "PT": 23,
+   "FR": 5
+  }
+ },
+ "proyectos": [
+  {
+   "titulo": "AI Team Lead",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Junior AI Deployment & Adoption Analyst",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": "ES",
+   "idiomas": [
+    "ES",
+    "EN"
+   ]
+  },
+  {
+   "titulo": "AI Builder para Logística",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": "ES",
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "AI Engineer",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "ES",
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "AI Solutions Architect",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Senior Data Architect",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "ES",
+   "idiomas": [
+    "ES",
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Full Stack AI Engineer",
+   "horas_mes": 120,
+   "modo": "HYBRID",
+   "pais": "ES",
+   "idiomas": [
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Forward Deployed Engineer",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "ES",
+   "idiomas": [
+    "EN",
+    "ES"
+   ]
+  },
+  {
+   "titulo": "AI Technical Trainer",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "ES",
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Chief Technology Officer (CTO) – Ciberseguridad IT/OT e IA",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "ES",
+   "idiomas": [
+    "EN",
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Consultor SAP IS-H",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "ES",
+    "EN"
+   ]
+  },
+  {
+   "titulo": "AI Customer Success for top Italian scaleup",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "ES",
+   "idiomas": [
+    "ES",
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Domain Lead for AI",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Back End Python",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "PT",
+   "idiomas": [
+    "PT"
+   ]
+  },
+  {
+   "titulo": "Ingeniero de Automatización con Power Automate y Python",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "ES",
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "AI Product Engineer: agents, context engineering and evals for an industrial AI platform",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": "ES",
+   "idiomas": [
+    "ES",
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Analista Funcional Técnico de Fraude y Medios de Pago",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "ES",
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Cloud / DevOps Engineer (AWS)",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": "ES",
+   "idiomas": [
+    "ES",
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Analista Funcional Power Platform",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "ES",
+   "idiomas": [
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Ingeniero DevOps & Operaciones",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Forward Deployed Engineer: Agentic AI for Industrial Operations (Madrid hybrid)",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "ES",
+   "idiomas": [
+    "ES",
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Knowledge Engineer Grafos+IA",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Desarrollador/a Qlik",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "ES",
+   "idiomas": [
+    "ES",
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Arquitecto/a de IA y Gobierno",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Ingeniero de Automatización QA (Performance)",
+   "horas_mes": null,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Desarrollador ServiceNow",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Consultor Senior – Infraestructura Windows Server",
+   "horas_mes": 160,
+   "modo": "IN_PERSON",
+   "pais": "ES",
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Application Security Engineer",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": "PT",
+   "idiomas": [
+    "PT"
+   ]
+  },
+  {
+   "titulo": "Technical Product Owner de productos IoT y ML/GenAI",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "ES",
+   "idiomas": [
+    "EN",
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Ingeniero DevOps",
+   "horas_mes": 160,
+   "modo": null,
+   "pais": null,
+   "idiomas": [
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Agentic AI Consultant",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Business Analyst con experiencia en despacho profesional",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "ES",
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "DevOps Engineer",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": "ES",
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Part-time Forward Deployed Engineer: AI Platform Roll-out & Adoption (Madrid)",
+   "horas_mes": 80,
+   "modo": "HYBRID",
+   "pais": "ES",
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "AI Architect",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Full Stack Architect - Databricks",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "ES",
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Performance Manager Interino",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": null,
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "DevSecOps Engineer",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Head of Product",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "ES",
+   "idiomas": [
+    "ES",
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Analista Programador/a .NET - Azure",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "ES",
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Buscamos Security Operations Engineer (SecOps) que se una a nuestro equipo",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "ES",
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "IT Architecture Expert with AI Focus",
+   "horas_mes": 160,
+   "modo": null,
+   "pais": null,
+   "idiomas": [
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Consultor de Power Platform",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "ES",
+   "idiomas": [
+    "ES",
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Desarrollador ABAP SAP",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": "ES",
+   "idiomas": [
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Ingeniero de Datos (Azure / Databricks / Fabric)",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Senior Data Scientist",
+   "horas_mes": 100,
+   "modo": "HYBRID",
+   "pais": "PT",
+   "idiomas": [
+    "EN",
+    "PT"
+   ]
+  },
+  {
+   "titulo": "AI Agent Developer",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "PT",
+   "idiomas": [
+    "EN",
+    "PT"
+   ]
+  },
+  {
+   "titulo": "AI Tech Lead",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "PT",
+   "idiomas": [
+    "EN",
+    "PT"
+   ]
+  },
+  {
+   "titulo": "Consultor/a Técnico-Funcional Murex (Datamart & MxML) · Madrid híbrido",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "ES",
+   "idiomas": [
+    "EN",
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Arquitecto Principal de IA",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": "ES",
+   "idiomas": [
+    "EN",
+    "ES"
+   ]
+  },
+  {
+   "titulo": "AI Engineer",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Data Engineer",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "ES",
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "AI & ML Engineer - Ibrido a Firenze",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "IT",
+   "idiomas": [
+    "IT"
+   ]
+  },
+  {
+   "titulo": "Embedded Cybersecurity Engineer (AUTOSAR)",
+   "horas_mes": 120,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "IT"
+   ]
+  },
+  {
+   "titulo": "Squad de datos Infraestructura y plataforma de datos",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": "ES",
+   "idiomas": [
+    "ES",
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Consultor Técnico Microsoft Dynamics 365 Business Central",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Director de Estrategia de E-commerce y Marketing B2C",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": "ES",
+   "idiomas": [
+    "ES",
+    "EN",
+    "FR"
+   ]
+  },
+  {
+   "titulo": "Consultor Experto en Integración",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Consultor de Ciberseguridad: Cloud & Identity",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "ES",
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Senior Python Developer",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "ES",
+   "idiomas": []
+  },
+  {
+   "titulo": "Forward Deployed Engineer with Foundry Experience",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Level 3 Control-M Expert",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "ES",
+   "idiomas": [
+    "EN",
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Data Scientist / AI Engineer (Document AI & GenAI)",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "IT"
+   ]
+  },
+  {
+   "titulo": "Full Stack Engineer · AI-Native Development",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "ES",
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Senior AI Engineer",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "PT",
+   "idiomas": []
+  },
+  {
+   "titulo": "Product Data Lead",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "ES",
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Consultor/a Funcional SAP IS-U CM Senior",
+   "horas_mes": 160,
+   "modo": null,
+   "pais": null,
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Product Owner de Plataforma Core",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": "ES",
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Security Operations Specialist",
+   "horas_mes": 160,
+   "modo": "IN_PERSON",
+   "pais": "ES",
+   "idiomas": [
+    "EN",
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Pipeline TD (Houdini)",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Senior Knowledge Engineer / Architect",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": []
+  },
+  {
+   "titulo": "Analista Técnico de Fraude Junior",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": null,
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Arquitecto/a Cloud DevOps Senior",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Arquitecto/a Senior DevOps y Seguridad",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Technology Architect",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Senior ML Engineer",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "EN",
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Senior Agentic Platform",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "EN",
+    "IT"
+   ]
+  },
+  {
+   "titulo": "Senior AI Product Manager (Strategy Consulting background) · Healthcare AI",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "ES",
+   "idiomas": [
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Cloud & Data Architect",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Product Owner para scale-up tecnológica de Barcelona",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "ES",
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Consultor Funcional SAP PP, PDM y DMS",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "ES",
+   "idiomas": [
+    "EN",
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Senior Databricks Architect",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "ES",
+   "idiomas": []
+  },
+  {
+   "titulo": "OpenText DXP Solution Architect",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": null,
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Arquitecto de Soluciones Cloud Senior",
+   "horas_mes": 160,
+   "modo": null,
+   "pais": null,
+   "idiomas": [
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Consultor Senior Informatica MDM / Gestor de Proyecto Data",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Data Engineer",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Product / Business Analyst - Corporate Tax & AI",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Senior Full-Stack Engineer",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "ES",
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Consultor/a Funcional Salesforce Sales Cloud",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": null,
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Consultor Funcional Manhattan Active WMS",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Especialista / Desarrollador PICK",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Desarrollador/a Oracle APEX Senior",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": []
+  },
+  {
+   "titulo": "Cloud & Infrastructure Engineer",
+   "horas_mes": 160,
+   "modo": null,
+   "pais": null,
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Adjunto a CTO (Infraestructura y Sistemas IT)",
+   "horas_mes": 160,
+   "modo": "IN_PERSON",
+   "pais": "ES",
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "AI Tech Lead Field Force e Agentforce",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "PT",
+   "idiomas": [
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Ingeniero L2 TAM (Technical Application Management)",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "ES",
+   "idiomas": [
+    "EN",
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Ingeniero de Bases de Datos PostgreSQL L3",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "ES",
+   "idiomas": [
+    "EN",
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Arquitecto/a Salesforce (Preventa RFP)",
+   "horas_mes": 40,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Data Architect",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "ES",
+   "idiomas": [
+    "ES",
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Senior SAP FI-BL & BCM Consultant",
+   "horas_mes": 80,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Senior Product Manager, AI-native",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "EN",
+    "IT"
+   ]
+  },
+  {
+   "titulo": "Domain Lead for Customer Experience",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Senior DevOps Engineer",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "PT",
+   "idiomas": [
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Consultor Senior Microsoft Dynamics 365 Business Central",
+   "horas_mes": 80,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "ES",
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Cloud Security Engineer",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "AI JAVA Software Engineer",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "PT",
+   "idiomas": [
+    "EN",
+    "PT",
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Data Architect",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": "ES",
+   "idiomas": [
+    "ES",
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Senior Engineering Manager",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "ES",
+    "IT"
+   ]
+  },
+  {
+   "titulo": "Desarrollador SCADA Ignition",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "ES",
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Salesforce Sales Cloud Consultant",
+   "horas_mes": 100,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Java Developer - Ibrido in Italia",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "EN",
+    "IT"
+   ]
+  },
+  {
+   "titulo": "Ingeniero/a L2 Unix/AIX",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "ES",
+   "idiomas": [
+    "EN",
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Azure DevOps Engineer",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Arquitecto Cloud AWS / Cloud Engineer",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "ES",
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Ingeniero Cloud Senior (Administrador OpenStack)",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": "ES",
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Senior Cloud Engineer Azure",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Mentor de Startup",
+   "horas_mes": 160,
+   "modo": "IN_PERSON",
+   "pais": "ES",
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Arquitecto Cloud GCP",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": null,
+   "idiomas": [
+    "EN"
+   ]
+  },
+  {
+   "titulo": "End User Computing Specialist",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "ES",
+   "idiomas": [
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Técnico Especialista en Sistemas Cloud",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "SAP HCM Payroll Consultant",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "ES",
+    "PT"
+   ]
+  },
+  {
+   "titulo": "Cerchiamo un Enterprise Architect e Governance IAM- lavoro da remoto",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "EN",
+    "IT"
+   ]
+  },
+  {
+   "titulo": "Senior DevSecOps Engineer",
+   "horas_mes": 160,
+   "modo": "IN_PERSON",
+   "pais": "ES",
+   "idiomas": [
+    "EN"
+   ]
+  },
+  {
+   "titulo": "IT Delivery Manager",
+   "horas_mes": 120,
+   "modo": "IN_PERSON",
+   "pais": "ES",
+   "idiomas": [
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Ingeniero de Almacenamiento L3",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "ES",
+   "idiomas": [
+    "EN",
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Ingeniero/a Senior de Plataformas y Contenedores (Red Hat OpenShift)",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "ES",
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Workday Implementation Specialist",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "ES",
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Senior Product Manager",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Java Backend Developer - Junior",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "PT",
+   "idiomas": [
+    "EN",
+    "PT"
+   ]
+  },
+  {
+   "titulo": "Full Stack Developer - Ibrido su Milano",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "IT",
+   "idiomas": [
+    "IT"
+   ]
+  },
+  {
+   "titulo": "Junior Java Full Stack Developer",
+   "horas_mes": 100,
+   "modo": "HYBRID",
+   "pais": "PT",
+   "idiomas": [
+    "EN",
+    "PT"
+   ]
+  },
+  {
+   "titulo": "Especialista en implementacion VMWare",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "ES",
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Senior Cybersecurity Consultant",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "PT",
+   "idiomas": [
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Product Manager (Payments)",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": "IT",
+   "idiomas": [
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Java Backend Developer - Senior",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "PT",
+   "idiomas": [
+    "EN",
+    "PT"
+   ]
+  },
+  {
+   "titulo": "Project Manager de Infraestructura IT",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": "CO",
+   "idiomas": [
+    "EN"
+   ]
+  },
+  {
+   "titulo": "GCP Security Operations Specialist",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "IT",
+    "EN"
+   ]
+  },
+  {
+   "titulo": "SeniorFull Stack Developer",
+   "horas_mes": 100,
+   "modo": "HYBRID",
+   "pais": "PT",
+   "idiomas": [
+    "EN",
+    "PT"
+   ]
+  },
+  {
+   "titulo": "Network & Security Engineer (Specialista Cisco ISE e Check Point) - Ibrido a Roma",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "IT",
+   "idiomas": [
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Java Backend Developer - Mid-Level",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "PT",
+   "idiomas": [
+    "EN",
+    "PT"
+   ]
+  },
+  {
+   "titulo": "Senior Solution & Domain Architect (Conga CPQ / Salesforce)",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "EN",
+    "IT"
+   ]
+  },
+  {
+   "titulo": "Senior Platform Engineer",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Cyber & IT Risk Management Consultant",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": null,
+   "idiomas": [
+    "EN",
+    "PT"
+   ]
+  },
+  {
+   "titulo": "Ingénieur Intégration et Déploiement Windows",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "FR",
+   "idiomas": [
+    "FR"
+   ]
+  },
+  {
+   "titulo": "Data Integration Engineer mondo Fashion & Digital (Ibrido Bologna)",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "IT",
+   "idiomas": [
+    "EN",
+    "IT"
+   ]
+  },
+  {
+   "titulo": "Java Developer",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": "IT",
+   "idiomas": [
+    "IT"
+   ]
+  },
+  {
+   "titulo": "IT Infrastructure",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "PT",
+   "idiomas": [
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Gestor de Produto",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "PT",
+   "idiomas": [
+    "PT",
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Mid fullstack engineer",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": "PT",
+   "idiomas": [
+    "PT"
+   ]
+  },
+  {
+   "titulo": "Senior Fullstack Java & React Developer",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": null,
+   "idiomas": [
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Senior Mobile Engineer",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "EN"
+   ]
+  },
+  {
+   "titulo": "LabVIEW Developer",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "IT"
+   ]
+  },
+  {
+   "titulo": "Senior Project Manager - Ibrido a Milano",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "IT",
+   "idiomas": [
+    "IT"
+   ]
+  },
+  {
+   "titulo": "Junior Salesforce Velocity Developer",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "PT",
+   "idiomas": [
+    "PT",
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Especialista en Gobierno de Datos",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Senior Data Analytics Engineer",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "FR",
+    "IT"
+   ]
+  },
+  {
+   "titulo": "Lead Full-Stack Engineer",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "IT",
+   "idiomas": [
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Consultor SAP Supply Chain (MM/SD)",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": null,
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Especialista en Seguridad SAP S/4HANA",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "ES"
+   ]
+  },
+  {
+   "titulo": "Development Manager / Team Lead",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "PT",
+   "idiomas": [
+    "PT",
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Senior .NET Developer",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "EN",
+    "IT"
+   ]
+  },
+  {
+   "titulo": "SAP Basis Consultant",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "PT",
+   "idiomas": [
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Arquiteto de Software",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "PT",
+   "idiomas": [
+    "PT",
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Delivery Lead / Architect",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "PT",
+   "idiomas": [
+    "PT",
+    "EN"
+   ]
+  },
+  {
+   "titulo": "Power Platform Solution Architect",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": "ES",
+   "idiomas": [
+    "ES",
+    "EN",
+    "IT"
+   ]
+  },
+  {
+   "titulo": "Backend Developer Java + PL/SQL per progetto a lunga visibilità nella sanità (ITA)",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "EN",
+    "IT"
+   ]
+  },
+  {
+   "titulo": "Fullstack C++ Developer",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "PT",
+   "idiomas": [
+    "EN",
+    "PT"
+   ]
+  },
+  {
+   "titulo": "Full Stack Kotlin Developer",
+   "horas_mes": 100,
+   "modo": "HYBRID",
+   "pais": "PT",
+   "idiomas": [
+    "EN",
+    "PT"
+   ]
+  },
+  {
+   "titulo": "Quality Assurance Specialist - Lavoro ibrido in un Hub di Tecnologia a Roma",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "IT",
+   "idiomas": [
+    "IT"
+   ]
+  },
+  {
+   "titulo": "Senior Back-End Developer (Payments, Ledger & Accounts) - Italian speaking",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "EN",
+    "IT"
+   ]
+  },
+  {
+   "titulo": "Senior Technical Architect PostgreSQL",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "IT"
+   ]
+  },
+  {
+   "titulo": "Ingénieur DevOps",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "FR"
+   ]
+  },
+  {
+   "titulo": "Middle Backend Developer",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": null,
+   "idiomas": [
+    "IT"
+   ]
+  },
+  {
+   "titulo": "DevOps Engineer for fast growing italian startup",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "IT"
+   ]
+  },
+  {
+   "titulo": "Cloud & DevOps Engineer per progetto in rapida crescita",
+   "horas_mes": 80,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "IT"
+   ]
+  },
+  {
+   "titulo": "Desenvolvedor .NET Senior",
+   "horas_mes": 160,
+   "modo": "IN_PERSON",
+   "pais": "PT",
+   "idiomas": [
+    "PT"
+   ]
+  },
+  {
+   "titulo": "Security Governance & Resilience Lead",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "IT"
+   ]
+  },
+  {
+   "titulo": "PMO & Functional Analyst",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": null,
+   "idiomas": [
+    "IT"
+   ]
+  },
+  {
+   "titulo": "Chef de projet fonctionnel CRM Senior",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": "FR",
+   "idiomas": [
+    "FR"
+   ]
+  },
+  {
+   "titulo": "Cloud Engineering Hope Care",
+   "horas_mes": 160,
+   "modo": "HYBRID",
+   "pais": null,
+   "idiomas": [
+    "PT"
+   ]
+  },
+  {
+   "titulo": "SAP MM Consultant",
+   "horas_mes": 160,
+   "modo": "REMOTE",
+   "pais": null,
+   "idiomas": [
+    "IT"
+   ]
+  }
+ ]
+}

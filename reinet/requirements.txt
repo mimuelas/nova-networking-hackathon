@@ -1,0 +1,2 @@
+# Opcional. El motor corre con la librería estándar; esto solo hace falta para que Claude redacte el primer mensaje.
+anthropic>=1.0

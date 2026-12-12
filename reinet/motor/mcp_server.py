@@ -39,6 +39,11 @@ def sala():
 P = {"type": "string", "description": "Id de persona: R001-R200 del dataset, o J-RAMON, J-CRISTIAN, J-JAVIER, J-EDUARDO, T-ALEX, T-MIGUEL, T-ANGIE"}
 S_ID = {"type": "string", "description": "Room id S-… (use sala_buscar to find it)"}
 OBJ = {"type": "string", "enum": ["contratar", "vender", "socio", "inversion"], "description": "What they are looking for people for (optional)"}
+PERFIL = {"type": "object", "description": "Instead of persona, for apps with their own ids: who is asking. nombre is required, plus sectores or busca.",
+          "properties": {"nombre": {"type": "string"}, "rol": {"type": "string"}, "empresa": {"type": "string"}, "ciudad": {"type": "string"},
+                         "sectores": {"type": "array", "items": {"type": "string"}}, "busca": {"type": "array", "items": {"type": "string"}},
+                         "ofrece": {"type": "array", "items": {"type": "string"}},
+                         "texto": {"type": "string", "description": "Free text (about, skills) to read sectors from when sectores is not given"}}, "required": ["nombre"]}
 TOOLS = [
     {"name": "personas", "description": "Lista las personas disponibles (las 76 del dataset que buscan trabajo y los perfiles preparados).", "inputSchema": {"type": "object", "properties": {}}},
     {"name": "feed", "description": "Feed completo de una persona: barajas reactivar, conocer, rutas y eventos, con motivo y fuente de cada dato.", "inputSchema": {"type": "object", "properties": {"persona": P}, "required": ["persona"]}},
@@ -51,11 +56,13 @@ TOOLS = [
     {"name": "sala_buscar", "title": "Find someone in the room", "description": "Hackathon room (47 real people, 43 participants and 4 jurors): find people by name, team, company or topic. Returns their room id (S-…).", "inputSchema": {"type": "object", "properties": {"texto": {"type": "string", "description": "Name, team, company or topic"}}, "required": ["texto"]}},
     {"name": "sala_ficha", "title": "Profile with sources", "description": "Full profile of one person in the room: what they do, what they look for and offer, career (LinkedIn, Nova), projects and articles. Every fact with its source.", "inputSchema": {"type": "object", "properties": {"persona": S_ID}, "required": ["persona"]}},
     {"name": "sala_recomendaciones", "title": "Who to talk to in the room", "description": "Up to 8 people in the room for this person, with % fit, the reason, its source and a first message. Optional goal: contratar (hire), vender (sell), socio (co-founder), inversion (investment).", "inputSchema": {"type": "object", "properties": {"persona": S_ID, "objetivo": OBJ, "limite": {"type": "integer", "description": "Max people (default 8)"}}, "required": ["persona"]}},
+    {"name": "sala_oportunidades", "title": "Open roles and projects for this person", "description": "No network, dated snapshot: open vacancies published by companies of the jury and the room (with link), open Shakers projects by role, and how many people Nova Recruiter finds outside the room for each goal. If the person's company has open roles in Spain, also who in the room fits each one and why. Matching is by role family; every item carries its source.", "inputSchema": {"type": "object", "properties": {"persona": S_ID, "perfil": PERFIL, "objetivo": {"type": "string", "enum": ["socio", "inversion", "vender", "contratar_freelance"], "description": "Return the sample of outside profiles for this goal (optional)"}, "limite": {"type": "integer", "description": "Vacancies and projects to return, 5 by default"}}, "required": []}},
     {"name": "leer_publicaciones", "title": "Read what someone posts", "description": "Reads what a person publishes (LinkedIn posts, articles, projects) and returns the topics, the human side (a graduation, a first time, a win, sport) and a hook for the first message, each with its source. Room people: already read, no network call. External Instagram or LinkedIn URL: only with APIFY_TOKEN; never returns who follows them, only how many.", "inputSchema": {"type": "object", "properties": {"persona": S_ID, "url": {"type": "string", "description": "instagram.com/… or linkedin.com/in/… (external profile, optional)"}}}},
     {"name": "vigia_activar", "title": "Switch on the watcher", "description": "Switches on ReiNet's background watcher for a person: a scheduled job checks for new matches, events and posts and emails them only when there is something new. Stores the email locally, outside git.", "inputSchema": {"type": "object", "properties": {"persona": S_ID, "email": {"type": "string", "description": "Where to send the alerts"}, "objetivo": OBJ, "frecuencia": {"type": "string", "enum": ["daily", "hourly"]}}, "required": ["persona", "email"]}},
     {"name": "vigia_novedades", "title": "What's new since last time", "description": "What the watcher would send right now: new people who fit, upcoming Luma events, contacts who just posted (with a ready hook). Preview only: marks nothing as sent.", "inputSchema": {"type": "object", "properties": {"persona": S_ID}, "required": ["persona"]}},
     {"name": "vigia_desactivar", "title": "Switch off the watcher", "description": "Stops the watcher for a person and removes their email.", "inputSchema": {"type": "object", "properties": {"persona": S_ID}, "required": ["persona"]}},
-    {"name": "buscar_fuera", "title": "People outside the room", "description": "Searches the public web for people OUTSIDE the hackathon room who fit one room person and a goal (contratar, vender, socio, inversion). Returns public professional profiles with the reason, the query that found them and the link. Reads search results only, on demand; stores nothing; no emails or phones. Needs FIRECRAWL_API_KEY or APIFY_TOKEN in reinet/.env; without it returns modo 'not connected'.", "inputSchema": {"type": "object", "properties": {"persona": S_ID, "objetivo": OBJ, "consulta": {"type": "string", "description": "Optional: your own words for who to look for, instead of the person's sectors"}, "ciudad": {"type": "string", "description": "Optional city; default is the person's"}, "limite": {"type": "integer", "description": "Max people (default 8, max 20)"}}, "required": ["persona"]}},
+    {"name": "buscar_fuera", "title": "People outside the room", "description": "Searches the public web for people OUTSIDE the hackathon room who fit one room person and a goal (contratar, vender, socio, inversion). Returns public professional profiles with the reason, the query that found them and the link. Reads search results only, on demand; stores nothing; no emails or phones. Needs FIRECRAWL_API_KEY or APIFY_TOKEN in reinet/.env; without it returns modo 'not connected'.", "inputSchema": {"type": "object", "properties": {"persona": S_ID, "perfil": PERFIL, "objetivo": OBJ, "consulta": {"type": "string", "description": "Optional: your own words for who to look for, instead of the person's sectors"}, "ciudad": {"type": "string", "description": "Optional city; default is the person's"}, "limite": {"type": "integer", "description": "Max people (default 8, max 20)"}, "pais": {"type": "string", "description": "Two-letter country: drops profile links from other country subdomains"}, "excluir": {"type": "array", "items": {"type": "string"}, "description": "Words that rule a person out if they appear in the headline"}, "min_puntos": {"type": "integer", "description": "Minimum fit points to be listed"}, "comprobar_ciudad": {"type": "boolean", "description": "Read the top profiles (max 6) through the user's LinkedIn and keep only those located in the city"}}}},
+    {"name": "redactar_mensaje", "title": "Draft the first message", "description": "Claude drafts the first message a room person would send to someone outside the room, using only facts already cited from their profile and posts. Returns the draft, the facts it relied on and a warning if they were thin. Nothing is sent. Needs ANTHROPIC_API_KEY.", "inputSchema": {"type": "object", "properties": {"persona": S_ID, "perfil": PERFIL, "url": {"type": "string", "description": "linkedin.com/in/… link of the recipient"}, "objetivo": OBJ, "idioma": {"type": "string", "enum": ["es", "en"]}}, "required": ["url"]}},
     {"name": "enriquecer_perfil", "title": "Enrich someone outside the room", "description": "For one LinkedIn profile link (usually from buscar_fuera): tries providers in order and stops at the first that answers. Unipile with the user's own LinkedIn account (experience, education, posts), then an Apify posts actor, then the public search result. Returns what was found, a hook for the first message when there are posts, and which providers were tried. On demand, nothing stored, no emails or phones.", "inputSchema": {"type": "object", "properties": {"url": {"type": "string", "description": "linkedin.com/in/… link"}}, "required": ["url"]}},
     {"name": "anuncios_marca", "title": "Ads a brand is running", "description": "Active ads of a brand in the Meta Ad Library (Facebook and Instagram): text, start date, platforms and link. Company data, public by law in the EU. Use it as a reason to write: they are spending on ads right now. Needs APIFY_TOKEN; takes about 30 seconds.", "inputSchema": {"type": "object", "properties": {"marca": {"type": "string", "description": "Brand or page name"}, "pais": {"type": "string", "description": "Two-letter country, default ES"}, "limite": {"type": "integer", "description": "Max ads (default 5, max 10)"}}, "required": ["marca"]}},
     {"name": "cifras", "description": "Cifras del kit recalculadas (P1, P26, relaciones, P6, P15).", "inputSchema": {"type": "object", "properties": {}}},
@@ -64,7 +71,13 @@ TOOLS = [
 
 # Anotaciones honestas (spec MCP, ToolAnnotations): qué no cambia nada y qué habla con terceros.
 ESCRIBE = {"vigia_activar", "vigia_desactivar"}
-EXTERNO = {"leer_publicaciones", "buscar_fuera", "enriquecer_perfil", "anuncios_marca"}
+# --modo demo: solo lo que es real (sala, fuera y vigía). Las del dataset simulado siguen existiendo, pero no se anuncian.
+DEMO = {"sala_buscar", "sala_ficha", "sala_recomendaciones", "sala_oportunidades", "buscar_fuera", "enriquecer_perfil", "anuncios_marca", "redactar_mensaje",
+        "leer_publicaciones", "vigia_activar", "vigia_novedades", "vigia_desactivar"}
+MODO_DEMO = "--modo" in sys.argv and sys.argv[sys.argv.index("--modo") + 1:][:1] == ["demo"]
+MAX_BODY = 1_000_000  # 1 MB: ninguna llamada legítima se acerca
+FUERA = {"buscar_fuera", "enriquecer_perfil", "anuncios_marca", "redactar_mensaje"}  # no llevan persona del dataset: van por call_sala
+EXTERNO = {"leer_publicaciones", "buscar_fuera", "enriquecer_perfil", "anuncios_marca", "redactar_mensaje"}
 for _t in TOOLS:
     _t["annotations"] = {"readOnlyHint": _t["name"] not in ESCRIBE, "destructiveHint": _t["name"] == "vigia_desactivar",
                          "idempotentHint": True, "openWorldHint": _t["name"] in EXTERNO}
@@ -110,6 +123,16 @@ def call(name, a):
         if not (a.get("consulta") or "").strip():
             raise ValueError("Falta la consulta")
         return slim(M.buscar_perfiles(a["consulta"], a.get("ciudad"), int(a.get("limite") or 8)))
+    if name in FUERA:
+        import medir
+        medir.inicio()
+        r = call_sala(name, a)
+        if not isinstance(r, dict):
+            return r
+        m = medir.meta()
+        if "enriquecer" in sys.modules:
+            m["linkedin_lecturas_restantes"] = sys.modules["enriquecer"].linkedin_restantes()
+        return dict(r, meta=m)
     if name.startswith(("sala_", "leer_", "vigia_")):
         return call_sala(name, a)
     pid = a.get("persona", "")
@@ -152,11 +175,43 @@ def call_sala(name, a):
         return enriquecer.anuncios(a.get("marca"), a.get("pais") or "ES", a.get("limite") or 5)
     if name == "buscar_fuera":
         import fuera
-        return fuera.buscar(S, a.get("persona", ""), a.get("objetivo"), a.get("consulta"), a.get("limite") or 8, a.get("ciudad"))
+        quien = a.get("perfil") or a.get("persona", "")
+        r = fuera.buscar(S, quien, a.get("objetivo"), a.get("consulta"), a.get("limite") or 8, a.get("ciudad"),
+                         pais=a.get("pais"), excluir=a.get("excluir"), min_puntos=a.get("min_puntos") or 0)
+        if a.get("comprobar_ciudad") and r.get("gente"):
+            import enriquecer
+            r = enriquecer.en_ciudad(r, a.get("ciudad") or fuera.ficha_de(S, quien).get("ciudad") or "")
+        return r
+    if name == "redactar_mensaje":
+        import redactar
+        return redactar.para_perfil(S, a.get("perfil") or a.get("persona", ""), a.get("url") or "", a.get("objetivo"), a.get("idioma") or "es")
     if name == "leer_publicaciones":
         if a.get("persona"):
             return X.analizar(persona=a["persona"])
         return X.analizar(url=a.get("url"))
+    if name == "sala_oportunidades":
+        import fuera
+        import oportunidades
+        O = _S.get("O") or _S.setdefault("O", oportunidades.Oportunidades())
+        quien = a.get("perfil") or a.get("persona", "")
+        if isinstance(quien, dict):
+            f = fuera.ficha_de(S, quien)
+            texto = " ".join([str(f.get("rol") or ""), str(quien.get("texto") or "")[:2000]] + f["sala"]["busca"] + f["sala"]["ofrece"])
+            emp, mias = None, []
+        else:
+            if quien not in S.by:
+                raise ValueError(f"Persona desconocida en la sala: {quien}. Busca su id con sala_buscar.")
+            b = S.by[quien]
+            f = {"nombre": b["nombre"]}
+            texto = " ".join([S.t(b, "titular") or ""] + [S.t(b, "busca", x) or x for x in (b.get("busca") or [])])
+            emp, mias = S.empresa(b), O.candidatos(S, quien)
+        if a.get("objetivo") and not O.mercado(a["objetivo"]):
+            raise ValueError("Objetivo no válido: socio, inversion, vender o contratar_freelance")
+        r = O.para(texto, int(a.get("limite") or 5), empresa_propia=(emp or {}).get("nombre"))
+        return {"persona": f["nombre"], "vacantes": r["vacantes"], "proyectos": r["proyectos"], "para_tus_vacantes": mias,
+                "empresas_sin_vacantes": O.sin_vacantes(), "mercado": O.mercado(a.get("objetivo")), "consultado": O.consultado(),
+                "nota": "Dated snapshot, not live. Vacancies come from each company's public careers page, projects from Shakers and market "
+                        "counts from Nova Recruiter. Matching is by role family, shown in por_que."}
     pid = a.get("persona", "")
     if pid not in S.by:
         raise ValueError(f"Persona desconocida en la sala: {pid}. Busca su id con sala_buscar.")
@@ -207,7 +262,7 @@ def handle(req):
                    "capabilities": {"tools": {}, "prompts": {}}, "serverInfo": {"name": "reinet", "title": "ReiNet", "version": "0.2.0"},
                    "instructions": INSTRUCCIONES})
     if m == "tools/list":
-        return ok({"tools": TOOLS})
+        return ok({"tools": [t for t in TOOLS if t["name"] in DEMO] if MODO_DEMO else TOOLS})
     if m == "prompts/list":
         return ok({"prompts": PROMPTS})
     if m == "prompts/get":
@@ -274,7 +329,10 @@ class HTTP(BaseHTTPRequestHandler):
         if self.token and not hmac.compare_digest(self.headers.get("Authorization", ""), f"Bearer {self.token}"):
             return self._send(401, {"error": "Missing or wrong bearer token"})
         try:
-            req = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
+            n = int(self.headers.get("Content-Length") or 0)
+            if n > MAX_BODY:
+                return self._send(413, {"error": "Request body too large"})
+            req = json.loads(self.rfile.read(n) or b"{}")
         except json.JSONDecodeError:
             return self._send(400, {"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": "Parse error"}})
         r = handle(req)
@@ -288,6 +346,8 @@ def serve_http(port):
 
 
 if __name__ == "__main__":
+    import redactar
+    redactar.calentar()
     if "--http" in sys.argv:
         serve_http(int(sys.argv[sys.argv.index("--http") + 1]) if len(sys.argv) > sys.argv.index("--http") + 1 else 8767)
     else:
