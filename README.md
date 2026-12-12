@@ -15,6 +15,7 @@ Hackathon Claude Community × Nova «Reinventing Networking in the AI Era» (Mad
 |---|---|
 | `docs/informe.md` | Logística, horario, reto, entrega, criterios, jurado, premios, con quién hablar y qué pasó en octubre |
 | `docs/guion.md` | **Borrador del producto, el pitch y la demo**: la frase, quién paga, la historia con nombres, las 5 diapositivas, la demo minuto a minuto, lo mínimo que tiene que funcionar y lo que preguntará cada juez |
+| `docs/negocio.md` | **Borrador del plan de negocio**: quién paga y por qué, cómo se cobra y a qué precio, cuánto cuesta servir una petición, cómo arranca, tamaño del mercado, competidores, qué gana Nova, qué hay que demostrar el primer año, riesgos y respuestas de negocio para el jurado |
 | `docs/informe-ideas.md` | **Para decidir qué construir.** Informe del brainstorming del 12/12: las 10 candidatas, las tres finalistas con ejemplo, pegas y preguntas del jurado, y lo que no hay que decir en el pitch |
 | `docs/investigacion/sintesis.md` | **Empezar por aquí.** Una página con lo esencial de toda la investigación y lo que falta por comprobar |
 | `docs/investigacion/datos-cuantitativo.md` | El dataset en números: quién hay, qué quieren, quién paga, el otro lado del mercado, y el grafo de relaciones con los caminos hasta la empresa objetivo |
@@ -55,4 +56,4 @@ Hackathon Claude Community × Nova «Reinventing Networking in the AI Era» (Mad
 
 ## Antes de hacerlo público
 
-Este repo es privado. `docs/investigacion/jurado.md`, `ideas.md`, `participantes.md`, `nova.md`, `nova-mcp.md`, `builderbase.md`, `analisis/builderbase/`, `analisis/sala/`, `web/data/room.json`, `analisis/nova-mcp/`, `docs/guion.md`, `docs/informe-ideas.md`, `docs/investigacion/propuesta-equipo.md`, `docs/charlas/` y `docs/post-linkedin.md` son material interno y con datos de personas: no deben quedar a la vista del jurado ni en internet, y cambiar la visibilidad del repo publicaría también todo su historial. Para la entrega se publica el código desde un historial limpio (repo nuevo o historial reescrito sin esas rutas).
+Este repo es privado. `docs/investigacion/jurado.md`, `ideas.md`, `participantes.md`, `nova.md`, `nova-mcp.md`, `builderbase.md`, `analisis/builderbase/`, `analisis/sala/`, `web/data/room.json`, `analisis/nova-mcp/`, `docs/guion.md`, `docs/negocio.md`, `docs/informe-ideas.md`, `docs/investigacion/propuesta-equipo.md`, `docs/charlas/` y `docs/post-linkedin.md` son material interno y con datos de personas: no deben quedar a la vista del jurado ni en internet, y cambiar la visibilidad del repo publicaría también todo su historial. Para la entrega se publica el código desde un historial limpio (repo nuevo o historial reescrito sin esas rutas).
