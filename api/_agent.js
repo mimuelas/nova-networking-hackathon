@@ -82,7 +82,7 @@ const LABEL = {
   gmail_buscar: "Buscando en tu Gmail", telegram_avisar: "Escribiéndote por Telegram",
 };
 
-export function systemPrompt({ perfil, pid, channel, connectors }) {
+export function systemPrompt({ perfil, pid, channel, connectors, eventos }) {
   const nombre = (perfil && perfil.nombre) || "la persona";
   const hoy = new Date().toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Madrid" });
   const datasetId = /^(R\d{3}|[JT]-[A-Z]+)$/.test(pid || "") ? pid : null;
@@ -95,7 +95,10 @@ Quién es ${nombre} (lo que ha contado y lo que sabemos, puede estar incompleto)
 ${JSON.stringify(perfil || {}, null, 1)}
 
 Hoy es ${hoy} (hora de Madrid). Estamos en el hackathon Claude Community × Nova «Reinventing Networking» (Madrid, 11-13 de diciembre de 2026).
-
+${eventos && eventos.length ? `
+Eventos reales de Luma en Madrid que la app le enseña esta semana (fuente: Luma; «encaje» dice si el motor ve relación con su perfil o si solo es un evento abierto):
+${JSON.stringify(eventos)}
+` : ""}
 Qué datos tienes:
 - La sala del hackathon: 47 personas reales (43 participantes y 4 jueces) con su ficha pública (BuilderBase, LinkedIn, web). Herramientas sala_*; sus ids empiezan por S-. Para saber el id de alguien, también el de ${nombre}, usa sala_buscar con su nombre.
 - El dataset del reto: 200 personas SIMULADAS por la organización (ids R001-R200). Herramientas reactivar, conocer, rutas, eventos y buscar_perfiles.${datasetId ? ` El id de ${nombre} para esas herramientas es ${datasetId}.` : ""} Cuando cites a alguien del dataset, di que es un perfil simulado.

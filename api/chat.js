@@ -1,9 +1,10 @@
 // POST /api/chat -> the person's agent, streamed as NDJSON (one JSON object per line).
 //
-// Body: { message, transcript?, pid?, perfil?, connectors?: { gmail?: { access_token, email } } }
+// Body: { message, transcript?, pid?, perfil?, eventos?, connectors?: { gmail?: { access_token, email } } }
 //   message      what the person wrote
 //   transcript   the conversation so far, exactly as the last "done" event returned it (the browser keeps it)
 //   perfil       who the person is: { nombre, rol, empresa, ciudad, busca, aspira, como, ... }
+//   eventos      the Luma events the app is showing them this week: [{ nombre, inicio, lugar, url, encaje }]
 //   connectors   the person's own Google access token for Gmail; used for this request only, never stored
 //
 // Events: {t:"text",d} text as it is written · {t:"tool",id,name,label} / {t:"tool_done",id,ok,ms} a tool call ·
@@ -42,6 +43,7 @@ export default async function handler(req, res) {
     const usage = await runAgent({
       origin: `${proto}://${req.headers.host}`, auth: who.auth, pid: String(body.pid || ""), channel: "web",
       perfil: body.perfil && typeof body.perfil === "object" ? body.perfil : {}, connectors, emit,
+      eventos: Array.isArray(body.eventos) ? body.eventos.slice(0, 6) : [],
     }, messages);
     emit({ t: "done", transcript: messages, usage });
   } catch (e) {

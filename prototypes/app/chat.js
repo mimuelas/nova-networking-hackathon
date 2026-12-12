@@ -260,7 +260,8 @@ window.ReiNetChat = (() => {
       };
       try {
         const g = gmail();
-        const r = await api("/api/chat", { message: text, transcript: st.transcript, pid, perfil: perfilOf(pid), connectors: g ? { gmail: { access_token: g.access_token, email: g.email } } : {} });
+        const eventos = ((f.barajas && f.barajas.eventos) || []).filter((c) => c.evento).slice(0, 6).map((c) => ({ nombre: c.evento.nombre, inicio: c.evento.inicio, lugar: c.evento.lugar || undefined, url: c.evento.url, encaje: c.por_que || undefined }));
+        const r = await api("/api/chat", { message: text, transcript: st.transcript, pid, perfil: perfilOf(pid), eventos, connectors: g ? { gmail: { access_token: g.access_token, email: g.email } } : {} });
         if (!r.ok || !r.body) {
           const j = await r.json().catch(() => ({}));
           handle({ t: "error", message: r.status === 401 ? "Tu sesión ha caducado. Vuelve a entrar para hablar con tu agente." : j.error || "El agente no está disponible ahora mismo." });

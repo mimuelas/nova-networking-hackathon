@@ -46,7 +46,7 @@ http.createServer(async (req, res) => {
       res.json = (o) => { res.setHeader("Content-Type", "application/json; charset=utf-8"); res.end(JSON.stringify(o)); };
       res.send = (s) => res.end(s);
       try {
-        const mod = await import(pathToFileURL(js).href + "?v=" + fs.statSync(js).mtimeMs); // edits are picked up without a restart
+        const mod = await import(pathToFileURL(js).href + "?v=" + fs.statSync(js).mtimeMs); // an edited route reloads; its api/_*.js helpers need a restart
         await mod.default(req, res);
       } catch (e) {
         console.error(e);
