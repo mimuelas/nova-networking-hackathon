@@ -42,6 +42,8 @@ Formato oficial según Luma [1]: viernes 18:30 briefing del reto y del dataset/A
 - Bio de Nova: antes «built Banco Santander's global banking app from scratch as a product manager», tras analítica de riesgos en BBVA [F][14]. En Nova: Product Manager 2021-2023, Head of Product 2023-2024, CPO desde enero de 2024 (agregadores, no oficial) [F][13].
 - HIPÓTESIS: es el «Cristian que lleva los datos del reto»: el CPO de una empresa pequeña es el dueño natural del dataset y de la API de búsqueda que se entrega, y coincide con el nombre. No hay fuente que diga explícitamente que es él quien da la charla del sábado.
 
+- Perfil de LinkedIn: https://www.linkedin.com/in/cristiangarciafernandez/ («Cristian García», «AI & Talent | Building Nova», Castelldefels, actual «Chief Product Officer en Nova Talent»; búsqueda en LinkedIn con sesión iniciada, 12/12/2026 a las 16:03).
+
 ### Qué ha dicho en público
 - *Signal 09* (28/05/2026), con Jesús, **Head of AI de Nova**: cómo pasaron de un modelo frontera a uno más barato en el **shortlisting con IA**: unas **15 veces menos coste y 2,5 veces más precisión**, con datasets de evaluación y LLM como juez [F][7][15]. (Ojo: un «Jesus» aparece también entre los hosts del hackathon de octubre en Nova [F][16]; puede ser la persona de IA que acompañe a Cristian.)
 - Post de dic. 2023 sobre cómo contratar PMs: «Los buenos equipos de producto son los que consiguen maximizar el ROI de una empresa en Tecnología»; pide «Mucho conocimiento de los números de la empresa, el usuario y el mercado» y «Una cultura de empresa ágil y product-driven» [F][14].
