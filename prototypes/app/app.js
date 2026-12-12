@@ -164,7 +164,7 @@
       const hits = find(t);
       res.innerHTML = hits.length
         ? hits.map((p) => `
-          <button class="dd-item" type="button" role="option" data-go="#/conectar/${esc(p.id)}">
+          <button class="dd-item" type="button" role="option" data-go="#/leyendo/${esc(p.id)}">
             ${face(p.id, p.nombre, "dd-av")}
             <span class="dd-txt"><span class="dd-name">${esc(p.nombre)}</span><span class="dd-sub">${esc(p.sub)}</span></span>
             ${tag(p)}
@@ -386,29 +386,17 @@
     });
   }
 
-  // ---------- 03 · generating your connections ----------
-  function viewGenerating(pid) {
-    const f = feedOf(pid);
-    if (!f) return go("#/entrar");
-    const isCompany = pid === "EMPRESA";
-    const o = onb(pid);
-    const x = (GOALS.find((g) => g[0] === o.busca) || GOALS[3])[3];
-    const steps = isCompany
-      ? ["Conectando Claude", "Leyendo las búsquedas", "Mirando perfiles del reto", "Viendo cómo prefiere cada uno que le escriban"]
-      : ["Conectando Claude", o.cv ? "Leyendo tu CV" : "Mirando tu perfil",
-         o.aspira ? `Buscando gente que ya llegó a ${o.aspira}` : "Sacando tus intereses",
-         `Buscando tu siguiente ${x}`, "Viendo quién te puede presentar",
-         ...((o.como || []).includes("eventos") ? ["Cruzando eventos de Luma"] : [])];
+  // ---------- horizontal loader: one line under the bar, changing as it goes ----------
+  function loader(title, steps, next, step = 440) {
     mount(`
       <section class="view gen">
         <div class="gen-in">
-          <h1 class="title">${isCompany ? "Estamos preparando tu búsqueda" : "Pensando…"}</h1>
+          <h1 class="title">${esc(title)}</h1>
           <div class="loader" role="progressbar" aria-label="Progreso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="bar"></i></div>
           <p class="gen-line" id="line" aria-live="polite"></p>
         </div>
       </section>`, "connect");
     const line = $("#line"), bar = $("#bar"), pb = $(".loader");
-    const STEP = 440;
     let i = 0;
     const tick = () => {
       if (!document.body.contains(bar)) return;
@@ -418,10 +406,37 @@
       const cur = i;
       setTimeout(() => { line.textContent = `${steps[cur]}…`; line.classList.remove("out"); }, cur ? 120 : 0);
       i++;
-      if (i < steps.length) setTimeout(tick, STEP);
-      else setTimeout(() => go(isCompany ? `#/feed/${pid}/${Object.keys(f.barajas)[0]}` : `#/primero/${pid}`), STEP);
+      if (i < steps.length) setTimeout(tick, step);
+      else setTimeout(() => { if (document.body.contains(bar)) go(next); }, step);
     };
     tick();
+  }
+
+  // ---------- 02a · connecting your tools, before the summary ----------
+  function viewReading(pid) {
+    const f = feedOf(pid);
+    if (!f) return go("#/entrar");
+    const steps = isPrepId(pid)
+      ? ["Conectando Claude", "Leyendo tu LinkedIn", "Mirando tu perfil público", "Conectando con Nova", "Conectando con Shakers", "Cruzando eventos de Luma"]
+      : ["Conectando Claude", "Leyendo tu LinkedIn", "Conectando con Nova", "Conectando con Shakers", "Leyendo con quién has trabajado", "Cruzando eventos de Luma"];
+    loader("Conectando tus herramientas", steps, `#/conectar/${pid}`);
+  }
+
+  // ---------- 03 · generating your connections ----------
+  function viewGenerating(pid) {
+    const f = feedOf(pid);
+    if (!f) return go("#/entrar");
+    const isCompany = pid === "EMPRESA";
+    const o = onb(pid);
+    const x = (GOALS.find((g) => g[0] === o.busca) || GOALS[3])[3];
+    const steps = isCompany
+      ? ["Conectando Claude", "Leyendo las búsquedas", "Mirando perfiles del reto", "Viendo cómo prefiere cada uno que le escriban"]
+      : ["Leyendo tus respuestas", ...(o.cv ? ["Leyendo tu CV"] : []),
+         o.aspira ? `Buscando gente que ya llegó a ${o.aspira}` : "Sacando tus intereses",
+         `Buscando tu siguiente ${x}`, "Viendo quién te puede presentar",
+         ...((o.como || []).includes("eventos") ? ["Cruzando eventos de Luma"] : [])];
+    loader(isCompany ? "Estamos preparando tu búsqueda" : "Pensando…", steps,
+      isCompany ? `#/feed/${pid}/${Object.keys(f.barajas)[0]}` : `#/primero/${pid}`);
   }
 
   // ---------- 04 · feed ----------
@@ -911,6 +926,7 @@
     closeSheet(true);
     const [, view, a, b, c] = location.hash.split("/");
     if (view === "entrar") return viewStart();
+    if (view === "leyendo") return viewReading(a);
     if (view === "conectar") return viewSummary(a);
     if (view === "aspira") return viewAim(a);
     if (view === "busca") return viewGoal(a);

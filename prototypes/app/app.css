@@ -239,11 +239,18 @@ p { margin: 0; }
 .start .foot { text-align: center; margin-top: 26px; }
 .start .foot.note { margin-top: auto; padding-top: 22px; font-size: 11px; text-align: center; }
 .search > .label { display: block; margin-bottom: 10px; }
+/* pill field, like a machined slot; the icon sits in a round knob (solid fills, no gradients) */
 .search-box {
-  display: flex; align-items: center; gap: 10px;
-  min-height: 56px; padding: 0 8px 0 16px;
-  background: #fff; border: 1px solid var(--hair); border-radius: 18px;
+  display: flex; align-items: center; gap: 12px;
+  min-height: 60px; padding: 0 8px 0 22px;
+  background: #fff; border: 1px solid var(--hair); border-radius: 999px;
   color: var(--grey); transition: border-color 0.2s;
+}
+.search-box:has(> svg) { padding-left: 6px; }
+.search-box > svg {
+  flex: none; box-sizing: content-box; padding: 13px;
+  border-radius: 50%; background: var(--alu-2); box-shadow: inset 0 0 0 1px var(--hair);
+  color: var(--ink-2);
 }
 .search-box:focus-within { border-color: var(--orange-pale); }
 .search-box input { flex: 1; min-width: 0; height: 54px; border: 0; outline: 0; background: transparent; font: inherit; font-size: 16px; color: var(--ink); }
@@ -258,9 +265,9 @@ p { margin: 0; }
 }
 .dd {
   position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 10;
-  padding: 6px;
+  padding: 8px;
   background: #fff;
-  border-radius: 20px;
+  border-radius: 28px;
   box-shadow: 0 1px 2px rgba(17, 17, 16, 0.06), 0 14px 36px -10px rgba(17, 17, 16, 0.22);
   max-height: 336px; overflow-y: auto;
 }
@@ -268,7 +275,7 @@ p { margin: 0; }
 @keyframes ddIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 .dd-item {
   display: flex; align-items: center; gap: 12px;
-  width: 100%; padding: 9px 10px; border: 0; border-radius: 14px;
+  width: 100%; padding: 9px 10px; border: 0; border-radius: 20px;
   background: transparent; text-align: left; cursor: pointer;
   transition: background 0.15s;
 }
