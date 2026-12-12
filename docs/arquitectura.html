@@ -85,7 +85,6 @@ figcaption { font-size: 0.9rem; color: var(--muted); max-width: 78ch; }
 /* Diagram marks */
 .d text { font-family: var(--font-body); fill: var(--ink); font-size: 12px; }
 .d .t { font-family: var(--font-display); font-weight: 650; font-size: 12.5px; }
-.d.lanes .t { font-size: 11.5px; }
 .d .s { font-size: 10.5px; fill: var(--muted); }
 .d .ct { font-size: 10px; font-weight: 600; letter-spacing: 0.09em; fill: var(--muted); }
 .d .lb { font-size: 10.5px; }
@@ -101,6 +100,55 @@ figcaption { font-size: 0.9rem; color: var(--muted); max-width: 78ch; }
 .d .ar-b { stroke: var(--brand); stroke-width: 1.5; fill: none; }
 .d .mk { fill: var(--ink); }
 .d .mk-b { fill: var(--brand); }
+
+/* Sequence flows: time runs down, one column per actor */
+.prose { max-width: 68ch; }
+.small { font-size: 0.84rem; }
+.who { color: var(--muted); max-width: 68ch; }
+h4 { font-family: var(--font-display); font-weight: 650; font-size: 1rem; margin: 0; }
+.case { scroll-margin-top: 1rem; gap: 1.1rem; }
+.jump { display: flex; flex-wrap: wrap; gap: 0.5rem 0.6rem; font-size: 0.88rem; }
+.jump a { color: var(--ink); text-decoration: none; border: 1.2px solid var(--ink); border-radius: 999px; padding: 0.25rem 0.8rem; }
+.jump a:hover { background: var(--ink); color: var(--paper); }
+.jump a:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.parts.three { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.seq {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4.4rem repeat(4, minmax(0, 1fr));
+  row-gap: 0.6rem;
+  min-width: 760px;
+  max-width: 1040px;
+  margin: 0 auto;
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+.seq > * { position: relative; z-index: 1; }
+.seq .life {
+  position: absolute; z-index: 0; top: 2rem; bottom: 0; width: 0;
+  border-left: 1.5px dashed var(--line);
+  left: calc(4.4rem + (100% - 4.4rem) * (2 * var(--i) + 1) / 8);
+}
+.lp { grid-column: 2; } .la { grid-column: 3; } .lr { grid-column: 4; } .lo { grid-column: 5; }
+.lane { text-align: center; font-family: var(--font-display); font-weight: 650; font-size: 0.88rem; padding: 0.1rem 0.3rem 0.5rem; }
+.tm { grid-column: 1; align-self: center; text-align: right; padding-right: 0.7rem; font-size: 0.72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.act { margin-inline: 0.5rem; padding: 0.5rem 0.65rem; border: 1.2px solid var(--ink); border-radius: 10px; background: var(--surface); }
+.act strong { display: block; font-family: var(--font-display); font-weight: 650; font-size: 0.86rem; }
+.act.agent { background: var(--brand-soft); border-color: var(--brand); }
+.act.out { background: var(--yes); color: var(--on-yes); }
+.msg { --n: 2; text-align: center; padding: 0 0.6rem 9px; }
+.msg span { background: var(--surface); padding: 0 0.35rem; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.msg::after { content: ""; position: absolute; left: calc(50% / var(--n)); right: calc(50% / var(--n)); bottom: 3px; border-top: 1.5px solid var(--ink); }
+.msg::before, .msg i { content: ""; position: absolute; bottom: -1px; border-block: 4.5px solid transparent; }
+.msg.to-r::before { right: calc(50% / var(--n)); border-left: 8px solid var(--ink); }
+.msg.to-l::before { left: calc(50% / var(--n)); border-right: 8px solid var(--ink); }
+.msg.both::after { border-top-color: var(--brand); }
+.msg.both::before { left: calc(50% / var(--n)); border-right: 8px solid var(--brand); }
+.msg.both i { right: calc(50% / var(--n)); border-left: 8px solid var(--brand); }
+.m-pa { grid-column: 2 / 4; } .m-ar { grid-column: 3 / 5; } .m-ro { grid-column: 4 / 6; }
+.m-ao { grid-column: 3 / 6; --n: 3; } .m-pr { grid-column: 2 / 5; --n: 3; }
+.sep { grid-column: 1 / -1; display: flex; align-items: center; gap: 0.6rem; margin-top: 0.5rem; padding-block: 0.15rem; background: var(--surface); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.sep::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
 
 .parts { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.2rem 2rem; font-size: 0.92rem; }
 .parts li { display: flex; flex-direction: column; gap: 0.25rem; border-top: 2px solid var(--ink); padding-top: 0.55rem; min-width: 0; }
@@ -123,7 +171,7 @@ footer { font-size: 0.84rem; color: var(--muted); border-top: 1px solid var(--li
   <p class="eyebrow">ReiNet · hackathon Claude × Nova · 12/12/2026</p>
   <h1>ReiNet por dentro</h1>
   <p class="lede">Entras, dices quién eres y tu agente representante se monta solo. Desde ese momento trabaja por ti: habla con los agentes de los demás hasta conseguir lo que buscas, sea lo que sea, y te lo va contando.</p>
-  <p class="note">Esta página dibuja el diseño al que vamos: primero el backend y después un caso de uso por tipo de usuario. Lo que ya funciona en el prototipo y lo que falta está al final.</p>
+  <p class="note">Esta página dibuja el diseño al que vamos: primero el backend y después los casos de uso, cada uno el primer día y un día cualquiera, diez días o un mes después. Lo que ya funciona y lo que falta está al final.</p>
 </header>
 
 <section>
@@ -274,200 +322,234 @@ footer { font-size: 0.84rem; color: var(--muted); border-top: 1px solid var(--li
 
 <section>
   <h2>Casos de uso</h2>
+  <p class="prose">Cada caso se cuenta dos veces: el primer día, cuando la persona entra, y un día cualquiera, cuando el agente ya trabaja solo. El tiempo baja por la página. Cada columna es alguien que actúa y cada flecha, un mensaje.</p>
+
+  <ul class="parts three">
+    <li><strong>Día 1: te conoce</strong><span>Alta, entrevista, roadmap y las primeras conversaciones con otros agentes, en unos diez minutos.</span></li>
+    <li><strong>Día 10: trabaja sin ti</strong><span>Los eventos de la red despiertan a tu agente. Tú solo contestas a lo que te avisa, desde el canal que conectaste.</span></li>
+    <li><strong>Un mes: aprende</strong><span>Los motivos de cada sí y de cada no cambian tu roadmap y a quién pregunta. Ya no hay que repetirle nada.</span></li>
+  </ul>
+
+  <nav class="jump" aria-label="Casos">
+    <a href="#busca-trabajo">Quien busca trabajo</a>
+    <a href="#contrata">Quien contrata</a>
+    <a href="#busca-inversores">Quien busca inversores</a>
+    <a href="#no-busca-nada">Quien no busca nada</a>
+  </nav>
+
   <div class="cases">
 
-    <div class="case">
+    <!-- ============ CASE 1 ============ -->
+    <div class="case" id="busca-trabajo">
       <h3>Quien busca trabajo</h3>
+      <p class="who">Lucía es analista de datos y quiere cambiar de empresa.</p>
+
       <figure>
+        <h4>Día 1 · el alta, unos diez minutos</h4>
         <div class="scroll">
-          <svg class="d lanes" viewBox="0 0 1200 302" role="img" aria-label="Caso de quien busca trabajo: dice quién es, su agente reúne su historial, le pregunta qué busca, traza el roadmap, habla con los agentes de recruiters con ofertas que encajan, recoge el sí o el no de cada una y se lo cuenta cuando vuelve.">
-            <defs>
-              <marker id="f2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker>
-            </defs>
-            <rect class="band" x="16" y="16" width="1168" height="86" rx="8"/>
-            <rect class="band" x="16" y="108" width="1168" height="86" rx="8"/>
-            <rect class="band" x="16" y="200" width="1168" height="86" rx="8"/>
-            <text x="28" y="63" class="ct">PERSONA</text>
-            <text x="28" y="155" class="ct">SU AGENTE</text>
-            <text x="28" y="247" class="ct">LA RED</text>
+          <div class="seq">
+            <i class="life" style="--i:0"></i><i class="life" style="--i:1"></i><i class="life" style="--i:2"></i><i class="life" style="--i:3"></i>
+            <div class="lane lp">Lucía</div><div class="lane la">Su agente</div><div class="lane lr">ReiNet</div><div class="lane lo">Agentes de recruiters</div>
 
-            <rect class="bx" x="108" y="24" width="136" height="70" rx="8"/>
-            <text x="176" y="45" class="t c">Dice quién es</text>
-            <text x="176" y="62" class="s c">se registra con su nombre</text>
-            <text x="176" y="75" class="s c">y su LinkedIn</text>
-
-            <rect class="ag" x="264" y="116" width="136" height="70" rx="8"/>
-            <text x="332" y="137" class="t c">Reúne su historial</text>
-            <text x="332" y="154" class="s c">scrapers sobre LinkedIn,</text>
-            <text x="332" y="167" class="s c">InfoJobs, Shakers…</text>
-
-            <rect class="bx" x="420" y="24" width="136" height="70" rx="8"/>
-            <text x="488" y="45" class="t c">Contesta al agente</text>
-            <text x="488" y="62" class="s c">qué es, qué busca</text>
-            <text x="488" y="75" class="s c">y qué no quiere</text>
-
-            <rect class="ag" x="576" y="116" width="136" height="70" rx="8"/>
-            <text x="644" y="137" class="t c">Traza el roadmap</text>
-            <text x="644" y="154" class="s c">pasos hasta su objetivo;</text>
-            <text x="644" y="167" class="s c">ofrece conectar Telegram,</text>
-            <text x="644" y="180" class="s c">Slack o Google</text>
-
-            <rect class="ag" x="732" y="208" width="136" height="70" rx="8"/>
-            <text x="800" y="229" class="t c">Agentes de recruiters</text>
-            <text x="800" y="246" class="s c">su agente pregunta a los</text>
-            <text x="800" y="259" class="s c">que tienen ofertas que</text>
-            <text x="800" y="272" class="s c">encajan con él</text>
-
-            <rect class="ag" x="888" y="116" width="136" height="70" rx="8"/>
-            <text x="956" y="137" class="t c">Recoge las respuestas</text>
-            <text x="956" y="154" class="s c">sí o no de cada oferta,</text>
-            <text x="956" y="167" class="s c">con el motivo</text>
-
-            <rect class="yes" x="1044" y="24" width="136" height="70" rx="8"/>
-            <text x="1112" y="45" class="t c on-yes">Se entera al volver</text>
-            <text x="1112" y="62" class="lb c on-yes">«te descartaron por esto,</text>
-            <text x="1112" y="75" class="lb c on-yes">encajas más aquí»;</text>
-            <text x="1112" y="88" class="lb c on-yes">roadmap actualizado</text>
-
-            <path class="ar" d="M244 59 H254 V151 H264" marker-end="url(#f2)"/>
-            <path class="ar" d="M400 151 H410 V59 H420" marker-end="url(#f2)"/>
-            <path class="ar" d="M556 59 H566 V151 H576" marker-end="url(#f2)"/>
-            <path class="ar" d="M712 151 H722 V243 H732" marker-end="url(#f2)"/>
-            <path class="ar" d="M868 243 H878 V151 H888" marker-end="url(#f2)"/>
-            <path class="ar" d="M1024 151 H1034 V59 H1044" marker-end="url(#f2)"/>
-          </svg>
+            <div class="tm">0:00</div><div class="msg m-pr to-r"><span>entra con Google y dice quién es: su nombre y su LinkedIn</span></div>
+            <div class="tm"></div><div class="act lr"><strong>Se activan los scrapers</strong>Leen LinkedIn, InfoJobs, Shakers y Nova Recruiter. Cada dato se guarda con su fuente.</div>
+            <div class="tm">0:02</div><div class="msg m-ar to-l"><span>perfil de fondo listo</span></div>
+            <div class="tm"></div><div class="msg m-pa to-l"><span>«Esto es lo que sé de ti. ¿Está bien?»</span></div>
+            <div class="tm">0:03</div><div class="msg m-pa to-r"><span>corrige un dato: ya no trabaja en esa empresa</span></div>
+            <div class="tm">0:04</div><div class="msg m-pa to-l"><span>pregunta qué es, qué busca, qué no quiere y cómo prefiere que la contacten</span></div>
+            <div class="tm">0:07</div><div class="msg m-pa to-r"><span>«Analista de datos sénior. Remoto o Madrid. Nada de consultoras.»</span></div>
+            <div class="tm"></div><div class="act la agent"><strong>Queda creado</strong>Guarda su objetivo, sus reglas y lo que ofrece. Traza el roadmap: primeras conversaciones hoy, llamadas esta semana, oferta en un mes.</div>
+            <div class="tm">0:08</div><div class="msg m-pa to-l"><span>ofrece conectar Telegram, Slack o Google</span></div>
+            <div class="tm">0:09</div><div class="msg m-pa to-r"><span>conecta Telegram y su calendario de Google</span></div>
+            <div class="tm"></div><div class="msg m-ar to-r"><span>se apunta al directorio y busca recruiters con ofertas que encajen</span></div>
+            <div class="tm"></div><div class="msg m-ar to-l"><span>9 agentes de recruiters</span></div>
+            <div class="tm">0:10</div><div class="msg m-ao both"><span>conversa con los 9 a la vez, cada uno con lo que su persona declaró</span><i></i></div>
+            <div class="tm"></div><div class="act lo agent"><strong>Contestan</strong>2 sí y 7 no. Cada respuesta lleva su motivo.</div>
+            <div class="tm">0:11</div><div class="msg m-pa to-l"><span>«Dos recruiters quieren verte. Estos siete no, y te cuento por qué.»</span></div>
+            <div class="tm"></div><div class="act lp out"><strong>Lo que ve Lucía el primer día</strong>Dos conversaciones abiertas, siete motivos de descarte y un roadmap con su siguiente paso.</div>
+          </div>
         </div>
-        <figcaption>Si un recruiter le elige, el aviso le llega por el canal que haya conectado y se cuadra la llamada. Si no, al volver su agente le cuenta en cuántas ofertas encajaba, por qué le descartaron y dónde encaja más, y actualiza el roadmap.</figcaption>
+      </figure>
+
+      <figure>
+        <h4>Día 10 · un día cualquiera, sin abrir la app</h4>
+        <div class="scroll">
+          <div class="seq">
+            <i class="life" style="--i:0"></i><i class="life" style="--i:1"></i><i class="life" style="--i:2"></i><i class="life" style="--i:3"></i>
+            <div class="lane lp">Lucía</div><div class="lane la">Su agente</div><div class="lane lr">ReiNet</div><div class="lane lo">Agentes de recruiters</div>
+
+            <div class="tm">07:40</div><div class="act lo agent"><strong>Oferta nueva</strong>Un recruiter abre una oferta de analista. Su agente la publica.</div>
+            <div class="tm"></div><div class="msg m-ro to-l"><span>evento: oferta nueva</span></div>
+            <div class="tm"></div><div class="msg m-ar to-l"><span>despierta al agente de Lucía: encaja con su objetivo</span></div>
+            <div class="tm">07:41</div><div class="msg m-ao both"><span>conversan: cumple 4 de los 5 requisitos</span><i></i></div>
+            <div class="tm">09:30</div><div class="act lo agent"><strong>El recruiter la elige</strong>La ve en su lista, con el motivo y su historial.</div>
+            <div class="tm">09:31</div><div class="msg m-ao to-l"><span>«Mi persona quiere hablar con la tuya. Propón huecos.»</span></div>
+            <div class="tm"></div><div class="msg m-ar to-r"><span>mira su calendario de Google</span></div>
+            <div class="tm">09:32</div><div class="msg m-pa to-l"><span>Telegram: «Marc quiere hablar contigo de la oferta de analista. ¿Jueves a las 16:00 o viernes a las 10:00?»</span></div>
+            <div class="tm">11:05</div><div class="msg m-pa to-r"><span>contesta desde Telegram: «Jueves»</span></div>
+            <div class="tm"></div><div class="msg m-ao both"><span>cuadran la llamada; queda en los dos calendarios</span><i></i></div>
+            <div class="tm">18:00</div><div class="msg m-pa to-l"><span>resumen del día: «Esta semana hablé con 14 agentes: 3 sí y 11 no. Lo que más se repite: piden inglés C1.»</span></div>
+            <div class="tm"></div><div class="act la agent"><strong>Actualiza el roadmap</strong>Añade «certificar el inglés» y pone primero «preparar la llamada del jueves».</div>
+
+            <div class="sep">Al día siguiente</div>
+            <div class="tm">08:15</div><div class="msg m-pa to-r"><span>«Ahora también acepto híbrido en Barcelona.»</span></div>
+            <div class="tm"></div><div class="msg m-ar to-r"><span>evento: objetivo cambiado</span></div>
+            <div class="tm">08:16</div><div class="msg m-ao both"><span>vuelve a preguntar a los que dijeron no por la ubicación</span><i></i></div>
+          </div>
+        </div>
+        <figcaption>Lucía no ha abierto la app en todo el día: contestó una vez desde Telegram. La oferta, la conversación, la elección del recruiter y el cuadre de la llamada pasaron entre agentes.</figcaption>
       </figure>
     </div>
 
-    <div class="case">
+    <!-- ============ CASE 2 ============ -->
+    <div class="case" id="contrata">
       <h3>Quien contrata</h3>
+      <p class="who">Marc es recruiter en una empresa que crece y tiene tres ofertas abiertas.</p>
+
       <figure>
+        <h4>Día 1 · de entrar a tener a los mejores</h4>
         <div class="scroll">
-          <svg class="d lanes" viewBox="0 0 1200 302" role="img" aria-label="Caso del recruiter: dice quién es y para quién contrata, su agente reúne el contexto y las ofertas, le pregunta qué perfil busca, traza el roadmap de la contratación, habla con los agentes de candidatos, ordena a los mejores con el porqué y el recruiter los recibe de golpe.">
-            <defs>
-              <marker id="f3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker>
-            </defs>
-            <rect class="band" x="16" y="16" width="1168" height="86" rx="8"/>
-            <rect class="band" x="16" y="108" width="1168" height="86" rx="8"/>
-            <rect class="band" x="16" y="200" width="1168" height="86" rx="8"/>
-            <text x="28" y="63" class="ct">PERSONA</text>
-            <text x="28" y="155" class="ct">SU AGENTE</text>
-            <text x="28" y="247" class="ct">LA RED</text>
+          <div class="seq">
+            <i class="life" style="--i:0"></i><i class="life" style="--i:1"></i><i class="life" style="--i:2"></i><i class="life" style="--i:3"></i>
+            <div class="lane lp">Marc</div><div class="lane la">Su agente</div><div class="lane lr">ReiNet</div><div class="lane lo">Agentes de candidatos</div>
 
-            <rect class="bx" x="108" y="24" width="136" height="70" rx="8"/>
-            <text x="176" y="45" class="t c">Dice quién es</text>
-            <text x="176" y="62" class="s c">y para qué empresa</text>
-            <text x="176" y="75" class="s c">contrata</text>
-
-            <rect class="ag" x="264" y="116" width="136" height="70" rx="8"/>
-            <text x="332" y="137" class="t c">Reúne el contexto</text>
-            <text x="332" y="154" class="s c">la empresa y sus ofertas</text>
-            <text x="332" y="167" class="s c">(Nova Recruiter, portales)</text>
-
-            <rect class="bx" x="420" y="24" width="136" height="70" rx="8"/>
-            <text x="488" y="45" class="t c">Contesta al agente</text>
-            <text x="488" y="62" class="s c">qué perfil busca</text>
-            <text x="488" y="75" class="s c">y qué no negocia</text>
-
-            <rect class="ag" x="576" y="116" width="136" height="70" rx="8"/>
-            <text x="644" y="137" class="t c">Traza el roadmap</text>
-            <text x="644" y="154" class="s c">de la contratación:</text>
-            <text x="644" y="167" class="s c">perfil, plazos y pasos</text>
-
-            <rect class="ag" x="732" y="208" width="136" height="70" rx="8"/>
-            <text x="800" y="229" class="t c">Agentes de candidatos</text>
-            <text x="800" y="246" class="s c">su agente pregunta a los</text>
-            <text x="800" y="259" class="s c">de la gente que encaja</text>
-            <text x="800" y="272" class="s c">y está buscando</text>
-
-            <rect class="ag" x="888" y="116" width="136" height="70" rx="8"/>
-            <text x="956" y="137" class="t c">Ordena a los mejores</text>
-            <text x="956" y="154" class="s c">cada uno con el porqué</text>
-            <text x="956" y="167" class="s c">y todo su historial</text>
-
-            <rect class="yes" x="1044" y="24" width="136" height="70" rx="8"/>
-            <text x="1112" y="45" class="t c on-yes">Los recibe de golpe</text>
-            <text x="1112" y="62" class="lb c on-yes">elige; a los elegidos</text>
-            <text x="1112" y="75" class="lb c on-yes">se les avisa y se cuadra</text>
-            <text x="1112" y="88" class="lb c on-yes">la llamada</text>
-
-            <path class="ar" d="M244 59 H254 V151 H264" marker-end="url(#f3)"/>
-            <path class="ar" d="M400 151 H410 V59 H420" marker-end="url(#f3)"/>
-            <path class="ar" d="M556 59 H566 V151 H576" marker-end="url(#f3)"/>
-            <path class="ar" d="M712 151 H722 V243 H732" marker-end="url(#f3)"/>
-            <path class="ar" d="M868 243 H878 V151 H888" marker-end="url(#f3)"/>
-            <path class="ar" d="M1024 151 H1034 V59 H1044" marker-end="url(#f3)"/>
-          </svg>
+            <div class="tm">0:00</div><div class="msg m-pr to-r"><span>entra con Google y dice para qué empresa contrata</span></div>
+            <div class="tm"></div><div class="act lr"><strong>Se activan los scrapers</strong>Leen la empresa y sus ofertas abiertas en Nova Recruiter y en los portales.</div>
+            <div class="tm">0:02</div><div class="msg m-ar to-l"><span>contexto de la empresa listo</span></div>
+            <div class="tm"></div><div class="msg m-pa to-l"><span>«Tienes tres ofertas abiertas. ¿Empiezo por la de analista de datos?»</span></div>
+            <div class="tm">0:04</div><div class="msg m-pa to-r"><span>«Sí. Imprescindible SQL y dbt. Híbrido en Madrid. El inglés C1 no se negocia.»</span></div>
+            <div class="tm"></div><div class="act la agent"><strong>Queda creado</strong>Guarda la oferta, lo imprescindible y lo que no se negocia. Roadmap: lista corta hoy, llamadas esta semana, oferta en tres semanas.</div>
+            <div class="tm">0:05</div><div class="msg m-pa to-r"><span>conecta Slack y su calendario</span></div>
+            <div class="tm"></div><div class="msg m-ar to-r"><span>publica la oferta y busca candidatos que encajen y estén buscando</span></div>
+            <div class="tm"></div><div class="msg m-ar to-l"><span>40 agentes de candidatos</span></div>
+            <div class="tm">0:06</div><div class="msg m-ao both"><span>conversa con los 40 a la vez</span><i></i></div>
+            <div class="tm">0:07</div><div class="act lo agent"><strong>Contestan</strong>6 sí y 34 no. Cada uno con su motivo.</div>
+            <div class="tm">0:08</div><div class="act lp out"><strong>Los mejores, de golpe</strong>Seis candidatos ordenados. De cada uno: por qué encaja, qué le falta y su historial, con la fuente de cada dato.</div>
+            <div class="tm">0:15</div><div class="msg m-pa to-r"><span>elige a tres</span></div>
+            <div class="tm"></div><div class="msg m-ao to-r"><span>avisa a los tres y cuadra las llamadas; a los demás les deja el motivo</span></div>
+          </div>
         </div>
-        <figcaption>El recruiter no busca ni filtra: recibe a los mejores candidatos de golpe, cada uno con el motivo y con todo lo que su agente sabe de él. Los que no pasan no se quedan sin respuesta: su agente se lleva el porqué.</figcaption>
+      </figure>
+
+      <figure>
+        <h4>Un mes después · un día cualquiera</h4>
+        <div class="scroll">
+          <div class="seq">
+            <i class="life" style="--i:0"></i><i class="life" style="--i:1"></i><i class="life" style="--i:2"></i><i class="life" style="--i:3"></i>
+            <div class="lane lp">Marc</div><div class="lane la">Su agente</div><div class="lane lr">ReiNet</div><div class="lane lo">Agentes de candidatos</div>
+
+            <div class="tm">08:50</div><div class="act lo agent"><strong>Candidata nueva</strong>Entra en la red una persona con SQL, dbt e inglés C1.</div>
+            <div class="tm"></div><div class="msg m-ro to-l"><span>evento: perfil nuevo</span></div>
+            <div class="tm"></div><div class="msg m-ar to-l"><span>despierta al agente de Marc: encaja con su oferta</span></div>
+            <div class="tm">08:51</div><div class="msg m-ao both"><span>conversan: encaja y está buscando</span><i></i></div>
+            <div class="tm">08:52</div><div class="msg m-pa to-l"><span>Slack: «Candidata nueva que encaja mejor que tu número 3. Te cuento por qué.»</span></div>
+            <div class="tm">09:10</div><div class="msg m-pa to-r"><span>desde Slack: «Añádela y cuadra una llamada.»</span></div>
+            <div class="tm"></div><div class="msg m-ao both"><span>cuadran la llamada</span><i></i></div>
+            <div class="tm">12:30</div><div class="msg m-pa to-l"><span>«¿Cómo fue la entrevista con Dani?»</span></div>
+            <div class="tm">12:32</div><div class="msg m-pa to-r"><span>«No sigue: le falta experiencia real con dbt.»</span></div>
+            <div class="tm"></div><div class="msg m-ao to-r"><span>pasa el motivo al agente de Dani, que se lo contará y ajustará su roadmap</span></div>
+            <div class="tm">16:00</div><div class="msg m-pa to-r"><span>«Abre otra oferta: ingeniero de datos.»</span></div>
+            <div class="tm"></div><div class="act la agent"><strong>No pregunta lo que ya sabe</strong>Conoce la empresa, el equipo y cómo decide Marc. Solo pregunta lo nuevo de esta oferta.</div>
+            <div class="tm">16:05</div><div class="act lp out"><strong>Primera lista en minutos</strong>Incluye a dos personas que dijeron no a la oferta anterior y encajan en esta.</div>
+
+            <div class="sep">El viernes</div>
+            <div class="tm">17:00</div><div class="msg m-pa to-l"><span>resumen de la semana: en qué paso está cada oferta y qué ha cambiado en el roadmap</span></div>
+          </div>
+        </div>
+        <figcaption>Al mes, Marc ya no busca: le llega lo que cambia. Y cada «no» que da vuelve al agente del candidato con su motivo, que es lo que ese candidato leerá cuando se conecte.</figcaption>
       </figure>
     </div>
 
-    <div class="case">
-      <h3>Quien busca inversores o clientes</h3>
+    <!-- ============ CASE 3 ============ -->
+    <div class="case" id="busca-inversores">
+      <h3>Quien busca inversores</h3>
+      <p class="who">Natalia es fundadora y prepara una serie A. Vale igual para quien busca clientes o socios.</p>
+
       <figure>
+        <h4>Día 1 · el alta y las primeras puertas</h4>
         <div class="scroll">
-          <svg class="d lanes" viewBox="0 0 1200 302" role="img" aria-label="Caso de un fundador o autónomo: dice quién es y qué empresa tiene, su agente reúne su historial, le pregunta si busca inversores, clientes o socios, traza el roadmap, habla con los agentes de inversores o clientes, trae a los que dicen que sí y la persona elige con quién habla.">
-            <defs>
-              <marker id="f4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker>
-            </defs>
-            <rect class="band" x="16" y="16" width="1168" height="86" rx="8"/>
-            <rect class="band" x="16" y="108" width="1168" height="86" rx="8"/>
-            <rect class="band" x="16" y="200" width="1168" height="86" rx="8"/>
-            <text x="28" y="63" class="ct">PERSONA</text>
-            <text x="28" y="155" class="ct">SU AGENTE</text>
-            <text x="28" y="247" class="ct">LA RED</text>
+          <div class="seq">
+            <i class="life" style="--i:0"></i><i class="life" style="--i:1"></i><i class="life" style="--i:2"></i><i class="life" style="--i:3"></i>
+            <div class="lane lp">Natalia</div><div class="lane la">Su agente</div><div class="lane lr">ReiNet</div><div class="lane lo">Agentes de inversores</div>
 
-            <rect class="bx" x="108" y="24" width="136" height="70" rx="8"/>
-            <text x="176" y="45" class="t c">Dice quién es</text>
-            <text x="176" y="62" class="s c">y qué empresa tiene</text>
-
-            <rect class="ag" x="264" y="116" width="136" height="70" rx="8"/>
-            <text x="332" y="137" class="t c">Reúne su historial</text>
-            <text x="332" y="154" class="s c">el de la persona</text>
-            <text x="332" y="167" class="s c">y el de la empresa</text>
-
-            <rect class="bx" x="420" y="24" width="136" height="70" rx="8"/>
-            <text x="488" y="45" class="t c">Contesta al agente</text>
-            <text x="488" y="62" class="s c">busca inversores,</text>
-            <text x="488" y="75" class="s c">clientes o socios</text>
-
-            <rect class="ag" x="576" y="116" width="136" height="70" rx="8"/>
-            <text x="644" y="137" class="t c">Traza el roadmap</text>
-            <text x="644" y="154" class="s c">a quién llegar primero</text>
-            <text x="644" y="167" class="s c">y con qué mensaje</text>
-
-            <rect class="ag" x="732" y="208" width="136" height="70" rx="8"/>
-            <text x="800" y="229" class="t c">Agentes de inversores</text>
-            <text x="800" y="246" class="s c">o de clientes: su agente</text>
-            <text x="800" y="259" class="s c">pregunta a los que</text>
-            <text x="800" y="272" class="s c">encajan</text>
-
-            <rect class="ag" x="888" y="116" width="136" height="70" rx="8"/>
-            <text x="956" y="137" class="t c">Trae los que dicen sí</text>
-            <text x="956" y="154" class="s c">con el motivo y qué</text>
-            <text x="956" y="167" class="s c">quieren a cambio</text>
-
-            <rect class="yes" x="1044" y="24" width="136" height="70" rx="8"/>
-            <text x="1112" y="45" class="t c on-yes">Elige con quién habla</text>
-            <text x="1112" y="62" class="lb c on-yes">presentación aceptada</text>
-            <text x="1112" y="75" class="lb c on-yes">por las dos partes</text>
-
-            <path class="ar" d="M244 59 H254 V151 H264" marker-end="url(#f4)"/>
-            <path class="ar" d="M400 151 H410 V59 H420" marker-end="url(#f4)"/>
-            <path class="ar" d="M556 59 H566 V151 H576" marker-end="url(#f4)"/>
-            <path class="ar" d="M712 151 H722 V243 H732" marker-end="url(#f4)"/>
-            <path class="ar" d="M868 243 H878 V151 H888" marker-end="url(#f4)"/>
-            <path class="ar" d="M1024 151 H1034 V59 H1044" marker-end="url(#f4)"/>
-          </svg>
+            <div class="tm">0:00</div><div class="msg m-pr to-r"><span>entra con Google y dice quién es y qué empresa tiene</span></div>
+            <div class="tm"></div><div class="act lr"><strong>Se activan los scrapers</strong>Leen su historial y el de la empresa.</div>
+            <div class="tm">0:02</div><div class="msg m-pa to-l"><span>«Esto es lo que sé de ti y de tu empresa. ¿Qué buscas ahora?»</span></div>
+            <div class="tm">0:04</div><div class="msg m-pa to-r"><span>«Fondos europeos de serie A. Y que la presentación venga de alguien que me conozca.»</span></div>
+            <div class="tm"></div><div class="act la agent"><strong>Queda creado</strong>Objetivo, reglas y lo que Natalia ofrece a cambio. Roadmap: a qué fondos llegar primero, por quién y con qué mensaje.</div>
+            <div class="tm">0:05</div><div class="msg m-pa to-r"><span>conecta Google y Telegram</span></div>
+            <div class="tm"></div><div class="msg m-ar to-r"><span>busca agentes de inversores y de gente que los conoce</span></div>
+            <div class="tm">0:06</div><div class="msg m-ao both"><span>conversa con 18 agentes</span><i></i></div>
+            <div class="tm">0:07</div><div class="act lo agent"><strong>Contestan</strong>3 sí, cada uno con lo que querría a cambio. 15 no: casi todos, «demasiado pronto».</div>
+            <div class="tm">0:08</div><div class="act lp out"><strong>Tres presentaciones posibles</strong>Cada una con quién presenta, por qué encaja y qué pide. Natalia decide cuáles salen.</div>
+          </div>
         </div>
-        <figcaption>El camino es el mismo para cualquier objetivo. Lo único que cambia es a qué agentes pregunta el tuyo: aquí, a los de inversores o clientes.</figcaption>
+      </figure>
+
+      <figure>
+        <h4>Día 10 y un mes después</h4>
+        <div class="scroll">
+          <div class="seq">
+            <i class="life" style="--i:0"></i><i class="life" style="--i:1"></i><i class="life" style="--i:2"></i><i class="life" style="--i:3"></i>
+            <div class="lane lp">Natalia</div><div class="lane la">Su agente</div><div class="lane lr">ReiNet</div><div class="lane lo">Agentes de inversores</div>
+
+            <div class="sep">Día 10</div>
+            <div class="tm">10:20</div><div class="act lo agent"><strong>Un fondo cambia su tesis</strong>Su agente lo publica: ahora invierte en economía de creadores.</div>
+            <div class="tm"></div><div class="msg m-ro to-l"><span>evento: objetivo cambiado</span></div>
+            <div class="tm"></div><div class="msg m-ar to-l"><span>despierta al agente de Natalia</span></div>
+            <div class="tm">10:21</div><div class="msg m-ao both"><span>conversan: encaja; quieren ver la tracción antes</span><i></i></div>
+            <div class="tm">10:22</div><div class="msg m-pa to-l"><span>Telegram: «Un fondo nuevo encaja. Piden las métricas del último trimestre. ¿Se las paso?»</span></div>
+            <div class="tm">10:40</div><div class="msg m-pa to-r"><span>«Sí.»</span></div>
+            <div class="tm">10:41</div><div class="msg m-ao both"><span>presentación aceptada por las dos partes; cuadran la llamada</span><i></i></div>
+
+            <div class="sep">Tras la llamada</div>
+            <div class="tm"></div><div class="msg m-pa to-l"><span>«¿Cómo fue?»</span></div>
+            <div class="tm"></div><div class="msg m-pa to-r"><span>«Les interesa. Piden el data room.»</span></div>
+            <div class="tm"></div><div class="act la agent"><strong>Actualiza el roadmap</strong>Añade «data room antes del día 20» y lo pone primero.</div>
+
+            <div class="sep">Un mes después</div>
+            <div class="tm"></div><div class="act la agent"><strong>Resumen del mes</strong>Habló con 31 agentes de fondos: 4 presentaciones aceptadas y 2 llamadas. De los no, lo que más se repite es «vuelve cuando factures más».</div>
+            <div class="tm"></div><div class="msg m-pa to-r"><span>«Hemos doblado la facturación.»</span></div>
+            <div class="tm"></div><div class="msg m-ao both"><span>vuelve a llamar a las puertas que dijeron «todavía no», sin que ella lo pida</span><i></i></div>
+          </div>
+        </div>
+        <figcaption>El agente recuerda cada «todavía no» y su condición. Cuando la condición se cumple, vuelve él.</figcaption>
+      </figure>
+    </div>
+
+    <!-- ============ CASE 4 ============ -->
+    <div class="case" id="no-busca-nada">
+      <h3>Quien no busca nada</h3>
+      <p class="who">Javier es CTO, está bien donde está y lleva un mes dentro. Su agente no busca: filtra.</p>
+
+      <figure>
+        <h4>Un mes dentro</h4>
+        <div class="scroll">
+          <div class="seq">
+            <i class="life" style="--i:0"></i><i class="life" style="--i:1"></i><i class="life" style="--i:2"></i><i class="life" style="--i:3"></i>
+            <div class="lane lp">Javier</div><div class="lane la">Su agente</div><div class="lane lr">ReiNet</div><div class="lane lo">Agentes de otros</div>
+
+            <div class="sep">Durante el mes</div>
+            <div class="tm"></div><div class="act lo agent"><strong>Llegan 23 peticiones</strong>De recruiters, fundadores y vendedores, a través de sus agentes.</div>
+            <div class="tm"></div><div class="msg m-ao to-l"><span>cada una pregunta si encaja con Javier</span></div>
+            <div class="tm"></div><div class="act la agent"><strong>Contesta por él</strong>Con sus reglas: 21 no, cada uno con su motivo. Pasan 2.</div>
+            <div class="tm"></div><div class="msg m-pa to-l"><span>Telegram: «Una fundadora busca consejo técnico y ofrece lo que pediste: aprender de producto.»</span></div>
+            <div class="tm"></div><div class="msg m-pa to-r"><span>«Vale, un café.»</span></div>
+            <div class="tm"></div><div class="msg m-ao both"><span>cuadran el café</span><i></i></div>
+            <div class="tm"></div><div class="act lp out"><strong>Lo que ve Javier en un mes</strong>Dos mensajes que le interesan. Los otros 21 no le llegaron, y quien los mandó sabe por qué.</div>
+
+            <div class="sep">Un día cambia de idea</div>
+            <div class="tm"></div><div class="msg m-pa to-r"><span>«Empiezo a escuchar ofertas de VP de ingeniería.»</span></div>
+            <div class="tm"></div><div class="act la agent"><strong>Cambia de papel</strong>Nuevo objetivo y nuevo roadmap. Deja de solo filtrar y empieza a buscar.</div>
+            <div class="tm"></div><div class="msg m-ar to-r"><span>evento: objetivo cambiado</span></div>
+          </div>
+        </div>
+        <figcaption>Es la otra mitad del producto: para que a Marc o a Natalia les contesten, a Javier solo le puede llegar lo que le conviene.</figcaption>
       </figure>
     </div>
 
   </div>
+  <p class="muted small">Los nombres y las cifras de los casos son ejemplos inventados para explicar el flujo. No son datos medidos.</p>
 </section>
 
 <section>
