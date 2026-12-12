@@ -134,7 +134,7 @@ Opinión de Claude
 
 ## Lo que dijo un mentor (12/12, hacia las 16:54)
 
-**Fuente**: Miguel, de palabra a Claude. El equipo le contó la idea a uno de los mentores; sin apuntar a cuál.
+**Fuente**: Miguel, de palabra a Claude. El equipo le contó la idea al juez y mentor de Karumi (dicho por Miguel a las 17:05; sin confirmar el nombre). A él no le terminó de convencer lo de los agentes.
 
 - Según Miguel, la idea se transmitió mal y sonó a un cúmulo de cosas. El mentor la resumió como «waterfall enrichment»: reunir datos de muchas fuentes para que recruiters, fundadores y otros tengan el perfil completo delante y elijan mejor.
 - Lo que pidió cuidar: quién paga, a quién va dirigido exactamente, ejemplos reales (esta empresa, esta persona) y una historia bien contada.
