@@ -1,6 +1,6 @@
 # Estado actual
 
-Actualizado el 12/12/2026 a las 19:15.
+Actualizado el 12/12/2026 a las 19:29.
 
 ## Dónde estamos
 
@@ -47,6 +47,7 @@ Actualizado el 12/12/2026 a las 19:15.
 - 12/12, 19:30: el brand book v1 entra en el repo (`docs/producto/brand-book-v1.pdf`) con el encargo que lo originó (`docs/producto/brief-marca.md`, sección 8 superada: solo Archivo). Los tokens de código son los de `prototypes/app/app.css`. Resumen de perfil como tarjeta centrada y cinco sugerencias de perfil al que aspiras. Rama `angelsgutierrezd/reinet-front` subida a GitHub para Alex y Miguel; no lleva aún lo último de `main`.
 - 12/12, noche: se quita el front antiguo (RUTA, PUENTE, RADAR, `shared/` y la portada `prototypes/index.html`); solo queda `prototypes/app/`, que se abre en `http://localhost:4173/app/`. Lo quitado sigue en el historial de git.
 - 12/12, 19:15: la rama de Angels (`angelsgutierrezd/reinet-front`, hasta a1af633) entra en `main`: su front está en `prototypes/app/` (HTML, CSS y JS sin servidor) y su documentación en `docs/producto/`. Miguel prefiere partir de ese front y no del de `web/`. Desde las 19:10 es lo que se ve en https://reinet-blond.vercel.app (redirige a `/app/`); se publica copiando `prototypes/` a una carpeta aparte con un `vercel.json` (sin compilación, con `noindex`). Ese front enseña a 7 personas del dataset, a los 4 jueces y a los tres del equipo; los correos que lleva son inventados (`ejemplo.invalid`). El front de `web/` ya no está publicado, pero su código y sus llamadas a Claude siguen en el repo.
+- 12/12, 19:29: tres bocetos de diseño sobre el front de Angels, pedidos por Miguel (más dinámico, con knob.design y teenage.engineering como referencia), en `prototypes/bocetos/` y publicados en https://reinet-blond.vercel.app/bocetos/. Los tres enseñan los mismos cuatro momentos con el caso de demo (Rafael C., R004): entrar, lo que el agente sabe de ti, tu agente hablando con otros agentes (lo que le falta al front actual) y a quién escribir hoy, con la rutina de las 9:00. A «consola»: el móvil como aparato, con pantalla ámbar, tres teclas y una rueda que se gira para pasar de persona. B «ficha»: claro, títulos que cambian de anchura al hacer scroll, fichas técnicas y teclas. C «escenario»: fondo negro y una tarjeta bajo el foco que se inclina con el móvil. La conversación entre agentes está guionizada en los tres y lo dice en pantalla («simulado»). Cada uno es un solo HTML que lee `prototypes/app/data.js`. Revisados con capturas a 390 px; sin probar en un móvil real. Falta que Miguel elija.
 
 ## Pendiente
 

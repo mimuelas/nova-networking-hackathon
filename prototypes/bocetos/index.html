@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f1f0ec">
+  <title>ReiNet: bocetos</title>
+  <link rel="icon" href="../icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+  <style>
+    /* Index of the design sketches. Same tokens as prototypes/app/app.css. */
+    :root { --alu: #f1f0ec; --alu-2: #e6e5e0; --paper: #faf9f6; --ink: #111110; --muted: #5f5e59; --orange: #ff5a1f; --orange-dark: #d9430c; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--alu); color: var(--ink); font-family: Archivo, system-ui, sans-serif; line-height: 1.45; }
+    main { max-width: 430px; margin: 0 auto; padding: 28px 20px 48px; }
+    h1 { font-stretch: 125%; font-weight: 800; font-size: 2.1rem; line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 10px; }
+    p { margin: 0; color: var(--muted); }
+    ol { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 14px; }
+    a.key {
+      display: grid; grid-template-columns: 56px 1fr; gap: 14px; align-items: center; text-decoration: none; color: inherit;
+      background: var(--paper); border-radius: 22px; padding: 16px 18px; box-shadow: 0 4px 0 #b9b8b2, 0 14px 24px -14px rgba(17, 17, 16, 0.35);
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    a.key:active { transform: translateY(3px); box-shadow: 0 1px 0 #b9b8b2; }
+    a.key:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+    .cap { width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center; font-stretch: 62%; font-weight: 800; font-size: 2rem; background: var(--alu-2); box-shadow: inset 0 -4px 0 #cfcec8; }
+    a.key.now .cap { background: var(--orange); box-shadow: inset 0 -4px 0 var(--orange-dark); }
+    h2 { font-stretch: 125%; font-weight: 750; font-size: 1.15rem; margin: 0 0 2px; }
+    .key p { font-size: 0.92rem; }
+    footer { margin-top: 30px; font-size: 0.85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Tres bocetos para elegir</h1>
+    <p>Los tres enseñan los mismos cuatro momentos con los mismos datos: entrar, lo que el agente ya sabe de ti, tu agente hablando con otros agentes y a quién escribir hoy.</p>
+    <ol>
+      <li><a class="key" href="consola/"><span class="cap">A</span><span><h2>Consola</h2><p>El móvil es un aparato: pantalla arriba, rueda y teclas abajo.</p></span></a></li>
+      <li><a class="key" href="ficha/"><span class="cap">B</span><span><h2>Ficha</h2><p>El front de ahora llevado más lejos: claro, con tipografía enorme y fichas técnicas.</p></span></a></li>
+      <li><a class="key" href="escenario/"><span class="cap">C</span><span><h2>Escenario</h2><p>Fondo negro y una persona bajo el foco cada vez, que se mueve con el móvil.</p></span></a></li>
+      <li><a class="key now" href="../app/"><span class="cap">0</span><span><h2>El front de ahora</h2><p>La app de Angels tal como está en el repo.</p></span></a></li>
+    </ol>
+    <footer>Las personas son del dataset del reto, con respuestas simuladas. La conversación entre agentes está guionizada en los bocetos.</footer>
+  </main>
+</body>
+</html>
