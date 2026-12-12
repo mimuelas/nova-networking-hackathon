@@ -1,0 +1,381 @@
+{
+  "fuente": "GitHub API and the people's own websites, read 12-dec-2026 (Antigravity crawl, filtered by the team). Only professional facts each person publishes, each with its link. Dropped: emails, commit metadata, follower lists, game nicks, dates of birth, earnings, sponsorship rates and every doubtful namesake.",
+  "personas": {
+    "S-judgecri": {
+      "web": [
+        {
+          "url": "https://www.novatalent.com/author/cristian-garcia/",
+          "resumen": "Nova's Chief Product Officer. Before Nova he built Banco Santander's global banking app from scratch as product manager, after risk analytics at BBVA."
+        },
+        {
+          "url": "https://www.claude10x.com/",
+          "resumen": "Claude10x, his 30-lesson course to put Claude Code to work (research, scraping, automation, code) with no coding experience. Free access for people who are unemployed."
+        }
+      ],
+      "proyectos": [
+        {
+          "nombre": "Claude10x",
+          "url": "https://www.claude10x.com/",
+          "rol": "Author and teacher",
+          "resumen": "30 lessons, 11-13 hours: memory, skills, MCP, subagents, Chrome integration and a capstone intelligence system."
+        }
+      ],
+      "publicaciones": [
+        {
+          "titulo": "How to hire the best Product Manager (Nova blog, in Spanish)",
+          "url": "https://www.novatalent.com/author/cristian-garcia/"
+        },
+        {
+          "titulo": "17 product management tools for a successful product launch (Nova blog)",
+          "url": "https://www.novatalent.com/author/cristian-garcia/"
+        }
+      ]
+    },
+    "S-judgeedu": {
+      "github": {
+        "login": "edugargar",
+        "url": "https://github.com/edugargar",
+        "bio": "AI specialist at Shakers. Deep learning, Bayesian statistics, psychometrics.",
+        "repos": [
+          {
+            "nombre": "spoochie",
+            "url": "https://github.com/edugargar/spoochie",
+            "desc": "Your Claude Code can ask your teammate's Claude Code, end-to-end encrypted over Nostr, after they say yes. Claude Code plugin plus an MCP server for Codex and Cursor."
+          }
+        ]
+      },
+      "web": [
+        {
+          "url": "https://eduardogarciagarzon.com/about",
+          "resumen": "Head of AI at Shakers (600 client companies, 15,000+ verified freelancers). Leads the architecture and product of all its AI. PhD in psychometrics, 2,780+ citations, h-index 19."
+        }
+      ],
+      "proyectos": [
+        {
+          "nombre": "Shakers Matchmaking",
+          "url": "https://oecd.ai/en/catalogue/tools/adigital%C2%B4s-algorithmic-transparency-certificate/tool-use-cases/shakers-ai-matchmaking-system",
+          "rol": "Head of AI",
+          "resumen": "LLM-based talent-to-project ranker with explainable reasoning, behind 7,500+ projects. Listed in the OECD.AI catalogue."
+        },
+        {
+          "nombre": "Alma (Talent Insight)",
+          "url": "https://eduardogarciagarzon.com/about",
+          "rol": "Head of AI",
+          "resumen": "Conversational interview that turns a CV into an interactive profile. In production."
+        },
+        {
+          "nombre": "Spain's AI Act regulatory sandbox",
+          "url": "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/transformacion-digital-y-funcion-publica/paginas/2025/030425-primer-entorno-pruebas-ia.aspx",
+          "rol": "Project manager for Shakers",
+          "resumen": "Shakers is 1 of the 12 Spanish companies selected. He leads the 8-month adaptation programme with the DG IA and BBVA."
+        }
+      ],
+      "charlas": [
+        {
+          "titulo": "Claude Community × Nova Hackathon",
+          "url": "https://eduardogarciagarzon.com/es/speaking",
+          "evento": "Co-organiser and speaker, 11-13 Dec 2026"
+        },
+        {
+          "titulo": "AI Tour Madrid, with Adrián de Pedro (CPO of Shakers)",
+          "url": "https://eduardogarciagarzon.com/es/speaking",
+          "evento": "2 Dec 2026"
+        },
+        {
+          "titulo": "Claude Code in HR Tech",
+          "url": "https://eduardogarciagarzon.com/es/speaking",
+          "evento": "Claude Community Madrid, 13 Oct 2026. He runs the HR Tech vertical."
+        },
+        {
+          "titulo": "How Shakers rolled out AI across the company",
+          "url": "https://eduardogarciagarzon.com/es/speaking",
+          "evento": "Keynote, Athos Capital, Vitoria, 8 Oct 2026"
+        }
+      ],
+      "prensa": [
+        {
+          "titulo": "HR Review interview: AI should enhance the human touch, not replace it",
+          "url": "https://hrreview.co.uk/analysis/future-of-work-analysis/eduardo-garcia-garzon-ai-should-enhance-the-human-touch-not-replace-it/382892"
+        }
+      ],
+      "publicaciones": [
+        {
+          "titulo": "The strange case of hiring: a market where everyone loses (12 Dec 2026)",
+          "url": "https://eduardogarciagarzon.com/es/blog/el-extrano-caso-de-la-contratacion"
+        },
+        {
+          "titulo": "The coding interview didn't die. It saturated. (5 Nov 2026)",
+          "url": "https://eduardogarciagarzon.com/blog/coding-interview-saturated"
+        },
+        {
+          "titulo": "Your eval suite is a measurement instrument (9 Oct 2026)",
+          "url": "https://eduardogarciagarzon.com/es/blog/tu-suite-de-evals-es-un-instrumento-de-medida"
+        },
+        {
+          "titulo": "An agent acts. With whose permissions? (23 Aug 2026)",
+          "url": "https://eduardogarciagarzon.com/es/blog/un-agente-actua-con-permisos-de-quien"
+        }
+      ]
+    },
+    "S-judgejav": {
+      "web": [
+        {
+          "url": "https://karumi.ai/",
+          "resumen": "Karumi builds AI agents that know a product and show it live on a video call, not a recording: demos for websites, sales calls, onboarding and support. He describes himself as 'product guy @KarumiAI'."
+        }
+      ],
+      "proyectos": [
+        {
+          "nombre": "Karumi demo agent",
+          "url": "https://karumi.ai/",
+          "rol": "Product",
+          "resumen": "Learns the product end to end, runs it live for whoever asks and syncs the transcript and qualification answers to Salesforce or HubSpot. Can be driven from Claude, ChatGPT or Cursor over MCP."
+        }
+      ]
+    },
+    "S-judgeram": {
+      "web": [
+        {
+          "url": "https://www.novatalent.com/author/ramon-rodriganez/",
+          "resumen": "Co-founder and CEO of Nova; leads the B2B business and product. Ex-BCG. Industrial engineering at ICAI and École Centrale Paris, Fulbright master's at Columbia."
+        },
+        {
+          "url": "https://talentumprogram.com/mentors/ramon-rodriga%C3%B1ez",
+          "resumen": "Teaches entrepreneurship at ICAI, building startups with 4th-year students. Writes the Talent First newsletter with co-founder Andrea. Two student startups before Nova (Daskit, TagToShop)."
+        }
+      ],
+      "proyectos": [
+        {
+          "nombre": "Nova Recruiter",
+          "url": "https://www.novarecruiter.ai/",
+          "rol": "Co-founder and CEO",
+          "resumen": "AI-native sourcing over 800M+ profiles, ranked by Nova's merit score. Usable from Claude, ChatGPT or Cursor over MCP. Beta in December 2025, 200K ARR in eight weeks."
+        }
+      ],
+      "charlas": [
+        {
+          "titulo": "Signal by Nova, weekly live conversations on AI and the future of work",
+          "url": "https://www.novatalent.com/blog/nova-in-2026-an-ai-recruiting-tool-a-funding-extension-and-why-intelligence-is-no-longer-the-bottleneck/",
+          "evento": "Co-host with Andrea"
+        }
+      ],
+      "prensa": [
+        {
+          "titulo": "El Diario de Madrid: 'Your network determines your professional potential' (Jun 2026)",
+          "url": "https://www.eldiariodemadrid.es/entrevistas/entrevista-ramon-rodriguez-nova-talento-alternativa-linkedin/20260608140301132831.html"
+        },
+        {
+          "titulo": "El Español, Talento Rebelde: 'A leader tries to serve and be useful to their team' (Apr 2024)",
+          "url": "https://www.elespanol.com/treintayseis/economia/talento-rebelde/20240413/ramon-rodriganez-lider-trata-servir-util-equipo/847415422_0.html"
+        }
+      ],
+      "publicaciones": [
+        {
+          "titulo": "Who pays when an AI agent makes a mistake? Inside Harbor's $10M bet",
+          "url": "https://www.novatalent.com/author/ramon-rodriganez/"
+        },
+        {
+          "titulo": "Introducing Radar: the Nova way to assess talent at scale",
+          "url": "https://www.novatalent.com/author/ramon-rodriganez/"
+        },
+        {
+          "titulo": "Educating for the Future (Cadmus journal, co-author)",
+          "url": "https://cadmusjournal.org/author/ramon-rodriganez-riesco"
+        }
+      ]
+    },
+    "S-046e3b47": {
+      "ahora": [
+        {
+          "proyecto": "Coincide",
+          "url": "https://github.com/dejaimenpax/hackathon-app",
+          "resumen": "Web app for professional events: each attendee sees the others with photo and name and what they have in common, never their job title or company. B2B, paid by the organiser.",
+          "con": [
+            "S-c0886d30"
+          ]
+        }
+      ]
+    },
+    "S-c0886d30": {
+      "ahora": [
+        {
+          "proyecto": "Coincide",
+          "url": "https://github.com/dejaimenpax/hackathon-app",
+          "resumen": "His team's project (AGI by Sunday), on Jaime González Casero's repository: attendees see what they have in common, never job title or company.",
+          "con": [
+            "S-046e3b47"
+          ]
+        },
+        {
+          "proyecto": "Retos de 2 horas (his own repo, 11-12 Dec)",
+          "url": "https://github.com/ernesto2604/claudeHackathon",
+          "resumen": "Strangers connect by doing a 2-hour case together: a company describes a profile, Claude writes the case, an explainable matcher builds the team from the kit data, and everyone gets evidence of what they did.",
+          "con": []
+        }
+      ]
+    },
+    "S-afbc88fe": {
+      "ahora": [
+        {
+          "proyecto": "app_of_a_dream (DEGE)",
+          "url": "https://github.com/mdan2000/app_of_a_dream",
+          "resumen": "DEGE, the engine's agent, talks to each participant's personal agent, with meetings and delivery notifications. Deployed on Vercel.",
+          "con": [
+            "S-fb67bfb1",
+            "S-2f1d5707"
+          ]
+        }
+      ]
+    },
+    "S-fb67bfb1": {
+      "ahora": [
+        {
+          "proyecto": "app_of_a_dream (DEGE)",
+          "url": "https://github.com/mdan2000/app_of_a_dream",
+          "resumen": "Merging pull requests into Danil Miachin's repository: meetings clock and delivery notifications.",
+          "con": [
+            "S-afbc88fe",
+            "S-2f1d5707"
+          ]
+        }
+      ]
+    },
+    "S-2f1d5707": {
+      "ahora": [
+        {
+          "proyecto": "app_of_a_dream (DEGE)",
+          "url": "https://github.com/mdan2000/app_of_a_dream",
+          "resumen": "Opening pull requests on Danil Miachin's repository since 11 Dec.",
+          "con": [
+            "S-afbc88fe",
+            "S-fb67bfb1"
+          ]
+        }
+      ]
+    },
+    "S-afcc9ad2": {
+      "github": {
+        "login": "madel-04",
+        "url": "https://github.com/madel-04",
+        "bio": "Software engineer at 42 Madrid.",
+        "repos": [
+          {
+            "nombre": "Reciproca",
+            "url": "https://github.com/madel-04/Reciproca",
+            "desc": "Talent Universe, this weekend's project."
+          },
+          {
+            "nombre": "Moeve-Quantum-Challenge",
+            "url": "https://github.com/madel-04/Moeve-Quantum-Challenge",
+            "desc": "Quantum Madrid Hackathon 2026, Moeve × Classiq: refinery planning with QAOA and Grover search."
+          },
+          {
+            "nombre": "42-Darkly",
+            "url": "https://github.com/madel-04/42-Darkly",
+            "desc": "Web security project: finding and documenting vulnerabilities in a deliberately vulnerable site."
+          }
+        ]
+      },
+      "ahora": [
+        {
+          "proyecto": "Talent Universe (Reciproca)",
+          "url": "https://reciproca-eta.vercel.app",
+          "resumen": "You describe a goal; Claude finds your gaps and people who solved the same problem, often in other industries, with a warm path through your network and a short intro message.",
+          "con": [
+            "S-a9911e5e",
+            "S-f987bd5f",
+            "S-804fd579"
+          ]
+        }
+      ]
+    },
+    "S-a9911e5e": {
+      "ahora": [
+        {
+          "proyecto": "Talent Universe (Reciproca)",
+          "url": "https://reciproca-eta.vercel.app",
+          "resumen": "Added a complementary-skills lens for two-way exchanges on 12 Dec.",
+          "con": [
+            "S-afcc9ad2",
+            "S-f987bd5f",
+            "S-804fd579"
+          ]
+        }
+      ]
+    },
+    "S-f987bd5f": {
+      "ahora": [
+        {
+          "proyecto": "Talent Universe (Reciproca)",
+          "url": "https://reciproca-eta.vercel.app",
+          "resumen": "Translating the interface and shipping pull requests on 12 Dec.",
+          "con": [
+            "S-afcc9ad2",
+            "S-a9911e5e",
+            "S-804fd579"
+          ]
+        }
+      ]
+    },
+    "S-804fd579": {
+      "ahora": [
+        {
+          "proyecto": "Talent Universe (Reciproca)",
+          "url": "https://reciproca-eta.vercel.app",
+          "resumen": "Shipping pull requests on the team repository on 12 Dec.",
+          "con": [
+            "S-afcc9ad2",
+            "S-a9911e5e",
+            "S-f987bd5f"
+          ]
+        }
+      ]
+    },
+    "S-a9fac5c6": {
+      "web": [
+        {
+          "url": "https://angelsgut.vercel.app/",
+          "resumen": "Senior Product Designer, AI and B2B SaaS. Works long-term with startups: product thinking, design and screens shipped with the devs. Prototypes in code."
+        }
+      ],
+      "proyectos": [
+        {
+          "nombre": "Fina, the AI financial agent at haddock",
+          "url": "https://angelsgut.vercel.app/work",
+          "rol": "Product designer",
+          "resumen": "Handing restaurant finances to an AI agent: 18-30 hours saved per week, per restaurant."
+        },
+        {
+          "nombre": "Stockagile POS",
+          "url": "https://angelsgut.vercel.app/work",
+          "rol": "Product designer",
+          "resumen": "Fewer taps from product to payment: a 1.4× faster sale."
+        }
+      ]
+    },
+    "S-6f9be528": {
+      "publicaciones": [
+        {
+          "titulo": "Nobody finds their AI's failures in testing (18 Sep 2026)",
+          "url": "https://alonsosandoval.com/blog/nobody-finds-the-failures-in-testing"
+        },
+        {
+          "titulo": "We built a prospecting agent. The hard part was knowing if it worked (30 Sep 2026)",
+          "url": "https://alonsosandoval.com/blog/prospecting-agent"
+        }
+      ]
+    },
+    "S-3e64bd82": {
+      "prensa": [
+        {
+          "titulo": "Caudals, finalist at the Consolida Startup Demo Day 2026 (Valladolid, 28 Oct)",
+          "url": "https://caudals.com/en/press/consolida-startup-demo-day-2026"
+        },
+        {
+          "titulo": "AI entrepreneurship round table at the University of Valladolid (9 Nov 2026)",
+          "url": "https://caudals.com/en/press/uva-ai-entrepreneurship-round-table-2026"
+        }
+      ]
+    }
+  }
+}

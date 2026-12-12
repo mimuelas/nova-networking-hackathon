@@ -249,7 +249,7 @@
     const d = f.ficha.profundo || {}, s = f.ficha.sala || {};
     const li = (s.enlaces || []).find((e) => e.tipo === 'linkedin');
     const gh = d.github;
-    const deep = ['trayectoria', 'estudios', 'skills', 'proyectos', 'hackathons', 'premios', 'charlas', 'prensa', 'publicaciones', 'posts'].reduce((n, k) => n + (d[k] || []).length, 0);
+    const deep = ['ahora', 'trayectoria', 'estudios', 'skills', 'proyectos', 'hackathons', 'premios', 'charlas', 'prensa', 'publicaciones', 'posts'].reduce((n, k) => n + (d[k] || []).length, 0);
     const nova = (s.hechos || []).some((h) => h.fuente === 'Nova');
     return [
       ['people', 'G', 'Gmail', 'who you write to and how often, plus event tickets. Never the message bodies', 'Composio', true, false, 'contacts and tickets'],
@@ -789,6 +789,8 @@
     const li = (xs, f) => (xs || []).length ? `<ul class="plain deep">${xs.map((x) => `<li>${f(x)}</li>`).join('')}</ul>` : '';
     const src = (l, u) => u ? `<a class="tag pub" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>` : `<span class="tag pub">${esc(l)}</span>`;
     let h = '';
+    const who = (id) => ((D.feeds[id] || {}).quien || {}).nombre;
+    if ((d.ahora || []).length) h += `<h4>Building this weekend ${src('GitHub', d.ahora[0].url)}</h4>` + li(d.ahora, (x) => `${a(x.url, x.proyecto)}${(x.con || []).filter(who).length ? ` · with ${esc(x.con.filter(who).map(who).join(', '))}` : ''}${x.resumen ? `<small>${esc(x.resumen)}</small>` : ''}`);
     if ((d.trayectoria || []).length) h += `<h4>Career ${src('LinkedIn', d.linkedin)}</h4>` + li(d.trayectoria, (e) => `<b>${esc(e.titulo || '')}</b>${e.empresa ? ' · ' + esc(e.empresa) : ''}${e.fechas ? `<small>${esc(e.fechas)}</small>` : ''}`);
     if ((d.estudios || []).length) h += `<h4>Education</h4>` + li(d.estudios, (e) => `<b>${esc(e.centro)}</b>${e.titulo ? ' · ' + esc(e.titulo) : ''}`);
     if ((d.skills || []).length) h += `<h4>Skills</h4><div class="chips">${d.skills.map((t) => `<span class="chip">${esc(t)}</span>`).join('')}</div>`;

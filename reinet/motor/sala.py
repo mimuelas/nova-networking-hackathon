@@ -18,6 +18,8 @@ SALA = ROOT / "data" / "sala" / "enriquecida.json"
 EN = ROOT / "data" / "sala" / "en.json"            # la misma ficha traducida al inglés (la demo se enseña en inglés)
 LINKEDIN = ROOT / "data" / "sala" / "linkedin.json"  # titular, empresa, estudios, extracto y foto, leídos de su LinkedIn
 # Investigación de Miguel (analisis/sala): LinkedIn completo, web, GitHub, hackathons y coincidencias. En inglés si ya está traducida.
+# Lo que publican en GitHub y en su web, leído el 12-dic (filtrado: solo hechos profesionales con enlace) y qué construyen este fin de semana.
+GITHUB_WEB = ROOT / "data" / "sala" / "github_web.json"
 PROFUNDO = next((f for f in (ROOT / "data" / "sala" / "profundo_en.json", ROOT / "data" / "sala" / "profundo.json") if f.exists()), None)
 COIN = {"school": ("You both studied at {}", "we both studied at {}", 2), "company": ("You both worked at {}", "we both worked at {}", 2),
         "event": ("You were both at {}", "we were both at {}", 1)}
@@ -121,6 +123,16 @@ class Sala:
         self.li = json.loads(LINKEDIN.read_text(encoding="utf-8")) if LINKEDIN.exists() else {}
         prof = json.loads(PROFUNDO.read_text(encoding="utf-8")) if PROFUNDO else {}
         self.deep = prof.get("personas") or {}
+        gw = json.loads(GITHUB_WEB.read_text(encoding="utf-8")).get("personas") or {} if GITHUB_WEB.exists() else {}
+        for k, extra in gw.items():
+            d = self.deep.setdefault(k, {"id": k})
+            for campo, v in extra.items():
+                if isinstance(v, list):
+                    clave = lambda x: (x.get("url"), x.get("nombre") or x.get("titulo") or x.get("proyecto")) if isinstance(x, dict) else x
+                    vistos = {clave(x) for x in d.get(campo) or []}
+                    d[campo] = (d.get(campo) or []) + [x for x in v if clave(x) not in vistos]
+                elif not d.get(campo):
+                    d[campo] = v
         self.coin = {}
         for c in prof.get("coincidencias") or []:
             for x in c["ids"]:

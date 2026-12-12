@@ -145,5 +145,13 @@ check("un equipo llamado Nova no es la empresa Nova", NV.empresa("Participante d
 check("empresa pasada no cuenta como posible cliente", not NV.con_presupuesto(NV.empresa("Ingeniero con experiencia en Celonis")))
 check("cada hecho de Nova lleva su fuente", all(h.get("fuente") == "Nova" for k in S.by for h in S.persona(S.by[k])["sala"]["hechos"] if "per Nova" in h["texto"]))
 
+print("GitHub y webs (12-dic, filtrado)")
+gw_txt = (ROOT / "data" / "sala" / "github_web.json").read_text(encoding="utf-8")
+gw = json.loads(gw_txt)["personas"]
+check("github_web sin emails", not _re.search(r"[\w.+-]+@[\w-]+\.[a-z]{2,}", gw_txt))
+check("cada dato de github_web lleva enlace", all(isinstance(x, dict) and x.get("url") for v in gw.values() for c, xs in v.items() if isinstance(xs, list) for x in xs))
+check("github_web solo habla de gente de la sala", all(k in S.by for k in gw) and all(c in S.by for v in gw.values() for x in v.get("ahora") or [] for c in x.get("con") or []))
+check("el jurado ya no tiene la ficha vacía", all(S.persona(S.by[k])["profundo"].get("web") for k in S.by if S.es_jurado(S.by[k])))
+
 print(f"\n{ok} ok · {fail} fallos")
 sys.exit(1 if fail else 0)
