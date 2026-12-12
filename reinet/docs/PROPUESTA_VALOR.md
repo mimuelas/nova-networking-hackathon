@@ -100,8 +100,8 @@ Los eventos son también el canal de entrada: cada asistente que busca su nombre
 - **40-55 s:** la diferencia: Apollo te da el email; ReiNet, a quién y qué decirle.
 - **55-60 s:** el lema.
 
-## Cambios a la demo para que cuente esta historia (sin hacer)
+## Cambios a la demo para que cuente esta historia (hechos)
 
-- En la portada, el contador «47 personas · 152 datos con su fuente».
-- Un selector de objetivo (contratar, vender, socio, inversión) que cambie el encaje.
-- La pestaña «En la sala» pasa a llamarse «A quién escribir».
+- En la portada, el contador «47 personas · 152 datos con su fuente», calculado de los datos.
+- Un selector de objetivo (contratar, vender, socio, inversión) en la pestaña de recomendaciones. Cada objetivo suma hasta 3 puntos con su motivo y deja fuera a quien no lo cumple. Inversión sale vacía porque hoy nadie en la sala publica que invierte; con Aviato se llenaría (ver FUENTES_ENRIQUECIMIENTO.md).
+- La pestaña «En la sala» pasa a llamarse «A quién escribir». El titular de la portada dice ahora «A quién escribir hoy, y qué decirle».
