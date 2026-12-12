@@ -389,7 +389,7 @@
   // ---------- horizontal loader: one line under the bar, changing as it goes ----------
   // The bar runs without stops (linear, one step long per phrase); each phrase fades out
   // and the next one rises in gently, so there is time to read it.
-  function loader(title, steps, next, step = 1100) {
+  function loader(title, steps, next, step = 1800) {
     mount(`
       <section class="view gen">
         <div class="gen-in">
@@ -399,7 +399,7 @@
         </div>
       </section>`, "connect");
     const line = $("#line"), bar = $("#bar"), pb = $(".loader");
-    const FADE = 320;
+    const FADE = 380;
     let i = 0;
     const tick = () => {
       if (!document.body.contains(bar)) return;
