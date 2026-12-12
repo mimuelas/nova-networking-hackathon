@@ -1,6 +1,6 @@
 # Estado actual
 
-Actualizado el 12/12/2026 a las 14:14.
+Actualizado el 12/12/2026 a las 14:58.
 
 ## Dónde estamos
 
@@ -27,6 +27,7 @@ Actualizado el 12/12/2026 a las 14:14.
 - 12/12, 11:38: invitados al repo de GitHub, con permiso de escritura, `angelsgutierrezd` (Angels Gutierrez) y `alexaguirrebuild` (Alex Aguirre, la cuenta cuyo correo público es el que dio Miguel). Invitaciones pendientes de aceptar.
 - 12/12, 14:02: charla de Karumi (sábado 12:00, Tony, cofundador) guardada y resumida. Angels la grabó y transcribió con Granola: la transcripción y el PDF del resumen están en `docs/charlas/2026-12-12-karumi-agent-to-agent/` y lo que nos sirve, en `docs/investigacion/charlas.md`. No hay audio. Añadido `.gitattributes` para que git trate los PDF como binarios.
 - 12/12, 14:14: leída y guardada la propuesta de valor que mandó Angels (`docs/investigacion/propuesta-equipo.md`). Según un correo de BuilderBase («Alex Aguirre joined ReiNet»), Alex ya está en el equipo: serían 3 de 4; sin comprobar en el panel.
+- 12/12, 14:58: el equipo amplía la propuesta a «un agente que representa a cada persona y habla con los agentes de los demás», para todo tipo de usuario. Apuntada en `propuesta-equipo.md` con lo que ya existe: Jack & Jill hace el caso candidato-recruiter (60 M$ levantados). Recomendación de Claude: construir solo la pieza de agentes dentro de la red que la persona ya tiene. Sin decidir.
 
 ## Pendiente
 

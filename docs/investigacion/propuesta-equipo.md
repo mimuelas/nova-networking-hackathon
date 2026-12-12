@@ -63,3 +63,41 @@ Propuesta de recorte (HIPÓTESIS, sin probar)
 2. Que el agente actúe: si el intermediario no encaja o dice que no, busca otro camino. Un juez puede quitar a una persona en directo.
 3. Nova Recruiter con un papel real: buscar ahí a la persona o el tipo de persona a la que se quiere llegar y usar su trayectoria (empresas y estudios) para encontrar el lazo que no se ve; y detectar entre los resultados a miembros de Nova (etapa «Nova Talent — Member»). Hay que probar hoy si esto funciona antes de prometerlo.
 4. Perfil, autoevaluación y rutina diaria quedan como «lo siguiente» en una diapositiva.
+
+## Segunda versión: el agente como representante de cada persona (12/12, 14:58)
+
+**Fuente**: Miguel, de palabra a Claude el 12/12 hacia las 14:50, contando lo que ha hablado el equipo. Amplía el correo de arriba.
+
+Lo que añade
+- **Para todo el mundo**: empleados que buscan trabajo, recién graduados, estudiantes que quieren ir a eventos, fundadores (clientes, socios, inversores), autónomos y freelancers (clientes) y recruiters.
+- **Alta**: la persona pasa su información (CV, LinkedIn, InfoJobs), el agente la recoge, le hace preguntas y le propone perfiles o caminos a los que puede aspirar.
+- **Cada persona tiene un agente que la representa** y con el que habla de forma rutinaria. Los agentes hablan entre sí: el del recruiter con los de los candidatos, y cada agente avisa a su persona de novedades.
+- **Funciones**: barridos periódicos de ofertas, empresas y eventos; hoja de ruta con gente que ya hizo ese camino; el agente señala qué hace bien y mal la persona; búsqueda de inversores, recursos e información; mantener el contacto con viejos conocidos a través de sus agentes.
+- **Momentum**: quien usa la plataforma y habla con su agente está activo. El recruiter busca no solo encaje técnico sino gente que está en su momento, y no pierde tiempo con quien tarda en contestar.
+- **Objetivos de fondo**: que la gente sea más proactiva (*agency*) sin tener que saber usar la IA, porque el agente insiste y pregunta; y que los perfiles dejen de ser clones.
+
+### Lo que ya existe (buscado el 12/12 a las 14:58)
+
+- **Jack & Jill** (Londres): un agente para candidatos (Jack, por voz, gratis) y otro para empresas (Jill). Jack entrevista a la persona sobre su experiencia y lo que quiere; Jill aprende lo que busca la empresa; cuando los dos coinciden, presentan a las personas y se saltan la candidatura. 20 M$ en octubre de 2025 y 40 M$ en septiembre de 2026; cobra a la empresa un 10 % por contratación. Es casi exactamente el caso candidato-recruiter de esta versión. https://thenextweb.com/news/jack-and-jill-40m-series-a · https://techcrunch.com/2025/10/16/jack-jill-raises-50-million-to-bring-conversational-ai-to-job-hunting · https://siliconangle.com/2026/09/16/jack-jill-raises-40m-to-change-the-face-of-job-hunting-with-ai-agents/
+- **Refer** (el agente representa al candidato y cobra si encuentra trabajo) y **Jobright Agent** (envía candidaturas por ti). https://gizmodo.com/reverse-recruiter-startup-wants-you-to-pay-if-its-ai-agent-finds-you-a-job-2000786519 · https://www.theregister.com/2025/06/24/ai_may_take_jobs_but/
+- Para el networking general con un agente: Boardy, Series y Gigi (`mercado.md`).
+- Hoja de ruta de carrera: Career Clarity, de Nova (`nova.md`).
+- No se encontró: agentes que hablen entre sí **dentro de la red que una persona ya tiene** (viejos conocidos, lazos débiles) para acabar en una presentación hecha por una persona y con ayuda a cambio.
+
+### Valoración (opinión de Claude)
+
+A favor
+- El momentum y el agente que insiste hasta sacar lo que distingue a cada persona son las dos piezas más propias. Atacan algo real: el recruiter que escribe a quien no contesta y los perfiles que parecen todos iguales.
+- «Agentes que hablan con agentes» es el discurso de Karumi en su charla de hoy (`charlas.md`).
+- El lado del recruiter da a Nova Recruiter un papel natural.
+
+En contra
+- El caso central (agente del candidato con agente del recruiter) ya lo hace Jack & Jill con 60 M$.
+- Son una docena de productos. Queda un día y el producto tiene que funcionar esta noche.
+- Se ha ido hacia una plataforma de empleo, lejos de «reinventar el networking», y ha perdido lo de «presentaciones hechas por personas, no por bots» del correo.
+- Recoger datos de LinkedIn o InfoJobs de forma automática va contra sus condiciones y no cabe en un día: en la demo, subir el CV o pegar el texto.
+- Un agente que ordena candidatos para un recruiter, y más con una señal de actividad, es selección de personal: alto riesgo según la ley europea de IA. El momentum además castiga a quien tiene poco tiempo (turnos, cuidados) y se puede falsear.
+- En la demo no hay historial de uso: el momentum saldría de datos del dataset (situación, horas que dedica, último contacto), y hay que decirlo.
+- Objeción del jurado simulado de Cristian: «Claude haciendo de persona y respondiendo a Claude no valida nada».
+
+Recorte propuesto (HIPÓTESIS): mantener la visión como marco del pitch y construir una sola pieza, la que no hace Jack & Jill: el agente de una persona habla con los agentes de **la gente que ya conoce** para encontrar quién le abre una puerta, si es buen momento y qué puede dar a cambio, y termina en una presentación que manda una persona. Cada agente responde solo con lo que su persona declaró en el dataset (P22, P25, situación) y cita el campo.
