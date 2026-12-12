@@ -549,22 +549,6 @@
     linkedin: ["#0A66C2", "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"],
   };
   const TOOL_IMG = { gcal: "tools/gcal.png", grokbot: "tools/grokbot.png", gmail: "tools/gmail.png" };
-  // A plug and a socket: apart when off, pushed together when connected (see .plug in app.css).
-  // Side view of a plug on its cable and a wall socket with an LED. Connecting slides the plug in
-  // (the prongs go behind the socket face) and the LED turns green; disconnecting pulls it out.
-  const PLUG = `<svg viewBox="0 0 56 28" width="56" height="28" aria-hidden="true">
-      <g class="plug-a">
-        <path class="cable" d="M-30 14H15" />
-        <rect class="prong" x="25" y="9.5" width="8" height="2.6" rx="1.1" />
-        <rect class="prong" x="25" y="15.9" width="8" height="2.6" rx="1.1" />
-        <rect class="body" x="13" y="6" width="13" height="16" rx="4.5" />
-        <rect class="grip" x="16" y="10" width="1.6" height="8" rx="0.8" />
-      </g>
-      <g class="plug-b">
-        <rect class="face" x="35" y="3.5" width="18" height="21" rx="6" />
-        <circle class="led" cx="47.5" cy="14" r="2.2" />
-      </g>
-    </svg>`;
   function viewTools(pid) {
     const f = feedOf(pid);
     if (!f) return go("#/entrar");
@@ -575,9 +559,8 @@
       const logo = TOOL_IMG[k] ? `<img src="${TOOL_IMG[k]}" alt="" width="28" height="28">` : `<svg viewBox="0 0 24 24" width="26" height="26" fill="${hex}"><path d="${path}"/></svg>`;
       return `<div class="tool-card${on ? " ok" : ""}" data-k="${k}">
         <span class="tool-logo" aria-hidden="true">${logo}</span>
-        <button class="plug" type="button" aria-pressed="${on}" aria-label="${on ? "Desconectar" : "Conectar"} ${esc(t)}">${PLUG}</button>
         <span class="tool-t"><b>${esc(t)}</b></span>
-        <span class="tool-st">${on ? "Conectado" : ""}</span>
+        <button class="key sm tool-btn" type="button" aria-pressed="${on}" aria-label="${on ? "Desconectar" : "Conectar"} ${esc(t)}">${on ? `${CHECK} Conectado` : "Conectar"}</button>
       </div>`;
     };
     const showExtra = EXTRA_TOOLS.some(([k]) => o.tools.includes(k));
@@ -594,16 +577,16 @@
     const sync = () => { next.textContent = o.tools.length ? "Seguir" : "Seguir sin conectar"; };
     // one delegated listener: rows added by "Ver más" work without being wired twice
     $("#tools").addEventListener("click", (e) => {
-      const b = e.target.closest(".tool-card .plug");
+      const b = e.target.closest(".tool-card .tool-btn");
       if (!b || b.classList.contains("busy")) return;
       const c = b.closest(".tool-card"), k = c.dataset.k, name = $(".tool-t b", c).textContent;
       const set = (on) => {
         c.classList.toggle("ok", on); b.classList.remove("busy");
         b.setAttribute("aria-pressed", String(on)); b.setAttribute("aria-label", `${on ? "Desconectar" : "Conectar"} ${name}`);
-        $(".tool-st", c).textContent = on ? "Conectado" : "";
+        b.innerHTML = on ? `${CHECK} Conectado` : "Conectar";
       };
       if (o.tools.includes(k)) { o.tools = o.tools.filter((x) => x !== k); set(false); return sync(); }
-      b.classList.add("busy"); $(".tool-st", c).textContent = "Conectando…";
+      b.classList.add("busy"); b.textContent = "Conectando…";
       setTimeout(() => {
         if (!o.tools.includes(k)) o.tools.push(k);
         vibrate(6); set(true); sync();

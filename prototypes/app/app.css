@@ -521,29 +521,11 @@ textarea.field { min-height: 150px; margin-top: var(--sp-3_5); }
 .tool-t { margin-top: var(--sp-3); min-width: 0; }
 .tool-t b { display: block; }
 .tool-t b { font-weight: 600; font-size: var(--fs-md); }
-.tool-st { margin-top: auto; padding-top: var(--sp-2); min-height: 1.3em; font-size: var(--fs-xs); font-weight: 600; color: var(--ok-ink); }
 .tool-logo img { width: 28px; height: 28px; object-fit: contain; }
-/* plug: a pill-shaped button holding a side view of a plug and a socket */
-.plug {
-  position: absolute; top: 12px; right: 12px; width: 64px; height: 40px; border: 0; border-radius: 999px;
-  background: var(--alu-2); display: grid; place-items: center; cursor: pointer; overflow: hidden;
-  transition: background 0.3s;
-}
-.plug svg { overflow: visible; }
-.plug:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.plug .cable { fill: none; stroke: var(--ink-2); stroke-width: 2.2; stroke-linecap: round; }
-.plug .body { fill: var(--ink); }
-.plug .grip { fill: var(--grey); }
-.plug .prong { fill: #a9a8a1; }
-.plug .face { fill: #fff; stroke: var(--line); stroke-width: 1; }
-.plug .led { fill: var(--alu-0); transition: fill 0.2s; }
-/* off: the plug waits a little away from the socket; connecting pushes it in, prongs behind the face */
-.plug .plug-a { transform: translateX(-3px); transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
-.plug.busy .plug-a { transform: translateX(9px); transition: transform 0.6s cubic-bezier(0.55, 0, 0.35, 1); }
-.tool-card.ok .plug .plug-a { transform: translateX(9px); }
-.plug.busy .led { fill: var(--orange); animation: blink 0.6s ease-in-out infinite; }
-.tool-card.ok .plug { background: var(--ok-wash); }
-.tool-card.ok .plug .led { fill: var(--led); }
+/* connect button at the foot of each tile; once connected it turns into a quiet green state */
+.tool-btn { margin-top: var(--sp-4); width: 100%; gap: var(--sp-1_5); }
+.tool-btn.busy { color: var(--grey); pointer-events: none; }
+.tool-card.ok .tool-btn { --edge: transparent; --ledge: 0px; background: var(--ok-wash); color: var(--ok-ink); border-color: transparent; }
 .tool-more { display: block; margin: var(--sp-4) auto 0; font-size: var(--fs-sm); }
 
 /* summary: one verification card, centred in the view (photo, greeting, data, status, source) */
