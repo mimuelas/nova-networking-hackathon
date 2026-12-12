@@ -450,6 +450,19 @@ p { margin: 0; }
 .card .source { margin-top: 12px; font-size: 12.5px; color: var(--grey); }
 .card .title { margin-top: 8px; }
 .card .meta { margin-top: 6px; color: var(--ink-2); font-size: 15px; }
+/* person card: white, no resting border; reason as a small pill; photo beside the name */
+.card:has(.who) { background: #fff; border-color: transparent; }
+.card-top { align-items: center; }
+.card-top .why {
+  min-width: 0; padding: 6px 12px; border-radius: 14px; background: var(--alu-2);
+  font-size: 13px; color: var(--ink-2); line-height: 1.3;
+}
+.who { display: flex; align-items: center; gap: 16px; margin-top: 18px; }
+.who-t { min-width: 0; }
+.who .title { margin: 0; }
+.who .meta { margin-top: 4px; }
+.avatar.face { width: 72px; height: 72px; border-radius: 50%; font-size: 22px; overflow: hidden; }
+.avatar.face:not(.has-photo) { background: var(--alu-1); color: var(--ink-2); }
 
 /* the path from you to the person */
 .path { margin: 20px 0 4px; }

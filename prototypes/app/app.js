@@ -546,7 +546,8 @@
     const top = card.por_que || card.titular;
     (card.motivos || []).forEach((m) => { if (m.texto !== top && !top.endsWith(m.texto.toLowerCase())) rows.push({ v: m.texto, s: src(m.fuente) }); });
     (card.contexto || []).forEach((c) => { if (c.tipo !== "dos_saltos" && c.tipo !== "frio") rows.push({ v: c.texto, s: src(c.fuente) }); });
-    return rows;
+    // "(rellenar en …)" marks a prepared profile not filled in yet: never show it
+    return rows.filter((r) => r.v && !String(r.v).startsWith("("));
   }
 
   // Only http(s) links from data reach an href.
@@ -606,9 +607,8 @@
       middle = `<div class="path">${pathSvgSafe(k)}<div class="ends"><span>Tú</span><span class="mid">${esc(k.mid)}</span><span>${esc(k.end)}</span></div></div>`;
     }
     return `
-      <div class="card-top"><span class="label">${esc(card.por_que || card.titular)}</span>${counter}</div>
-      <h2 class="title">${esc(p.nombre)}</h2>
-      <p class="meta">${esc(meta)}</p>
+      <div class="card-top"><span class="why">${esc(card.por_que || card.titular)}</span>${counter}</div>
+      <div class="who">${face(p.id, p.nombre, "avatar face")}<div class="who-t"><h2 class="title">${esc(p.nombre)}</h2><p class="meta">${esc(meta)}</p></div></div>
       ${middle}
       <div class="facts">${visible.map(factHtml).join("")}</div>
       ${same ? `<p class="source">Fuente: ${esc(same)}</p>` : ""}
