@@ -16,12 +16,13 @@ from pathlib import Path
 PEOPLE = ["R004", "R006", "R021", "R191", "R024", "R114", "R097"]
 PREPARED = ["J-RAMON", "J-CRISTIAN", "J-JAVIER", "J-EDUARDO", "T-ALEX", "T-MIGUEL", "T-ANGIE"]
 
-# The engine puts "Equipo ReiNet" as the company of the team. Show where each one really works,
-# from their BuilderBase profile (analisis/builderbase/participants.json, read 11/12).
-# Alex: the company is inferred from the booking link in his bio (cal.theovercode.ai).
+# The engine puts "Equipo ReiNet" as the company of the team. Show where each one really works:
+# Angie from her BuilderBase bio (analisis/builderbase/participants.json, read 11/12),
+# Alex confirmed by Angels on 12/12, Miguel from his LinkedIn (analisis/sala/linkedin/perfiles.json, 12/12).
 TEAM_COMPANY = {
     "T-ANGIE": "haddock · Stockagile",
     "T-ALEX": "The Overcode",
+    "T-MIGUEL": "Syneron Solutions",
 }
 
 
