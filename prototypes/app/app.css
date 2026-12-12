@@ -583,6 +583,10 @@ textarea.field { min-height: 150px; margin-top: 14px; }
   text-align: center;
 }
 .sum-card ~ .onb-act { margin-top: 24px; }
+/* with the CV block the card must still fit a 390x844 phone: smaller photo and rows */
+.sum-card:has(.sum-miss) { padding-top: 22px; }
+.sum-card:has(.sum-miss) .avatar.xl { width: 64px; height: 64px; font-size: 20px; }
+.sum-card:has(.sum-miss) .sum-row { padding: 10px 0; }
 .sum-id { display: flex; flex-direction: column; align-items: center; }
 .avatar.xl { width: 84px; height: 84px; border-radius: 50%; font-size: 24px; overflow: hidden; }
 .sum-id .title { margin: 14px 0 0; }

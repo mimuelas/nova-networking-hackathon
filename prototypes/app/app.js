@@ -241,6 +241,7 @@
   const onbTop = (back, n) => `<div class="top flush"><button class="back" type="button" data-go="${back}" aria-label="Volver">${icon.back}</button>${n ? steps3(n) : ""}</div>`;
   const CHECK = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>';
 
+  const SUM_ORDER = ["Rol", "Empresa", "Ciudad", "Experiencia", "Tu red", "Sector", "Empresas que te interesan", "Trayectoria", "Temas", "Publicaciones"];
   function viewSummary(pid) {
     const f = feedOf(pid);
     if (!f) return go("#/entrar");
@@ -253,7 +254,9 @@
       ["Empresas que te interesan", imp.empresas_objetivo != null ? imp.empresas_objetivo : null],
       ["Temas", (q.temas || []).filter((t) => !t.startsWith("(")).join(" · ") || null],
       ["Publicaciones", imp.publicaciones ? `${imp.publicaciones} recientes` : null],
-    ].filter(([, v]) => v != null && v !== "");
+    ].filter(([, v]) => v != null && v !== "")
+      // a verification card, not a CV: the five most telling facts, in this order
+      .sort((x, y) => SUM_ORDER.indexOf(x[0]) - SUM_ORDER.indexOf(y[0])).slice(0, 5);
     const missingCv = !isPrepId(pid) && pid !== "EMPRESA" && (imp.experiencias || 0) < 3;
     const srcLine = isPrepId(pid) ? "Perfil público y lo que nos contaste" : "Nova · LinkedIn · Datos del reto (simulado)";
     mount(`
