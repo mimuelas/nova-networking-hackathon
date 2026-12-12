@@ -31,6 +31,7 @@ Hackathon Claude Community × Nova «Reinventing Networking in the AI Era» (Mad
 | `docs/investigacion/builderbase.md` | Lo que dice el panel de BuilderBase campo a campo: plazos, check-ins, entrega, criterios, jurado, premios, recursos y ayuda |
 | `docs/investigacion/mercado.md` | Productos que ya existen por área, huecos y datos con fuente |
 | `docs/investigacion/participantes.md` | Equipos y participantes según BuilderBase el viernes por la noche (la hora está en el archivo) |
+| `docs/investigacion/scrapers-en-directo.md` | Los scrapers de Alex probados en directo el 13/12 con personas de fuera de la sala: qué devuelve cada fuente, cuánto tarda, qué falla y cuánto dura lo gratis |
 | `docs/investigacion/personas-sala.md` | Información pública profesional de las 47 personas de la sala (LinkedIn entero, perfil estructurado y búsqueda web con agentes): qué hay, cobertura por dato, quién queda pobre, coincidencias entre personas y límites para comparar con el scraper |
 | `docs/investigacion/lecciones-hackiamm.md` | Qué funcionó y qué no en el hackathon anterior, y piezas reutilizables |
 | `docs/investigacion/ideas.md` | Brainstorming del 12/12: las 10 ideas candidatas, votos de los ideadores, notas y preguntas del jurado simulado, lo que ya existe para cada una y las tres finalistas |

@@ -9,6 +9,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # so the functio
 
 from _motor import EXTERNAL, LOCAL, Json, engine, signed_in  # noqa: E402
 
+import redactar  # noqa: E402
+
+redactar.calentar()  # loads the Claude SDK in the background at cold start: the first draft does not pay for the import
+
 
 class handler(Json):
     def post(self, body):

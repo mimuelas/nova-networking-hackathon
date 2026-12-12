@@ -126,6 +126,9 @@ window.ReiNetVivo = (() => {
       ? `<p class="label">Leído en directo el ${esc(when)} · guardado solo para esta demo · <button class="linkish" type="button" id="vivoFresh">Volver a leer ahora</button></p>`
       : `<p class="label">Total ${secs(r.ms)} · fuentes públicas, cada dato con su origen${r.guardado && r.guardado.guardado ? " · guardado solo para esta demo" : ""}</p>`) + profile(r);
     if (kept) $("#vivoFresh", body).addEventListener("click", () => view(kit, name, linkedin, true));
+    // the chat screen (chat.js) reads this to talk as this person's agent
+    try { sessionStorage.setItem("reinet:vivo", JSON.stringify({ nombre: (r.perfil && r.perfil.nombre) || name, ficha: r.ficha })); } catch { /* private mode: the chat opens without the profile */ }
+    body.insertAdjacentHTML("beforeend", `<p class="vivo-agent"><button class="key primary block" type="button" data-go="#/chat/vivo">${lu("sparkles", 18)} Hablar con mi agente</button></p>`);
     $$("[data-li]", body).forEach((b) => b.addEventListener("click", () => view(kit, name, b.dataset.li)));
     outside(root, { ficha: r.ficha });
   }
