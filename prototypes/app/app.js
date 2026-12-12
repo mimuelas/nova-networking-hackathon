@@ -70,8 +70,8 @@
     state.toastT = setTimeout(() => t.classList.remove("on"), 2200);
   }
 
-  // Changing screens is a soft crossfade: the old view stays on top as a fading copy (no ids, inert)
-  // while the new one fades in underneath. The swap itself stays synchronous for the code after mount().
+  // Changing screens fades out, then in: the old view stays on top as a fading copy (no ids, inert)
+  // and the new one fades in underneath once it has gone. The swap itself stays synchronous for the code after mount().
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   function mount(html, mood) {
     phone.dataset.mood = mood;
@@ -86,7 +86,7 @@
       old.setAttribute("aria-hidden", "true");
       Object.assign(old.style, { left: `${r.left - p.left}px`, top: `${r.top - p.top}px`, width: `${r.width}px`, height: `${r.height}px` });
       phone.appendChild(old);
-      setTimeout(() => old.remove(), 320);
+      setTimeout(() => old.remove(), 220);
     }
     app.innerHTML = html;
     const v = app.firstElementChild;

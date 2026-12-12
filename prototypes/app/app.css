@@ -130,12 +130,12 @@ p { margin: 0; }
 main#app { flex: 1; display: flex; flex-direction: column; }
 .view { flex: 1; display: flex; flex-direction: column; padding: 0 var(--pad) var(--sp-6); }
 /* backwards, not both: a kept final keyframe would override drags, exits and the splash fade-out */
-/* screen changes are a plain crossfade: the new view fades in while the old one (.ghost, from mount()) fades out on top */
-.view.enter { animation: viewIn 0.34s ease 0.06s backwards; }
+/* screen changes fade out, then in: the old view (.ghost, from mount()) fades out on top, then the new one fades in */
+.view.enter { animation: viewIn 0.3s ease 0.16s backwards; }
 @keyframes viewIn { from { opacity: 0; } to { opacity: 1; } }
 .view.ghost {
   position: absolute; z-index: 20; overflow: hidden; pointer-events: none;
-  background: var(--alu-2); animation: viewOut 0.3s ease forwards;
+  background: var(--alu-2); animation: viewOut 0.18s ease forwards;
 }
 @keyframes viewOut { to { opacity: 0; } }
 .deck-head.swap, .card.in.fade { animation: viewIn 0.34s ease backwards; }
