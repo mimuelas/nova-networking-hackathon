@@ -489,7 +489,7 @@
   function viewReading(pid) {
     const f = feedOf(pid);
     if (!f) return go("#/entrar");
-    const STEP = 2000, SPIN = 1300, ROW = 56;
+    const STEP = 1000, SPIN = 650, ROW = 56;
     mount(`
       <section class="view gen reading">
         <div class="gen-in">
@@ -523,19 +523,19 @@
       if (i < rows.length) setTimeout(tick, STEP);
       else setTimeout(() => { if (document.body.contains(list)) go(`#/herramientas/${pid}`); }, STEP);
     };
-    setTimeout(tick, 300);
+    setTimeout(tick, 150);
   }
 
   // ---------- 02b · more tools to connect (mock), after the profile loader ----------
   const MORE_TOOLS = [
-    ["grokbot", "GrokBot", "Tus chats y notas con el bot"],
-    ["notion", "Notion", "Tus documentos y proyectos"],
-    ["gmail", "Gmail", "Con quién te escribes y cada cuánto"],
-    ["gcal", "Google Calendar", "Tus huecos libres para proponer un café"],
+    ["grokbot", "GrokBot"],
+    ["notion", "Notion"],
+    ["gmail", "Gmail"],
+    ["gcal", "Google Calendar"],
   ];
   const EXTRA_TOOLS = [
-    ["linkedin", "LinkedIn", "Tu red y tu trayectoria completas"],
-    ["slack", "Slack", "Las comunidades en las que estás"],
+    ["linkedin", "LinkedIn"],
+    ["slack", "Slack"],
   ];
   // Brand marks from Simple Icons (CC0, simple-icons 16.40.0), one path each in its brand colour.
   // Grok has no mark there, so GrokBot gets a neutral chat glyph rather than an invented logo.
@@ -557,12 +557,12 @@
     if (!f) return go("#/entrar");
     const o = onb(pid);
     o.tools = o.tools || [];
-    const row = ([k, t, d]) => {
+    const row = ([k, t]) => {
       const on = o.tools.includes(k), [hex, path] = TOOL_LOGO[k] || ["#111110", ""];
       return `<div class="tool-card${on ? " ok" : ""}" data-k="${k}">
         <span class="tool-logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="${hex}"><path d="${path}"/></svg></span>
         <button class="plug" type="button" aria-pressed="${on}" aria-label="${on ? "Desconectar" : "Conectar"} ${esc(t)}">${PLUG}</button>
-        <span class="tool-t"><b>${esc(t)}</b><span>${esc(d)}</span></span>
+        <span class="tool-t"><b>${esc(t)}</b></span>
         <span class="tool-st">${on ? "Conectado" : ""}</span>
       </div>`;
     };
