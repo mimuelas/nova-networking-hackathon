@@ -566,7 +566,7 @@
         <h1 class="title">¿Qué buscas?</h1>
         <p class="sub">Te marcamos lo que encaja con tu perfil. Puedes elegir más de una.</p>
         <div class="picks tiles" id="picks">${GOALS.filter(([k]) => k !== "otro").map(([k, t, d]) => choice(k, t, d, o.buscas.includes(k), k === sug, GOAL_ICON[k])).join("")}</div>
-        <div class="search-box other" id="otherBox"><input id="other" type="text" autocomplete="off" aria-label="Otra cosa que buscas" placeholder="Otro: cuéntanos qué buscas" value="${esc(o.otro || "")}"></div>
+        <div class="search-box other${(o.otro || "").trim() ? " on" : ""}" id="otherBox"><input id="other" type="text" autocomplete="off" aria-label="Otra cosa que buscas" placeholder="Otro: cuéntanos qué buscas" value="${esc(o.otro || "")}"><span class="pick-c" aria-hidden="true">${CHECK}</span></div>
         <div class="actions one onb-act"><button class="key primary block" type="button" id="goalNext" data-go="#/como/${esc(pid)}">Seguir</button></div>
       </section>`, "connect");
     const next = $("#goalNext");
@@ -584,6 +584,7 @@
       o.otro = e.target.value;
       const has = !!o.otro.trim();
       o.buscas = o.buscas.filter((x) => x !== "otro").concat(has ? ["otro"] : []);
+      $("#otherBox").classList.toggle("on", has);
       syncGoals();
       next.disabled = !o.buscas.length;
     });
@@ -599,7 +600,7 @@
         ${onbTop(`#/busca/${esc(pid)}`, 3)}
         <h1 class="title">¿Cómo te gusta conectar?</h1>
         <p class="sub">Elige una o varias. Así te proponemos el primer paso que más te va.</p>
-        <div class="picks tiles" id="picks">${WAYS.map(([k, t, d]) => choice(k, t, d, o.como.includes(k), false, WAY_ICON[k])).join("")}</div>
+        <div class="picks tiles stacked" id="picks">${WAYS.map(([k, t, d]) => choice(k, t, d, o.como.includes(k), false, WAY_ICON[k])).join("")}</div>
         <div class="actions one onb-act"><button class="key primary block" type="button" id="next">Buscar</button></div>
       </section>`, "connect");
     const next = $("#next");
