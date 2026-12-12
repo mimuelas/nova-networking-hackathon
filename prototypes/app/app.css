@@ -996,6 +996,10 @@ h1[tabindex="-1"]:focus, .sheet:focus { outline: none; }
 
 /* reminders: how many (a segmented 1-2-3) and how often */
 .rem { display: flex; flex-direction: column; gap: var(--sp-2_5); margin-top: var(--sp-2); }
+.rem-says { display: flex; align-items: flex-start; gap: var(--sp-2); margin: 0; font-size: var(--fs-xs); color: var(--grey); line-height: 1.4; }
+.rem-says svg { flex: none; margin-top: 1px; color: var(--ink-2); }
+.rem-says b { color: var(--ink); font-weight: 600; }
+.sheet .section .field { margin-top: var(--sp-2); }
 .seg { align-self: flex-start; display: inline-flex; gap: 2px; padding: 4px; border-radius: var(--r-pill); background: var(--alu-1); }
 .seg-b { min-width: 48px; height: 36px; border: 0; border-radius: var(--r-pill); background: transparent; color: var(--ink-2); font: inherit; font-weight: 600; cursor: pointer; transition: background 0.25s var(--ease-glide), color 0.25s; }
 .seg-b[aria-pressed="true"] { background: var(--ink); color: var(--alu-3); }

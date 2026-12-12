@@ -1259,7 +1259,7 @@
     const isCafe = cafe || /café/i.test(base);
     const ch = channelOf(p, step);
     const slots = isCafe ? freeSlots() : [];
-    // a message (not a café) can nudge again if there is no answer: 1 to 3 reminders, and how often
+    // a message or a café proposal can nudge again if there is no answer: 1 to 3 reminders, and how often
     const FREQ = [["3d", "Cada 3 días"], ["1s", "Cada semana"], ["2s", "Cada 2 semanas"]];
     const st = { slot: 0, edited: false, rem: 2, freq: "1s" };
     const remSays = () => `${st.rem} recordatorio${st.rem > 1 ? "s" : ""}, ${FREQ.find((x) => x[0] === st.freq)[1].toLowerCase()}`;
@@ -1268,23 +1268,26 @@
       const m = /café/i.test(base) ? base : base.replace(/\s*$/, " ¿Te apetece un café de 20 minutos?");
       return `${m} Mirando mi calendario, ¿te va bien ${slots[st.slot].says}? Si no, dime otro hueco.`;
     };
+    // order: who and how first, then the message, then what happens if there's no answer (and, for a café, when)
     const sh = sheet(`
       <h2 class="title">${isCafe ? "Café con" : "Borrador para"} ${esc(first(p.nombre))}</h2>
-      <p class="label">Escrito como escribes tú. Cámbialo lo que quieras.</p>
-      <textarea class="field" id="draft" aria-label="Mensaje">${esc(text())}</textarea>
-      ${isCafe ? `<div class="section"><span class="label">Huecos libres en tu calendario</span>
-        <div class="chips" id="slots">${slots.map((x, k) => `<button class="chip" type="button" data-slot="${k}" aria-pressed="${k === st.slot}">${esc(x.chip)}</button>`).join("")}</div></div>`
-      : `<div class="section"><span class="label">Recordatorios si no contesta</span>
-        <div class="rem">
-          <div class="seg" id="remN" role="group" aria-label="Cuántos recordatorios">${[1, 2, 3].map((n) => `<button class="seg-b" type="button" data-n="${n}" aria-pressed="${n === st.rem}">${n}</button>`).join("")}</div>
-          <div class="chips" id="remF" role="group" aria-label="Cada cuánto">${FREQ.map(([k, t]) => `<button class="chip" type="button" data-f="${k}" aria-pressed="${k === st.freq}">${t}</button>`).join("")}</div>
-        </div></div>`}
       <div class="route">
         <div class="route-row"><span class="k">Para</span>${face(p.id, p.nombre, "rt-av")}<span class="rt-t"><b>${esc(p.nombre)}</b><span>${esc([p.rol, p.empresa].filter(Boolean).join(" · "))}</span></span></div>
         <div class="route-row"><span class="k">Cómo</span><span class="rt-ic">${lu(ch.kind === "email" ? "mail" : "linkedin", 18)}</span><span class="rt-t"><b>${ch.kind === "email" ? "Un correo desde tu cuenta" : "Un mensaje de LinkedIn desde tu perfil"}</b><span>${esc(ch.valor)}${ch.fuente === "Simulado" ? " · simulado" : ""}</span></span></div>
-        ${isCafe ? `<div class="route-row"><span class="k"></span><span class="rt-ic">${lu("calendar-days", 18)}</span><span class="rt-t"><b>Y una invitación en tu calendario</b><span id="slotSays">${esc(slots[st.slot].says)}</span></span></div>`
-          : `<div class="route-row"><span class="k"></span><span class="rt-ic">${lu("bell", 18)}</span><span class="rt-t"><b id="remSays">${esc(remSays())}</b><span>Solo si no contesta. Paran en cuanto responda.</span></span></div>`}
+        ${isCafe ? `<div class="route-row"><span class="k"></span><span class="rt-ic">${lu("calendar-days", 18)}</span><span class="rt-t"><b>Y una invitación en tu calendario</b><span id="slotSays">${esc(slots[st.slot].says)}</span></span></div>` : ""}
       </div>
+      <div class="section">
+        <span class="label">Escrito como escribes tú. Cámbialo lo que quieras.</span>
+        <textarea class="field" id="draft" aria-label="Mensaje">${esc(text())}</textarea>
+      </div>
+      <div class="section"><span class="label">Recordatorios si no contesta</span>
+        <div class="rem">
+          <div class="seg" id="remN" role="group" aria-label="Cuántos recordatorios">${[1, 2, 3].map((n) => `<button class="seg-b" type="button" data-n="${n}" aria-pressed="${n === st.rem}">${n}</button>`).join("")}</div>
+          <div class="chips" id="remF" role="group" aria-label="Cada cuánto">${FREQ.map(([k, t]) => `<button class="chip" type="button" data-f="${k}" aria-pressed="${k === st.freq}">${t}</button>`).join("")}</div>
+          <p class="rem-says">${lu("bell", 16)}<span><b id="remSays">${esc(remSays())}</b> · solo si no contesta, y paran en cuanto responda.</span></p>
+        </div></div>
+      ${isCafe ? `<div class="section"><span class="label">Huecos libres en tu calendario</span>
+        <div class="chips" id="slots">${slots.map((x, k) => `<button class="chip" type="button" data-slot="${k}" aria-pressed="${k === st.slot}">${esc(x.chip)}</button>`).join("")}</div></div>` : ""}
       <div class="actions-in col"><button class="key primary block" type="button" id="send">Enviar</button><button class="key quiet ghost block" type="button" id="keep">Seguir viendo</button></div>`);
     const ta = $("#draft", sh);
     ta.addEventListener("input", () => (st.edited = true));
@@ -1297,7 +1300,7 @@
       ta.value = st.edited && ta.value.includes(prev) ? ta.value.replace(prev, slots[st.slot].says) : st.edited ? ta.value : text();
       $("#slotSays", sh).textContent = slots[st.slot].says;
     });
-    if (!isCafe) {
+    {
       const pickRem = (attr, key, conv) => (e) => {
         const b = e.target.closest(`[data-${attr}]`); if (!b) return;
         st[key] = conv(b.dataset[attr]);
@@ -1312,7 +1315,7 @@
       if (!ta.value.trim()) { ta.focus(); return; }
       vibrate(12);
       const how = ch.kind === "email" ? "por correo" : "por LinkedIn";
-      state.sent.push({ pid, kind: isCafe ? "cafe" : "mensaje", id: p.id, name: p.nombre, at: now(), sub: isCafe ? `${how}, para ${slots[st.slot].says}` : `${how}, con ${remSays()}` });
+      state.sent.push({ pid, kind: isCafe ? "cafe" : "mensaje", id: p.id, name: p.nombre, at: now(), sub: isCafe ? `${how}, para ${slots[st.slot].says}, con ${remSays()}` : `${how}, con ${remSays()}` });
       toast(isCafe ? `Café propuesto a ${first(p.nombre)}` : `Mensaje enviado a ${first(p.nombre)}`,
         isCafe ? `${how[0].toUpperCase()}${how.slice(1)}, para ${slots[st.slot].says}` : `${how[0].toUpperCase()}${how.slice(1)}, con ${remSays()} si no contesta`, "check");
       closeSheet();
