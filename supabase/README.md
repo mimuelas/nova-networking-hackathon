@@ -49,7 +49,17 @@ if bd.conectado():                          # False si faltan las variables; el 
 
 `guardar_persona` acepta los nombres del motor (nombre, titular, ciudad, empresa, ofrece, busca…) o los de las columnas; empareja por id, alias o LinkedIn y, si la persona es nueva, le da un id `p-<uuid>`. Volver a guardar una fuente (`persona, tipo, url`) sustituye sus datos, no los duplica.
 
-Node (funciones `api/*.js`): `api/_supabase.js`.
+Node (funciones `api/*.js`): no hay módulo aparte; `api/_auth.js` comprueba el token del usuario y la tabla `agent_state` se lee por REST con la clave `service_role`.
+
+## Cliente del navegador
+
+`prototypes/app/db.js` (con `prototypes/app/vendor/supabase-2.120.0.js`, la librería oficial en versión fija, sin compilación). Deja `window.ReiNetDB`:
+
+- `await ReiNetDB.ready`: la cuenta y los mensajes de quien ya tenía sesión, o `null`.
+- `await ReiNetDB.token()`: el token de acceso para mandar `Authorization: Bearer …` a las rutas de `api/`.
+- `ReiNetDB.account()`: la fila de `accounts` (`id`, `email`, `name`, `picture`, `app_pid`, `person_id`…).
+
+`app.js` lo usa para entrar (Google o anónimo), unir la cuenta al perfil elegido y guardar cada 1,5 s lo que cambie del onboarding, el progreso, los avisos vistos y los mensajes enviados. El navegador conserva una copia (`reinet:sesion`) solo para pintar al instante; al abrir, manda lo que hay en la base. Si Supabase no responde, la app sigue con esa copia.
 
 ## Cambiar el esquema y cargar datos
 

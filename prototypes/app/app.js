@@ -136,10 +136,11 @@
   // for moves the person didn't ask for (splash, loaders, redirects): no new history entry
   function redirect(hash) { location.replace(hash); }
 
-  // ---------- account (prototype) ----------
-  // You sign in with Google; the Google email is the account. There is no server: what Google returns
-  // (email, name, photo) stays in this browser's localStorage and is never sent anywhere.
-  // "reinet:cuentas" maps email -> profile id, "reinet:sesion" is who is signed in now.
+  // ---------- account ----------
+  // You sign in with Google and the account lives in Supabase (db.js, table accounts): email, name, photo,
+  // the profile you chose, onboarding, progress and sent messages. localStorage only keeps a copy so the
+  // screens can read it at once: "reinet:cuentas" maps email -> profile id, "reinet:sesion" is who is signed in.
+  const DB = window.ReiNetDB;
   const ACC = "reinet:cuentas", SES = "reinet:sesion";
   // Page someone asked for before signing in; opened once they are in (this tab only).
   const WANTED = "reinet:destino";
@@ -158,13 +159,36 @@
     if (!s || pid === "EMPRESA" || s.pid === pid) return;
     if (s.email) { const a = accounts(); a[s.email] = pid; localStorage.setItem(ACC, JSON.stringify(a)); }
     localStorage.setItem(SES, JSON.stringify({ ...s, pid }));
+    DB.bind(pid);
   }
-  // Entering by picking your name (no Google): a session without email, kept in this browser only.
+  // Entering by picking your name (no Google): a session without email, on an anonymous account.
   function ensureSession(name) {
-    if (!session()) localStorage.setItem(SES, JSON.stringify({ email: "", name: name || "", picture: "", pid: null }));
+    if (session()) return;
+    localStorage.setItem(SES, JSON.stringify({ email: "", name: name || "", picture: "", pid: null }));
+    DB.anonymous(name).then(() => { const s = session(); if (s && s.pid) DB.bind(s.pid); });
+  }
+  // What the database holds for the signed-in account replaces what this browser remembered.
+  function restore(snap) {
+    if (!snap || !snap.account) return false;
+    const a = snap.account, progress = a.progress || {};
+    localStorage.setItem(SES, JSON.stringify({ email: a.email || "", name: a.name || "", picture: a.picture || "", pid: a.app_pid || null }));
+    if (a.email && a.app_pid) { const m = accounts(); m[a.email] = a.app_pid; localStorage.setItem(ACC, JSON.stringify(m)); }
+    state.onb = a.onboarding || {};
+    state.idx = progress.idx || {};
+    state.flows = progress.flows || {};
+    state.sent = snap.messages || [];
+    localStorage.setItem(TIPS, JSON.stringify(a.tips || {}));
+    return true;
+  }
+  // Keeps the account in the database up to date: db.js writes only what changed.
+  function sync() {
+    if (session()) DB.save({ onboarding: state.onb, progress: { idx: state.idx, flows: state.flows }, tips: readJson(TIPS, {}) }, state.sent);
   }
   function signOut() {
+    sync();
+    DB.signOut();
     localStorage.removeItem(SES);
+    Object.assign(state, { onb: {}, idx: {}, flows: {}, sent: [] });
     // Otherwise Google would sign the same account back in without asking.
     if (window.google && google.accounts) google.accounts.id.disableAutoSelect();
   }
@@ -239,11 +263,15 @@
     const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
     return JSON.parse(new TextDecoder().decode(bytes));
   }
-  function onGoogle(response) {
+  let gsiNonce = null;
+  async function onGoogle(response) {
     let who;
     try { who = readIdToken(response.credential); } catch { who = null; }
     if (!who || !who.email) return toast("Google no ha devuelto tu cuenta. Prueba otra vez.");
-    const pid = signIn({ email: String(who.email).toLowerCase(), name: who.name || who.given_name, picture: who.picture });
+    toast("Entrando…");
+    // The account is opened in Supabase with Google's token; if that fails, the session stays in this browser.
+    const snap = await DB.google(response.credential, gsiNonce && gsiNonce.raw).catch(() => null);
+    const pid = restore(snap) ? session().pid : signIn({ email: String(who.email).toLowerCase(), name: who.name || who.given_name, picture: who.picture });
     vibrate(8);
     const wanted = sessionStorage.getItem(WANTED);
     sessionStorage.removeItem(WANTED);
@@ -315,7 +343,7 @@
         </div>` : ""}
         <p class="foot"><button class="linkish" type="button" id="company">Buscar perfiles como empresa</button></p>
         ${login ? "" : `<p class="foot acct">${acct.picture ? `<img class="acct-pic" src="${esc(acct.picture)}" alt="" referrerpolicy="no-referrer">` : ""}<b>${esc(acct.email || acct.name || "")}</b> <button class="linkish" type="button" data-go="#/salir">Cambiar</button></p>`}
-        <p class="foot note">${login ? `De Google solo leemos tu nombre, tu correo y tu foto, y se quedan en este dispositivo. <a class="linkish" href="../privacidad/">Privacidad</a>` : "Datos del reto con respuestas simuladas. Eventos de Luma reales, consultados el 12/12."}</p>
+        <p class="foot note">${login ? `De Google solo leemos tu nombre, tu correo y tu foto, y los guardamos en tu cuenta de ReiNet. <a class="linkish" href="../privacidad/">Privacidad</a>` : "Datos del reto con respuestas simuladas. Eventos de Luma reales, consultados el 12/12."}</p>
       </section>`, "start");
     typewriter($("#tw"));
     const q = $("#q"), res = $("#res"), clear = $("#clear");
@@ -355,9 +383,10 @@
       $("#gsiFallback").addEventListener("click", () => toast(gsi === "error" ? "No se ha podido cargar Google. Comprueba la conexión." : "Cargando el acceso con Google…"));
       // Google's own button (it handles the sign-in) sits invisibly over our Google key, same size,
       // so the key keeps the project's look and the click still goes to Google; until it loads, our key toasts
-      loadGoogle().then(() => {
+      Promise.all([loadGoogle(), DB.nonce()]).then(([, nonce]) => {
         if (!app.contains(slot)) return;
-        google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: onGoogle, auto_select: false, ux_mode: "popup" });
+        gsiNonce = nonce;
+        google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: onGoogle, nonce: nonce.hashed, auto_select: false, ux_mode: "popup" });
         slot.innerHTML = "";
         google.accounts.id.renderButton(slot, { type: "standard", shape: "pill", theme: "outline", size: "large", text: "continue_with", locale: "es", width: Math.round(slot.getBoundingClientRect().width) || 120 });
         slot.classList.add("on");
@@ -1772,12 +1801,25 @@
   reset.className = "reset"; reset.type = "button"; reset.setAttribute("aria-label", "Reiniciar la demo");
   reset.innerHTML = `${lu("rotate-ccw", 16)}<span>Reiniciar</span>`;
   function resetDemo() {
-    Object.keys(localStorage).filter((k) => k.startsWith("reinet")).forEach((k) => localStorage.removeItem(k));
-    history.replaceState(null, "", location.pathname);
-    location.reload();
+    clearInterval(syncT);
+    DB.reset().finally(() => {
+      Object.keys(localStorage).filter((k) => k.startsWith("reinet")).forEach((k) => localStorage.removeItem(k));
+      history.replaceState(null, "", location.pathname);
+      location.reload();
+    });
   }
   reset.addEventListener("click", resetDemo);
   document.body.appendChild(reset);
   window.addEventListener("hashchange", route);
-  route();
+  // Start: the account comes from the database. A session this browser remembers but Supabase does not know
+  // is from before the database: with a Google email it signs in again, without one it becomes anonymous.
+  const syncT = setInterval(sync, 1500);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) sync(); });
+  DB.ready.then((snap) => {
+    const old = session();
+    if (!restore(snap) && old) {
+      if (old.email) localStorage.removeItem(SES);
+      else DB.anonymous(old.name).then(() => { if (old.pid) DB.bind(old.pid); });
+    }
+  }).finally(route);
 })();
