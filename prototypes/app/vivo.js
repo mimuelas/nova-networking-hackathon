@@ -50,11 +50,22 @@ window.ReiNetVivo = (() => {
   const why = (m) => m.replace(/^Works in (.+)$/, "Trabaja en $1").replace(/^Their role says.*$/, "Su cargo encaja con lo que buscas")
     .replace(/^Their headline matches.*$/, "Su titular coincide con lo que buscas").replace(/^Their public profile mentions (.+)$/, "Su perfil menciona $1");
 
+  // Someone who has just picked their name gets an anonymous account a moment later: wait for its token (up to 8 s)
+  // instead of calling without one, which the server refuses.
+  async function token() {
+    for (let i = 0; i < 32; i++) {
+      const t = await window.ReiNetDB.token();
+      if (t) return t;
+      await new Promise((ok) => setTimeout(ok, 250));
+    }
+    return null;
+  }
   async function tool(name, args) {
-    const t = await window.ReiNetDB.token();
+    const t = await token();
     const r = await fetch("/api/tool", { method: "POST", headers: { "Content-Type": "application/json", ...(t ? { Authorization: `Bearer ${t}` } : {}) },
       body: JSON.stringify({ name, arguments: args }) });
     const d = await r.json().catch(() => ({}));
+    if (r.status === 401) throw new Error("No hemos podido abrir tu sesión. Vuelve atrás y entra otra vez.");
     if (!r.ok) throw new Error(d.error || `El servidor contestó ${r.status}`);
     return d.result;
   }
