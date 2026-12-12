@@ -1100,7 +1100,7 @@ h1[tabindex="-1"]:focus, .sheet:focus { outline: none; }
 .cc-a ul, .cc-a ol { margin: var(--sp-2) 0 0; padding-left: var(--sp-5); }
 .chat-card.peer { background: var(--orange-wash); box-shadow: none; }
 .chat-card.peer .rt-av { background: var(--surface); }
-.chat-card textarea.cc-text { min-height: 168px; margin-top: var(--sp-3); font-size: var(--fs-md); background: var(--alu-3); }
+.chat-card textarea.cc-text { min-height: 96px; margin-top: var(--sp-3); font-size: var(--fs-md); background: var(--alu-3); }
 .chat-card textarea.cc-text[readonly] { color: var(--ink-2); }
 .cc-facts { margin-top: var(--sp-2_5); }
 .cc-facts summary { cursor: pointer; font-size: var(--fs-sm); font-weight: 550; padding: var(--sp-1) 0; }

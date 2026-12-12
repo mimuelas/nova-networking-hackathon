@@ -16,7 +16,7 @@ import mcp_server  # noqa: E402
 # What the agent gets. Left out on purpose: feed (20 KB, the decks are served one by one), personas and cifras
 # (not useful in a chat), preparar_mensaje and redactar_mensaje (the agent drafts itself, through proponer_borrador),
 # vigia_* (writes to disk; a serverless function has none).
-AGENT = ["sala_buscar", "sala_ficha", "sala_recomendaciones", "sala_oportunidades", "leer_publicaciones",
+AGENT = ["buscar_persona", "sala_buscar", "sala_ficha", "sala_recomendaciones", "sala_oportunidades", "leer_publicaciones",
          "buscar_fuera", "enriquecer_perfil", "anuncios_marca", "reactivar", "conocer", "rutas", "eventos", "buscar_perfiles"]
 
 by_name = {t["name"]: t for t in mcp_server.TOOLS}

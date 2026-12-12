@@ -73,7 +73,7 @@ const ENGINE = new Set(ENGINE_TOOLS.map((t) => t.name));
 
 // What the chat shows while a tool runs
 const LABEL = {
-  sala_buscar: "Buscando en la sala", sala_ficha: "Leyendo su ficha", sala_recomendaciones: "Viendo con quién hablar en la sala",
+  buscar_persona: "Buscando a esa persona en vivo", sala_buscar: "Buscando en la sala", sala_ficha: "Leyendo su ficha", sala_recomendaciones: "Viendo con quién hablar en la sala",
   sala_oportunidades: "Mirando vacantes y proyectos abiertos", leer_publicaciones: "Leyendo lo que publica",
   buscar_fuera: "Buscando fuera de la sala", enriquecer_perfil: "Leyendo su perfil público", anuncios_marca: "Mirando los anuncios de la marca",
   reactivar: "Repasando a quién ya conoces", conocer: "Buscando gente afín", rutas: "Buscando quién hizo ese camino",
@@ -99,6 +99,7 @@ Hoy es ${hoy} (hora de Madrid). Estamos en el hackathon Claude Community × Nova
 Qué datos tienes:
 - La sala del hackathon: 47 personas reales (43 participantes y 4 jueces) con su ficha pública (BuilderBase, LinkedIn, web). Herramientas sala_*; sus ids empiezan por S-. Para saber el id de alguien, también el de ${nombre}, usa sala_buscar con su nombre.
 - El dataset del reto: 200 personas SIMULADAS por la organización (ids R001-R200). Herramientas reactivar, conocer, rutas, eventos y buscar_perfiles.${datasetId ? ` El id de ${nombre} para esas herramientas es ${datasetId}.` : ""} Cuando cites a alguien del dataset, di que es un perfil simulado.
+- Cualquier persona, esté o no en la sala: buscar_persona (nombre y, si lo hay, una pista o su LinkedIn) monta su ficha en vivo con fuentes; tarda 6-9 segundos.
 - Fuera de la sala: buscar_fuera y enriquecer_perfil leen resultados públicos en vivo y tardan unos segundos; anuncios_marca lee la biblioteca de anuncios de Meta.
 - Las herramientas de ${nombre}: Gmail ${connectors.gmail ? "conectado" : "sin conectar"}, Telegram ${connectors.telegram ? "enlazado" : "sin enlazar"}. Se conectan en Configuración › Herramientas; si te piden algo que las necesita y no están, dilo en una frase.
 
