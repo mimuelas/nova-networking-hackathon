@@ -124,7 +124,7 @@
         <div class="start-c">
         <span class="wordmark">ReiNet</span>
         <h1 class="display">Haz crecer tu red.</h1>
-        <p class="typer">En cuestión de segundos, te encontramos a <span class="tw"><span id="tw" aria-hidden="true"></span><i class="caret"></i></span><span class="sr">tu próximo cofounder, compañero de trabajo o empleado.</span></p>
+        <p class="typer">En cuestión de segundos, te encontramos a<br><span class="tw"><span id="tw" aria-hidden="true"></span><i class="caret"></i></span><span class="sr">tu próximo cofounder, compañero de trabajo o empleado.</span></p>
         <div class="search">
           <label class="sr" for="q">Entra como alguien del reto: busca tu nombre</label>
           <div class="search-box">
