@@ -8,6 +8,7 @@ Usage:
   python -I prototypes/app/build_data.py <path to reinet/web/data.js>
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -16,32 +17,93 @@ from pathlib import Path
 PEOPLE = ["R004", "R006", "R021", "R191", "R024", "R114", "R097"]
 PREPARED = ["J-RAMON", "J-CRISTIAN", "J-JAVIER", "J-EDUARDO", "T-ALEX", "T-MIGUEL", "T-ANGIE"]
 
-# The engine puts "Equipo ReiNet" as the company of the team. Show where each one really works:
-# Angie from her BuilderBase bio (analisis/builderbase/participants.json, read 11/12),
-# Alex confirmed by Angels on 12/12, Miguel from his LinkedIn (analisis/sala/linkedin/perfiles.json, 12/12).
-TEAM_COMPANY = {
+# Prepared profiles (team and jury) take their facts from the LinkedIn profiles read on 12/12
+# (analisis/sala/linkedin/perfiles.json), so the front shows the real data, not the engine's placeholders.
+LINKEDIN = Path(__file__).resolve().parents[2] / "analisis" / "sala" / "linkedin" / "perfiles.json"
+LINKEDIN_ID = {
+    "T-ANGIE": "a9fac5c6-571e-4011-a639-6286ff59aa95",
+    "T-ALEX": "84e428d3-6f5f-4bab-842e-2187e471b5b8",
+    "T-MIGUEL": "dd18333f-e3dd-4dcd-8a52-751784208d8a",
+    "J-RAMON": "judge-ramon-rodriganez",
+    "J-CRISTIAN": "judge-cristian-garcia",
+    "J-JAVIER": "judge-javier-sanchez-vadillo",
+    "J-EDUARDO": "judge-eduardo-garcia-garzon",
+}
+# Company decided by Angels on 12/12 where LinkedIn's "current company" is not the one to show:
+# Angie from her BuilderBase bio (haddock and Stockagile), Alex confirmed (LinkedIn lists UCM AI first).
+COMPANY = {
     "T-ANGIE": "haddock · Stockagile",
     "T-ALEX": "The Overcode",
-    "T-MIGUEL": "Syneron Solutions",
 }
+PLACEHOLDER = "(rellenar"
 
 
-def fix_team(node):
-    """Replace the placeholder company of each team member wherever their record appears."""
+def short_role(headline):
+    """First title of a LinkedIn headline: 'Senior Data Engineer | Data Architect · …' -> 'Senior Data Engineer'."""
+    h = (headline or "").split("|")[0]
+    for sep in (" @ ", " at ", " · "):
+        h = h.split(sep)[0]
+    return h.strip() or None
+
+
+def city(location):
+    """'Logroño, La Rioja, España' -> 'Logroño'; 'Madrid y alrededores' -> 'Madrid'."""
+    return (location or "").split(",")[0].replace(" y alrededores", "").strip() or None
+
+
+def linkedin_facts():
+    """Facts per prepared id: role, company, city and three topics, from the saved LinkedIn profiles."""
+    if not LINKEDIN.exists():
+        return {}
+    by_id = {x["id"]: x for x in json.loads(LINKEDIN.read_text(encoding="utf-8"))}
+    facts = {}
+    for pid, lid in LINKEDIN_ID.items():
+        li = by_id.get(lid)
+        if not li:
+            continue
+        top = [t.strip() for t in (li.get("top_skills") or "").split("•") if t.strip()] or list(li.get("skills") or [])
+        top = [t for t in top if not re.search(r"\d+ validaci", t)]  # LinkedIn sometimes scrapes endorsement counts as skills
+        company = re.sub(r" y \d+( más)?$", "", li.get("current_company") or "").strip() or None
+        facts[pid] = {
+            "rol": short_role(li.get("headline")),
+            "empresa": COMPANY.get(pid) or company,
+            "ciudad": city(li.get("location")),
+            "temas": top[:3],
+        }
+    return facts
+
+
+def connect_prepared(node, facts):
+    """Put the LinkedIn facts on every record of a prepared person: the team's are replaced,
+    the jury's curated values are kept and only their empty fields are filled."""
     if isinstance(node, list):
         for x in node:
-            fix_team(x)
-    elif isinstance(node, dict):
-        real = TEAM_COMPANY.get(node.get("id"))
-        if real and node.get("empresa") == "Equipo ReiNet":
-            node["empresa"] = real
-        # a card keeps the person under "persona" and repeats the company in its "titular"
-        who = node.get("persona") if isinstance(node.get("persona"), dict) else node
-        real = TEAM_COMPANY.get(who.get("id"))
-        if real and isinstance(node.get("titular"), str):
-            node["titular"] = node["titular"].replace("Equipo ReiNet", real)
-        for v in node.values():
-            fix_team(v)
+            connect_prepared(x, facts)
+        return
+    if not isinstance(node, dict):
+        return
+    f = facts.get(node.get("id"))
+    if f:
+        team = node["id"].startswith("T-")
+        role_key = "cargo" if "cargo" in node else "rol"
+        for key, val in ((role_key, f["rol"]), ("empresa", f["empresa"]), ("ciudad", f["ciudad"])):
+            if val and (team or not node.get(key)) and (key in node or key == role_key):
+                node[key] = val
+        temas = node.get("temas")
+        if f["temas"] and isinstance(temas, list) and (team or not temas or str(temas[0]).startswith(PLACEHOLDER)):
+            node["temas"] = f["temas"]
+    # a card keeps the person under "persona": its headline and empty context come from the same facts
+    who = node.get("persona")
+    f = facts.get(who.get("id")) if isinstance(who, dict) else None
+    if f and who["id"].startswith("T-") and isinstance(node.get("titular"), str):
+        node["titular"] = " · ".join(x for x in (f["rol"], f["empresa"]) if x)
+    if f:
+        for c in node.get("contexto") or []:
+            if str(c.get("texto", "")).startswith(PLACEHOLDER) and f["temas"]:
+                c["texto"] = "Destaca en " + " · ".join(f["temas"])
+                c["fuente"] = "LinkedIn"
+    for v in node.values():
+        connect_prepared(v, facts)
 
 
 def main(src: Path) -> None:
@@ -62,7 +124,7 @@ def main(src: Path) -> None:
         "cifras": data["cifras"],
         "luma": data["luma"],
     }
-    fix_team(out)
+    connect_prepared(out, linkedin_facts())
     dst = Path(__file__).resolve().parent / "data.js"
     dst.write_text("// Generated by build_data.py from Alex's engine output. Do not edit.\nwindow.REINET = "
                    + json.dumps(out, ensure_ascii=False) + ";\n", encoding="utf-8")
