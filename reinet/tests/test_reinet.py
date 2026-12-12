@@ -405,5 +405,30 @@ except ValueError as e:
     _ea = str(e)
 check("persona abierta: pide nombre y apellido", "surname" in _ea, _ea)
 
+print("Feed de la app para alguien leído en vivo")
+_fuera_res = [{"titulo": "Laura Prieto Sanz - CTO at Datos SL | LinkedIn", "extracto": "AI and data in Madrid", "url": "https://es.linkedin.com/in/laura-prieto-ejemplo"}]
+_fetch2 = lambda q, n: [] if "-site:" in q else _filas[True] if f'"{_nom}"' in q else _fuera_res  # noqa: E731
+_leer2 = lambda u: dict(_leer(u), perfil=dict(_leer(u)["perfil"], titular="Founder at Motores SL | AI agents", foto="https://example.org/a.jpg"))  # noqa: E731
+_v = _ab.persona(S, _nom, fetch=_fetch2, leer=_leer2, guardar=False, motor=M)
+_f = _v.get("feed") or {}
+_cs = [c for cards in (_f.get("barajas") or {}).values() for c in cards]
+check("feed en vivo: id estable V-, quién es y de dónde sale", _v.get("pid") == "V-ada-ejemplo" and _f["quien"]["id"] == "V-ada-ejemplo" and _f["quien"]["cargo"] == "Founder"
+      and _f["quien"]["empresa"] == "Motores SL" and _f["quien"]["ciudad"] == "Madrid" and _f["quien"]["fuente"] == "perfil público" and _f["importado"]["experiencias"] == 1, str(_f.get("quien")))
+check("feed en vivo: conocer empieza por gente real (de fuera y de la sala), luego el dataset marcado; sin baraja reactivar",
+      [c["persona"]["fuente"] for c in _f["barajas"]["conocer"]][:2] == ["perfil público", "perfil público"] and _f["barajas"]["conocer"][0]["persona"]["id"].startswith("X-")
+      and any(c["persona"]["id"].startswith("S-") for c in _f["barajas"]["conocer"]) and "reactivar" not in _f["barajas"] and _f["barajas"].get("rutas") and _f["barajas"].get("eventos"),
+      str({k: len(v) for k, v in _f["barajas"].items()}))
+check("feed en vivo: cada tarjeta lleva motivo con fuente y primer paso; nadie real con correo",
+      all(c["por_que"] and c["motivos"] and all(m["fuente"] for m in c["motivos"]) and c["primer_paso"]["mensaje"] for c in _cs)
+      and not any(c["persona"]["email"].get("valor") for c in _f["barajas"]["conocer"] if c["persona"]["fuente"] != "dataset"))
+check("feed en vivo: el mensaje habla a la persona en segunda persona", "porque trabajas en" in _f["barajas"]["conocer"][0]["primer_paso"]["mensaje"], _f["barajas"]["conocer"][0]["primer_paso"]["mensaje"])
+check("feed en vivo: dice cuánto tardaron las tarjetas y no deja el perfil preparado dentro del motor",
+      {"cards from the engine", "people outside the room"} <= {x["fuente"] for x in _v["fuentes"]} and "V-ada-ejemplo" not in M.prep)
+_rk = next(k for k in S.by if not S.es_jurado(S.by[k]) and len(S.by[k]["nombre"].split()) >= 2)
+_rv = _ab.persona(S, None, pid=_rk, fetch=_fetch2, guardar=False, motor=M)
+check("feed en vivo: alguien de la sala también lo tiene, con su id de sala y sin salir él en sus tarjetas",
+      _rv["modo"].startswith("room") and _rv["pid"] == _rk and _rv["feed"]["quien"]["id"] == _rk and not any(c.get("persona", {}).get("id") == _rk for cards in _rv["feed"]["barajas"].values() for c in cards))
+check("feed en vivo: sin pedirlo, la respuesta no lleva feed ni gasta una búsqueda", "feed" not in _p)
+
 print(f"\n{ok} ok · {fail} fallos")
 sys.exit(1 if fail else 0)

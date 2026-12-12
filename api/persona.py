@@ -17,5 +17,6 @@ class handler(Json):
         if not signed_in(self.headers):
             return 401, {"error": "Sign in first: this lookup calls outside providers"}
         import abierto
-        sala = engine().mcp.sala()["S"]
-        return 200, abierto.persona(sala, body.get("nombre"), body.get("pista"), body.get("linkedin"), refrescar=bool(body.get("refrescar")))
+        mcp = engine().mcp
+        return 200, abierto.persona(mcp.sala()["S"], body.get("nombre"), body.get("pista"), body.get("linkedin"),
+                                    refrescar=bool(body.get("refrescar")), motor=mcp.M if body.get("feed") else None, pid=body.get("pid"))

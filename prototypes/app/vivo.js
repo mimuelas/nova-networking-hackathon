@@ -7,11 +7,40 @@
 // Then the same profile feeds `buscar_fuera` (people outside the room) and `redactar_mensaje` (Claude drafts).
 window.ReiNetVivo = (() => {
   let H = null, run = 0;
+  // The app reads one "feed" per person (who they are and their decks). For the people of the demo it comes in data.js;
+  // for someone looked up live the server builds it on the spot (reinet/motor/vivo.py) and it is put next to the others.
+  const FEEDS = "reinet:vivo-feeds"; // localStorage: { pid: feed } of the last people looked up on this browser
+  function install(feed, keep) {
+    const id = feed.quien.id, F = (window.REINET_FOTOS = window.REINET_FOTOS || {});
+    window.REINET.feeds[id] = feed;
+    if (feed.quien.foto && !F[id]) F[id] = feed.quien.foto;
+    Object.values(feed.barajas).forEach((l) => l.forEach((c) => { const p = c.persona; if (p && p.foto && !F[p.id]) F[p.id] = p.foto; }));
+    if (!keep) return;
+    try {
+      const all = JSON.parse(localStorage.getItem(FEEDS)) || {};
+      delete all[id]; all[id] = feed;
+      const ks = Object.keys(all);
+      while (ks.length > 3) delete all[ks.shift()];
+      localStorage.setItem(FEEDS, JSON.stringify(all));
+    } catch { /* storage full or blocked: the feed lives until reload and comes back from the server */ }
+  }
+  try { Object.values(JSON.parse(localStorage.getItem(FEEDS)) || {}).forEach((f) => install(f, false)); } catch { /* nothing kept */ }
+  // Opening the app on another browser: the account remembers who you are (V-… or S-…); the server kept your feed.
+  async function restore(s) {
+    if (!s || !/^(V|S)-/.test(s.pid || "") || window.REINET.feeds[s.pid]) return;
+    try {
+      const r = await Promise.race([tool("buscar_persona", { pid: s.pid, feed: true }), new Promise((_, no) => setTimeout(() => no(new Error("timeout")), 12000))]);
+      if (r && r.feed) install(r.feed, true);
+    } catch { /* the app opens on the name search instead */ }
+  }
   const ROWS = [
     ["LinkedIn profiles with that name", "Buscando tu perfil público…", "Perfil público encontrado", "Sin perfil público con ese nombre"],
     ["LinkedIn profile and posts", "Leyendo tu LinkedIn y tus publicaciones…", "LinkedIn y publicaciones leídos", "No se pudo leer el perfil"],
     ["open web by name", "Buscando qué se dice de ti en la web…", "Menciones en la web", "Sin menciones en la web"],
     ["ReiNet database", "", "Ya te habíamos leído: sale de la base de ReiNet", ""], // only when an earlier live read was kept
+    ["room data", "", "Estás en la sala: tu perfil ya estaba leído", ""],
+    ["cards from the engine", "Calculando tus tarjetas…", "Tus tarjetas, calculadas", ""],
+    ["people outside the room", "Buscando gente de fuera de la sala para ti…", "Gente de fuera de la sala para ti", "Nadie de fuera con un motivo claro"],
   ];
   const GOALS = [["vender", "Clientes"], ["contratar", "Equipo"], ["socio", "Socio"], ["inversion", "Inversión"]];
   // a company or a city tells namesakes apart; a LinkedIn link goes straight to the profile
@@ -22,7 +51,7 @@ window.ReiNetVivo = (() => {
     .replace(/^Their headline matches.*$/, "Su titular coincide con lo que buscas").replace(/^Their public profile mentions (.+)$/, "Su perfil menciona $1");
 
   async function tool(name, args) {
-    const t = await H.DB.token();
+    const t = await window.ReiNetDB.token();
     const r = await fetch("/api/tool", { method: "POST", headers: { "Content-Type": "application/json", ...(t ? { Authorization: `Bearer ${t}` } : {}) },
       body: JSON.stringify({ name, arguments: args }) });
     const d = await r.json().catch(() => ({}));
@@ -107,7 +136,7 @@ window.ReiNetVivo = (() => {
       </section>`, "connect");
     const root = $("#app .vivo"), body = $("#vivoBody", root);
     let r;
-    try { r = await tool("buscar_persona", { nombre: name, ...(linkedin ? { linkedin } : {}), ...(hint ? { pista: hint } : {}), ...(fresh ? { refrescar: true } : {}) }); }
+    try { r = await tool("buscar_persona", { nombre: name, feed: true, ...(linkedin ? { linkedin } : {}), ...(hint ? { pista: hint } : {}), ...(fresh ? { refrescar: true } : {}) }); }
     catch (e) { if (mine === run) { $$(".tl-row", root).forEach((x) => x.classList.remove("now")); body.innerHTML = `<p class="label">${esc(e.message)}</p>`; } return; }
     if (mine !== run || !document.contains(root)) return;
     const by = Object.fromEntries((r.fuentes || []).map((f) => [f.fuente, f]));
@@ -119,9 +148,17 @@ window.ReiNetVivo = (() => {
       row.classList.add("ok");
       $(".tl-t", row).textContent = `${f.ok ? ok : ko} · ${secs(f.ms)}`;
     });
+    // the same flow as everyone else from here: the feed goes next to the ones of data.js and the account is tied to it
+    let next = "";
+    if (r.feed && r.pid) {
+      install(r.feed, true);
+      H.bindProfile(r.pid);
+      const n = Object.values(r.feed.barajas).reduce((a, l) => a + l.length, 0);
+      next = `<div class="vivo-go"><p class="label">Tu perfil y tus ${n} tarjetas están listos.</p><button class="key primary block" type="button" data-go="#/herramientas/${esc(r.pid)}">Seguir</button></div>`;
+    }
     if (String(r.modo).startsWith("room")) {
       const f = r.ficha_sala;
-      body.innerHTML = `<p class="label">Ya estabas en la sala: esto estaba leído, no se ha llamado a nadie.</p>
+      body.innerHTML = `${next}<p class="label">Ya estabas en la sala: tu perfil estaba leído.</p>
         <div class="vivo-who"><div><h2 class="vivo-name">${esc(f.nombre)}</h2><p class="body">${esc(f.rol || "")}</p></div></div>
         <div class="facts">${(f.sala.hechos || []).slice(0, 8).map((h) => fact(esc(h.texto), h.fuente || "", h.url)).join("")}</div>`;
       return outside(root, { persona: r.persona });
@@ -134,17 +171,17 @@ window.ReiNetVivo = (() => {
     if (!r.perfil) { body.innerHTML = `<p class="label">No hemos encontrado un perfil público con ese nombre. Prueba con una pista.</p>${HINT}`; return again(); }
     const kept = String(r.modo).startsWith("stored");
     const when = kept && r.leido ? new Date(r.leido).toLocaleString("es-ES", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "";
-    body.innerHTML = (kept
+    body.innerHTML = next + (kept
       ? `<p class="label">Leído en directo el ${esc(when)} · guardado solo para esta demo · <button class="linkish" type="button" id="vivoFresh">Volver a leer ahora</button></p>`
       : `<p class="label">Total ${secs(r.ms)} · fuentes públicas, cada dato con su origen${r.guardado && r.guardado.guardado ? " · guardado solo para esta demo" : ""}</p>`) + profile(r);
     if (kept) $("#vivoFresh", body).addEventListener("click", () => view(kit, name, linkedin, true));
     // the chat screen (chat.js) reads this to talk as this person's agent
     try { sessionStorage.setItem("reinet:vivo", JSON.stringify({ nombre: (r.perfil && r.perfil.nombre) || name, ficha: r.ficha })); } catch { /* private mode: the chat opens without the profile */ }
-    body.insertAdjacentHTML("beforeend", `<p class="vivo-agent"><button class="key primary block" type="button" data-go="#/chat/vivo">${lu("sparkles", 18)} Hablar con mi agente</button></p>`);
+    body.insertAdjacentHTML("beforeend", `<p class="vivo-agent"><button class="key block" type="button" data-go="#/chat/vivo">${lu("sparkles", 18)} Hablar con mi agente</button></p>`);
     $$("[data-li]", body).forEach((b) => b.addEventListener("click", () => view(kit, name, b.dataset.li)));
     again();
     outside(root, { ficha: r.ficha });
   }
 
-  return { view };
+  return { view, restore };
 })();

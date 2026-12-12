@@ -464,7 +464,8 @@
     setTimeout(() => { l.textContent = line; l.classList.remove("swap"); }, 160);
   }
   const lineFor = (picked, fallback) => (picked.length ? ART_LINE[picked[0]] : fallback);
-  const isPrepId = (pid) => pid.startsWith("J-") || pid.startsWith("T-");
+  // J- jury and T- team (prepared), V- someone read live and S- someone of the room (feed built on the spot, vivo.js): real people
+  const isPrepId = (pid) => /^(J|T|V|S)-/.test(pid);
   function suggestGoal(pid) {
     if (pid === "EMPRESA") return "clientes";
     if (isPrepId(pid)) return "network";
@@ -518,7 +519,7 @@
       // a verification card, not a CV: the five most telling facts, in this order
       .sort((x, y) => SUM_ORDER.indexOf(x[0]) - SUM_ORDER.indexOf(y[0])).slice(0, 5);
     const missingCv = !isPrepId(pid) && pid !== "EMPRESA" && (imp.experiencias || 0) < 3;
-    const srcLine = isPrepId(pid) ? "Perfil público y lo que conectaste" : "Datos del reto (simulado) y lo que conectaste";
+    const srcLine = (imp.en_vivo ? "Leído ahora de tu perfil público" : isPrepId(pid) ? "Perfil público y lo que conectaste" : "Datos del reto (simulado) y lo que conectaste");
     mount(`
       <section class="view onb">
         ${onbTop(`#/herramientas/${esc(pid)}`, 0)}
@@ -1772,7 +1773,7 @@
   }
 
   // ---------- chat with your agent (chat.js draws it; these are the helpers it borrows) ----------
-  const chatKit = () => ({ $, $$, esc, lu, first, mount, redirect, toast, vibrate, sheet, closeSheet, session, feedOf, onb, DB, loadGoogle, GOOGLE_CLIENT_ID, GOALS, WAYS });
+  const chatKit = () => ({ $, $$, esc, lu, first, mount, redirect, toast, vibrate, sheet, closeSheet, session, feedOf, bindProfile, onb, DB, loadGoogle, GOOGLE_CLIENT_ID, GOALS, WAYS });
 
   // ---------- router ----------
   document.addEventListener("click", (e) => {
@@ -1835,5 +1836,5 @@
       if (old.email) localStorage.removeItem(SES);
       else DB.anonymous(old.name).then(() => { if (old.pid) DB.bind(old.pid); });
     }
-  }).finally(route);
+  }).then(() => window.ReiNetVivo.restore(session())).finally(route);
 })();

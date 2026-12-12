@@ -61,7 +61,7 @@ def _paso(fuentes, fuente, proveedor, fn):
 
 
 def _en_sala(sala, nombre):
-    hits = [k for k, b in sala.by.items() if _es(nombre, b["nombre"]) and len(_palabras(nombre)) >= 2]
+    hits = [k for k, b in sala.by.items() if (_es(nombre, b["nombre"]) and len(_palabras(nombre)) >= 2) or _norm(nombre) == _norm(b["nombre"])]
     return hits[0] if len(hits) == 1 else None
 
 
@@ -128,7 +128,8 @@ def _guardar(r, crudo):
         return {"guardado": False, "nota": "Database not configured (SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY)"}
     pf = r["perfil"]
     actual = next((e.get("empresa") for e in pf.get("experiencia") or [] if not e.get("hasta")), None)
-    p = bd.guardar_persona({"kind": "external", "nombre": pf.get("nombre") or r["nombre"], "titular": pf.get("titular"), "ciudad": pf.get("ciudad"),
+    p = bd.guardar_persona({"kind": "external", "aliases": [r["pid"]] if r.get("pid") else [],
+                            "nombre": pf.get("nombre") or r["nombre"], "titular": pf.get("titular"), "ciudad": pf.get("ciudad"),
                             "empresa": actual, "linkedin": pf.get("linkedin"), "foto": pf.get("foto"), "bio": pf.get("acerca"),
                             "temas": [t["tema"] for t in r.get("temas") or []],
                             "perfil": {k: pf.get(k) for k in ("experiencia", "estudios", "seguidores")}})
@@ -141,19 +142,27 @@ def _guardar(r, crudo):
         f2 = bd.guardar_fuente(p["id"], "firecrawl", "", raw=crudo.get("menciones"), herramienta="abierto.py · web search by name")
         n += bd.guardar_datos(p["id"], [{"categoria": "web", "texto": m["titulo"], "detalle": m["extracto"], "url": m["url"], "evidencia": m["evidencia"],
                                          "confianza": m["confianza"]} for m in r["menciones"]], fuente_id=f2["id"])
-    foto = {"perfil": dict(r["perfil"])}
-    bd.guardar_fuente(p["id"], LECTURA, "", raw={**{k: v for k, v in r.items() if k not in ("fuentes", "meta", "ms", "guardado")}, **foto}, herramienta="abierto.py")
+    _guardar_lectura(p["id"], r)
     return {"guardado": True, "persona_id": p["id"], "datos": n}
 
 
-def _guardado(nombre, linkedin):
-    """The stored answer of an earlier live lookup of this person, with when it was read; None if there is none."""
+def _guardar_lectura(persona_id, r):
+    """The whole answer (profile, facts and the app feed) as one source row: the next lookup needs no provider."""
+    import bd
+    bd.guardar_fuente(persona_id, LECTURA, "", raw={k: v for k, v in r.items() if k not in ("fuentes", "meta", "ms", "guardado")}, herramienta="abierto.py")
+    if str(r.get("pid") or "").startswith("V-"):  # so the app can ask for this person by its own id
+        bd.guardar_persona({"id": persona_id, "aliases": [r["pid"]]})
+
+
+def _guardado(nombre, linkedin, ref=None):
+    """The stored answer of an earlier live lookup of this person, with when it was read and their row id; None if there
+    is none. `ref` is an id or alias (a room person, S-…)."""
     import bd
     if not bd.conectado():
         return None
     try:
-        if linkedin:
-            p = bd.leer_persona(linkedin, con_datos=False)
+        if ref or linkedin:
+            p = bd.leer_persona(ref or linkedin, con_datos=False)
         else:
             p = next((x for x in bd.buscar_personas(nombre, 8) if x.get("kind") == "external" and _es(nombre, x.get("full_name") or "")
                       and len(_palabras(x.get("full_name") or "")) == len(_palabras(nombre))), None)
@@ -161,35 +170,105 @@ def _guardado(nombre, linkedin):
         fila = bd.leer_fuente(f["id"]) if f else None
     except ValueError:
         return None  # the database not answering never breaks a lookup: it is read live instead
-    return (fila["raw"], fila["fetched_at"]) if fila and isinstance(fila.get("raw"), dict) and fila["raw"].get("perfil") else None
+    return (fila["raw"], fila["fetched_at"], p["id"]) if fila and isinstance(fila.get("raw"), dict) and fila["raw"].get("perfil") else None
 
 
-def persona(sala, nombre, pista=None, linkedin=None, guardar=None, fetch=None, leer=None, refrescar=False):
+def _de_sala(sala, sid):
+    """A room person in the shape of a live answer (perfil, temas, ficha), from what was already read. No calls."""
+    import social
+    b, li, d = sala.by[sid], sala.li.get(sid) or {}, sala.deep.get(sid) or {}
+    partes = lambda t: [x.strip() for x in str(t.get("fechas") or "").split(" - ")]  # noqa: E731
+    exp = [{"puesto": t.get("titulo"), "empresa": t.get("empresa"), "desde": partes(t)[0] or None, "hasta": None if t.get("actual") else (partes(t)[-1] or "past")}
+           for t in (d.get("trayectoria") or [])[:4] if isinstance(t, dict)]
+    est = [{"centro": e.get("centro"), "titulo": e.get("titulo")} for e in (d.get("estudios") or [])[:3] if isinstance(e, dict)]
+    f = sala.persona(b)["sala"]
+    pf = {"nombre": b["nombre"], "titular": li.get("headline") or b.get("titular"), "ciudad": li.get("ciudad") or b.get("ciudad") or "Madrid",
+          "experiencia": exp, "estudios": est, "acerca": li.get("about"), "foto": li.get("foto"), "linkedin": li.get("url")}
+    lectura = social.Social(sala).analizar(persona=sid)
+    return {"perfil": pf, "temas": lectura.get("temas") or [], "publicaciones_leidas": lectura.get("publicaciones_leidas", 0),
+            "ficha": {"nombre": b["nombre"], "rol": b.get("titular") or li.get("headline"), "ciudad": pf["ciudad"],
+                      "empresa": next((e["empresa"] for e in exp if e.get("empresa") and not e["hasta"]), None),
+                      "sectores": f["sectores"], "busca": f["busca"], "ofrece": f["ofrece"]}}
+
+
+def _con_feed(motor, sala, r, fuentes, pid=None, fetch=None):
+    """Adds the app feed to an answer (vivo.py) and its steps to the sources. One search for people outside the room."""
+    import vivo
+    r["feed"], pasos = vivo.feed(motor, sala, r, pid=pid, fetch=fetch)
+    r["pid"] = r["feed"]["quien"]["id"]
+    fuentes.extend(pasos)
+
+
+def persona(sala, nombre, pista=None, linkedin=None, guardar=None, fetch=None, leer=None, refrescar=False, motor=None, pid=None):
     """A live profile for `nombre`. `pista` narrows the search (company, city, role). `linkedin` skips the name search.
 
     `fetch(q, n)` and `leer(url)` can be injected (tests). `guardar`: True stores the result in the database and
     answers from it the next time; None follows REINET_GUARDAR_FUERA=1. `refrescar` reads live even if it is stored.
+    `motor` (the engine, motor.Motor): also build the app feed for this person (`feed`, `pid`), room people included.
+    `pid`: the app id of someone already looked up (V-…) or of a room person (S-…), instead of a name: answers from
+    what was kept, never reads live.
     """
+    if pid:
+        pid = str(pid).strip()[:60]
+        if pid in sala.by:
+            nombre = sala.by[pid]["nombre"]
+        else:
+            antes = _guardado(None, None, ref=pid)
+            if not antes:
+                return {"modo": "nothing found", "pid": pid, "nota": "Nobody kept under that id. Look them up by name."}
+            r = dict(antes[0], modo=f"stored (read live on {antes[1][:16].replace('T', ' ')} UTC)", leido=antes[1],
+                     fuentes=[{"fuente": "ReiNet database", "proveedor": "supabase", "ok": True, "ms": 0, "nota": f"read live on {antes[1][:10]}"}])
+            if motor and not r.get("feed"):  # kept before the app feed existed
+                _con_feed(motor, sala, r, r["fuentes"], pid=pid, fetch=fetch)
+                try:
+                    _guardar_lectura(antes[2], r)
+                except ValueError:
+                    pass
+            return r
     nombre = re.sub(r"\s+", " ", str(nombre or "")).strip()[:80]
     pista = re.sub(r"\s+", " ", str(pista or "")).strip()[:80] or None
-    if len(_palabras(nombre)) < 2 and not linkedin:
+    sid = pid if pid in sala.by else _en_sala(sala, nombre) if nombre and not linkedin else None
+    if len(_palabras(nombre)) < 2 and not linkedin and not sid:
         raise ValueError("Give a first name and a surname, or a linkedin.com/in/… link")
     if linkedin:
         enriquecer._slug(linkedin)  # raises a clear error if it is not a profile link
     medir.inicio()
     t0 = time.perf_counter()
     base = {"nombre": nombre, "pista": pista, "aviso": AVISO}
-    sid = _en_sala(sala, nombre) if nombre and not linkedin else None
-    if sid:  # already read and checked by hand: no provider is called
-        return dict(base, modo="room (already read, no network call)", persona=sid, ficha_sala=sala.persona(sala.by[sid]),
-                    fuentes=[{"fuente": "room data", "proveedor": "none", "ok": True, "ms": round((time.perf_counter() - t0) * 1000), "nota": "stored profile"}],
-                    ms=round((time.perf_counter() - t0) * 1000))
     guardar = guardar if guardar is not None else os.environ.get("REINET_GUARDAR_FUERA") == "1"
+    fetch_in = fetch
+    if sid:  # already read and checked by hand: the profile needs no provider
+        r = dict(base, modo="room (already read, no network call)", persona=sid, ficha_sala=sala.persona(sala.by[sid]),
+                 fuentes=[{"fuente": "room data", "proveedor": "none", "ok": True, "ms": round((time.perf_counter() - t0) * 1000), "nota": "stored profile"}])
+        if motor:  # the app feed: kept from last time, or built now (one search for people outside the room)
+            antes = _guardado(None, None, ref=sid) if guardar and not refrescar else None
+            if antes and antes[0].get("feed"):
+                r.update(feed=antes[0]["feed"], pid=sid)
+                r["fuentes"].append({"fuente": "ReiNet database", "proveedor": "supabase", "ok": True, "ms": round((time.perf_counter() - t0) * 1000), "nota": f"cards built on {antes[1][:10]}"})
+            else:
+                extra = dict(_de_sala(sala, sid), nombre=sala.by[sid]["nombre"])
+                _con_feed(motor, sala, extra, r["fuentes"], pid=sid, fetch=fetch_in)
+                r.update(feed=extra["feed"], pid=sid)
+                if guardar:
+                    try:
+                        import bd
+                        fila = bd.leer_persona(sid, con_datos=False) if bd.conectado() else None
+                        if fila:
+                            _guardar_lectura(fila["id"], extra)
+                    except ValueError:
+                        pass  # the feed still goes out if the database does not answer
+        return dict(r, ms=round((time.perf_counter() - t0) * 1000), meta=medir.meta())
     antes = _guardado(nombre, linkedin) if guardar and not refrescar else None
     if antes:
-        ms = round((time.perf_counter() - t0) * 1000)
-        return dict(antes[0], modo=f"stored (read live on {antes[1][:16].replace('T', ' ')} UTC)", leido=antes[1], ms=ms, meta=medir.meta(),
-                    fuentes=[{"fuente": "ReiNet database", "proveedor": "supabase", "ok": True, "ms": ms, "nota": f"read live on {antes[1][:10]}"}])
+        r = dict(antes[0], modo=f"stored (read live on {antes[1][:16].replace('T', ' ')} UTC)", leido=antes[1],
+                 fuentes=[{"fuente": "ReiNet database", "proveedor": "supabase", "ok": True, "ms": round((time.perf_counter() - t0) * 1000), "nota": f"read live on {antes[1][:10]}"}])
+        if motor and not r.get("feed"):  # kept before the app feed existed: build it once and keep it
+            _con_feed(motor, sala, r, r["fuentes"], fetch=fetch_in)
+            try:
+                _guardar_lectura(antes[2], r)
+            except ValueError:
+                pass
+        return dict(r, ms=round((time.perf_counter() - t0) * 1000), meta=medir.meta())
     if fetch is None:
         prov, fetch = fuera.buscador()
         if not fetch and not linkedin:
@@ -233,6 +312,9 @@ def persona(sala, nombre, pista=None, linkedin=None, guardar=None, fetch=None, l
              # ready to pass as `perfil` to buscar_fuera, sala_oportunidades and redactar_mensaje
              ficha={"nombre": pf.get("nombre") or nombre, "rol": pf.get("titular"), "empresa": actual, "ciudad": pf.get("ciudad"), "texto": texto[:2000]},
              fuentes=fuentes, ms=round((time.perf_counter() - t0) * 1000), meta=medir.meta())
+    if motor:
+        _con_feed(motor, sala, r, fuentes, fetch=fetch_in)
+        r.update(ms=round((time.perf_counter() - t0) * 1000), meta=medir.meta())
     if guardar:
         r["aviso"] = AVISO + AVISO_GUARDADO
         try:
