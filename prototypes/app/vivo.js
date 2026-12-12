@@ -14,6 +14,9 @@ window.ReiNetVivo = (() => {
     ["ReiNet database", "", "Ya te habíamos leído: sale de la base de ReiNet", ""], // only when an earlier live read was kept
   ];
   const GOALS = [["vender", "Clientes"], ["contratar", "Equipo"], ["socio", "Socio"], ["inversion", "Inversión"]];
+  // a company or a city tells namesakes apart; a LinkedIn link goes straight to the profile
+  const HINT = `<form class="vivo-hint" id="vivoHint"><label class="sr" for="vivoPista">Tu empresa, tu ciudad o tu enlace de LinkedIn</label>
+    <input class="vivo-q" id="vivoPista" type="text" autocomplete="off" placeholder="Tu empresa, tu ciudad o tu enlace de LinkedIn"><button class="key sm" type="submit">Buscar de nuevo</button></form>`;
   const secs = (ms) => `${(ms / 1000).toFixed(1).replace(".", ",")} s`;
   const why = (m) => m.replace(/^Works in (.+)$/, "Trabaja en $1").replace(/^Their role says.*$/, "Su cargo encaja con lo que buscas")
     .replace(/^Their headline matches.*$/, "Su titular coincide con lo que buscas").replace(/^Their public profile mentions (.+)$/, "Su perfil menciona $1");
@@ -40,8 +43,8 @@ window.ReiNetVivo = (() => {
         ${p.foto ? `<img class="vivo-pic" src="${esc(p.foto)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}
         <div><h2 class="vivo-name">${esc(p.nombre || r.nombre)}</h2><p class="body">${esc(p.titular || "")}</p>${p.ciudad ? `<p class="label">${esc(p.ciudad)}</p>` : ""}</div>
       </div>
-      ${others.length ? `<details class="vivo-others"><summary class="linkish">¿No eres tú? Hay ${others.length} más con ese nombre</summary>${others.map((c) =>
-        `<button class="dd-item" type="button" data-li="${esc(c.url)}"><span class="dd-txt"><span class="dd-name">${esc(c.nombre)}</span><span class="dd-sub">${esc(c.titular || c.url)}</span></span></button>`).join("")}</details>` : ""}
+      <details class="vivo-others"><summary class="linkish">¿No eres tú?${others.length ? ` Hay ${others.length} más con ese nombre` : ""}</summary>${others.map((c) =>
+        `<button class="dd-item" type="button" data-li="${esc(c.url)}"><span class="dd-txt"><span class="dd-name">${esc(c.nombre)}</span><span class="dd-sub">${esc(c.titular || c.url)}</span></span></button>`).join("")}${HINT}</details>
       <h3 class="vivo-h">Lo que hemos leído de ti ahora</h3>
       <div class="facts">${p.acerca ? fact(esc(p.acerca.slice(0, 220)) + (p.acerca.length > 220 ? "…" : ""), "LinkedIn", li) : ""}${exp.join("")}${edu.join("")}${topics}</div>
       ${(r.menciones || []).length ? `<h3 class="vivo-h">En la web con tu nombre</h3>
@@ -82,11 +85,15 @@ window.ReiNetVivo = (() => {
           } catch (e) { out.innerHTML = `<p class="label">${esc(e.message)}</p>`; }
           d.disabled = false;
         }));
-      } catch (e) { list.innerHTML = `<p class="label">${esc(e.message)}</p>`; toast("No se pudo buscar", e.message); }
+      } catch (e) {
+        // the engine could not read a sector from the headline: it needs the person's own words
+        if (/^perfil: needs/.test(e.message)) { list.innerHTML = `<p class="label">Escribe arriba a quién buscas (por ejemplo «fundadores de fintech») y vuelve a pulsar.</p>`; $("#vivoQ", box).focus(); return; }
+        list.innerHTML = `<p class="label">${esc(e.message)}</p>`; toast("No se pudo buscar", e.message);
+      }
     }));
   }
 
-  async function view(kit, name, linkedin, fresh) {
+  async function view(kit, name, linkedin, fresh, hint) {
     H = kit;
     const { $, $$, esc, lu, mount } = H, mine = ++run;
     mount(`
@@ -100,7 +107,7 @@ window.ReiNetVivo = (() => {
       </section>`, "connect");
     const root = $("#app .vivo"), body = $("#vivoBody", root);
     let r;
-    try { r = await tool("buscar_persona", { nombre: name, ...(linkedin ? { linkedin } : {}), ...(fresh ? { refrescar: true } : {}) }); }
+    try { r = await tool("buscar_persona", { nombre: name, ...(linkedin ? { linkedin } : {}), ...(hint ? { pista: hint } : {}), ...(fresh ? { refrescar: true } : {}) }); }
     catch (e) { if (mine === run) { $$(".tl-row", root).forEach((x) => x.classList.remove("now")); body.innerHTML = `<p class="label">${esc(e.message)}</p>`; } return; }
     if (mine !== run || !document.contains(root)) return;
     const by = Object.fromEntries((r.fuentes || []).map((f) => [f.fuente, f]));
@@ -119,7 +126,12 @@ window.ReiNetVivo = (() => {
         <div class="facts">${(f.sala.hechos || []).slice(0, 8).map((h) => fact(esc(h.texto), h.fuente || "", h.url)).join("")}</div>`;
       return outside(root, { persona: r.persona });
     }
-    if (!r.perfil) { body.innerHTML = `<p class="label">${esc(r.nota || "No hemos encontrado nada público con ese nombre.")}</p>`; return; }
+    const again = () => { const f = $("#vivoHint", body); if (f) f.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const v = $("#vivoPista", f).value.trim();
+      if (v) view(kit, name, /linkedin\.com\/in\//i.test(v) ? v : null, true, /linkedin\.com\/in\//i.test(v) ? null : v);
+    }); };
+    if (!r.perfil) { body.innerHTML = `<p class="label">No hemos encontrado un perfil público con ese nombre. Prueba con una pista.</p>${HINT}`; return again(); }
     const kept = String(r.modo).startsWith("stored");
     const when = kept && r.leido ? new Date(r.leido).toLocaleString("es-ES", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "";
     body.innerHTML = (kept
@@ -130,6 +142,7 @@ window.ReiNetVivo = (() => {
     try { sessionStorage.setItem("reinet:vivo", JSON.stringify({ nombre: (r.perfil && r.perfil.nombre) || name, ficha: r.ficha })); } catch { /* private mode: the chat opens without the profile */ }
     body.insertAdjacentHTML("beforeend", `<p class="vivo-agent"><button class="key primary block" type="button" data-go="#/chat/vivo">${lu("sparkles", 18)} Hablar con mi agente</button></p>`);
     $$("[data-li]", body).forEach((b) => b.addEventListener("click", () => view(kit, name, b.dataset.li)));
+    again();
     outside(root, { ficha: r.ficha });
   }
 

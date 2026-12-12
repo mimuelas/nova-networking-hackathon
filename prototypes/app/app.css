@@ -1156,6 +1156,9 @@ h1[tabindex="-1"]:focus, .sheet:focus { outline: none; }
 .vivo-p { padding: var(--sp-3) 0; border-top: 1px solid var(--hair); }
 .vivo-acts { display: flex; gap: var(--sp-4); margin: var(--sp-2) 0 0; }
 .vivo-msg { margin: var(--sp-3) 0 var(--sp-1); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-sm); background: var(--surface); white-space: pre-wrap; }
+.vivo-hint { display: flex; gap: var(--sp-2); align-items: center; margin-top: var(--sp-2); }
+.vivo-hint .vivo-q { margin-top: 0; flex: 1; min-width: 0; }
+.vivo-hint .key { flex: none; }
 .vivo-agent { margin: var(--sp-5) 0 0; }
 .vivo-wait { display: flex; align-items: center; gap: var(--sp-2); margin-top: var(--sp-3); }
 .vivo-spin { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--alu-0); border-top-color: var(--ink); animation: spin 0.9s linear infinite; }
