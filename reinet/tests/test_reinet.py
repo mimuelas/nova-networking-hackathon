@@ -201,5 +201,20 @@ with tempfile.TemporaryDirectory() as tmp:
     check("vigía: el correo va en inglés y con baja", all(w in Path(r1[0]["html"]).read_text(encoding="utf-8") for w in ("while you were away", "STOP")))
 check("vigía: el estado con emails no va al repo", "out/" in (ROOT / ".gitignore").read_text(encoding="utf-8"))
 
+import api as _api
+st = _api.stats()
+check("api: las cifras salen del motor", st["personas"] == len(S.by) and st["tools"] == len(_api.mcp.TOOLS) and st["datos"] > 500 and st["kit"]["relaciones"] > 0)
+check("api: la lista de gente no lleva emails ni teléfonos", len(_api.gente()) == len(S.by) and not _re.search(r"@[\w-]+\.[a-z]{2,}|\+34", json.dumps(_api.gente())))
+try:
+    _api.tool("os.system", {}); _bad = False
+except ValueError:
+    _bad = True
+check("api: solo ejecuta herramientas del catálogo MCP", _bad)
+check("api: una herramienta devuelve resultado y tiempo", _api.tool("sala_buscar", {"texto": "ReiNet"})["ms"] >= 0)
+_web = {f: (ROOT / "web" / f).read_text(encoding="utf-8") for f in ("live.html", "how.html", "site.css", "live.js")}
+check("web: live y how usan la marca de Angels (Archivo, aluminio, un naranja)", "Archivo" in _web["site.css"] and "#ff5a1f" in _web["site.css"] and not any(x in "".join(_web.values()) for x in ("Overpass", "#0B1F3A", "#FFC93C")))
+check("web: stats.js generado coincide con el motor", f'"personas": {st["personas"]}' in (ROOT / "web" / "stats.js").read_text(encoding="utf-8"))
+check("web: la página en vivo nunca dice que envía", "not sent" in _web["live.js"] and "Nothing is sent from here" in _web["live.js"])
+
 print(f"\n{ok} ok · {fail} fallos")
 sys.exit(1 if fail else 0)

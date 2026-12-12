@@ -37,15 +37,6 @@ def _en(t):
     return t
 
 
-def _hace(t):
-    """«2 días» → «2 days» (LinkedIn en español da la antigüedad así)."""
-    for a, b in (("hora", "hour"), ("día", "day"), ("dia", "day"), ("semana", "week"), ("mes", "month"), ("año", "year")):
-        if a in (t or ""):
-            n = (t.split() or ["1"])[0]
-            return f"{n} {b}{'' if n == '1' else 's'}"
-    return t
-
-
 def _now():
     return datetime.now(timezone.utc)
 
@@ -104,7 +95,7 @@ class Vigia:
             r = self.X.analizar(p["id"])
             g, ultimo = r.get("gancho"), [x for x in self.X.items_sala(p["id"]) if x["dias"] is not None and x["dias"] <= POST_DIAS]
             if g and ultimo and g.get("fuente") == "LinkedIn post":
-                out.append({"id": f"post:{p['id']}:{g['cuando']}", "tipo": "post", "titulo": f"{p['nombre']} just posted ({_hace(g['cuando'])} ago)",
+                out.append({"id": f"post:{p['id']}:{g['cuando']}", "tipo": "post", "titulo": f"{p['nombre']} just posted ({g['cuando']} ago)",
                             "por_que": g["texto"], "fuente": "LinkedIn post", "url": g.get("url"), "persona": p["id"], "peso": c["score"] + 1,
                             "mensaje": f"Hi {p['nombre'].split()[0]}, {g['texto'][0].lower()}{g['texto'][1:]} Would love to swap notes."})
         # Eventos de Luma: mismo cruce de temas que la web, solo los que aún no han pasado.
@@ -135,8 +126,9 @@ class Vigia:
         estado = _read(self.f_estado, {})
         vistos = set((estado.get(k) or {}).get("vistos") or [])
         cand = self.candidatas(k, sub.get("objetivo"), ahora)
-        if simular:
-            vistos = (vistos | {c["id"] for c in cand}) - {c["id"] for c in cand[:simular]}
+        if simular:  # demo: las que nunca entraron en un correo (pasaban del tope) aparecen como recién llegadas
+            pool = cand[TOPE:] or cand
+            vistos = (vistos | {c["id"] for c in cand}) - {c["id"] for c in pool[:simular]}
         nuevas = [c for c in cand if c["id"] not in vistos][:TOPE]
         primera = k not in estado
         if marcar:  # todo lo que hay hoy queda visto: el siguiente aviso solo saldrá si cambia algo

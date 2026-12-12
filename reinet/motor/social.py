@@ -61,11 +61,20 @@ def _norm(s):
 
 def _dias(hace):
     """«2 semanas» → 14. None si no hay fecha (lo más antiguo)."""
-    m = re.match(r"(\d+)\s*(hora|h\b|d[ií]a|semana|mes|a[nñ]o)", _norm(hace or ""))
+    m = re.match(r"(\d+)\s*(hora|hour|h\b|d[ií]a|day|semana|week|mes|month|a[nñ]o|year)", _norm(hace or ""))
     if not m:
         return None
     n, u = int(m.group(1)), m.group(2)
-    return n / 24 if u.startswith("h") else n * {"d": 1, "s": 7, "m": 30, "a": 365}[u[0]]
+    return n / 24 if u.startswith("h") else n * {"d": 1, "s": 7, "w": 7, "m": 30, "a": 365, "y": 365}[u[0]]
+
+
+def en_hace(t):
+    """«2 días» → «2 days»: LinkedIn en español da la antigüedad así y la demo va en inglés."""
+    for a, b in (("hora", "hour"), ("día", "day"), ("dia", "day"), ("semana", "week"), ("mes", "month"), ("año", "year")):
+        if a in (t or ""):
+            n = (t.split() or ["1"])[0]
+            return f"{n} {b}{'' if n == '1' else 's'}"
+    return t
 
 
 def _hits(txt, mapa):
@@ -125,7 +134,7 @@ class Social:
     def items_sala(self, k):
         d, w = self.deep.get(k) or {}, self.web.get(k) or {}
         li = d.get("linkedin")
-        out = [{"texto": p.get("texto") or "", "dias": _dias(p.get("hace")), "cuando": p.get("hace") or "older",
+        out = [{"texto": p.get("texto") or "", "dias": _dias(p.get("hace")), "cuando": en_hace(p.get("hace")) or "older",
                 "fuente": "LinkedIn post", "url": li} for p in d.get("posts") or [] if p.get("texto")]
         for p in (w.get("publicaciones") or []) + (d.get("publicaciones") or []):
             out.append({"texto": (p.get("titulo") or "") + ". " + (p.get("resumen") or ""), "dias": None, "cuando": p.get("fecha") or "published",

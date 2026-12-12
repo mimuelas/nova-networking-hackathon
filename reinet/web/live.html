@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f1f0ec">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>ReiNet · live agent</title>
+<link rel="stylesheet" href="site.css">
+<style>
+/* móvil primero: una columna; el registro de llamadas es una tira abajo. Desde 1020 px pasa a la derecha. */
+.page{padding-top:28px;padding-bottom:120px}
+.col{max-width:600px;margin:0 auto}
+.intro .lede{margin-top:14px}
+
+/* los pasos: un raíl fino; el punto naranja es el paso en el que estás */
+.steps{position:relative;margin-top:36px}
+.step{position:relative;padding:0 0 34px 28px}
+.step:last-child{padding-bottom:0}
+.step::before{content:"";position:absolute;left:0;top:9px;width:11px;height:11px;border-radius:50%;background:var(--alu-0);transition:background .3s}
+.step::after{content:"";position:absolute;left:5px;top:26px;bottom:-4px;width:1.5px;background:var(--line)}
+.step:last-child::after{display:none}
+.step.open::before{background:var(--orange)}
+.step.done::before{background:var(--ink)}
+.step.done::after{background:var(--ink)}
+.step h2{font-weight:700;font-size:21px;line-height:1.2;letter-spacing:-.015em;font-variation-settings:"wdth" 108}
+.step>p{color:var(--grey);font-size:14.5px;margin-top:3px}
+.step .body{margin-top:16px}
+.step.locked h2{color:#8e8d87;font-weight:600}
+.step.locked>p,.step.locked .body{display:none}
+
+.sheet{background:#fff;border-radius:var(--r-card);box-shadow:var(--soft);padding:20px}
+.avatar{flex:none;width:40px;height:40px;border-radius:50%;background:var(--alu-1);color:var(--ink-2);display:grid;place-items:center;font-weight:600;font-size:13px;letter-spacing:.02em;object-fit:cover;overflow:hidden}
+.avatar.lg{width:48px;height:48px;font-size:15px}
+.avatar.xl{width:84px;height:84px;font-size:24px}
+
+/* 1 · quién eres */
+.search-box{display:flex;align-items:center;gap:12px;min-height:58px;padding:0 18px 0 6px;background:#fff;border:1px solid transparent;border-radius:999px;box-shadow:var(--soft);color:var(--grey);transition:border-color .2s}
+.search-box>svg{box-sizing:content-box;padding:12px;border-radius:50%;background:var(--alu-1);color:var(--ink-2)}
+.search-box:focus-within{border-color:var(--orange-pale)}
+.search-box input{flex:1;min-width:0;height:52px;border:0;outline:0;background:transparent;font:inherit;font-size:16px;color:var(--ink)}
+.search-box input::placeholder{color:#7a7974}
+.people{margin-top:10px;padding:8px;max-height:308px;overflow-y:auto;background:#fff;border-radius:var(--r-card);box-shadow:var(--soft)}
+.who{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 10px;border-radius:20px;text-align:left;transition:background .15s}
+.who:hover,.who:focus-visible{background:var(--alu-2);outline:none}
+.who span{min-width:0;flex:1}
+.who b,.who small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who b{font-weight:600;font-size:15.5px}.who small{font-size:13px;color:var(--grey)}
+.none{margin:0;padding:14px 12px;color:var(--grey);font-size:14.5px}
+
+/* conexión: los anillos, la barra y la lista de lo que se va leyendo */
+.gen{text-align:center;padding:26px 20px 20px;animation:rise .5s var(--ease) both}
+.gen .rings{width:112px;height:auto;margin:0 auto}
+.gen .title{margin-top:18px;font-size:24px}
+.loader{height:4px;border-radius:4px;background:var(--alu-0);overflow:hidden;margin-top:22px}
+.loader i{display:block;height:100%;width:0;background:var(--ink);border-radius:4px;transition:width 1.6s linear}
+.tl{position:relative;height:168px;margin:18px auto 0;max-width:320px;overflow:hidden;text-align:left;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 34%,#000 66%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 34%,#000 66%,transparent 100%)}
+.tl ol{list-style:none;margin:0;padding:56px 0 0;transition:transform .6s var(--ease)}
+.tl li{display:flex;align-items:center;gap:14px;height:56px;opacity:0;transition:opacity .5s var(--ease)}
+.tl li.now,.tl li.ok{opacity:1}.tl li.next{opacity:.35}
+.tl .ic{position:relative;flex:none;width:24px;height:24px}
+.tl .spin{position:absolute;inset:2px;border-radius:50%;border:2px solid var(--alu-0);border-top-color:var(--ink);animation:spin .9s linear infinite;transition:opacity .25s}
+.tl .ic svg{position:absolute;inset:0;width:24px;height:24px;padding:5px;box-sizing:border-box;border-radius:50%;background:var(--ink);color:var(--alu-3);opacity:0;transform:scale(.6);transition:opacity .3s,transform .3s var(--ease);fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.tl li.ok .spin{opacity:0}.tl li.ok .ic svg{opacity:1;transform:none}
+.tl li.next .spin{animation:none;border-top-color:var(--alu-0)}
+.tl .t{font-size:15.5px;color:var(--ink-2);line-height:1.25}
+.tl li.ok .t{color:var(--ink)}
+.gen-line{margin:18px 0 6px;min-height:1.5em;color:var(--ink-2);font-size:16.5px;transition:opacity .42s var(--ease),transform .42s var(--ease)}
+.gen-line.out{opacity:0;transform:translateY(6px);transition-duration:.3s}
+.fine{font-size:12.5px;color:var(--grey);margin-top:12px}
+
+/* resumen: una ficha, pares etiqueta y valor */
+.sum{text-align:center;padding:26px 20px 18px;animation:rise .5s var(--ease) both}
+.sum .avatar{margin:0 auto}
+.sum .title{margin-top:14px;font-size:24px}
+.sum .role{color:var(--grey);font-size:14.5px;margin-top:4px}
+.pairs{margin-top:18px;text-align:left}
+.pair{display:grid;grid-template-columns:92px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--alu-2);font-size:15px}
+.pair .k{color:var(--grey)}.pair .v{font-weight:500;min-width:0;overflow-wrap:anywhere}
+.sum-act{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:16px}
+.me{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 10px;background:#fff;border-radius:22px;box-shadow:var(--soft)}
+.me div{min-width:0;flex:1}.me b,.me small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.me b{font-weight:650}.me small{color:var(--grey);font-size:13px}
+
+/* 2 · para qué has venido */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:10px 17px;border-radius:999px;background:#fff;border:1px solid transparent;font-size:15px;transition:background .2s,color .2s,border-color .2s}
+.chip:hover{border-color:var(--line)}
+.chip[aria-pressed=true],.chip[aria-selected=true]{background:var(--ink);color:var(--alu-2);border-color:var(--ink)}
+
+/* 3 · primeras personas */
+.cards{display:grid;gap:14px}
+.card{background:#fff;border-radius:var(--r-card);box-shadow:var(--soft);padding:20px 20px 16px;animation:rise .55s var(--ease) both}
+.card header{display:flex;align-items:center;gap:12px}
+.card header div{min-width:0}
+.card header b{display:block;font-weight:700;font-size:18px;letter-spacing:-.015em;line-height:1.2;font-variation-settings:"wdth" 108}
+.card header small{display:block;color:var(--grey);font-size:13.5px;line-height:1.3;margin-top:2px}
+.why{font-weight:600;font-size:16.5px;line-height:1.3;margin:16px 0 4px;text-wrap:pretty}
+.facts{margin:10px 0 0}
+.fact{display:grid;gap:2px 12px;align-items:baseline;padding:10px 0;border-top:1px solid var(--alu-2);font-size:14.5px;color:var(--ink-2)}
+.fact .s{font-size:12.5px;color:var(--grey);white-space:nowrap}
+.hook{margin-top:12px;border-radius:20px;padding:14px 16px;background:var(--orange-wash);font-size:14.5px;color:var(--ink-2);animation:rise .4s var(--ease) both}
+.hook b{color:var(--ink);font-weight:650}
+.hook .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.hook .src{background:#fff}
+.msg-l{display:block;margin:16px 2px 8px}
+.msg{background:var(--alu-2);border-radius:20px;padding:14px 16px;font-size:15px;line-height:1.5;color:var(--ink)}
+.msg mark{background:var(--orange-pale);color:inherit;padding:1px 3px;border-radius:5px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.card .fine{margin-top:12px}
+.empty{background:#fff;border-radius:var(--r-card);padding:20px;font-size:15px;color:var(--ink-2);box-shadow:var(--soft)}
+.err{background:#fff;border:1px solid var(--orange-pale);border-radius:20px;padding:14px 16px;font-size:14.5px;color:var(--ink)}
+
+/* 4 · que siga mirando */
+.watch h3{font-weight:700;font-size:19px;letter-spacing:-.015em;font-variation-settings:"wdth" 108}
+.watch>p{color:var(--ink-2);font-size:15px;margin-top:6px}
+.watch form{display:grid;gap:10px;margin-top:16px}
+.watch input{width:100%;min-height:52px;border:1px solid var(--hair);border-radius:var(--r-key);padding:0 16px;font:inherit;font-size:16px;background:var(--alu-3);color:var(--ink)}
+.watch input:focus{outline:2px solid var(--ink);outline-offset:1px}
+.clock{display:flex;align-items:baseline;gap:12px;margin-top:10px;flex-wrap:wrap}
+.clock b{font-weight:700;font-size:44px;line-height:1;letter-spacing:-.03em;font-variation-settings:"wdth" 118;font-variant-numeric:tabular-nums}
+.clock span{font-size:13.5px;color:var(--grey)}
+.days{list-style:none;margin:16px 0 0;padding:0}
+.days li{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 0;border-top:1px solid var(--alu-2);font-size:14.5px;animation:rise .4s var(--ease) both}
+.days time{grid-column:1/-1;font-size:12.5px;color:var(--grey);font-variant-numeric:tabular-nums}
+.days b{font-weight:650}.days .quiet{color:var(--grey)}
+.days .n{align-self:start;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--alu-2);color:var(--grey);white-space:nowrap}
+.days .n.new{background:var(--ink);color:var(--alu-2)}
+.wacts{display:grid;gap:8px;margin-top:16px}
+.mail{margin-top:16px;border:1px solid var(--hair);border-radius:20px;overflow:hidden;animation:rise .5s var(--ease) both}
+.mail .bar{display:flex;gap:6px 10px;align-items:baseline;padding:12px 16px;border-bottom:1px solid var(--hair);font-size:13.5px;flex-wrap:wrap;background:var(--alu-3)}
+.mail .bar b{font-weight:650}.mail .bar span{color:var(--grey)}
+.mail .bar em{font-style:normal;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--orange-pale);color:var(--ink)}
+.mail iframe{display:block;width:100%;border:0;height:400px;background:#fff}
+
+/* 5 · dónde lo usas */
+.panel{margin-top:12px}
+.panel p{font-size:15px;color:var(--ink-2)}
+.panel p+p,.panel pre+p{margin-top:12px}
+.panel b{color:var(--ink);font-weight:650}
+pre{position:relative;margin:12px 0 0;background:var(--lcd);color:var(--lcd-ink);border-radius:16px;padding:40px 16px 14px;font:400 12.5px/1.55 var(--code);white-space:pre-wrap;overflow-wrap:anywhere}
+pre .cp{position:absolute;top:8px;right:8px;min-height:28px;padding:0 10px;border-radius:999px;background:var(--lcd-rule);color:var(--lcd-ink);font:600 12px var(--f)}
+
+/* registro: pantalla LCD. En móvil, una tira fija que se abre */
+.board{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:15;background:var(--lcd);color:var(--lcd-ink);border-radius:22px;box-shadow:0 20px 50px -20px rgba(17,17,16,.6)}
+.board summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 16px;cursor:pointer;font-size:13.5px}
+.board summary::-webkit-details-marker{display:none}
+.board summary i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--led)}
+.board summary b{font-weight:600;white-space:nowrap}
+.board summary span{color:var(--lcd-dim);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;font-variant-numeric:tabular-nums}
+.board summary svg{flex:none;transition:transform .3s var(--ease)}
+.board[open] summary svg{transform:rotate(180deg)}
+.board .in{padding:0 16px 12px}
+.board .in>p{font-size:12.5px;color:var(--lcd-dim)}
+.log{list-style:none;margin:10px 0 0;padding:0;max-height:38vh;overflow:auto;border-top:1px solid var(--lcd-rule)}
+.log li{padding:10px 0;border-bottom:1px solid var(--lcd-rule);animation:rise .4s var(--ease) both}
+.log .r1{display:flex;gap:8px;align-items:baseline}
+.log time{font-size:12px;color:var(--lcd-dim);font-variant-numeric:tabular-nums}
+.log b{font-weight:600;font-size:13.5px;color:var(--orange);overflow-wrap:anywhere}
+.log .ms{margin-left:auto;font-size:12px;color:var(--led);white-space:nowrap;font-variant-numeric:tabular-nums}
+.log .ms.bad{color:var(--orange)}
+.log .args{font:400 11.5px/1.45 var(--code);color:var(--lcd-dim);margin-top:3px;overflow-wrap:anywhere}
+.log .out{font-size:13px;margin-top:3px}
+.log .idle{color:var(--lcd-dim);font-size:13px}
+.board footer{font-size:12px;color:var(--lcd-dim);padding-top:10px}
+
+.offline{margin-top:28px}
+.offline h2{font-weight:700;font-size:21px;letter-spacing:-.015em;font-variation-settings:"wdth" 108}
+.offline p{color:var(--ink-2);margin-top:8px}
+
+@media(min-width:560px){
+  .fact{grid-template-columns:1fr auto}
+  .sheet,.card{padding:24px}
+  .watch form{grid-template-columns:1fr auto}
+  .wacts{grid-template-columns:auto auto;justify-content:start}
+  .days li{grid-template-columns:150px 1fr auto}.days time{grid-column:auto}
+  .acts{grid-template-columns:auto auto;justify-content:start}
+}
+@media(min-width:1020px){
+  .page{display:grid;grid-template-columns:minmax(0,600px) 360px;gap:56px;justify-content:center;align-items:start;padding-top:44px;padding-bottom:96px}
+  .col{margin:0}
+  .board{position:sticky;top:82px;left:auto;right:auto;bottom:auto}
+  .board summary{pointer-events:none;min-height:56px}.board summary svg{display:none}
+  .log{max-height:min(60vh,560px)}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="ReiNet"><i></i><b>ReiNet</b></a>
+  <nav><a href="index.html">Room</a><a href="live.html" aria-current="page">Live</a><a href="how.html">How it works</a></nav>
+</div></header>
+
+<main class="wrap page">
+  <section class="col">
+    <div class="intro">
+      <h1 class="display">People worth meeting today. And someone who keeps looking.</h1>
+      <p class="lede">Say who you are and what you came for. ReiNet tells you who to talk to, why, and how to open. Then it checks every morning and only writes when something changed.</p>
+      <p class="status" id="pill" style="margin-top:16px"><i></i><span>Connecting to the engine…</span></p>
+    </div>
+    <div id="offline" hidden></div>
+    <div class="steps" id="line">
+      <article class="step open" id="s1">
+        <h2>Who are you?</h2><p>Find yourself among the people at the hackathon.</p>
+        <div class="body" id="b1"></div>
+      </article>
+      <article class="step locked" id="s2">
+        <h2>What did you come for?</h2><p>It changes who comes first.</p>
+        <div class="body" id="b2"></div>
+      </article>
+      <article class="step locked" id="s3">
+        <h2>Who to talk to first</h2><p>Each person comes with the reason and where it was read.</p>
+        <div class="body" id="b3"></div>
+      </article>
+      <article class="step locked" id="s4">
+        <h2>Keep looking for me</h2><p>A job that wakes up at 08:00, checks what changed and goes back to sleep.</p>
+        <div class="body" id="b4"></div>
+      </article>
+      <article class="step locked" id="s5">
+        <h2>Use it where you already work</h2><p>The same tools, from your own AI or your inbox.</p>
+        <div class="body" id="b5"></div>
+      </article>
+    </div>
+  </section>
+
+  <details class="board" id="board">
+    <summary><i></i><b>Engine</b><span id="last">waiting for your first move</span><svg class="i" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></summary>
+    <div class="in">
+      <p>Every step on the page is a real call to a ReiNet MCP tool on this machine.</p>
+      <ul class="log" id="log" aria-live="polite"><li class="idle">Nothing yet.</li></ul>
+      <footer id="bfoot">Who and why are decided by code, not by a model.</footer>
+    </div>
+  </details>
+</main>
+<script src="live.js"></script>
+</body>
+</html>

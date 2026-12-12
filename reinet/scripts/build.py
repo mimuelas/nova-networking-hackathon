@@ -95,3 +95,7 @@ data = {"feeds": feeds, "selector": selector, "sala": sala_sel, "sala_cifras": s
 out = ROOT / "web" / "data.js"
 out.write_text("window.REINET = " + json.dumps(data, ensure_ascii=False) + ";\n", encoding="utf-8")
 print("OK", out, f"{out.stat().st_size // 1024} KB · persona demo {demo} · cifras {json.dumps(data['cifras'], ensure_ascii=False)}")
+
+# Cifras para las páginas estáticas (how.html): salen del motor, no se escriben a mano.
+import api  # noqa: E402
+(ROOT / "web" / "stats.js").write_text("window.REINET_STATS = " + json.dumps(api.stats(), ensure_ascii=False) + ";\n", encoding="utf-8")

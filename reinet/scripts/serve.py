@@ -11,8 +11,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "motor"))
 WEB = ROOT / "web"
-PORT = 8766
+PORT = int(sys.argv[sys.argv.index("--port") + 1]) if "--port" in sys.argv else 8766
 local = "--local" in sys.argv
 
 subprocess.run([sys.executable, "-I", str(ROOT / "scripts" / "build.py")], check=True)
@@ -39,11 +40,51 @@ url = f"http://{ip}:{PORT}/"
 (WEB / "config.js").write_text("window.REINET_URL = " + json.dumps(url) + ";\n", encoding="utf-8")
 
 bind = "127.0.0.1" if local else "0.0.0.0"
+import api  # noqa: E402  (después del build: carga los mismos datos que la web)
+
+
 class SinCache(http.server.SimpleHTTPRequestHandler):
-    """Sin caché: config.js cambia de IP según la red y el móvil no debe quedarse con una vieja."""
+    """Web estática sin caché + /api/*: la web llama a las mismas herramientas que el MCP."""
     def end_headers(self):
         self.send_header("Cache-Control", "no-store")
         super().end_headers()
+
+    def log_message(self, *a):
+        pass
+
+    def _json(self, code, body):
+        data = json.dumps(body, ensure_ascii=False).encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def do_GET(self):
+        ruta = self.path.split("?")[0]
+        if ruta == "/api/health":
+            return self._json(200, {"ok": True, **api.stats()})
+        if ruta == "/api/gente":
+            return self._json(200, api.gente())
+        if ruta.startswith("/api/"):
+            return self._json(404, {"error": "No existe"})
+        return super().do_GET()
+
+    def do_POST(self):
+        ruta = self.path.split("?")[0]
+        n = int(self.headers.get("Content-Length") or 0)
+        if n > 16384:
+            return self._json(413, {"error": "Petición demasiado grande"})
+        try:
+            body = json.loads(self.rfile.read(n) or b"{}")
+            if ruta == "/api/tool":
+                return self._json(200, api.tool(body.get("name"), body.get("arguments")))
+            if ruta == "/api/vigia/ronda":
+                return self._json(200, api.ronda(body.get("persona"), body.get("simular"), bool(body.get("reiniciar"))))
+            return self._json(404, {"error": "No existe"})
+        except (ValueError, KeyError, TypeError) as e:  # error de uso: se explica; nunca una traza
+            return self._json(400, {"error": str(e)})
+
 
 Handler = functools.partial(SinCache, directory=str(WEB))
 print(f"ReiNet en {url}  (escuchando en {bind}:{PORT}; Ctrl+C para parar)")

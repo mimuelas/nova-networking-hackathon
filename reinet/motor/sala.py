@@ -323,7 +323,7 @@ class Sala:
                 c["encaje"].update(pct=min(99, round(100 * c["score"] / MAX_OBJ)), puntos=c["score"], max=MAX_OBJ,
                                    como=f"{OBJETIVOS[objetivo].lower()} 1-3 · " + c["encaje"]["como"])
                 if c["por_que"] and not c["por_que"].endswith("está hoy en la sala"):
-                    c["motivos"] = [{"texto": c["por_que"], "fuente": "perfil público", "peso": 0}] + c["motivos"]
+                    c["motivos"] = [{"texto": c["por_que"], "fuente": "public profile", "peso": 0}] + c["motivos"]
                 c["por_que"], c["msg"] = mot["texto"], mot["msg"]
                 cards.append(c)
         else:

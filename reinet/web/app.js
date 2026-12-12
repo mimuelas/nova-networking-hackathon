@@ -119,7 +119,7 @@
       <section class="sec biz"><h2>Hiring or sourcing?</h2>
         ${who({ id: 'EMPRESA', nombre: 'Company, recruiter or organiser' }, 'Find profiles with the reason and how to contact them', roundel('Rn', '#0B1F3A', 'av'))}
       </section>
-      <footer class="note">Only public professional data, each fact with its source. No emails, phones or addresses in this version.</footer>
+      <footer class="note">Only public professional data, each fact with its source. No emails, phones or addresses in this version. <a href="live.html">Live agent</a> · <a href="how.html">How it works</a></footer>
     </div>`;
     const list = app.querySelector('#list');
     const n = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
