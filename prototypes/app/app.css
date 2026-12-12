@@ -253,8 +253,8 @@ p { margin: 0; }
 .typer .caret { display: inline-block; width: 2px; height: 1.05em; margin-left: 2px; vertical-align: -0.15em; background: var(--orange); animation: caret 1s steps(1) infinite; }
 @keyframes caret { 50% { opacity: 0; } }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.search { margin-top: 18px; text-align: left; }
-.start .foot { text-align: center; }
+.search { margin-top: calc(18px + 9vh); text-align: left; }
+.start .foot { text-align: center; margin-top: 26px; }
 .start .foot.note { margin-top: auto; padding-top: 22px; font-size: 11px; text-align: center; }
 .search > .label { display: block; margin-bottom: 10px; }
 .search-box {
