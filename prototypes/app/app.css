@@ -154,27 +154,32 @@ p { margin: 0; }
 .avatar.soft { background: var(--alu-1); color: var(--ink); }
 
 /* ---------- Keys (buttons) ---------- */
+/* Pill keys with a solid ledge underneath: the key sits 4px up and sinks into it when pressed */
 .key {
+  --ledge: 4px; --edge: #b9b8b1;
   appearance: none;
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 54px; padding: 0 20px;
-  border: 1px solid var(--hair);
-  border-radius: var(--r-key);
+  min-height: 56px; padding: 0 24px;
+  border: 1.5px solid var(--edge);
+  border-radius: 999px;
   background: var(--alu-3);
   color: var(--ink);
   font-weight: 650; font-size: 16px;
   cursor: pointer; text-decoration: none; white-space: nowrap;
-  box-shadow: 0 2px 0 var(--line);
-  transition: transform 0.08s, box-shadow 0.08s, background 0.2s;
+  box-shadow: 0 var(--ledge) 0 var(--edge);
+  margin-bottom: var(--ledge);
+  transition: transform 0.09s ease, box-shadow 0.09s ease, background 0.2s;
   user-select: none;
 }
-.key:active { transform: translateY(2px); box-shadow: 0 0 0 var(--line); }
-.key:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.key.primary { background: var(--orange); border-color: var(--orange); box-shadow: 0 2px 0 var(--orange-press); }
-.key.primary:active { background: var(--orange-press); box-shadow: 0 0 0 var(--orange-press); }
-.key.dark { background: var(--ink); color: var(--alu-2); border-color: var(--ink); box-shadow: 0 2px 0 #000; }
+@media (hover: hover) {
+  .key:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 calc(var(--ledge) + 1px) 0 var(--edge); }
+}
+.key:active:not(:disabled) { transform: translateY(var(--ledge)); box-shadow: 0 0 0 var(--edge); }
+.key:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.key.primary { --edge: #c23d0b; background: var(--orange); }
+.key.dark { --edge: #000; background: var(--ink); color: var(--alu-2); }
 .key.block { width: 100%; }
-.key.quiet { background: transparent; box-shadow: none; border-color: transparent; color: var(--grey); min-height: 44px; }
+.key.quiet { --ledge: 0px; background: transparent; box-shadow: none; border-color: transparent; color: var(--grey); min-height: 44px; }
 .key svg { width: 18px; height: 18px; }
 
 /* ---------- Start ---------- */
@@ -295,7 +300,7 @@ p { margin: 0; }
 .dd-sub { font-size: 13px; color: var(--grey); }
 .dd .tag { flex: none; font-size: 12px; color: var(--grey); padding: 3px 9px; border-radius: 999px; background: var(--alu-2); }
 .dd-none { margin: 0; padding: 14px 12px; color: var(--grey); font-size: 14.5px; }
-.key.sm { min-height: 40px; padding: 0 14px; font-size: 14.5px; border-radius: 12px; }
+.key.sm { --ledge: 3px; min-height: 40px; padding: 0 16px; font-size: 14.5px; }
 
 /* ---------- Connect ---------- */
 .connect { padding-top: 24px; }
