@@ -546,13 +546,18 @@
     return rows;
   }
 
+  // Only http(s) links from data reach an href.
+  const safeUrl = (u) => (/^https?:\/\//i.test(String(u || "")) ? String(u) : "");
+
   function socialRows(p) {
     const s = p.social || {};
     const out = [];
     const add = (k, label) => {
-      const x = s[k];
+      let x = s[k];
       if (!x) return;
-      const val = x.valor ? (x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.valor)}</a>` : esc(x.valor)) : '<span class="muted">No lo publica</span>';
+      if (typeof x === "string") x = { valor: x.replace(/^https?:\/\/(www\.)?/i, "").replace(/\/$/, ""), url: x };
+      const url = safeUrl(x.url);
+      const val = x.valor ? (url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(x.valor)}</a>` : esc(x.valor)) : '<span class="muted">No lo publica</span>';
       out.push({ v: `${label}: ${val}`, s: src(x.fuente), raw: true });
     };
     add("linkedin", "LinkedIn"); add("web", "Web"); add("email", "Correo"); add("instagram", "Instagram"); add("zona", "Zona");
@@ -608,7 +613,7 @@
   }
 
   function primaryFor(deck, card) {
-    if (deck === "eventos") return { label: "Ver en Luma", kind: "link", href: card.evento.url };
+    if (deck === "eventos") return { label: "Ver en Luma", kind: "link", href: safeUrl(card.evento.url) };
     const name = first(card.persona.nombre);
     if (deck === "conocer" && card.camino === "dos_saltos") {
       const via = card.contexto.find((x) => x.tipo === "dos_saltos").via;
@@ -687,7 +692,9 @@
     const next = (dir) => {
       el.classList.add(dir === "right" ? "out-right" : "out-left");
       vibrate(8);
-      setTimeout(() => { state.idx[key] = i + 1; renderCard(pid, deck); }, 200);
+      state.idx[key] = i + 1;
+      // only if this card is still on screen (the deck or view may have changed meanwhile)
+      setTimeout(() => { if (document.body.contains(el)) renderCard(pid, deck); }, 200);
     };
     const doPrimary = () => {
       if (pr.kind === "draft") openDraft(pid, card, () => next("right"));
@@ -701,29 +708,33 @@
   }
 
   function swipe(el, onLeft, onRight) {
-    let x0 = null, y0 = 0, dx = 0, id = null;
+    let x0 = null, y0 = 0, dx = 0, id = null, dragging = false;
     el.addEventListener("pointerdown", (e) => {
       if (e.target.closest("a, button, textarea")) return;
-      x0 = e.clientX; y0 = e.clientY; dx = 0; id = e.pointerId;
+      x0 = e.clientX; y0 = e.clientY; dx = 0; id = e.pointerId; dragging = false;
     });
     el.addEventListener("pointermove", (e) => {
       if (x0 === null || e.pointerId !== id) return;
-      dx = e.clientX - x0;
-      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - y0)) return;
-      el.setPointerCapture(id);
-      el.classList.add("dragging");
+      const mx = e.clientX - x0, my = e.clientY - y0;
+      if (!dragging) {
+        if (Math.abs(mx) < 8) return;
+        if (Math.abs(mx) < Math.abs(my)) { x0 = null; return; } // a vertical gesture: leave it to scrolling
+        dragging = true;
+        el.setPointerCapture(id);
+        el.classList.add("dragging");
+      }
+      dx = mx;
       el.style.transform = `translateX(${dx}px) rotate(${dx / 28}deg)`;
     });
-    const end = () => {
+    const reset = () => { x0 = null; dragging = false; el.classList.remove("dragging"); el.style.transform = ""; };
+    el.addEventListener("pointerup", () => {
       if (x0 === null) return;
-      el.classList.remove("dragging");
-      const d = dx; x0 = null;
-      if (d < -90) { el.style.transform = ""; onLeft(); }
-      else if (d > 90) { el.style.transform = ""; onRight(); }
-      else el.style.transform = "";
-    };
-    el.addEventListener("pointerup", end);
-    el.addEventListener("pointercancel", end);
+      const d = dragging ? dx : 0;
+      reset();
+      if (d < -90) onLeft();
+      else if (d > 90) onRight();
+    });
+    el.addEventListener("pointercancel", reset);
   }
 
   // ---------- sheets ----------
@@ -759,7 +770,14 @@
       <p class="note">Le llega de tu parte, no de ReiNet. Lo envías tú.</p>`);
     $("#keep", sh).addEventListener("click", () => closeSheet());
     $("#copy", sh).addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText($("#draft", sh).value); } catch (_) { /* clipboard blocked */ }
+      const ta = $("#draft", sh);
+      let ok = false;
+      try { await navigator.clipboard.writeText(ta.value); ok = true; } catch (_) {
+        // no async clipboard outside a secure context (e.g. the demo opened by LAN IP): try the old way
+        ta.focus(); ta.select();
+        try { ok = document.execCommand("copy"); } catch (_) { ok = false; }
+      }
+      if (!ok) { ta.focus(); ta.select(); toast("No se ha podido copiar. Está seleccionado: cópialo tú."); return; }
       toast("Copiado. Lo envías tú.");
       closeSheet();
       after && after();

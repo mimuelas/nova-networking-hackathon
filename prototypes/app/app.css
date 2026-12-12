@@ -72,7 +72,8 @@ a { color: inherit; }
 /* ---------- Screen transitions ---------- */
 main#app { flex: 1; display: flex; flex-direction: column; }
 .view { flex: 1; display: flex; flex-direction: column; padding: 0 var(--pad) 24px; }
-.view.enter { animation: viewIn 0.26s var(--ease) both; }
+/* backwards, not both: a kept final keyframe would override drags, exits and the splash fade-out */
+.view.enter { animation: viewIn 0.26s var(--ease) backwards; }
 @keyframes viewIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 /* ---------- Type ---------- */
@@ -160,7 +161,7 @@ p { margin: 0; }
   appearance: none;
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 56px; padding: 0 24px;
-  border: 1.5px solid var(--edge);
+  border: 1.5px solid transparent; /* no stroke, only the ledge; transparent keeps the size */
   border-radius: 999px;
   background: var(--alu-3);
   color: var(--ink);
@@ -439,7 +440,7 @@ p { margin: 0; }
 .card.dragging { transition: none; }
 .card.out-right { transform: translateX(120%) rotate(6deg); opacity: 0; }
 .card.out-left { transform: translateX(-120%) rotate(-6deg); opacity: 0; }
-.card.in { animation: cardIn 0.3s var(--ease) both; }
+.card.in { animation: cardIn 0.3s var(--ease) backwards; }
 @keyframes cardIn { from { opacity: 0; transform: translateY(16px) scale(0.98); } to { opacity: 1; transform: none; } }
 .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .card-top .num { white-space: nowrap; }
