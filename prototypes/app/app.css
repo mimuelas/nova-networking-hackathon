@@ -513,19 +513,31 @@ textarea.field { min-height: 150px; margin-top: var(--sp-3_5); }
 /* tools (mock connections): two columns of app tiles; the plug button joins plug and socket when connected */
 .tool-list { margin-top: var(--sp-6); display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2_5); }
 .tool-card {
-  position: relative; display: flex; flex-direction: column; min-width: 0;
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; min-width: 0; min-height: 118px;
   padding: var(--sp-3_5) var(--sp-3_5) var(--sp-3); background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--soft);
+  border: 1px solid transparent; font: inherit; color: inherit; text-align: left; cursor: pointer;
+  transition: border-color 0.2s, transform 0.15s var(--ease);
 }
+.tool-card:active { transform: scale(0.98); }
+.tool-card:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+/* selected: the same 1px orange border as the onboarding picks */
+.tool-card[aria-pressed="true"] { border-color: var(--orange); }
 .tool-card.in { animation: genIn 0.4s var(--ease) backwards; }
 .tool-logo { width: 44px; height: 44px; border-radius: 14px; background: var(--alu-2); display: grid; place-items: center; }
-.tool-t { margin-top: var(--sp-3); min-width: 0; }
-.tool-t b { display: block; }
-.tool-t b { font-weight: 600; font-size: var(--fs-md); }
 .tool-logo img { width: 28px; height: 28px; object-fit: contain; }
-/* connect button at the foot of each tile; once connected it turns into a quiet green state */
-.tool-btn { margin-top: var(--sp-4); width: 100%; gap: var(--sp-1_5); }
-.tool-btn.busy { color: var(--grey); pointer-events: none; }
-.tool-card.ok .tool-btn { --edge: transparent; --ledge: 0px; background: var(--ok-wash); color: var(--ok-ink); border-color: transparent; }
+.tool-t { margin-top: var(--sp-3); min-width: 0; }
+.tool-t b { display: block; font-weight: 600; font-size: var(--fs-md); }
+/* the tick: an empty ring when off, filled ink when picked, LED green once connected */
+.tool-tick {
+  position: absolute; top: 14px; right: 14px; width: 24px; height: 24px; border-radius: 50%;
+  border: 1.5px solid var(--alu-0); display: grid; place-items: center; color: transparent;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.tool-card[aria-pressed="true"] .tool-tick { background: var(--ink); border-color: var(--ink); color: #fff; }
+.tool-card.ok .tool-tick { background: var(--led); border-color: var(--led); }
+.tool-act { gap: var(--sp-1); }
+.key.ghost { border-color: transparent; color: var(--ink); }
+.key.primary.busy:disabled { opacity: 1; }
 .tool-more { display: block; margin: var(--sp-4) auto 0; font-size: var(--fs-sm); }
 
 /* summary: one verification card, centred in the view (photo, greeting, data, status, source) */
@@ -546,8 +558,10 @@ textarea.field { min-height: 150px; margin-top: var(--sp-3_5); }
 .sum-row { display: flex; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-3) 0; border-top: 1px solid var(--alu-2); font-size: var(--fs-md); }
 .sum-row .k { color: var(--grey); }
 .sum-row .v { text-align: right; font-weight: 500; }
-.sum-row.tags { flex-direction: column; gap: var(--sp-2); }
-.sum-row.tags .v { display: flex; flex-wrap: wrap; gap: var(--sp-1_5); text-align: left; }
+/* topics: label on the left, pills on the same row aligned right like the other values, wrapping right */
+.sum-row.tags { align-items: flex-start; }
+.sum-row.tags .k { padding-top: var(--sp-1_5); }
+.sum-row.tags .v { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--sp-1_5); }
 .sum-tag { padding: var(--sp-1_5) var(--sp-3); border-radius: var(--r-pill); background: var(--alu-2); font-size: var(--fs-sm); font-weight: 500; }
 .sum-src { margin: var(--sp-4) 0 0; font-size: var(--fs-2xs); color: var(--grey); }
 .sum-miss { display: flex; align-items: center; gap: var(--sp-3_5); margin-top: var(--sp-2); padding: var(--sp-3_5) var(--sp-3_5) var(--sp-3_5) var(--sp-4); border-radius: var(--r-md); background: var(--orange-wash); text-align: left; }

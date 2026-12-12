@@ -554,43 +554,39 @@
     if (!f) return go("#/entrar");
     const o = onb(pid);
     o.tools = o.tools || [];
+    // each tile is a toggle: pick the tools, then "Conectar" connects them all at once
     const row = ([k, t]) => {
       const on = o.tools.includes(k), [hex, path] = TOOL_LOGO[k] || ["#111110", ""];
       const logo = TOOL_IMG[k] ? `<img src="${TOOL_IMG[k]}" alt="" width="28" height="28">` : `<svg viewBox="0 0 24 24" width="26" height="26" fill="${hex}"><path d="${path}"/></svg>`;
-      return `<div class="tool-card${on ? " ok" : ""}" data-k="${k}">
+      return `<button class="tool-card" type="button" data-k="${k}" aria-pressed="${on}">
         <span class="tool-logo" aria-hidden="true">${logo}</span>
+        <span class="tool-tick" aria-hidden="true">${CHECK}</span>
         <span class="tool-t"><b>${esc(t)}</b></span>
-        <button class="key sm tool-btn" type="button" aria-pressed="${on}" aria-label="${on ? "Desconectar" : "Conectar"} ${esc(t)}">${on ? `${CHECK} Conectado` : "Conectar"}</button>
-      </div>`;
+      </button>`;
     };
     const showExtra = EXTRA_TOOLS.some(([k]) => o.tools.includes(k));
     mount(`
       <section class="view onb tools">
         <div class="top flush"><button class="back" type="button" data-go="#/entrar" aria-label="Volver">${icon.back}</button></div>
         <h1 class="title">Herramientas</h1>
-        <p class="sub">Ya tenemos Claude, Nova y Shakers. Conecta más si quieres: cuanto más sepamos, mejor afinamos a quién escribir.</p>
+        <p class="sub">Conecta más si quieres: cuanto más sepamos, mejor afinamos a quién escribir.</p>
         <div class="tool-list" id="tools">${MORE_TOOLS.map(row).join("")}${showExtra ? EXTRA_TOOLS.map(row).join("") : ""}</div>
         ${showExtra ? "" : `<button class="linkish tool-more" type="button" id="more">Ver más</button>`}
-        <div class="actions one onb-act"><button class="key primary block" type="button" id="next"></button></div>
+        <div class="actions one onb-act tool-act">
+          <button class="key primary block" type="button" id="connect">Conectar</button>
+          <button class="key quiet ghost block" type="button" id="skip">Seguir sin conectar</button>
+        </div>
       </section>`, "connect");
-    const next = $("#next");
-    const sync = () => { next.textContent = o.tools.length ? "Seguir" : "Seguir sin conectar"; };
-    // one delegated listener: rows added by "Ver más" work without being wired twice
+    const connect = $("#connect");
+    const sync = () => { connect.disabled = !o.tools.length; };
+    // one delegated listener: tiles added by "Ver más" work without being wired twice
     $("#tools").addEventListener("click", (e) => {
-      const b = e.target.closest(".tool-card .tool-btn");
-      if (!b || b.classList.contains("busy")) return;
-      const c = b.closest(".tool-card"), k = c.dataset.k, name = $(".tool-t b", c).textContent;
-      const set = (on) => {
-        c.classList.toggle("ok", on); b.classList.remove("busy");
-        b.setAttribute("aria-pressed", String(on)); b.setAttribute("aria-label", `${on ? "Desconectar" : "Conectar"} ${name}`);
-        b.innerHTML = on ? `${CHECK} Conectado` : "Conectar";
-      };
-      if (o.tools.includes(k)) { o.tools = o.tools.filter((x) => x !== k); set(false); return sync(); }
-      b.classList.add("busy"); b.textContent = "Conectando…";
-      setTimeout(() => {
-        if (!o.tools.includes(k)) o.tools.push(k);
-        vibrate(6); set(true); sync();
-      }, 650);
+      const c = e.target.closest(".tool-card");
+      if (!c || connect.classList.contains("busy")) return;
+      const k = c.dataset.k, on = !o.tools.includes(k);
+      o.tools = on ? [...o.tools, k] : o.tools.filter((x) => x !== k);
+      c.setAttribute("aria-pressed", String(on));
+      vibrate(4); sync();
     });
     const more = $("#more");
     if (more) more.addEventListener("click", () => {
@@ -600,7 +596,17 @@
       $$(".tool-card", list).slice(-EXTRA_TOOLS.length).forEach((r) => r.classList.add("in"));
     });
     sync();
-    next.addEventListener("click", () => go(`#/conectar/${pid}`));
+    connect.addEventListener("click", () => {
+      if (!o.tools.length || connect.classList.contains("busy")) return;
+      connect.classList.add("busy"); connect.disabled = true; connect.textContent = "Conectando…";
+      setTimeout(() => {
+        if (!document.body.contains(connect)) return;
+        $$(".tool-card[aria-pressed='true']").forEach((c) => c.classList.add("ok"));
+        connect.textContent = "Conectado"; vibrate(6);
+        setTimeout(() => { if (document.body.contains(connect)) go(`#/conectar/${pid}`); }, 550);
+      }, 900);
+    });
+    $("#skip").addEventListener("click", () => { o.tools = []; go(`#/conectar/${pid}`); });
   }
 
   // ---------- 03 · generating your connections ----------
