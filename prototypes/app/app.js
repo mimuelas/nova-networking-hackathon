@@ -12,8 +12,34 @@
   const initials = (n) => String(n || "").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
   // Photo of a real person (jury, team) if we have one; initials otherwise. Dataset people never get one.
   const FOTOS = window.REINET_FOTOS || {};
+  // Simulated (dataset) people get an illustrative Unsplash portrait that fits them: woman or man by
+  // first name, older-looking for Senior, Mánager and C-level. Real people (jury, team) never do:
+  // only their own photo, or initials.
+  const UNS = (id, w = 240) => `https://images.unsplash.com/photo-${id}?w=${w}&h=${w}&fit=crop&crop=faces&q=70`;
+  const STOCK = {
+    fy: ["1494790108377-be9c29b29330", "1544005313-94ddf0286df2", "1531123897727-8f129e1688ce", "1488426862026-3ee34a7d66df", "1554151228-14d9def656e4", "1546961329-78bef0414d7c", "1548142813-c348350df52b", "1611432579699-484f7990b127", "1569913486515-b74bf7751574", "1618835962148-cf177563c6c0"],
+    fs: ["1573496359142-b8d87734a5a2", "1508214751196-bcfd4ca60f91", "1567532939604-b6b5b0db2604", "1573497019940-1c28c88b4f3e", "1619895862022-09114b41f16f", "1580489944761-15a19d654956", "1607746882042-944635dfe10e", "1438761681033-6461ffad8d80"],
+    my: ["1506794778202-cad84cf45f1d", "1599566150163-29194dcaad36", "1557862921-37829c790f19", "1564564321837-a57b7070ac4f", "1580518337843-f959e992563b", "1566492031773-4f4e44671857", "1531427186611-ecfd6d936c79", "1542909168-82c3e7fdca5c", "1527980965255-d3b416303d12", "1563237023-b1e970526dcb", "1584999734482-0361aecad844", "1633332755192-727a05c4013d", "1541577141970-eebc83ebe30e"],
+    ms: ["1500648767791-00dcc994a43e", "1472099645785-5658abf4ff4e", "1560250097-0b93528c311a", "1519085360753-af0119f7cbe7", "1552058544-f2b08422138a", "1590086782957-93c06ef21604", "1545167622-3a6ac756afa4", "1601455763557-db1bea8a9a5a", "1507003211169-0a1dd7228f2d", "1570295999919-56ceb5ecca61"],
+  };
+  const SHE = new Set("Natalia Begoña Beatriz Camille Elisa Clara Claudia Ainhoa Montse Iryna Agustina Lucía Noa Yanelis Irene Mercedes Nerea Florencia Ona Hannah Rocío Valeria Samira Juliana".split(" "));
+  const STOCK_OF = {};
+  (function assignStock() {
+    const people = new Map();
+    Object.values((window.REINET || {}).feeds || {}).forEach((f) => Object.values(f.barajas || {}).forEach((l) => l.forEach((c) => {
+      if (c.persona && c.persona.fuente === "dataset") people.set(c.persona.id, c.persona);
+    })));
+    const turn = { fy: 0, fs: 0, my: 0, ms: 0 };
+    [...people.values()].sort((a, b) => a.id.localeCompare(b.id)).forEach((p) => {
+      const fn = first(p.nombre);
+      const g = SHE.has(fn) || (/a$/.test(fn) && fn !== "Toni") ? "f" : "m";
+      const k = g + (/Senior|Mánager|C-level/.test(p.seniority || "") ? "s" : "y");
+      STOCK_OF[p.id] = STOCK[k][turn[k]++ % STOCK[k].length];
+    });
+  })();
+  const photoOf = (id, w) => FOTOS[id] || (STOCK_OF[id] ? UNS(STOCK_OF[id], w) : "");
   const face = (id, nombre, cls) => {
-    const url = FOTOS[id];
+    const url = photoOf(id);
     const ini = esc(initials(nombre));
     return url
       ? `<span class="${cls} has-photo" data-ini="${ini}"><img src="${esc(url)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('has-photo');this.parentNode.textContent=this.parentNode.dataset.ini"></span>`
@@ -71,6 +97,8 @@
   function mount(html, mood) {
     phone.dataset.mood = mood;
     const old = app.firstElementChild;
+    // the menu entry that was open, to carry the menu over to the next screen
+    const fromK = old && ($(".tabbar button[aria-current]", old) || {}).dataset?.k;
     if (old && !reduceMotion.matches) {
       const r = old.getBoundingClientRect(), p = phone.getBoundingClientRect();
       old.removeAttribute("id");
@@ -86,6 +114,18 @@
     app.innerHTML = html;
     const v = app.firstElementChild;
     if (v) v.classList.add("enter");
+    // Home and the modules share the menu: it stays on top, without fading, and the dark pill
+    // slides from the entry you left to the one you opened (the rest of the screen fades as usual)
+    const nav = v && $(".tabbar", v), toB = nav && $("button[aria-current]", nav);
+    if (fromK && toB && !reduceMotion.matches) {
+      v.classList.add("carry");
+      const setCur = (k) => $$("button", nav).forEach((b) => (b.dataset.k === k ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")));
+      if (toB.dataset.k !== fromK && $(`button[data-k="${fromK}"]`, nav)) {
+        const toK = toB.dataset.k;
+        setCur(fromK);
+        requestAnimationFrame(() => requestAnimationFrame(() => setCur(toK)));
+      }
+    }
     window.scrollTo(0, 0);
     // move focus to the new screen's heading so screen readers announce it
     const h = v && v.querySelector("h1");
@@ -319,7 +359,8 @@
         if (!app.contains(slot)) return;
         google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: onGoogle, auto_select: false, ux_mode: "popup" });
         slot.innerHTML = "";
-        google.accounts.id.renderButton(slot, { type: "icon", shape: "circle", theme: "outline", size: "large", locale: "es" });
+        google.accounts.id.renderButton(slot, { type: "standard", shape: "pill", theme: "outline", size: "large", text: "continue_with", locale: "es", width: Math.round(slot.getBoundingClientRect().width) || 120 });
+        slot.classList.add("on");
       }).catch(() => { gsi = "error"; });
     }
     // Fresh account: look the person up by the first name Google gave us, so they only have to tap themselves.
@@ -483,7 +524,6 @@
         ${onbTop(`#/conectar/${esc(pid)}`, 1)}
         <h1 class="title">¿A qué perfil aspiras?</h1>
         <p class="sub">Lo que te gustaría ser en uno o dos años. Buscamos gente que ya hizo ese camino.</p>
-        ${artHtml(ART_AIM, aimOn(), aimLine())}
         <label class="sr" for="aim">Escribe el perfil al que aspiras</label>
         <div class="search-box aim-box"><input id="aim" type="text" autocomplete="off" placeholder="Escríbelo a tu manera" value="${esc(sugg.includes(o.aspira) ? "" : o.aspira)}"></div>
         ${sugg.length ? `<div class="chips aim-pills" id="aims">${sugg.map((s) => `<button class="chip" type="button" data-v="${esc(s)}" aria-pressed="${s === o.aspira}">${esc(s)}</button>`).join("")}</div>` : ""}
@@ -525,7 +565,6 @@
         ${onbTop(`#/aspira/${esc(pid)}`, 2)}
         <h1 class="title">¿Qué buscas?</h1>
         <p class="sub">Te marcamos lo que encaja con tu perfil. Puedes elegir más de una.</p>
-        ${artHtml(GOALS.map(([k]) => [k, GOAL_ICON[k]]), o.buscas, lineFor(o.buscas, "Elige qué buscas"))}
         <div class="picks tiles" id="picks">${GOALS.map(([k, t, d]) => choice(k, t, d, o.buscas.includes(k), k === sug, GOAL_ICON[k])).join("")}</div>
         <div class="search-box other" id="otherBox" ${o.buscas.includes("otro") ? "" : "hidden"}><input id="other" type="text" autocomplete="off" aria-label="Qué buscas" placeholder="¿Qué buscas?" value="${esc(o.otro || "")}"></div>
         <div class="actions one onb-act"><button class="key primary block" type="button" id="goalNext" data-go="#/como/${esc(pid)}">Seguir</button></div>
@@ -555,7 +594,6 @@
         ${onbTop(`#/busca/${esc(pid)}`, 3)}
         <h1 class="title">¿Cómo te gusta conectar?</h1>
         <p class="sub">Elige una o varias. Así te proponemos el primer paso que más te va.</p>
-        ${artHtml(WAYS.map(([k]) => [k, WAY_ICON[k]]), o.como, lineFor(o.como, "Elige cómo te gusta conectar"))}
         <div class="picks tiles" id="picks">${WAYS.map(([k, t, d]) => choice(k, t, d, o.como.includes(k), false, WAY_ICON[k])).join("")}</div>
         <div class="actions one onb-act"><button class="key primary block" type="button" id="next">Buscar</button></div>
       </section>`, "connect");
@@ -588,11 +626,12 @@
   // an event → sign up; a two-hop path → ask the bridge; a café or a message → the draft for it.
   function actionFor(pid, deck, card, long) {
     const way = (onb(pid).como || [])[0] || "mensajes";
-    if (deck === "eventos") return { kind: "event", label: long ? "Apuntarme al evento" : "Apuntarme" };
+    // the CTA says what you chose in onboarding: a message, a virtual café or going to an event
+    if (deck === "eventos") return { kind: "event", label: "Asistir al evento" };
     const pr = primaryFor(deck, card), name = first(card.persona.nombre);
     if (pr.kind === "ask") return { kind: "ask", label: pr.label };
-    if (way === "cafe" && deck !== "rutas") return { kind: "cafe", label: long ? `Proponer un café a ${name}` : `Café con ${name}` };
-    return { kind: "draft", label: pr.label };
+    if (way === "cafe" && deck !== "rutas") return { kind: "cafe", label: "Proponer café virtual" };
+    return { kind: "draft", label: long ? `Enviar mensaje a ${name}` : "Enviar mensaje" };
   }
   function runAction(pid, deck, card, act, after) {
     if (act.kind === "event") return openEvent(pid, card, after);
@@ -600,6 +639,17 @@
     openDraft(pid, card, after, act.kind === "cafe");
   }
 
+  // The first screen: five first steps, stacked like a deck (the best deck first, then the others).
+  // Right (swipe or the main button) does the step, left passes; each card slides out to its side.
+  const FIRST_N = 5;
+  function firstCards(pid) {
+    const B = feedOf(pid).barajas, pick = pickFirst(pid);
+    if (!pick) return [];
+    const out = [];
+    for (const d of [pick.deck].concat(Object.keys(B).filter((k) => k !== pick.deck)))
+      for (let j = 0; j < (B[d] || []).length && out.length < FIRST_N; j++) out.push({ deck: d, card: B[d][j], j });
+    return out;
+  }
   function viewFirst(pid) {
     const f = feedOf(pid);
     if (!f) return redirect("#/entrar");
@@ -634,7 +684,7 @@
     const act = actionFor(pid, deck, card, true);
     const behind = cards.slice(i + 1, i + 3).map((_, k) => `<div class="card behind b${k + 1}" aria-hidden="true"></div>`).reverse().join("");
     stack.innerHTML = `${behind}<article class="card in" id="card">
-        <span class="stamp yes" aria-hidden="true">${esc(act.kind === "event" ? "Apuntarme" : act.kind === "cafe" ? "Café" : act.kind === "ask" ? "Pedir" : "Escribir")}</span>
+        <span class="stamp yes" aria-hidden="true">${esc(act.kind === "event" ? "Asistir" : act.kind === "cafe" ? "Café" : act.kind === "ask" ? "Pedir" : "Mensaje")}</span>
         <span class="stamp no" aria-hidden="true">Pasar</span>
         ${cardHtml(pid, deck, card, i, cards.length)}</article>`;
     acts.className = "actions first-btns";
@@ -643,12 +693,6 @@
     const el = $("#card");
     const fit = () => $$(".card.behind", stack).forEach((b) => (b.style.height = `${el.offsetHeight}px`));
     fit();
-    const more = $(".more", el);
-    if (more) more.addEventListener("click", () => {
-      const e = $(".extra", el); e.hidden = !e.hidden; more.setAttribute("aria-expanded", String(!e.hidden));
-      more.firstChild.textContent = e.hidden ? "Ver ficha " : "Ocultar ficha ";
-      fit();
-    });
     const next = (dir) => {
       el.classList.remove("in");
       el.classList.add(dir === "right" ? "out-right" : "out-left");
@@ -721,17 +765,6 @@
       if (i < steps.length) setTimeout(tick, step);
       // a soft fade-out before the next screen
       else setTimeout(() => {
-  // The first screen: five first steps, stacked like a deck (the best deck first, then the others).
-  // Right (swipe or the main button) does the step, left passes; each card slides out to its side.
-  const FIRST_N = 5;
-  function firstCards(pid) {
-    const B = feedOf(pid).barajas, pick = pickFirst(pid);
-    if (!pick) return [];
-    const out = [];
-    for (const d of [pick.deck].concat(Object.keys(B).filter((k) => k !== pick.deck)))
-      for (let j = 0; j < (B[d] || []).length && out.length < FIRST_N; j++) out.push({ deck: d, card: B[d][j], j });
-    return out;
-  }
         if (!app.contains(bar)) return;
         $(".view.gen", app).classList.add("leave");
         setTimeout(() => { if (app.contains(bar)) redirect(next); }, 480);
@@ -965,21 +998,72 @@
     const same = facts.length && facts.every((r) => r.s === facts[0].s) ? facts[0].s : "";
     if (same) facts = facts.map((r) => ({ ...r, s: "" }));
     const visible = facts.slice(0, 3);
-    const hidden = facts.slice(3).concat(socialRows(p));
-    let middle = "";
-    if (deck === "rutas") {
-      middle = `<ol class="stages">${(card.etapas || []).map((s) => `<li><div class="p">${esc(s.puesto)}</div><div class="e num">${esc(s.empresa)} · ${esc((s.desde || "").slice(0, 4))}–${esc((s.hasta || "hoy").slice(0, 4))}</div></li>`).join("")}</ol>`;
-    } else {
-      const k = pathFor(card, deck, isPrep);
-      middle = `<div class="path">${pathSvgSafe(k)}<div class="ends"><span>Tú</span><span class="mid">${esc(k.mid)}</span><span>${esc(k.end)}</span></div></div>`;
-    }
+    const middle = middleHtml(deck, card, isPrep);
     return `
       <div class="card-top"><span class="why">${esc(card.por_que || card.titular)}</span>${counter}</div>
       <div class="who">${face(p.id, p.nombre, "avatar face")}<div class="who-t"><h2 class="title">${esc(p.nombre)}</h2><p class="meta">${esc(meta)}</p></div></div>
       ${middle}
       <div class="facts">${visible.map(factHtml).join("")}</div>
       ${same ? `<p class="source">Fuente: ${esc(same)}</p>` : ""}
-      ${hidden.length ? `<button class="more" type="button" aria-expanded="false">Ver ficha ${icon.down}</button><div class="facts extra" hidden>${hidden.map(factHtml).join("")}</div>` : ""}`;
+      <a class="more" href="#/ficha/${esc(pid)}/${esc(deck)}/${esc(card.id)}">Ver ficha ${lu("chevron-right", 16)}</a>`;
+  }
+
+  // the path to someone (Tú … them) or, for routes, the stages of their career
+  function middleHtml(deck, card, isPrep) {
+    if (deck === "rutas") {
+      return `<ol class="stages">${(card.etapas || []).map((s) => `<li><div class="p">${esc(s.puesto)}</div><div class="e num">${esc(s.empresa)} · ${esc((s.desde || "").slice(0, 4))}–${esc((s.hasta || "hoy").slice(0, 4))}</div></li>`).join("")}</ol>`;
+    }
+    const k = pathFor(card, deck, isPrep);
+    return `<div class="path">${pathSvgSafe(k)}<div class="ends"><span>Tú</span><span class="mid">${esc(k.mid)}</span><span>${esc(k.end)}</span></div></div>`;
+  }
+
+  // The full profile behind "Ver ficha": photo, why now, the path, everything we know with its
+  // source, where to find them, and the same step as the card.
+  function viewProfile(pid, deck, cardId) {
+    const f = feedOf(pid);
+    const card = f && cardOf(pid, cardId);
+    if (!card || !card.persona) return redirect(f ? `#/feed/${pid}/${deck}` : "#/entrar");
+    const p = card.persona, isPrep = isPrepId(pid);
+    const meta = [p.rol, p.empresa, p.ciudad].filter(Boolean).join(" · ");
+    const tags = [...new Set([p.area, p.sector, p.seniority].filter(Boolean))];
+    const facts = factsFor(card), social = socialRows(p);
+    const url = photoOf(p.id, 720), stock = !FOTOS[p.id] && !!url;
+    const act = actionFor(pid, deck, card, true);
+    const back = () => (state.hops > 1 ? history.back() : redirect(`#/feed/${pid}/${deck}`));
+    mount(`
+      <section class="view ficha">
+        <div class="ficha-top"><button class="back" type="button" id="back" aria-label="Volver">${icon.back}</button></div>
+        <div class="ficha-hero">
+          <div class="ficha-photo${url ? "" : " ini"}">${url ? `<img src="${esc(url)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('ini');this.replaceWith(document.createTextNode('${esc(initials(p.nombre))}'))">` : esc(initials(p.nombre))}</div>
+          <h1 class="title" tabindex="-1">${esc(p.nombre)}</h1>
+          <p class="meta">${esc(meta)}</p>
+          ${tags.length ? `<div class="ficha-tags">${tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
+        </div>
+        <section class="ficha-sec">
+          <h2 class="sec-t">Por qué ahora</h2>
+          <p class="ficha-why">${esc(card.por_que || card.titular || "")}</p>
+          ${middleHtml(deck, card, isPrep)}
+        </section>
+        ${facts.length ? `<section class="ficha-sec"><h2 class="sec-t">Lo que sabemos</h2><div class="facts">${facts.map(factHtml).join("")}</div></section>` : ""}
+        ${social.length ? `<section class="ficha-sec"><h2 class="sec-t">Más sobre ${esc(first(p.nombre))}</h2><div class="facts">${social.map(factHtml).join("")}</div></section>` : ""}
+        <p class="source">${p.fuente === "dataset" ? "Persona simulada del kit del hackathon" : "Perfil real"}${stock ? " · foto ilustrativa de Unsplash" : ""}</p>
+        <div class="ficha-acts">
+          <button class="key primary block" type="button" id="primary">${esc(act.label)}</button>
+          <button class="key quiet ghost block" type="button" id="keep">Volver</button>
+        </div>
+      </section>`, isPrep || pid === "EMPRESA" ? "conocer" : deck);
+    $("#back").addEventListener("click", back);
+    $("#keep").addEventListener("click", back);
+    $("#primary").addEventListener("click", () => runAction(pid, deck, card, act, () => {
+      // done from the profile: the deck (and the first screen) move past this card
+      const key = `${pid}/${deck}`, j = (f.barajas[deck] || []).indexOf(card);
+      if (j >= 0) state.idx[key] = Math.max(state.idx[key] || 0, j + 1);
+      if (state.firstAt && typeof firstCards === "function") {
+        const at = firstCards(pid).findIndex((x) => x.card === card);
+        if (at >= 0 && (state.firstAt[pid] || 0) === at) state.firstAt[pid] = at + 1;
+      }
+      back();
+    }));
   }
 
   function primaryFor(deck, card) {
@@ -1055,12 +1139,6 @@
     const el = $("#card");
     const fit = () => $$(".card.behind", stack).forEach((b) => (b.style.height = `${el.offsetHeight}px`));
     fit();
-    const more = $(".more", el);
-    if (more) more.addEventListener("click", () => {
-      const x = $(".extra", el); x.hidden = !x.hidden; more.setAttribute("aria-expanded", String(!x.hidden));
-      more.firstChild.textContent = x.hidden ? "Ver ficha " : "Ocultar ficha ";
-      fit();
-    });
     const next = (dir) => {
       el.classList.add(dir === "right" ? "out-right" : "out-left");
       vibrate(8);
@@ -1092,6 +1170,7 @@
       }
       dx = mx;
       el.style.transform = `translateX(${dx}px) rotate(${dx / 28}deg)`;
+      if (onMove) onMove(dx);
     });
     const reset = () => { x0 = null; dragging = false; el.classList.remove("dragging"); el.style.transform = ""; if (onMove) onMove(0); };
     el.addEventListener("pointerup", () => {
@@ -1144,7 +1223,6 @@
   function channelOf(p, step) {
     const to = step.para || p.email || {};
     if (to.valor) return { kind: "email", valor: to.valor, fuente: to.fuente || to.tipo, via: "tu correo" };
-      if (onMove) onMove(dx);
     let li = (p.social || {}).linkedin || TEAM_LI[first(p.nombre)];
     if (typeof li === "string") li = { valor: li.replace(/^https?:\/\/([a-z]+\.)?/i, "").replace(/\/$/, ""), fuente: "perfil público" };
     if (li && li.valor) return { kind: "li", valor: li.valor, fuente: li.fuente || "perfil público", via: "tu LinkedIn" };
@@ -1635,6 +1713,7 @@
     closeSheet(true);
     const c0 = $(".coach"); if (c0) { c0.remove(); app.inert = false; }
     const [, view, a, b, c] = location.hash.split("/");
+    state.hops = (state.hops || 0) + 1;
     // Nothing in the app opens without a signed-in account. Only the splash and the sign-in screen are public.
     if (view && view !== "acceso" && view !== "salir" && !session()) {
       sessionStorage.setItem(WANTED, location.hash);
@@ -1652,6 +1731,7 @@
     if (view === "primero") return viewFirst(a);
     if (view === "inicio") return viewHome(a);
     if (view === "ajustes") return viewSettings(a);
+    if (view === "ficha") return viewProfile(a, b, c);
     if (view === "generando") return viewGenerating(a);
     if (view === "feed") return viewFeed(a, b);
     if (view === "espera") return viewWait(a, b);
