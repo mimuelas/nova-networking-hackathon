@@ -133,6 +133,7 @@ window.ReiNetVivo = (() => {
     }));
   }
 
+  const FEED_ROWS = ["cards from the engine", "people outside the room"];
   async function view(kit, name, linkedin, fresh, hint) {
     H = kit;
     const { $, $$, esc, lu, mount } = H, mine = ++run;
@@ -141,57 +142,83 @@ window.ReiNetVivo = (() => {
         <div class="top flush"><button class="back" type="button" data-go="#/entrar" aria-label="Volver">${lu("chevron-left", 22)}</button></div>
         <h1 class="title">${esc(name)}</h1>
         <p class="body">No estabas en la lista: te buscamos ahora, en directo.</p>
-        <div class="tl vivo-tl"><ol class="tl-list">${ROWS.map(([k, t]) => `<li class="tl-row now" data-src="${k}"${t ? "" : " hidden"}><span class="tl-ic"><i class="spin"></i>${lu("check", 14, 2.6)}</span><span class="tl-t">${t}</span></li>`).join("")}</ol></div>
+        <div class="tl vivo-tl"><ol class="tl-list">${ROWS.map(([k, t]) => `<li class="tl-row ${FEED_ROWS.includes(k) ? "next" : "now"}" data-src="${k}"${t ? "" : " hidden"}><span class="tl-ic"><i class="spin"></i>${lu("check", 14, 2.6)}</span><span class="tl-t">${t}</span></li>`).join("")}</ol></div>
+        <div id="vivoGo" aria-live="polite"></div>
         <div id="vivoBody" aria-live="polite"></div>
         <div id="vivoOut"></div>
       </section>`, "connect");
-    const root = $("#app .vivo"), body = $("#vivoBody", root);
+    const root = $("#app .vivo"), body = $("#vivoBody", root), goBox = $("#vivoGo", root);
+    const alive = () => mine === run && document.contains(root);
+    // marks the rows of the sources that answered, with the time each one took; `keys` limits which rows it touches
+    const tick = (fuentes, keys) => {
+      const by = Object.fromEntries((fuentes || []).map((f) => [f.fuente, f]));
+      ROWS.forEach(([k, , ok, ko]) => {
+        if (keys && !keys.includes(k)) return;
+        const row = $(`[data-src="${k}"]`, root), f = by[k];
+        row.classList.remove("now", "next");
+        row.hidden = !f;
+        if (!f) return;
+        row.classList.add("ok");
+        $(".tl-t", row).textContent = `${f.ok ? ok : ko} · ${secs(f.ms)}`;
+      });
+    };
+    // Step 1: who you are (search engine, LinkedIn and posts, open web), shown as soon as it is read
     let r;
-    try { r = await tool("buscar_persona", { nombre: name, feed: true, ...(linkedin ? { linkedin } : {}), ...(hint ? { pista: hint } : {}), ...(fresh ? { refrescar: true } : {}) }); }
-    catch (e) { if (mine === run) { $$(".tl-row", root).forEach((x) => x.classList.remove("now")); body.innerHTML = `<p class="label">${esc(e.message)}</p>`; } return; }
-    if (mine !== run || !document.contains(root)) return;
-    const by = Object.fromEntries((r.fuentes || []).map((f) => [f.fuente, f]));
-    ROWS.forEach(([k, , ok, ko]) => {
-      const row = $(`[data-src="${k}"]`, root), f = by[k];
-      row.classList.remove("now");
-      row.hidden = !f;
-      if (!f) return;
-      row.classList.add("ok");
-      $(".tl-t", row).textContent = `${f.ok ? ok : ko} · ${secs(f.ms)}`;
-    });
-    // the same flow as everyone else from here: the feed goes next to the ones of data.js and the account is tied to it
-    let next = "";
-    if (r.feed && r.pid) {
-      install(r.feed, true);
-      H.bindProfile(r.pid);
-      const n = Object.values(r.feed.barajas).reduce((a, l) => a + l.length, 0);
-      next = `<div class="vivo-go"><p class="label">Tu perfil y tus ${n} tarjetas están listos.</p><button class="key primary block" type="button" data-go="#/herramientas/${esc(r.pid)}">Seguir</button></div>`;
-    }
-    if (String(r.modo).startsWith("room")) {
-      const f = r.ficha_sala;
-      body.innerHTML = `${next}<p class="label">Ya estabas en la sala: tu perfil estaba leído.</p>
-        <div class="vivo-who"><div><h2 class="vivo-name">${esc(f.nombre)}</h2><p class="body">${esc(f.rol || "")}</p></div></div>
-        <div class="facts">${(f.sala.hechos || []).slice(0, 8).map((h) => fact(esc(h.texto), h.fuente || "", h.url)).join("")}</div>`;
-      return outside(root, { persona: r.persona });
-    }
+    try { r = await tool("buscar_persona", { nombre: name, ...(linkedin ? { linkedin } : {}), ...(hint ? { pista: hint } : {}), ...(fresh ? { refrescar: true } : {}) }); }
+    catch (e) { if (alive()) { $$(".tl-row", root).forEach((x) => x.classList.remove("now", "next")); body.innerHTML = `<p class="label">${esc(e.message)}</p>`; } return; }
+    if (!alive()) return;
+    tick(r.fuentes, ROWS.map((x) => x[0]).filter((k) => !FEED_ROWS.includes(k)));
+    const room = String(r.modo).startsWith("room"), kept = String(r.modo).startsWith("stored");
     const again = () => { const f = $("#vivoHint", body); if (f) f.addEventListener("submit", (e) => {
       e.preventDefault();
       const v = $("#vivoPista", f).value.trim();
       if (v) view(kit, name, /linkedin\.com\/in\//i.test(v) ? v : null, true, /linkedin\.com\/in\//i.test(v) ? null : v);
     }); };
-    if (!r.perfil) { body.innerHTML = `<p class="label">No hemos encontrado un perfil público con ese nombre. Prueba con una pista.</p>${HINT}`; return again(); }
-    const kept = String(r.modo).startsWith("stored");
-    const when = kept && r.leido ? new Date(r.leido).toLocaleString("es-ES", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "";
-    body.innerHTML = next + (kept
-      ? `<p class="label">Leído en directo el ${esc(when)} · guardado solo para esta demo · <button class="linkish" type="button" id="vivoFresh">Volver a leer ahora</button></p>`
-      : `<p class="label">Total ${secs(r.ms)} · fuentes públicas, cada dato con su origen${r.guardado && r.guardado.guardado ? " · guardado solo para esta demo" : ""}</p>`) + profile(r);
-    if (kept) $("#vivoFresh", body).addEventListener("click", () => view(kit, name, linkedin, true));
-    // the chat screen (chat.js) reads this to talk as this person's agent
-    try { sessionStorage.setItem("reinet:vivo", JSON.stringify({ nombre: (r.perfil && r.perfil.nombre) || name, ficha: r.ficha })); } catch { /* private mode: the chat opens without the profile */ }
-    body.insertAdjacentHTML("beforeend", `<p class="vivo-agent"><button class="key block" type="button" data-go="#/chat/vivo">${lu("sparkles", 18)} Hablar con mi agente</button></p>`);
-    $$("[data-li]", body).forEach((b) => b.addEventListener("click", () => view(kit, name, b.dataset.li)));
-    again();
-    outside(root, { ficha: r.ficha });
+    if (room) {
+      const f = r.ficha_sala;
+      body.innerHTML = `<p class="label">Ya estabas en la sala: tu perfil estaba leído.</p>
+        <div class="vivo-who"><div><h2 class="vivo-name">${esc(f.nombre)}</h2><p class="body">${esc(f.rol || "")}</p></div></div>
+        <div class="facts">${(f.sala.hechos || []).slice(0, 8).map((h) => fact(esc(h.texto), h.fuente || "", h.url)).join("")}</div>`;
+      outside(root, { persona: r.persona });
+    } else if (!r.perfil) {
+      FEED_ROWS.forEach((k) => { $(`[data-src="${k}"]`, root).hidden = true; });
+      body.innerHTML = `<p class="label">No hemos encontrado un perfil público con ese nombre. Prueba con una pista.</p>${HINT}`;
+      return again();
+    } else {
+      const when = kept && r.leido ? new Date(r.leido).toLocaleString("es-ES", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "";
+      body.innerHTML = (kept
+        ? `<p class="label">Leído en directo el ${esc(when)} · guardado solo para esta demo · <button class="linkish" type="button" id="vivoFresh">Volver a leer ahora</button></p>`
+        : `<p class="label">Perfil leído en ${secs(r.ms)} · fuentes públicas, cada dato con su origen${r.guardado && r.guardado.guardado ? " · guardado solo para esta demo" : ""}</p>`) + profile(r);
+      if (kept) $("#vivoFresh", body).addEventListener("click", () => view(kit, name, linkedin, true));
+      // the chat screen (chat.js) reads this to talk as this person's agent
+      try { sessionStorage.setItem("reinet:vivo", JSON.stringify({ nombre: (r.perfil && r.perfil.nombre) || name, ficha: r.ficha })); } catch { /* private mode: the chat opens without the profile */ }
+      body.insertAdjacentHTML("beforeend", `<p class="vivo-agent"><button class="key block" type="button" data-go="#/chat/vivo">${lu("sparkles", 18)} Hablar con mi agente</button></p>`);
+      $$("[data-li]", body).forEach((b) => b.addEventListener("click", () => view(kit, name, b.dataset.li)));
+      again();
+      outside(root, { ficha: r.ficha });
+    }
+    // Step 2: your cards (the app's feed), built on the server from what was just read. With it you follow the same
+    // flow as everyone else: the feed goes next to the ones of data.js and the account is tied to that person.
+    FEED_ROWS.forEach((k) => { const row = $(`[data-src="${k}"]`, root); row.classList.remove("next"); row.classList.add("now"); });
+    goBox.innerHTML = `<p class="label vivo-wait"><i class="vivo-spin"></i>Calculando tus tarjetas…</p>`;
+    const li = r.perfil && r.perfil.linkedin, saved = kept || (r.guardado && r.guardado.guardado);
+    const args = room ? { pid: r.persona, feed: true } : saved && li ? { linkedin: li, feed: true } : { nombre: name, feed: true, ...(li ? { linkedin: li } : {}) };
+    let b;
+    try { b = await tool("buscar_persona", args); }
+    catch (e) { if (alive()) { FEED_ROWS.forEach((k) => { $(`[data-src="${k}"]`, root).hidden = true; }); goBox.innerHTML = `<p class="label">No hemos podido calcular tus tarjetas: ${esc(e.message)}</p>`; } return; }
+    if (!alive()) return;
+    const steps = (b.fuentes || []).filter((f) => FEED_ROWS.includes(f.fuente));
+    if (steps.length) tick(steps, FEED_ROWS);
+    else { // they were already built and kept
+      const [a, c] = FEED_ROWS.map((k) => $(`[data-src="${k}"]`, root));
+      a.classList.remove("now"); a.classList.add("ok"); $(".tl-t", a).textContent = "Tus tarjetas ya estaban calculadas";
+      c.hidden = true;
+    }
+    if (!(b.feed && b.pid)) { goBox.innerHTML = `<p class="label">No hemos podido calcular tus tarjetas. Puedes seguir con lo de abajo.</p>`; return; }
+    install(b.feed, true);
+    H.bindProfile(b.pid);
+    const n = Object.values(b.feed.barajas).reduce((x, l) => x + l.length, 0);
+    goBox.innerHTML = `<div class="vivo-go"><p class="label">Tu perfil y tus ${n} tarjetas están listos.</p><button class="key primary block" type="button" data-go="#/herramientas/${esc(b.pid)}">Seguir</button></div>`;
   }
 
   return { view, restore };
