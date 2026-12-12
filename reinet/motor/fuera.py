@@ -161,13 +161,29 @@ def puntuar(a, p, objetivo=None, ciudad=None):
     return pts, motivos
 
 
-def buscar(sala, persona, objetivo=None, consulta=None, limite=8, ciudad=None, fetch=None, pais=None, excluir=None, min_puntos=0):
-    """Gente de fuera de la sala para `persona`. `fetch(q, n)` se puede inyectar (tests); si no, usa el buscador con clave."""
+def ficha_de(sala, persona):
+    """`persona` es un id de la sala (S-…) o una ficha suelta, para apps que tienen sus propios ids:
+    {nombre, rol, empresa, ciudad, sectores, busca, ofrece, texto}. Si no trae sectores, salen de rol, texto, busca y ofrece."""
+    if isinstance(persona, dict):
+        lista = lambda v: [v.strip()] if isinstance(v, str) and v.strip() else [str(x) for x in (v or []) if x] if not isinstance(v, str) else []  # noqa: E731
+        busca, ofrece = lista(persona.get("busca")), lista(persona.get("ofrece"))
+        txt = _norm(" ".join([str(persona.get("rol") or ""), str(persona.get("texto") or "")[:2000]] + busca + ofrece))
+        sect = lista(persona.get("sectores")) or [k for k, pat in SINONIMOS.items() if re.search(rf"\b(?:{pat})\b", txt)]
+        if not str(persona.get("nombre") or "").strip() or not (sect or busca):
+            raise ValueError("perfil: needs nombre, and sectores or busca (or a rol that names a sector)")
+        return {"id": None, "nombre": str(persona["nombre"]).strip()[:80], "rol": persona.get("rol"), "empresa": persona.get("empresa"),
+                "ciudad": persona.get("ciudad"), "sala": {"sectores": sect[:4], "busca": busca[:5], "ofrece": ofrece[:5]}}
     if persona not in sala.by:
         raise ValueError(f"Persona desconocida en la sala: {persona}")
+    return sala.persona(sala.by[persona])
+
+
+def buscar(sala, persona, objetivo=None, consulta=None, limite=8, ciudad=None, fetch=None, pais=None, excluir=None, min_puntos=0):
+    """Gente de fuera de la sala para `persona`. `fetch(q, n)` se puede inyectar (tests); si no, usa el buscador con clave."""
     if objetivo not in PLANTILLAS:
         raise ValueError("Objetivo no válido: contratar, vender, socio o inversion")
-    f = sala.persona(sala.by[persona])  # la ficha en inglés: sectores, lo que busca y la ciudad
+    f = ficha_de(sala, persona)  # la ficha en inglés: sectores, lo que busca y la ciudad
+    persona = persona if isinstance(persona, str) else f["nombre"]
     a = {"sectores": f["sala"].get("sectores") or [], "busca": f["sala"].get("busca") or [], "ciudad": f.get("ciudad")}
     pais = (pais or "").strip().lower()[:2] or ("es" if _norm(ciudad or a["ciudad"] or "") in ESPANA else None)
     qs = consultas(a, objetivo, consulta, ciudad, pais)

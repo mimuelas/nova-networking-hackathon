@@ -87,9 +87,7 @@ def calentar():
 def para_perfil(sala, persona, url, objetivo=None, idioma="es", leer=None, cliente=None):
     """De punta a punta: lee el perfil de fuera (cascada) y redacta el mensaje de la persona de la sala para él."""
     import enriquecer
-    if persona not in sala.by:
-        raise ValueError("persona: un id S-… de la sala")
-    f = sala.persona(sala.by[persona])
+    f = fuera.ficha_de(sala, persona)  # id de la sala o ficha suelta
     r = (leer or enriquecer.perfil)(url)
     pf = r.get("perfil") or {}
     hechos = [{"dato": f"{e.get('puesto')} at {e.get('empresa')}" + ("" if e.get("hasta") else " (current)"), "fuente": "LinkedIn profile"}

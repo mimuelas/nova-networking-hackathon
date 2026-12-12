@@ -103,7 +103,7 @@ La coincidencia de texto es por raíces de palabra (`_stems`, `_cruce`). Es la p
 ```
 python -I reinet/scripts/build.py            # regenera web/data.js y web/stats.js
 python -I reinet/scripts/serve.py            # http://127.0.0.1:8766/  (live.html, how.html)
-python -I reinet/tests/test_reinet.py        # 115 ok · 0 fallos (comprobado hoy)
+python -I reinet/tests/test_reinet.py        # 118 ok · 0 fallos (comprobado hoy)
 python -I reinet/motor/mcp_server.py         # MCP por stdio
 python -I reinet/motor/mcp_server.py --http 8767
 python -I reinet/scripts/vigia.py --suscribir S-xxxxxxxx tu@correo --simular 2

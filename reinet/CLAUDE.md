@@ -2,6 +2,8 @@
 
 Vale para Claude Code, Codex y Cursor cuando trabajen dentro de `reinet/`. Las reglas del repo están en el `CLAUDE.md` de la raíz y mandan sobre este fichero.
 
+Para enchufar un front o la app de `web/` al motor: `docs/INTEGRACION.md`, con los clientes listos en `docs/integracion/`.
+
 ## Arrancar
 
 ```

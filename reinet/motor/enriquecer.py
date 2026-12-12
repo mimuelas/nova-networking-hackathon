@@ -20,6 +20,7 @@ import urllib.parse
 import urllib.request
 
 import concurrent.futures
+import threading
 import time
 
 import fuera
@@ -34,6 +35,10 @@ _CUENTA = []
 _CACHE = {}      # slug → (cuándo, respuesta). Solo en memoria: se pierde al parar el proceso, nada va a disco
 CACHE_TTL = 1800
 HILOS_LINKEDIN = 3  # lecturas a la vez con la cuenta del usuario: pocas, para no parecer un robot
+MAX_LINKEDIN = int(os.environ.get("REINET_MAX_LINKEDIN") or 40)  # perfiles leídos por arranque del servidor
+_LEIDOS = {"n": 0}
+_CANDADO = threading.Lock()
+_COLA = threading.Semaphore(HILOS_LINKEDIN)
 
 
 def _slug(url):
@@ -91,7 +96,7 @@ def _nom(x):
     return x.get("name") if isinstance(x, dict) else x
 
 
-def por_unipile(url):
+def _leer_unipile(url):
     """Experiencia, estudios y posts con la cuenta de LinkedIn del usuario (API v2). Campos comprobados contra una respuesta
     real el 12/12/2026. No se leen teléfonos ni webs personales aunque la API los devuelva."""
     cuenta = urllib.parse.quote(_cuenta())
@@ -130,6 +135,21 @@ def por_buscador(url):
     if not p:
         raise ValueError("The search engine has no public result for that profile")
     return {"nombre": p["nombre"], "titular": p["titular"], "ciudad": None, "experiencia": [], "estudios": [], "posts": [], "extracto": p["extracto"]}
+
+
+def por_unipile(url):
+    """Puerta única a LinkedIn: como mucho HILOS_LINKEDIN lecturas a la vez entre todas las peticiones, y un tope por
+    arranque del servidor. Pasado el tope no se lee más: la cascada sigue con lo que enseña el buscador."""
+    with _CANDADO:
+        if _LEIDOS["n"] >= MAX_LINKEDIN:
+            raise ValueError(f"LinkedIn read budget for this run is used up ({MAX_LINKEDIN}); showing search results only")
+        _LEIDOS["n"] += 1
+    with _COLA:
+        return _leer_unipile(url)
+
+
+def linkedin_restantes():
+    return max(0, MAX_LINKEDIN - _LEIDOS["n"])
 
 
 CASCADA = [("unipile", ("UNIPILE_API_KEY",), por_unipile),

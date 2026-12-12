@@ -317,5 +317,18 @@ with _cl.redirect_stdout(_io.StringIO()):
     _er = _ev.main()
 check("evaluación: los 3 primeros son buenos y no se cuela nadie de sobra", _er["precision_3"] == 1.0 and _er["descartes_acertados"] == 1.0 and _er["duplicados"] == 0 and _er["motivos_con_fuente"] == 1.0, str(_er))
 
+_suelta = {"nombre": "Persona Suelta", "rol": "Founder de una agencia de marketing", "ciudad": "Madrid", "busca": "clientes para agentes de IA"}
+_fs = _fuera.ficha_de(S, _suelta)
+check("ficha suelta: sin id de la sala, los sectores salen del texto", set(_fs["sala"]["sectores"]) >= {"marketing", "agents"} and _fs["sala"]["busca"] == ["clientes para agentes de IA"], str(_fs["sala"]))
+check("ficha suelta: buscar fuera funciona con ella", _fuera.buscar(S, _suelta, "vender", fetch=lambda q, n: _res)["persona"] == "Persona Suelta"
+      and "perfil" in _err("buscar_fuera", {"perfil": {"nombre": "Sin Nada"}}))
+_enr._LEIDOS["n"] = _enr.MAX_LINKEDIN
+try:
+    _enr.por_unipile("https://www.linkedin.com/in/tope"); _tope = "leyó"
+except ValueError as e:
+    _tope = str(e)
+_enr._LEIDOS["n"] = 0
+check("LinkedIn: pasado el tope no se lee ni un perfil más", "budget" in _tope and _enr.linkedin_restantes() == _enr.MAX_LINKEDIN, _tope)
+
 print(f"\n{ok} ok · {fail} fallos")
 sys.exit(1 if fail else 0)

@@ -39,6 +39,11 @@ def sala():
 P = {"type": "string", "description": "Id de persona: R001-R200 del dataset, o J-RAMON, J-CRISTIAN, J-JAVIER, J-EDUARDO, T-ALEX, T-MIGUEL, T-ANGIE"}
 S_ID = {"type": "string", "description": "Room id S-… (use sala_buscar to find it)"}
 OBJ = {"type": "string", "enum": ["contratar", "vender", "socio", "inversion"], "description": "What they are looking for people for (optional)"}
+PERFIL = {"type": "object", "description": "Instead of persona, for apps with their own ids: who is asking. nombre is required, plus sectores or busca.",
+          "properties": {"nombre": {"type": "string"}, "rol": {"type": "string"}, "empresa": {"type": "string"}, "ciudad": {"type": "string"},
+                         "sectores": {"type": "array", "items": {"type": "string"}}, "busca": {"type": "array", "items": {"type": "string"}},
+                         "ofrece": {"type": "array", "items": {"type": "string"}},
+                         "texto": {"type": "string", "description": "Free text (about, skills) to read sectors from when sectores is not given"}}, "required": ["nombre"]}
 TOOLS = [
     {"name": "personas", "description": "Lista las personas disponibles (las 76 del dataset que buscan trabajo y los perfiles preparados).", "inputSchema": {"type": "object", "properties": {}}},
     {"name": "feed", "description": "Feed completo de una persona: barajas reactivar, conocer, rutas y eventos, con motivo y fuente de cada dato.", "inputSchema": {"type": "object", "properties": {"persona": P}, "required": ["persona"]}},
@@ -55,8 +60,8 @@ TOOLS = [
     {"name": "vigia_activar", "title": "Switch on the watcher", "description": "Switches on ReiNet's background watcher for a person: a scheduled job checks for new matches, events and posts and emails them only when there is something new. Stores the email locally, outside git.", "inputSchema": {"type": "object", "properties": {"persona": S_ID, "email": {"type": "string", "description": "Where to send the alerts"}, "objetivo": OBJ, "frecuencia": {"type": "string", "enum": ["daily", "hourly"]}}, "required": ["persona", "email"]}},
     {"name": "vigia_novedades", "title": "What's new since last time", "description": "What the watcher would send right now: new people who fit, upcoming Luma events, contacts who just posted (with a ready hook). Preview only: marks nothing as sent.", "inputSchema": {"type": "object", "properties": {"persona": S_ID}, "required": ["persona"]}},
     {"name": "vigia_desactivar", "title": "Switch off the watcher", "description": "Stops the watcher for a person and removes their email.", "inputSchema": {"type": "object", "properties": {"persona": S_ID}, "required": ["persona"]}},
-    {"name": "buscar_fuera", "title": "People outside the room", "description": "Searches the public web for people OUTSIDE the hackathon room who fit one room person and a goal (contratar, vender, socio, inversion). Returns public professional profiles with the reason, the query that found them and the link. Reads search results only, on demand; stores nothing; no emails or phones. Needs FIRECRAWL_API_KEY or APIFY_TOKEN in reinet/.env; without it returns modo 'not connected'.", "inputSchema": {"type": "object", "properties": {"persona": S_ID, "objetivo": OBJ, "consulta": {"type": "string", "description": "Optional: your own words for who to look for, instead of the person's sectors"}, "ciudad": {"type": "string", "description": "Optional city; default is the person's"}, "limite": {"type": "integer", "description": "Max people (default 8, max 20)"}, "pais": {"type": "string", "description": "Two-letter country: drops profile links from other country subdomains"}, "excluir": {"type": "array", "items": {"type": "string"}, "description": "Words that rule a person out if they appear in the headline"}, "min_puntos": {"type": "integer", "description": "Minimum fit points to be listed"}, "comprobar_ciudad": {"type": "boolean", "description": "Read the top profiles (max 6) through the user's LinkedIn and keep only those located in the city"}}, "required": ["persona"]}},
-    {"name": "redactar_mensaje", "title": "Draft the first message", "description": "Claude drafts the first message a room person would send to someone outside the room, using only facts already cited from their profile and posts. Returns the draft, the facts it relied on and a warning if they were thin. Nothing is sent. Needs ANTHROPIC_API_KEY.", "inputSchema": {"type": "object", "properties": {"persona": S_ID, "url": {"type": "string", "description": "linkedin.com/in/… link of the recipient"}, "objetivo": OBJ, "idioma": {"type": "string", "enum": ["es", "en"]}}, "required": ["persona", "url"]}},
+    {"name": "buscar_fuera", "title": "People outside the room", "description": "Searches the public web for people OUTSIDE the hackathon room who fit one room person and a goal (contratar, vender, socio, inversion). Returns public professional profiles with the reason, the query that found them and the link. Reads search results only, on demand; stores nothing; no emails or phones. Needs FIRECRAWL_API_KEY or APIFY_TOKEN in reinet/.env; without it returns modo 'not connected'.", "inputSchema": {"type": "object", "properties": {"persona": S_ID, "perfil": PERFIL, "objetivo": OBJ, "consulta": {"type": "string", "description": "Optional: your own words for who to look for, instead of the person's sectors"}, "ciudad": {"type": "string", "description": "Optional city; default is the person's"}, "limite": {"type": "integer", "description": "Max people (default 8, max 20)"}, "pais": {"type": "string", "description": "Two-letter country: drops profile links from other country subdomains"}, "excluir": {"type": "array", "items": {"type": "string"}, "description": "Words that rule a person out if they appear in the headline"}, "min_puntos": {"type": "integer", "description": "Minimum fit points to be listed"}, "comprobar_ciudad": {"type": "boolean", "description": "Read the top profiles (max 6) through the user's LinkedIn and keep only those located in the city"}}}},
+    {"name": "redactar_mensaje", "title": "Draft the first message", "description": "Claude drafts the first message a room person would send to someone outside the room, using only facts already cited from their profile and posts. Returns the draft, the facts it relied on and a warning if they were thin. Nothing is sent. Needs ANTHROPIC_API_KEY.", "inputSchema": {"type": "object", "properties": {"persona": S_ID, "perfil": PERFIL, "url": {"type": "string", "description": "linkedin.com/in/… link of the recipient"}, "objetivo": OBJ, "idioma": {"type": "string", "enum": ["es", "en"]}}, "required": ["url"]}},
     {"name": "enriquecer_perfil", "title": "Enrich someone outside the room", "description": "For one LinkedIn profile link (usually from buscar_fuera): tries providers in order and stops at the first that answers. Unipile with the user's own LinkedIn account (experience, education, posts), then an Apify posts actor, then the public search result. Returns what was found, a hook for the first message when there are posts, and which providers were tried. On demand, nothing stored, no emails or phones.", "inputSchema": {"type": "object", "properties": {"url": {"type": "string", "description": "linkedin.com/in/… link"}}, "required": ["url"]}},
     {"name": "anuncios_marca", "title": "Ads a brand is running", "description": "Active ads of a brand in the Meta Ad Library (Facebook and Instagram): text, start date, platforms and link. Company data, public by law in the EU. Use it as a reason to write: they are spending on ads right now. Needs APIFY_TOKEN; takes about 30 seconds.", "inputSchema": {"type": "object", "properties": {"marca": {"type": "string", "description": "Brand or page name"}, "pais": {"type": "string", "description": "Two-letter country, default ES"}, "limite": {"type": "integer", "description": "Max ads (default 5, max 10)"}}, "required": ["marca"]}},
     {"name": "cifras", "description": "Cifras del kit recalculadas (P1, P26, relaciones, P6, P15).", "inputSchema": {"type": "object", "properties": {}}},
@@ -121,7 +126,12 @@ def call(name, a):
         import medir
         medir.inicio()
         r = call_sala(name, a)
-        return dict(r, meta=medir.meta()) if isinstance(r, dict) else r
+        if not isinstance(r, dict):
+            return r
+        m = medir.meta()
+        if "enriquecer" in sys.modules:
+            m["linkedin_lecturas_restantes"] = sys.modules["enriquecer"].linkedin_restantes()
+        return dict(r, meta=m)
     if name.startswith(("sala_", "leer_", "vigia_")):
         return call_sala(name, a)
     pid = a.get("persona", "")
@@ -164,15 +174,16 @@ def call_sala(name, a):
         return enriquecer.anuncios(a.get("marca"), a.get("pais") or "ES", a.get("limite") or 5)
     if name == "buscar_fuera":
         import fuera
-        r = fuera.buscar(S, a.get("persona", ""), a.get("objetivo"), a.get("consulta"), a.get("limite") or 8, a.get("ciudad"),
+        quien = a.get("perfil") or a.get("persona", "")
+        r = fuera.buscar(S, quien, a.get("objetivo"), a.get("consulta"), a.get("limite") or 8, a.get("ciudad"),
                          pais=a.get("pais"), excluir=a.get("excluir"), min_puntos=a.get("min_puntos") or 0)
         if a.get("comprobar_ciudad") and r.get("gente"):
             import enriquecer
-            r = enriquecer.en_ciudad(r, a.get("ciudad") or S.persona(S.by[a["persona"]]).get("ciudad") or "")
+            r = enriquecer.en_ciudad(r, a.get("ciudad") or fuera.ficha_de(S, quien).get("ciudad") or "")
         return r
     if name == "redactar_mensaje":
         import redactar
-        return redactar.para_perfil(S, a.get("persona", ""), a.get("url") or "", a.get("objetivo"), a.get("idioma") or "es")
+        return redactar.para_perfil(S, a.get("perfil") or a.get("persona", ""), a.get("url") or "", a.get("objetivo"), a.get("idioma") or "es")
     if name == "leer_publicaciones":
         if a.get("persona"):
             return X.analizar(persona=a["persona"])
