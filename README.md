@@ -14,6 +14,7 @@ Hackathon Claude Community × Nova «Reinventing Networking in the AI Era» (Mad
 | Ruta | Qué es |
 |---|---|
 | `docs/informe.md` | Logística, horario, reto, entrega, criterios, jurado, premios, con quién hablar y qué pasó en octubre |
+| `docs/guion.md` | **Borrador del producto, el pitch y la demo**: la frase, quién paga, la historia con nombres, las 5 diapositivas, la demo minuto a minuto, lo mínimo que tiene que funcionar y lo que preguntará cada juez |
 | `docs/informe-ideas.md` | **Para decidir qué construir.** Informe del brainstorming del 12/12: las 10 candidatas, las tres finalistas con ejemplo, pegas y preguntas del jurado, y lo que no hay que decir en el pitch |
 | `docs/investigacion/sintesis.md` | **Empezar por aquí.** Una página con lo esencial de toda la investigación y lo que falta por comprobar |
 | `docs/investigacion/datos-cuantitativo.md` | El dataset en números: quién hay, qué quieren, quién paga, el otro lado del mercado, y el grafo de relaciones con los caminos hasta la empresa objetivo |
@@ -27,6 +28,7 @@ Hackathon Claude Community × Nova «Reinventing Networking in the AI Era» (Mad
 | `docs/investigacion/builderbase.md` | Lo que dice el panel de BuilderBase campo a campo: plazos, check-ins, entrega, criterios, jurado, premios, recursos y ayuda |
 | `docs/investigacion/mercado.md` | Productos que ya existen por área, huecos y datos con fuente |
 | `docs/investigacion/participantes.md` | Equipos y participantes según BuilderBase el viernes por la noche (la hora está en el archivo) |
+| `docs/investigacion/personas-sala.md` | Información pública profesional de las 47 personas de la sala (LinkedIn entero, perfil estructurado y búsqueda web con agentes): qué hay, cobertura por dato, quién queda pobre, coincidencias entre personas y límites para comparar con el scraper |
 | `docs/investigacion/lecciones-hackiamm.md` | Qué funcionó y qué no en el hackathon anterior, y piezas reutilizables |
 | `docs/investigacion/ideas.md` | Brainstorming del 12/12: las 10 ideas candidatas, votos de los ideadores, notas y preguntas del jurado simulado, lo que ya existe para cada una y las tres finalistas |
 | `docs/investigacion/propuesta-equipo.md` | La propuesta de valor que el equipo está perfilando (correo de Angels del 12/12): qué dice, qué problemas ataca con su dato, con qué candidatas coincide y qué le falta |
@@ -36,6 +38,8 @@ Hackathon Claude Community × Nova «Reinventing Networking in the AI Era» (Mad
 | `analisis/scripts/` | Scripts de Python que producen las cifras de los tres análisis del dataset (solo librería estándar) |
 | `analisis/salidas/` | Salidas en bruto de esos scripts y extractos de las 200 respuestas |
 | `analisis/builderbase/` | Listas de equipos y participantes en JSON y el script que genera `participantes.md`; en `panel/`, los datos en bruto del panel (evento, criterios, entrega, horario, jurado, recursos) |
+| `analisis/sala/` | **La gente de la sala para la demo**: `personas.json` y `personas.csv` con los 43 participantes y los 4 jueces (nombre, equipo, enlace de LinkedIn y GitHub, foto y bio de BuilderBase). `extra.json` es la parte escrita a mano (jueces y equipo propio). En `linkedin/raw/`, el texto visible del perfil de LinkedIn de cada persona, un archivo por persona |
+| `analisis/scripts/sala/` | `build_people.py` genera `personas.json` y `personas.csv` a partir de las listas de BuilderBase y de `extra.json`; `linkedin_profiles.js` lee los perfiles de LinkedIn uno a uno con el Chrome dedicado |
 | `analisis/nova-mcp/` | Lista completa de herramientas del MCP de Nova Recruiter con sus parámetros (`tools.json`, `herramientas.md`), instrucciones del servidor y respuestas reales de ejemplo |
 | `analisis/scripts/nova-mcp/` | Script que genera `herramientas.md` a partir de `tools.json` |
 | `prototypes/` | Prototipos de front de ReiNet (HTML, CSS y JS sin dependencias, PWA). **`app/`**: la UI actual, con el flujo de Alex (rama `reinet-prototipo`) y el brand book v1; `app/data.js` sale de su motor con `app/build_data.py`. `ruta/`, `puente/` y `radar/` (con `shared/`) son la exploración anterior. Se sirven con `python3 -m http.server 4173 --directory prototypes` |
@@ -52,4 +56,4 @@ Hackathon Claude Community × Nova «Reinventing Networking in the AI Era» (Mad
 
 ## Antes de hacerlo público
 
-Este repo es privado. `docs/investigacion/jurado.md`, `ideas.md`, `participantes.md`, `nova.md`, `nova-mcp.md`, `builderbase.md`, `analisis/builderbase/`, `analisis/nova-mcp/`, `docs/informe-ideas.md`, `docs/investigacion/propuesta-equipo.md`, `docs/charlas/` y `docs/post-linkedin.md` son material interno y con datos de personas: no deben quedar a la vista del jurado ni en internet, y cambiar la visibilidad del repo publicaría también todo su historial. Para la entrega se publica el código desde un historial limpio (repo nuevo o historial reescrito sin esas rutas).
+Este repo es privado. `docs/investigacion/jurado.md`, `ideas.md`, `participantes.md`, `nova.md`, `nova-mcp.md`, `builderbase.md`, `analisis/builderbase/`, `analisis/sala/`, `analisis/nova-mcp/`, `docs/guion.md`, `docs/informe-ideas.md`, `docs/investigacion/propuesta-equipo.md`, `docs/charlas/` y `docs/post-linkedin.md` son material interno y con datos de personas: no deben quedar a la vista del jurado ni en internet, y cambiar la visibilidad del repo publicaría también todo su historial. Para la entrega se publica el código desde un historial limpio (repo nuevo o historial reescrito sin esas rutas).

@@ -1,0 +1,57 @@
+{
+  "id": "db6c22b3-65aa-48e9-ac2f-9547103e7db8",
+  "name": "Jin fa Zheng",
+  "researched_at": "2026-12-12",
+  "anchors": "Titular LinkedIn: doble máster EIT Digital en Emotional AI entre Politecnico di Milano y UPM; Team Lead & ML Engineer en Polimi Data Scientists (Milán); proyecto del robot agrícola con enlace a github.com/bingxunding/Robot-for-Post-Hurricane-Agricultural-Inspection; post destacado del 1.er puesto en el hackathon Close the Books (equipo Overfitters).",
+  "personal_site": [],
+  "github": {
+    "login": "ZhengJinFa168",
+    "url": "https://github.com/ZhengJinFa168",
+    "evidence": "Es contribuidor del repo del robot agrícola que enlaza su LinkedIn; su README de perfil dice 'Hi, I'm Jin Fa', doble titulación Politecnico di Milano + UPM, y cita el 1.er puesto de 16 en el hackathon Talky x Anthropic (Close the Books), igual que su post de LinkedIn; el README de Galaxy Trucker lista a 'JIN FA ZHENG'; tiene el fork del curso ODKG de la UPM (Open Data and Knowledge Graphs, asignatura de su LinkedIn).",
+    "bio": "",
+    "company": "",
+    "blog": "",
+    "public_repos": 12,
+    "followers": 1,
+    "languages": {"Python": 3, "Jupyter Notebook": 3, "C++": 2, "Java": 1, "HTML": 1},
+    "notable_repos": [
+      {"name": "wunder-alpha-connectome", "url": "https://github.com/ZhengJinFa168/wunder-alpha-connectome", "language": "Jupyter Notebook", "description": "GRU en streaming que predice movimientos de precio con datos de libro de órdenes; puesto 251 de 5.760 (top 4,4 %) en Wunder Fund Alpha Connectome.", "stars": 0, "pushed_at": "2026-11-08T22:02:29Z"},
+      {"name": "Lobbying_Influence_Tracker", "url": "https://github.com/ZhengJinFa168/Lobbying_Influence_Tracker", "language": "HTML", "description": "Lobby Echo: pipeline de datos + grafo Neo4j que sigue comentarios públicos hasta 4.852 enmiendas y el texto final del AI Act de la UE, con juez LLM. 2.º de 10 en Madrid Open Vol. 1.", "stars": 0, "pushed_at": "2026-10-28T16:25:42Z"},
+      {"name": "Polimillionaire_RAG_ToolCalling_Pipeline", "url": "https://github.com/ZhengJinFa168/Polimillionaire_RAG_ToolCalling_Pipeline", "language": "Jupyter Notebook", "description": "RAG + tool calling local con Qwen2.5-7B (BM25 + FAISS, reranking, Whisper) para preguntas tipo '¿Quién quiere ser millonario?'; curso de NLP 2026.", "stars": 0, "pushed_at": "2026-08-19T08:51:42Z"},
+      {"name": "polimi-recsys-kaggle-2025", "url": "https://github.com/ZhengJinFa168/polimi-recsys-kaggle-2025", "language": "Python", "description": "Recomendación top-20 para 27k usuarios (SLIM, RP3beta, EASE-R, IALS, re-ranker XGBoost, Optuna); reto Kaggle del curso de Recommender Systems de Polimi.", "stars": 0, "pushed_at": "2026-09-30T14:18:31Z"},
+      {"name": "ros-vehicle-odometry", "url": "https://github.com/ZhengJinFa168/ros-vehicle-odometry", "language": "C++", "description": "Paquete ROS1 en C++: odometría por ruedas y GPS con cronometraje por sectores, probado con un coche real en Monza.", "stars": 0, "pushed_at": "2026-10-28T15:20:42Z"},
+      {"name": "ESP32_drone_firmware", "url": "https://github.com/ZhengJinFa168/ESP32_drone_firmware", "language": "C++", "description": "Firmware modular de controlador de vuelo para dron en C++ (PlatformIO); en curso.", "stars": 0, "pushed_at": "2026-11-06T11:23:32Z"},
+      {"name": "ing-sw-2025-zhang-zheng-zhang-chen", "url": "https://github.com/ZhengJinFa168/ing-sw-2025-zhang-zheng-zhang-chen", "language": "Java", "description": "Galaxy Trucker completo en Java (RMI + sockets, TUI y GUI); proyecto final de Ingeniería del Software, Polimi 2024/25.", "stars": 2, "pushed_at": "2025-06-26T23:26:47Z"},
+      {"name": "pinyin_overlay", "url": "https://github.com/ZhengJinFa168/pinyin_overlay", "language": "Python", "description": "Overlay para macOS que hace OCR de texto chino y dibuja el pinyin encima, offline.", "stars": 0, "pushed_at": "2026-08-05T09:06:22Z"}
+    ]
+  },
+  "publications": [],
+  "talks": [],
+  "projects": [
+    {"name": "Close the Books (conciliación bancaria)", "url": "https://github.com/KennyHc/hackathon-claude", "role": "Miembro del equipo ganador (Overfitters)", "summary": "Pipeline que casa unas 200.000 líneas bancarias con facturas: cascada de reglas 'evidence first' y modelos solo donde las reglas no deciden; 96,71/100 frente a 11,22 del starter.", "evidence": "Enlazado desde su README de GitHub y descrito en su post destacado de LinkedIn."},
+    {"name": "Robot de inspección agrícola post-huracán", "url": "https://github.com/bingxunding/Robot-for-Post-Hurricane-Agricultural-Inspection", "role": "Contribuidor (1 commit); repo de un compañero", "summary": "Robot terrestre autónomo (Arduino Uno Q + ESP32) con navegación GPS por waypoints y muestreo de suelo; proyecto de Polimi (mar-jun 2026).", "evidence": "Enlace en su LinkedIn (proyecto 'Dual-Microcontroller Agricultural Robot') y en su README de GitHub."},
+    {"name": "Bluesky information dynamics", "url": "https://github.com/alessandro-aquilini/multidisciplinary-project", "role": "Participante (proyecto multidisciplinar de Polimi)", "summary": "Scrapers del firehose de AT Protocol, grafos de interacción y LSTM para predecir actividad de usuarios en Bluesky.", "evidence": "Listado en su README de GitHub como proyecto propio."},
+    {"name": "Modelos de deep learning para radiografías dentales", "url": "https://www.polimi.it/en/students/associazioni-degli-studenti/polimi-data-scientists", "role": "Team lead (equipo de 4) en Polimi Data Scientists", "summary": "Predicción de inclusión de caninos maxilares con radiografías panorámicas: difusión + YOLOv8, >80 % de acierto; colaboración con la Universidad de Milano-Bicocca.", "evidence": "Descrito solo en su LinkedIn; la URL es la página oficial de la asociación, no del proyecto."}
+  ],
+  "press": [],
+  "hackathons": [
+    {"event": "Claude Code Hackathon: Close the Books (Talky Labs x Claude Community Madrid), La Nave, Madrid", "url": "https://vibecoding.app/ai-events/claude-code-hackathon-close-the-books-2026-11", "date": "2026-11-07", "result": "1.º de 16 equipos", "project": "Conciliación de ~200k transacciones con facturas (repo KennyHc/hackathon-claude)", "evidence": "Su README de GitHub y su post de LinkedIn; la página del evento da fecha y sede pero no ganadores; el repo del equipo dice '1st of 16 teams'."},
+    {"event": "Madrid Open Vol. 1 Hackathon", "url": "https://github.com/ZhengJinFa168/Lobbying_Influence_Tracker", "date": "2026-10", "result": "2.º de 10 equipos", "project": "Lobby Echo (influencia de lobbies en el AI Act)", "evidence": "README de su propio repo; no se encontró página pública del evento."},
+    {"event": "Wunder Fund Alpha Connectome (competición online)", "url": "https://github.com/ZhengJinFa168/wunder-alpha-connectome", "date": "2026-11", "result": "Puesto 251 de 5.760 (top 4,4 %) en el leaderboard público", "project": "GRU en streaming sobre libro de órdenes", "evidence": "Descripción de su propio repo; leaderboard no verificado."}
+  ],
+  "awards": [],
+  "other_profiles": [
+    {"site": "Kaggle (reto de curso)", "url": "https://github.com/ZhengJinFa168/polimi-recsys-kaggle-2025", "summary": "Participó en el reto Kaggle del curso de Recommender Systems de Polimi 2025; no se encontró su perfil de Kaggle.", "evidence": "README de su repo."}
+  ],
+  "organizations": [
+    {"name": "Polimi Data Scientists", "kind": "other", "website": "https://www.polimi.it/en/students/associazioni-degli-studenti/polimi-data-scientists", "what": "Asociación oficial de estudiantes de IA y ciencia de datos del Politecnico di Milano (desde 2019): talleres, retos y proyectos.", "sector": "Educación / IA", "size": "Asociación estudiantil", "hq": "Milán, Italia", "source_url": "https://www.polimi.it/en/students/associazioni-degli-studenti/polimi-data-scientists"},
+    {"name": "Politecnico di Milano", "kind": "university", "website": "https://www.polimi.it", "what": "Universidad técnica pública; máster en Emotional AI (doble título EIT Digital) y, según su GitHub, estudios de Ingeniería Informática (curso 2024/25).", "sector": "Educación superior", "size": "Grande (>40.000 estudiantes)", "hq": "Milán, Italia", "source_url": "https://www.polimi.it/en/students/associazioni-degli-studenti/polimi-data-scientists"},
+    {"name": "Universidad Politécnica de Madrid", "kind": "university", "website": "https://www.upm.es", "what": "Universidad técnica pública; segunda sede de su doble máster en Emotional AI.", "sector": "Educación superior", "size": "Grande", "hq": "Madrid, España", "source_url": "https://github.com/ZhengJinFa168/Curso2026-2027-ODKG"},
+    {"name": "EIT Digital", "kind": "other", "website": "https://www.eitdigital.eu", "what": "Organismo europeo de innovación digital que coordina el programa de doble máster.", "sector": "Educación / innovación", "size": "Red europea", "hq": "Bruselas, Bélgica", "source_url": "https://www.eitdigital.eu"}
+  ],
+  "doubtful": [
+    {"claim": "Cuenta secundaria de GitHub 'ZjLuigi' (nombre 'Jin Fa Zheng', un repo 'my_portfolio')", "url": "https://github.com/ZjLuigi", "why": "Mismo nombre, pero nada la enlaza con él (sin bio, sin repos con contenido identificable)."}
+  ],
+  "coverage": "rica",
+  "notes": "Casi todo sale de su GitHub (README de perfil muy completo); no hay web personal, publicaciones, charlas ni prensa. Búsquedas web por nombre no devolvieron nada suyo; el evento Madrid Open Vol. 1 no tiene página pública indexada."
+}

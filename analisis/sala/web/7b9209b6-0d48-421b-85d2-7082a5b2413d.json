@@ -1,0 +1,175 @@
+{
+  "id": "7b9209b6-0d48-421b-85d2-7082a5b2413d",
+  "name": "Marcos Laina",
+  "researched_at": "2026-12-12",
+  "anchors": "LinkedIn mlaina: Head of Engineering en Loud Intelligence (jul 2025-oct 2026), antes Software Engineer allí; cofundador de Calyza (2023-2025, enlaza calyza.com); Bitseat, Pontio, Virtual Desk; Ingeniería Informática UCM (2012-2017); Madrid. Su LinkedIn enlaza github.com/mlaina, mlaina/memogames y red-ribbon/findtheway, y hackforgood.net.",
+  "personal_site": [],
+  "github": {
+    "login": "mlaina",
+    "url": "https://github.com/mlaina",
+    "evidence": "Enlazado desde su propio LinkedIn (sección Destacado: 'mlaina | GitHub profile') y sus enlaces a github.com/mlaina/memogames.",
+    "bio": "",
+    "company": "",
+    "blog": "",
+    "public_repos": 22,
+    "followers": 12,
+    "languages": {
+      "JavaScript": 7,
+      "HTML": 5,
+      "TypeScript": 2,
+      "Python": 1,
+      "CSS": 1,
+      "Java": 1,
+      "C++": 1
+    },
+    "notable_repos": [
+      {
+        "name": "insider-detector",
+        "url": "https://github.com/mlaina/insider-detector",
+        "language": "HTML",
+        "description": "Escáner en tiempo real de actividad inusual de opciones call (Yahoo Finance + Reddit + resultados), puntúa anomalías 0-100 (Python/FastAPI).",
+        "stars": 0,
+        "pushed_at": "2026-03-12"
+      },
+      {
+        "name": "sputnik",
+        "url": "https://github.com/mlaina/sputnik",
+        "language": "TypeScript",
+        "description": "App Next.js desplegada en Vercel (sputnik-livid.vercel.app).",
+        "stars": 0,
+        "pushed_at": "2026-02-02"
+      },
+      {
+        "name": "nexus",
+        "url": "https://github.com/mlaina/nexus",
+        "language": "TypeScript",
+        "description": "App TypeScript desplegada en Vercel (nexus-nine-ruby.vercel.app).",
+        "stars": 0,
+        "pushed_at": "2025-03-23"
+      },
+      {
+        "name": "sync-flow",
+        "url": "https://github.com/mlaina/sync-flow",
+        "language": "Python",
+        "description": "Herramienta para sincronizar Google Sheets con la API de X.",
+        "stars": 2,
+        "pushed_at": "2024-10-01"
+      },
+      {
+        "name": "eris",
+        "url": "https://github.com/mlaina/eris",
+        "language": "HTML",
+        "description": "Proyecto de novela gestionado como repo de markdown (actividad dic 2026).",
+        "stars": 0,
+        "pushed_at": "2026-12-11"
+      },
+      {
+        "name": "mlaina.github.io",
+        "url": "https://github.com/mlaina/mlaina.github.io",
+        "language": "HTML",
+        "description": "portfolio",
+        "stars": 1,
+        "pushed_at": "2022-10-09"
+      }
+    ]
+  },
+  "publications": [],
+  "talks": [],
+  "projects": [
+    {
+      "name": "Calyza",
+      "url": "https://startups.madrimasd.org/emprendedores/empresa/detalle/35719-calyza/",
+      "role": "Cofundador (2023-2025)",
+      "summary": "SaaS B2B proptech (2023) para arquitectos e interioristas: gestión de proyectos y productos. El dominio calyza.com hoy redirige a una venta de dominio (posible cierre, HIPÓTESIS).",
+      "evidence": "Su LinkedIn lista 'Cofundador, Calyza' con enlace a calyza.com; la ficha Madri+d es de esa misma empresa (calyza.com)."
+    },
+    {
+      "name": "Find The Way",
+      "url": "https://github.com/red-ribbon/findtheway",
+      "role": "Desarrollador (equipo red-ribbon)",
+      "summary": "Videojuego (C#) para estimular y estudiar orientación espacial y memoria en mayores de 65, con asesoría de psicólogas (mar 2017).",
+      "evidence": "Repo enlazado desde su LinkedIn; mlaina es el contribuidor."
+    },
+    {
+      "name": "Memogames",
+      "url": "https://github.com/mlaina/memogames",
+      "role": "Desarrollador",
+      "summary": "Juego de recuerdo y localización de objetos para personas mayores (estimulación cognitiva), 2017.",
+      "evidence": "Repo bajo su cuenta, enlazado desde su LinkedIn."
+    }
+  ],
+  "press": [],
+  "hackathons": [
+    {
+      "event": "HackForGood 2017 (Telefónica)",
+      "url": "https://github.com/red-ribbon/findtheway",
+      "date": "2017-03",
+      "result": "Premio Cátedra Telefónica UNIR en 'Educación, cultura y sociedad abierta' según su LinkedIn; no verificado en web (hackforgood.net no carga).",
+      "project": "Find The Way (HIPÓTESIS: el repo de mar 2017 coincide con las fechas del HackForGood)",
+      "evidence": "Su LinkedIn enlaza hackforgood.net/momentos-hack y el repo red-ribbon/findtheway."
+    }
+  ],
+  "awards": [],
+  "other_profiles": [],
+  "organizations": [
+    {
+      "name": "Loud Intelligence",
+      "kind": "company",
+      "website": "https://app.dealroom.co/companies/loud_intelligence",
+      "what": "Startup de IA para publicidad de audio contextual (plataforma Voi<3); seed de 1M€ en 2024 (Demium Capital, Encomenda).",
+      "sector": "Adtech / IA",
+      "size": "Pequeña (startup seed)",
+      "hq": "Madrid",
+      "source_url": "https://elreferente.es/?p=167195"
+    },
+    {
+      "name": "Calyza",
+      "kind": "company",
+      "website": "https://calyza.com",
+      "what": "SaaS para arquitectos e interioristas (gestión de proyectos y producto).",
+      "sector": "Proptech B2B",
+      "size": "Micro (startup)",
+      "hq": "Madrid",
+      "source_url": "https://startups.madrimasd.org/emprendedores/empresa/detalle/35719-calyza/"
+    },
+    {
+      "name": "Pontio (GO PONTIO)",
+      "kind": "company",
+      "website": "https://gopontio.com",
+      "what": "Fintech de financiación en punto de venta para proyectos de energía e instaladores; pre-seed ~0,55M$ en 2022.",
+      "sector": "Fintech / energía",
+      "size": "Pequeña (~20-50)",
+      "hq": "Madrid",
+      "source_url": "https://www.vcbacked.co/company/go-pontio"
+    },
+    {
+      "name": "Virtual Desk",
+      "kind": "company",
+      "website": "https://virtualdesk.es",
+      "what": "Consultora tecnológica (partner de IBM) donde fue full stack y formador.",
+      "sector": "Consultoría TI",
+      "size": "No publicado",
+      "hq": "Madrid (Paseo de la Castellana)",
+      "source_url": "https://ibm.com/partnerplus/directory/company/0339"
+    },
+    {
+      "name": "Universidad Complutense de Madrid",
+      "kind": "university",
+      "website": "https://www.ucm.es",
+      "what": "Universidad pública; Grado en Ingeniería Informática (2012-2017).",
+      "sector": "Educación superior",
+      "size": "Grande (~60.000 estudiantes)",
+      "hq": "Madrid",
+      "source_url": "https://www.ucm.es"
+    }
+  ],
+  "doubtful": [
+    {
+      "claim": "mlaina.github.io (repo 'portfolio') redirige al dominio vaugar.me",
+      "url": "https://mlaina.github.io",
+      "why": "El dominio no resuelve hoy; no se pudo ver el portfolio ni confirmar que vaugar.me sea suyo."
+    }
+  ],
+  "coverage": "media",
+  "notes": "Sin web personal activa, publicaciones, charlas ni prensa con su nombre (búsqueda 'Marcos Laina' sin resultados propios). Bitseat no aparece en la web."
+}

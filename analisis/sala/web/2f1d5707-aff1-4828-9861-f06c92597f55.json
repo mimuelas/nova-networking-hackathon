@@ -1,0 +1,149 @@
+{
+  "id": "2f1d5707-aff1-4828-9861-f06c92597f55",
+  "name": "Germán Parada Royo",
+  "researched_at": "2026-12-12",
+  "anchors": "LinkedIn: «Co-Fundador & CEO @Finlai | ex-McKinsey», Madrid; Finlai; Durham University. Equipo D.E.G.eneration Nova.",
+  "personal_site": [],
+  "github": {
+    "login": "GermanPR",
+    "url": "https://github.com/GermanPR",
+    "evidence": "Nombre «Germán Parada»; bio: máster en Matemáticas e Informática en Durham University (misma universidad que su LinkedIn); repo Bot para la cafetería del Liceo Francés de Madrid. Coincidencia fuerte, aunque no hay enlace mutuo con el LinkedIn.",
+    "bio": "Hi, I'm Germán Parada. I am currently doing a Masters degree in Mathematics and Computer Science in Durham University. I have been coding for the past 5 years!",
+    "company": "",
+    "blog": "",
+    "public_repos": 9,
+    "followers": 1,
+    "languages": {
+      "Python": 4,
+      "Lua": 1,
+      "Rust": 1,
+      "JavaScript": 1
+    },
+    "notable_repos": [
+      {
+        "name": "codera",
+        "url": "https://github.com/GermanPR/codera",
+        "language": "Rust",
+        "description": "A CLI agentic coding assistant built in Rust with LangChain-Rust.",
+        "stars": 0,
+        "pushed_at": "2025-07-03T18:51:59Z"
+      },
+      {
+        "name": "simple-rag",
+        "url": "https://github.com/GermanPR/simple-rag",
+        "language": "Python",
+        "description": "Simple Python backend for a Retrieval-Augmented Generation (RAG) pipeline, using a Language Model (LLM) for a knowledge base consisting of PDF files.",
+        "stars": 0,
+        "pushed_at": "2025-08-21T21:22:51Z"
+      },
+      {
+        "name": "BitcoinStyleBlockchain",
+        "url": "https://github.com/GermanPR/BitcoinStyleBlockchain",
+        "language": "Python",
+        "description": "Small scale protoype to help understand how blockchain technology can make transactions secure and transaparent",
+        "stars": 0,
+        "pushed_at": "2022-01-16T11:48:00Z"
+      },
+      {
+        "name": "nvim",
+        "url": "https://github.com/GermanPR/nvim",
+        "language": "Lua",
+        "description": "My neovim personal config",
+        "stars": 0,
+        "pushed_at": "2026-06-09T08:26:09Z"
+      }
+    ]
+  },
+  "publications": [],
+  "talks": [],
+  "projects": [
+    {
+      "name": "Finlai",
+      "url": "https://finlai.es",
+      "role": "Cofundador y CEO",
+      "summary": "Gestoría online para autónomos en España (FINLAI SOFTWARE FISCAL, S.L., Madrid, constituida en 2026): lee facturas del correo, concilia el banco, vigila Hacienda y un asesor presenta los impuestos; alta de autónomo gratis en menos de 2 h. Planes desde 49,90 EUR/mes.",
+      "evidence": "Su titular de LinkedIn y el directorio Medix, que lista a Germán Parada como cofundador y CEO y a Adrián Molina como cofundador y CTO."
+    },
+    {
+      "name": "codera",
+      "url": "https://github.com/GermanPR/codera",
+      "role": "Autor",
+      "summary": "Asistente de programación agéntico por CLI en Rust con LangChain-Rust (generar, revisar y refactorizar código).",
+      "evidence": "Repo en GermanPR."
+    },
+    {
+      "name": "simple-rag",
+      "url": "https://github.com/GermanPR/simple-rag",
+      "role": "Autor",
+      "summary": "Backend RAG en Python sobre una base de conocimiento de PDFs.",
+      "evidence": "Repo en GermanPR."
+    }
+  ],
+  "press": [],
+  "hackathons": [],
+  "awards": [],
+  "other_profiles": [
+    {
+      "site": "Medix (directorio de gestorías sanitarias)",
+      "url": "https://meetmedix.com/directorio/gestoria-sanitaria/finlai-9810sC",
+      "summary": "Ficha de Finlai: Germán Parada, cofundador y CEO, responsable de experiencia y atención al cliente.",
+      "evidence": "Nombre y empresa coinciden con su LinkedIn."
+    }
+  ],
+  "organizations": [
+    {
+      "name": "Finlai",
+      "kind": "company",
+      "website": "https://finlai.es",
+      "what": "Gestoría online con IA para autónomos y pequeñas empresas; asesores fiscales e ingenieros; 5,0 en Google Maps (62 reseñas, según su web).",
+      "sector": "Fintech / asesoría fiscal",
+      "size": "Startup pequeña (equipo en crecimiento)",
+      "hq": "Madrid (Hub Barceló, C/ Serrano Anguita 13)",
+      "source_url": "https://finlai.es/sobre-finlai"
+    },
+    {
+      "name": "McKinsey & Company",
+      "kind": "company",
+      "website": "https://www.mckinsey.com",
+      "what": "Consultora estratégica estadounidense fundada en 1926, la más antigua y grande de las MBB.",
+      "sector": "Consultoría estratégica",
+      "size": "Multinacional",
+      "hq": "Nueva York",
+      "source_url": "https://en.wikipedia.org/wiki/McKinsey_%26_Company"
+    },
+    {
+      "name": "Durham University",
+      "kind": "university",
+      "website": "https://www.durham.ac.uk",
+      "what": "Universidad pública colegiada de investigación en Durham (Inglaterra), fundada en 1832.",
+      "sector": "Educación superior",
+      "size": "",
+      "hq": "Durham, Reino Unido",
+      "source_url": "https://en.wikipedia.org/wiki/Durham_University"
+    },
+    {
+      "name": "Lycée Français de Madrid",
+      "kind": "other",
+      "website": "https://www.lfmadrid.org",
+      "what": "Colegio francés internacional en Madrid, gestionado por la AEFE.",
+      "sector": "Educación",
+      "size": "",
+      "hq": "Madrid",
+      "source_url": "https://en.wikipedia.org/wiki/Lyc%C3%A9e_Fran%C3%A7ais_de_Madrid"
+    }
+  ],
+  "doubtful": [
+    {
+      "claim": "Cuenta de GitHub germanparadamck (nombre «German Parada», 0 repos)",
+      "url": "https://github.com/germanparadamck",
+      "why": "El sufijo «mck» apunta a una cuenta de su etapa en McKinsey (HIPÓTESIS); está vacía y sin otros vínculos."
+    },
+    {
+      "claim": "Etapa en el Liceo Francés de Madrid",
+      "url": "https://github.com/GermanPR/Bot",
+      "why": "Se deduce solo de un repo de 2018 (bot de pedidos de su cafetería)."
+    }
+  ],
+  "coverage": "media",
+  "notes": "No hay prensa, Crunchbase ni financiación de Finlai encontradas; la web de Finlai no nombra al equipo. Sin publicaciones ni charlas. La etapa en McKinsey solo consta en su titular."
+}

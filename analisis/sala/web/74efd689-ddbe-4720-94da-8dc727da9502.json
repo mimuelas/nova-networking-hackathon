@@ -1,0 +1,108 @@
+{
+  "id": "74efd689-ddbe-4720-94da-8dc727da9502",
+  "name": "Ivan Dmitriev",
+  "researched_at": "2026-12-12",
+  "anchors": "Titular 'Law, BBA and CS @ UC3M | SBG Lead @ AWS | VP @ I2C | Operations (Providers) @ MAPFRE', Madrid; LinkedIn ivan-dmitriev-uc3m. Sin bio ni GitHub en BuilderBase.",
+  "personal_site": [],
+  "github": null,
+  "publications": [],
+  "talks": [],
+  "projects": [
+    {
+      "name": "I2C (asociación)",
+      "url": "https://www.linkedin.com/in/ivan-dmitriev-uc3m",
+      "role": "Vicepresidente",
+      "summary": "Asociación presentada al público con unos 30 miembros el primer día; no se halló web pública.",
+      "evidence": "Titular y publicación de su LinkedIn (raw)."
+    },
+    {
+      "name": "AWS Student Builder Group at UC3M",
+      "url": "https://www.linkedin.com/in/ivan-dmitriev-uc3m",
+      "role": "Lead",
+      "summary": "Grupo de estudiantes de AWS en la UC3M; organiza talleres y hackathons.",
+      "evidence": "Titular de LinkedIn (raw) y menciones de participantes."
+    }
+  ],
+  "press": [],
+  "hackathons": [
+    {
+      "event": "Hackathon AWS x SEA (UC3M, Puerta de Toledo)",
+      "url": "https://www.linkedin.com/in/ivan-dmitriev-uc3m",
+      "date": "2026-12-04 (aprox., último día de re:Invent)",
+      "result": "Organizador",
+      "project": "Reto: construir en 2 h módulos de la plataforma de SEA sobre AWS (13 equipos)",
+      "evidence": "Su publicación y las de participantes en su LinkedIn (raw) le agradecen la organización."
+    },
+    {
+      "event": "Claude Community Madrid x Nova Hackathon",
+      "url": "https://www.linkedin.com/in/ivan-dmitriev-uc3m",
+      "date": "2026-12-11",
+      "result": "Participante",
+      "project": "",
+      "evidence": "Publicación destacada en su LinkedIn (raw)."
+    }
+  ],
+  "awards": [],
+  "other_profiles": [],
+  "organizations": [
+    {
+      "name": "Universidad Carlos III de Madrid (UC3M)",
+      "kind": "university",
+      "website": "https://www.uc3m.es",
+      "what": "Universidad pública; estudia Derecho, ADE e Informática",
+      "sector": "Educación superior",
+      "size": "Grande (~20.000 estudiantes)",
+      "hq": "Getafe/Leganés/Madrid",
+      "source_url": "https://www.uc3m.es"
+    },
+    {
+      "name": "Amazon Web Services (AWS)",
+      "kind": "company",
+      "website": "https://aws.amazon.com",
+      "what": "Nube de Amazon; su rol es líder del Student Builder Group (programa estudiantil)",
+      "sector": "Cloud",
+      "size": "Muy grande",
+      "hq": "Seattle (EE. UU.)",
+      "source_url": "https://aws.amazon.com"
+    },
+    {
+      "name": "MAPFRE",
+      "kind": "company",
+      "website": "https://www.mapfre.com",
+      "what": "Aseguradora; rol en Operaciones (Proveedores)",
+      "sector": "Seguros",
+      "size": "Muy grande (~30.000 empleados)",
+      "hq": "Majadahonda (Madrid)",
+      "source_url": "https://www.mapfre.com"
+    },
+    {
+      "name": "RITSI",
+      "kind": "other",
+      "website": "https://ritsi.org",
+      "what": "Reunión Estatal de Estudiantes de Ingenierías en Informática; publica como vocal de Colaboración Social",
+      "sector": "Representación estudiantil",
+      "size": "",
+      "hq": "España",
+      "source_url": "https://www.linkedin.com/company/asociacionritsi/"
+    },
+    {
+      "name": "SEA · Spanish Entrepreneurship Association",
+      "kind": "other",
+      "website": "",
+      "what": "Asociación que une clubs de emprendimiento de 7 universidades de Madrid (según publicaciones en su LinkedIn)",
+      "sector": "Emprendimiento universitario",
+      "size": "",
+      "hq": "Madrid",
+      "source_url": "https://www.linkedin.com/in/ivan-dmitriev-uc3m"
+    }
+  ],
+  "doubtful": [
+    {
+      "claim": "Cuentas de GitHub 'Ivan Dmitriev' (19 resultados)",
+      "url": "https://github.com/search?q=fullname%3A%22Ivan+Dmitriev%22&type=users",
+      "why": "Ninguna con Madrid, UC3M o AWS; no se asigna ninguna."
+    }
+  ],
+  "coverage": "pobre",
+  "notes": "Búsquedas por nombre con UC3M, I2C, RITSI y SEA sin resultados en la web abierta; no existe meetup público del SBG UC3M ni GitHub confirmado. Todo sale de su LinkedIn."
+}

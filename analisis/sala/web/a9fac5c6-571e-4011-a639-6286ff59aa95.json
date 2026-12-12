@@ -1,0 +1,108 @@
+{
+  "id": "a9fac5c6-571e-4011-a639-6286ff59aa95",
+  "name": "Angels Gutierrez",
+  "researched_at": "2026-12-12",
+  "anchors": "LinkedIn /in/angelsgutierrezd: «Senior Product Designer · AI & B2B SaaS», Barcelona; freelance (Angels Gutierrez Design, oct. 2024), haddock (agentes IA para restauración), Stockagile, Red Hat Open Innovation Labs EMEA; NEOLAND (UX/UI) y La Llotja (ESDAP, diseño industrial). Handle angelsgutierrezd.",
+  "personal_site": [],
+  "github": {
+    "login": "angelsgutierrezd",
+    "url": "https://github.com/angelsgutierrezd",
+    "evidence": "Mismo handle exacto que su LinkedIn (/in/angelsgutierrezd) y su Twine, con nombre «Angels Gutierrez». Cuenta creada el 13/02/2026, sin repos públicos.",
+    "bio": "",
+    "company": "",
+    "blog": "",
+    "public_repos": 0,
+    "followers": 0,
+    "languages": {},
+    "notable_repos": []
+  },
+  "publications": [],
+  "talks": [],
+  "projects": [],
+  "press": [],
+  "hackathons": [],
+  "awards": [],
+  "other_profiles": [
+    {
+      "site": "Twine",
+      "url": "https://www.twine.net/angelsgutierrezd",
+      "summary": "Perfil de freelance «Angels D. Gutierrez», Product Designer (UX/UI) en Barcelona centrada en SaaS; cita Stockagile y Red Hat Open Innovation Labs, NEOLAND y La Llotja; idiomas castellano, catalán, inglés, italiano básico; sin portfolio enlazado.",
+      "evidence": "Mismo handle (angelsgutierrezd), ciudad y trayectoria (Stockagile, Red Hat, NEOLAND, La Llotja) que su LinkedIn."
+    }
+  ],
+  "organizations": [
+    {
+      "name": "haddock",
+      "kind": "company",
+      "website": "https://www.haddock.app",
+      "what": "Plataforma de IA para restaurantes (operaciones, compras, facturas, RR. HH.) con el agente «Fina»; dice trabajar con 2.500+ restaurantes. Cliente actual suyo.",
+      "sector": "Hospitality tech / SaaS",
+      "size": "",
+      "hq": "",
+      "source_url": "https://www.haddock.app"
+    },
+    {
+      "name": "Stockagile",
+      "kind": "company",
+      "website": "https://www.stockagile.com",
+      "what": "Software de operaciones para retail omnicanal (inventario, TPV, ecommerce, B2B sobre un único stock); 1.200+ tiendas; marca de NOVADIGITS TECHNOLOGIES S.L.",
+      "sector": "Retail tech / SaaS",
+      "size": "",
+      "hq": "Barcelona (según su LinkedIn)",
+      "source_url": "https://www.stockagile.com"
+    },
+    {
+      "name": "Red Hat Open Innovation Labs (EMEA)",
+      "kind": "company",
+      "website": "https://www.redhat.com",
+      "what": "Servicio de consultoría/residencias de Red Hat (filial de IBM) para DevOps e innovación; fue Junior y Associate UX Designer (2020–2022).",
+      "sector": "Software open source",
+      "size": "Grande (multinacional)",
+      "hq": "Raleigh (EE. UU.)",
+      "source_url": "https://www.redhat.com/es/about/press-releases/red-hat-launches-red-hat-open-innovation-labs-introducing-collaborative-open-source-cloud-and-devops-residency-program"
+    },
+    {
+      "name": "AOO Barcelona",
+      "kind": "company",
+      "website": "",
+      "what": "Estudio donde fue Junior Product/Industrial Designer (2019).",
+      "sector": "Diseño de producto",
+      "size": "",
+      "hq": "Barcelona",
+      "source_url": ""
+    },
+    {
+      "name": "More with Less Magazine",
+      "kind": "other",
+      "website": "",
+      "what": "Revista online de diseño de producto minimalista; fue editora (2016–2019).",
+      "sector": "Medios / diseño",
+      "size": "",
+      "hq": "Barcelona",
+      "source_url": ""
+    },
+    {
+      "name": "NEOLAND",
+      "kind": "university",
+      "website": "https://www.neoland.es",
+      "what": "Escuela/bootcamp tecnológico; curso de Diseño UX/UI (2020).",
+      "sector": "Formación tecnológica",
+      "size": "",
+      "hq": "Madrid/Barcelona",
+      "source_url": "https://www.neoland.es"
+    },
+    {
+      "name": "La Llotja (ESDAP)",
+      "kind": "university",
+      "website": "https://www.llotja.cat",
+      "what": "Escola Superior de Disseny i d'Arts Plàstiques; grado en diseño industrial y de producto (2015–2019).",
+      "sector": "Educación superior en diseño",
+      "size": "",
+      "hq": "Barcelona",
+      "source_url": "https://www.llotja.cat"
+    }
+  ],
+  "doubtful": [],
+  "coverage": "pobre",
+  "notes": "No hallé su portfolio (en LinkedIn es un enlace acortado lnkd.in que no abrí), ni Dribbble/Behance, charlas o press; las plantillas Miroverse de la Open Practice Library no nombran autores. Huella pública casi limitada a LinkedIn y Twine."
+}

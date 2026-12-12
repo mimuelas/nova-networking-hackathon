@@ -1,0 +1,160 @@
+{
+  "id": "a40e33f8-aef1-435f-8de2-7035fc88ac6b",
+  "name": "Tina Azimi",
+  "researched_at": "2026-12-12",
+  "anchors": "Titular 'Senior Full Stack Software Engineer | React, TypeScript, Node.js'; GTT (remoto, desde 2026), Scentre Group/Westfield (Sídney 2021-2025), Zimi Tech; ahora en Madrid; portfolio tina-portfolio-six.vercel.app enlazado en LinkedIn, que enlaza a github.com/azimitina.",
+  "personal_site": [
+    {
+      "url": "https://tina-portfolio-six.vercel.app/",
+      "summary": "Portfolio de 'Senior Software Engineer & AI enthusiast': stack (Next.js, React, TypeScript, GraphQL), proyectos demo y recomendaciones; clientes Yahoo, Macquarie, NAB, Fox Sports, Scentre, The Iconic.",
+      "evidence": "Enlazado desde su LinkedIn (proyecto 'Tina Azimi Portfolio')."
+    }
+  ],
+  "github": {
+    "login": "azimitina",
+    "url": "https://github.com/azimitina",
+    "evidence": "Enlazado desde su portfolio; nombre 'Tina Azimi', empresa 'Yahoo, Macquarie Group, NAB, IAG, Foxsport' coincide con su trayectoria.",
+    "bio": "Senior Software Engineer",
+    "company": "Yahoo, Macquarie Group, NAB, IAG, Foxsport",
+    "blog": "",
+    "public_repos": 12,
+    "followers": 9,
+    "languages": {
+      "JavaScript": 8,
+      "TypeScript": 1,
+      "Python": 1,
+      "CSS": 1
+    },
+    "notable_repos": [
+      {
+        "name": "rag-spain-visa-tax",
+        "url": "https://github.com/azimitina/rag-spain-visa-tax",
+        "language": "Python",
+        "description": "Asistente RAG local sobre visados e impuestos personales en España que responde solo con fuentes oficiales.",
+        "stars": 0,
+        "pushed_at": "2026-12-10"
+      },
+      {
+        "name": "Property-Platform",
+        "url": "https://github.com/azimitina/Property-Platform",
+        "language": "JavaScript",
+        "description": "Plataforma para comprar, vender y alquilar inmuebles.",
+        "stars": 0,
+        "pushed_at": "2024-12-15"
+      },
+      {
+        "name": "Google-Docs",
+        "url": "https://github.com/azimitina/Google-Docs",
+        "language": "TypeScript",
+        "description": "Editor de documentos colaborativo.",
+        "stars": 0,
+        "pushed_at": "2024-07-28"
+      },
+      {
+        "name": "Prompt-Hub-AI",
+        "url": "https://github.com/azimitina/Prompt-Hub-AI",
+        "language": "JavaScript",
+        "description": "Plataforma para guardar, compartir y descubrir prompts.",
+        "stars": 0,
+        "pushed_at": "2024-07-14"
+      },
+      {
+        "name": "Event-Hub",
+        "url": "https://github.com/azimitina/Event-Hub",
+        "language": "CSS",
+        "description": "App de organización de eventos con pagos Stripe.",
+        "stars": 0,
+        "pushed_at": "2024-07-05"
+      }
+    ]
+  },
+  "publications": [],
+  "talks": [],
+  "projects": [
+    {
+      "name": "Pet Hamper",
+      "url": "https://pethamper.com.au",
+      "role": "Fundadora y directora",
+      "summary": "E-commerce de cestas regalo de lujo para perros con productos australianos, lanzado en abril de 2021 en Sídney.",
+      "evidence": "Artículo de Australian Dog Lover la nombra fundadora (ingeniera senior ex Fox Sports, Yahoo7, NAB, Macquarie); coincide con su LinkedIn."
+    },
+    {
+      "name": "Prompt Hub AI",
+      "url": "https://prompt-hub-ai.vercel.app/",
+      "role": "Autora",
+      "summary": "Demo pública para guardar y descubrir prompts.",
+      "evidence": "Enlazada desde su portfolio; repo en azimitina."
+    }
+  ],
+  "press": [
+    {
+      "title": "Pet Hamper launches Australian-made luxury dog hampers",
+      "url": "https://www.australiandoglover.com/2021/05/pet-hamper-launches-australian-made.html",
+      "date": "2021-05",
+      "outlet": "Australian Dog Lover",
+      "summary": "Presenta el lanzamiento de Pet Hamper y a Tina Azimi como fundadora.",
+      "evidence": "Nombre, perfil de ingeniera senior y empresas previas coinciden con su LinkedIn."
+    }
+  ],
+  "hackathons": [],
+  "awards": [],
+  "other_profiles": [
+    {
+      "site": "X",
+      "url": "https://x.com/AzimiTina",
+      "summary": "Handle enlazado desde su portfolio profesional (no se ha leído).",
+      "evidence": "Enlace en tina-portfolio-six.vercel.app."
+    }
+  ],
+  "organizations": [
+    {
+      "name": "GTT Communications",
+      "kind": "company",
+      "website": "https://www.gtt.net",
+      "what": "Proveedor global de red y seguridad como servicio (SD-WAN, SASE, conectividad cloud) para empresas.",
+      "sector": "Telecomunicaciones / redes",
+      "size": "~3.000 empleados (aprox.)",
+      "hq": "McLean, Virginia, EE. UU.",
+      "source_url": "https://www.gtt.net"
+    },
+    {
+      "name": "Scentre Group",
+      "kind": "company",
+      "website": "https://www.scentregroup.com",
+      "what": "Propietario y operador de los centros comerciales Westfield en Australia y Nueva Zelanda.",
+      "sector": "Inmobiliario comercial / retail",
+      "size": "~3.000 empleados (aprox.)",
+      "hq": "Sídney, Australia",
+      "source_url": "https://en.wikipedia.org/wiki/Scentre_Group"
+    },
+    {
+      "name": "Digital Creators",
+      "kind": "company",
+      "website": "https://www.teamdc.com.au",
+      "what": "Agencia digital australiana (cliente de Zimi Tech en la plataforma de Special Olympics USA).",
+      "sector": "Agencia digital / software",
+      "size": "Pyme (aprox.)",
+      "hq": "Australia",
+      "source_url": "https://www.teamdc.com.au"
+    },
+    {
+      "name": "Pet Hamper AU",
+      "kind": "company",
+      "website": "https://pethamper.com.au",
+      "what": "Tienda online de cestas regalo de lujo para perros con productos australianos; fundada por Tina Azimi en 2021.",
+      "sector": "E-commerce",
+      "size": "Micro (fundadora)",
+      "hq": "Sídney, Australia",
+      "source_url": "https://www.australiandoglover.com/2021/05/pet-hamper-launches-australian-made.html"
+    }
+  ],
+  "doubtful": [
+    {
+      "claim": "2.º puesto entre los equipos de Sídney en un hackathon global de IA de Build Club (app Easy Recruit, con Mas Abdi), ~2024",
+      "url": "https://luma.com/6fm6ifk9",
+      "why": "Solo consta en su LinkedIn (post y 'Acerca de'); no se encontró página pública de resultados que la nombre."
+    }
+  ],
+  "coverage": "media",
+  "notes": "Sin publicaciones, charlas ni perfiles de Devpost encontrados. El portfolio enlaza un segundo LinkedIn (tina-azimi-197b346b), posiblemente antiguo. Universidad sin nombre en LinkedIn ('University', Electrical Engineering 2006-2009)."
+}

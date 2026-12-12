@@ -1,0 +1,113 @@
+{
+  "id": "83a80f91-1e5a-4b17-aff5-06758ed88898",
+  "name": "Paula Romero Simarro",
+  "researched_at": "2026-12-12",
+  "anchors": "Titular 'AI Researcher @ Nextbit | Double Degree in Physics and Mathematics @ UV | Exchange student @ UPCité | Nova Talent Member'; Valencia; GitHub parosi enlazado desde su LinkedIn.",
+  "personal_site": [
+    {
+      "url": "https://parosi.github.io/paularsimarro.github.io/",
+      "summary": "Página mínima de GitHub Pages ('Hi, I'm Paula Romero', terminando Física y Matemáticas).",
+      "evidence": "Repo paularsimarro.github.io de su cuenta parosi; título 'Paula Romero Simarro'."
+    }
+  ],
+  "github": {
+    "login": "parosi",
+    "url": "https://github.com/parosi",
+    "evidence": "Enlazado desde su LinkedIn y su post del hackathon; nombre 'Paula Romero Simarro'.",
+    "bio": "",
+    "company": "",
+    "blog": "",
+    "public_repos": 3,
+    "followers": 1,
+    "languages": {
+      "Jupyter Notebook": 1,
+      "MATLAB": 1
+    },
+    "notable_repos": [
+      {
+        "name": "atlas-ttbar-nn",
+        "url": "https://github.com/parosi/atlas-ttbar-nn",
+        "language": "Jupyter Notebook",
+        "description": "TFG de Física: extracción de señal de resonancias Z′ → tt̄ con redes neuronales (experimento ATLAS, CERN).",
+        "stars": 0,
+        "pushed_at": "2026-11-29"
+      },
+      {
+        "name": "Polytropic-model-for-the-Sun",
+        "url": "https://github.com/parosi/Polytropic-model-for-the-Sun",
+        "language": "MATLAB",
+        "description": "Modelo politrópico del Sol: soluciones de la ecuación de Lane-Emden.",
+        "stars": 0,
+        "pushed_at": "2026-04-23"
+      }
+    ]
+  },
+  "publications": [
+    {
+      "title": "Por qué estamos ganando más tráfico en OpenRouter",
+      "url": "https://www.nextbit256.com/blog/openrouter-routing-cost",
+      "date": "2026-12-01",
+      "venue": "Blog de Nextbit",
+      "summary": "Nextbit casi duplica el throughput de Gemma 4 26B A4B (67→127 tok/s) y pasa a ser #1 de 16 proveedores en OpenRouter.",
+      "evidence": "Ella lo comparte en LinkedIn como 'our blog post'; la autoría en la web es de la organización Nextbit, no nominal."
+    }
+  ],
+  "talks": [],
+  "projects": [
+    {
+      "name": "negotiation-engine",
+      "url": "https://github.com/pablo-albaladejo/negotiation-engine",
+      "role": "Estrategia de negociación y modelado",
+      "summary": "Agentes negociadores del Team 2 para El Bazaar: el LLM habla y el código decide la cifra.",
+      "evidence": "README del repo la lista como '@parosi: negotiation strategy and modelling ... inference engineer at Nextbit'; parosi es contribuidora."
+    }
+  ],
+  "press": [],
+  "hackathons": [
+    {
+      "event": "Claude Community Madrid 48h Hackathon (The Bazaar, reto Causa Prima × Nova), 2-4 oct. 2026",
+      "url": "https://github.com/pablo-albaladejo/negotiation-engine",
+      "date": "2026-10",
+      "result": "Participó (Team 2, con Pablo Albaladejo Mestre); sin puesto público encontrado",
+      "project": "negotiation-engine",
+      "evidence": "README del repo y su post de LinkedIn sobre el hackathon."
+    }
+  ],
+  "awards": [],
+  "other_profiles": [],
+  "organizations": [
+    {
+      "name": "Nextbit",
+      "kind": "company",
+      "website": "https://www.nextbit256.com",
+      "what": "Sirve modelos de IA abiertos en producción (API, endpoints dedicados, on-premise) desde centro de datos propio en España; proveedor en OpenRouter.",
+      "sector": "Infraestructura de IA / inferencia",
+      "size": "Pequeña: dirección + seis desarrolladores según su web",
+      "hq": "Valencia, España (fundada en 2021)",
+      "source_url": "https://www.nextbit256.com/nosotros"
+    },
+    {
+      "name": "Universitat de València",
+      "kind": "university",
+      "website": "https://www.uv.es",
+      "what": "Universidad pública; doble grado en Física y Matemáticas.",
+      "sector": "Educación superior",
+      "size": "~50.000 estudiantes (aprox.)",
+      "hq": "Valencia, España",
+      "source_url": "https://www.uv.es"
+    },
+    {
+      "name": "Université Paris Cité",
+      "kind": "university",
+      "website": "https://u-paris.fr",
+      "what": "Universidad pública de investigación de París (máster en Matemáticas, intercambio).",
+      "sector": "Educación superior",
+      "size": "~60.000 estudiantes (aprox.)",
+      "hq": "París, Francia",
+      "source_url": "https://u-paris.fr"
+    }
+  ],
+  "doubtful": [],
+  "coverage": "media",
+  "notes": "La búsqueda del nombre completo solo devuelve homónimas (futbolista Paula Romero, etc.). No aparece en la página de equipo de Nextbit (no nombra empleados). Certificaciones 'Nova Member' e 'Idees Motivem' (UV) solo en LinkedIn."
+}

@@ -1,0 +1,126 @@
+{
+  "id": "e8958e25-16b4-4073-ac70-b862a67e01dd",
+  "name": "Emilio Molina Román",
+  "researched_at": "2026-12-12",
+  "anchors": "LinkedIn /in/ercelai: «IA a medida para empresas: agentes, automatización de procesos, software e integración de sistemas | Ercel», Madrid; fundador de Ercel (Alcázar de San Juan, ene. 2026); antes programador full stack en IRIS Technology Solutions (Angular/Node, 2023–2025); cliente citado: García Baquero.",
+  "personal_site": [
+    {
+      "url": "https://ercel.ai",
+      "summary": "Web de su empresa Ercel: implantación y operación de IA en empresas, Ercel Audit (EU AI Act, OWASP LLM Top 10, ISO 42001, NIST AI 600-1) y caso García Baquero; blog sobre AI Act y seguridad de chatbots.",
+      "evidence": "/sobre-nosotros le nombra fundador (Alcázar de San Juan, enero 2026); su GitHub enlaza ercel.ai."
+    }
+  ],
+  "github": {
+    "login": "emiliomolinaroman",
+    "url": "https://github.com/emiliomolinaroman",
+    "evidence": "Nombre completo «Emilio Molina Román», company «Ercel», blog https://ercel.ai.",
+    "bio": "Building Pliego: Claude reads Spanish public tenders, cites every field and is measured on a hand-annotated benchmark.",
+    "company": "Ercel",
+    "blog": "https://ercel.ai",
+    "public_repos": 2,
+    "followers": 1,
+    "languages": {
+      "Python": 1
+    },
+    "notable_repos": [
+      {
+        "name": "close-the-books-evals",
+        "url": "https://github.com/emiliomolinaroman/close-the-books-evals",
+        "language": "Python",
+        "description": "¿Debe Claude escribir un programa o responder directamente al cerrar la contabilidad? Estudio preregistrado sobre benchmarks de contables (FinBalance, APEX-Accounting), todo reproducible.",
+        "stars": 0,
+        "pushed_at": "2026-11-08T13:14:04Z"
+      }
+    ]
+  },
+  "publications": [
+    {
+      "title": "Close the Books evals (estudio)",
+      "url": "https://github.com/emiliomolinaroman/close-the-books-evals",
+      "date": "2026-11",
+      "venue": "GitHub (README con resultados)",
+      "summary": "Con Claude Opus 5.5 en Claude Code: escribir código supera a responder directo en FinBalance (+5,7 pp paquete correcto; F1 con citas 0,91 vs 0,57); seguimientos preregistrados sobre ejemplos resueltos y memoria.",
+      "evidence": "Repo de su cuenta GitHub confirmada."
+    },
+    {
+      "title": "Cómo auditar un chatbot IA: metodología OWASP LLM Top 10",
+      "url": "https://ercel.ai/blog/como-auditar-chatbot-ia-owasp",
+      "date": "2026-01-27",
+      "venue": "Blog de Ercel",
+      "summary": "Una de 9 entradas (ene.–mar. 2026) sobre EU AI Act y seguridad de chatbots.",
+      "evidence": "Blog de su empresa; las entradas no muestran autor (Ercel son dos personas)."
+    },
+    {
+      "title": "Guía práctica: cómo cumplir el EU AI Act antes del 2 agosto 2026",
+      "url": "https://ercel.ai/blog/guia-eu-ai-act-2026",
+      "date": "2026-03-12",
+      "venue": "Blog de Ercel",
+      "summary": "Guía de cumplimiento del AI Act para empresas.",
+      "evidence": "Blog de su empresa, sin autor visible."
+    }
+  ],
+  "talks": [],
+  "projects": [
+    {
+      "name": "Ercel",
+      "url": "https://ercel.ai",
+      "role": "Fundador",
+      "summary": "Implantación de IA en empresas medianas (agentes, automatización, software a medida, integración), auditoría de seguridad de agentes y cumplimiento del AI Act.",
+      "evidence": "ercel.ai/sobre-nosotros y su LinkedIn."
+    },
+    {
+      "name": "Primer sistema de IA de García Baquero (Calidad y Administración)",
+      "url": "https://ercel.ai/casos/garcia-baquero",
+      "role": "Fundador de Ercel (proveedor)",
+      "summary": "Piloto de 3 meses en 2026 en Lácteas García Baquero (Alcázar de San Juan): plan de riesgos RGPD/AI Act, formación, solución de IA en Calidad en producción, comité de gobierno de IA.",
+      "evidence": "Caso en ercel.ai; su LinkedIn lo cita como el trabajo del que está más orgulloso."
+    },
+    {
+      "name": "Pliego",
+      "url": "https://github.com/emiliomolinaroman",
+      "role": "Autor",
+      "summary": "Claude lee licitaciones públicas españolas, cita cada campo y se mide con un benchmark anotado a mano (según su bio de GitHub; sin repo público).",
+      "evidence": "Bio de su GitHub confirmado."
+    }
+  ],
+  "press": [],
+  "hackathons": [],
+  "awards": [],
+  "other_profiles": [],
+  "organizations": [
+    {
+      "name": "Ercel",
+      "kind": "company",
+      "website": "https://ercel.ai",
+      "what": "Implantación, operación y auditoría de IA para empresas; AI Act.",
+      "sector": "Consultoría IA",
+      "size": "2 personas",
+      "hq": "Alcázar de San Juan (Ciudad Real)",
+      "source_url": "https://ercel.ai/sobre-nosotros"
+    },
+    {
+      "name": "IRIS Technology Solutions",
+      "kind": "company",
+      "website": "",
+      "what": "Ingeniería de fotónica e IA para monitorización industrial (espectroscopía NIR/Raman, marca Visum); fundada en 2007.",
+      "sector": "Industria / fotónica / software",
+      "size": "~70 empleados (según Solar Impulse)",
+      "hq": "Cornellà de Llobregat (Barcelona)",
+      "source_url": "https://solarimpulse.com/companies/iris-technology-solutions-s-l-iris"
+    }
+  ],
+  "doubtful": [
+    {
+      "claim": "Cuenta GitHub emiliomolinapro (Emilio Molina Román, Madrid, «Ingeniero Informático | Full Stack Developer», repos HTML/JS/React de 2023, blog emiliomolinapro.es)",
+      "url": "https://github.com/emiliomolinapro",
+      "why": "Mismo nombre completo, ciudad y perfil full stack/Angular que su etapa previa, pero sin enlace a Ercel ni a su LinkedIn. Probablemente él (cuenta antigua), no confirmado."
+    },
+    {
+      "claim": "Cuenta GitHub Emiliomr-AI (Emilio Molina Román, «Aspiring Machine Learning Engineer», notebooks de ML 2025)",
+      "url": "https://github.com/Emiliomr-AI",
+      "why": "Mismo nombre completo, sin enlace a Ercel ni LinkedIn; posible cuenta de reconversión a IA, no confirmada."
+    }
+  ],
+  "coverage": "media",
+  "notes": "No encontré press, charlas, hackathons ni formación universitaria pública; búsquedas por su nombre devuelven homónimos."
+}

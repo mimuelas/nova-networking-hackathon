@@ -1,0 +1,46 @@
+{
+  "note": "People the BuilderBase browse list does not return: the viewer, the viewer's own team, and the judges. Sources in docs/investigacion/jurado.md and docs/informe.md.",
+  "own_team": {
+    "name": "ReiNet",
+    "member_ids": [
+      "dd18333f-e3dd-4dcd-8a52-751784208d8a",
+      "84e428d3-6f5f-4bab-842e-2187e471b5b8",
+      "a9fac5c6-571e-4011-a639-6286ff59aa95"
+    ]
+  },
+  "self": {
+    "id": "dd18333f-e3dd-4dcd-8a52-751784208d8a",
+    "name": "Miguel Muelas Tenorio",
+    "linkedin_url": "https://www.linkedin.com/in/miguel-muelas-tenorio-51251a271/"
+  },
+  "judges": [
+    {
+      "id": "judge-ramon-rodriganez",
+      "name": "Ramón Rodrigáñez Riesco",
+      "org": "Nova",
+      "title": "CEO and co-founder",
+      "linkedin_url": "https://www.linkedin.com/in/ramonrodriganez/"
+    },
+    {
+      "id": "judge-cristian-garcia",
+      "name": "Cristian García Fernández",
+      "org": "Nova",
+      "title": "Chief Product Officer",
+      "linkedin_url": "https://www.linkedin.com/in/cristiangarciafernandez/"
+    },
+    {
+      "id": "judge-eduardo-garcia-garzon",
+      "name": "Eduardo García-Garzón",
+      "org": "Shakers",
+      "title": "Head of AI",
+      "linkedin_url": "https://www.linkedin.com/in/eduardogarciagarzon/"
+    },
+    {
+      "id": "judge-javier-sanchez-vadillo",
+      "name": "Javier Sánchez Vadillo",
+      "org": "Karumi",
+      "title": "Founding Full-Stack AI Engineer",
+      "linkedin_url": "https://www.linkedin.com/in/javivadillo/"
+    }
+  ]
+}
