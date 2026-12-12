@@ -1,0 +1,5396 @@
+[
+ {
+  "id": "f987bd5f-d69b-4c93-a68c-d59852549895",
+  "kind": "room",
+  "name": "Alba Colomer",
+  "role": "participant",
+  "team": "RecIprocA",
+  "org": null,
+  "headline": "Computer Science Grad | Technical Background + Customer-Facing Skills | Software Engineer @ Gestmusic (Banijay)",
+  "location": "España",
+  "avatar_url": "https://visum-images.fra1.cdn.digitaloceanspaces.com/profile-photos/prs_01kd9d0xmyef2ay2z7qyjp8naa",
+  "linkedin_url": "https://www.linkedin.com/in/alba-colomer",
+  "about": "Computer Science graduate with a background in software engineering and startups. I like working at the intersection of technology and people: understanding problems, building solutions, and working closely with users to make them actually useful. Interested in AI, product, and customer-facing technical roles, especially in fast-moving teams. Software Development • Software Design • Problem…",
+  "experience": [
+   {
+    "company": "Gestmusic (Banijay Iberia)",
+    "role": "Software Engineer",
+    "dates": "oct. de 2026 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Gestmusic (Banijay Iberia)",
+    "role": "Software Engineer Intern",
+    "dates": "oct. de 2025 - feb. de 2026",
+    "current": false
+   },
+   {
+    "company": "Ilimit - Cloud & IT Services",
+    "role": "Software Engineer",
+    "dates": "dic. de 2024 - jun. de 2025",
+    "current": false
+   },
+   {
+    "company": "AlphaOptions",
+    "role": "Algorithm Developer",
+    "dates": "ene. de 2024 - jun. de 2024",
+    "current": false
+   }
+  ],
+  "education": [
+   {
+    "school": "Universitat Autònoma de Barcelona",
+    "degree": "Bachelor of Computer Science, Computer Science"
+   },
+   {
+    "school": "Università degli Studi di Verona",
+    "degree": "Erasmus Programme, Computer Science"
+   }
+  ],
+  "skills": [
+   "Customer Facing Roles",
+   "Software Development"
+  ],
+  "projects": [
+   {
+    "name": "Som Local (TFG)",
+    "url": "https://github.com/albacolomer/SomLocal",
+    "summary": "App móvil con cuatro roles (compradores, comercios, asociaciones, admin) para digitalizar el comercio local; nota 9,4/10 en la UAB."
+   },
+   {
+    "name": "KAI (Gestmusic + Amplify)",
+    "url": "https://theiabm.org/?p=529807",
+    "summary": "Herramienta de IA que indexa material bruto y monta historias por prompts hasta el timeline de edición; lanzada en ene 2026, pruebas en IBC 2026."
+   },
+   {
+    "name": "Talent Universe / Reciproca (hackathon Claude x Nova)",
+    "url": "https://github.com/madel-04/Reciproca",
+    "summary": "Describes un objetivo profesional; Claude detecta huecos, busca gente que resolvió lo mismo y propone camino caliente por tu red e intro."
+   }
+  ],
+  "github": {
+   "login": "albacolomer",
+   "url": "https://github.com/albacolomer",
+   "languages": [
+    "TypeScript",
+    "Python",
+    "Dart"
+   ]
+  },
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Equipo «RecIprocA» en este hackathon",
+    "source": "BuilderBase"
+   },
+   {
+    "text": "Ahora: Software Engineer en Gestmusic (Banijay Iberia)",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Antes: Software Engineer Intern en Gestmusic (Banijay Iberia)",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universitat Autònoma de Barcelona, Bachelor of Computer Science, Computer Science",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Università degli Studi di Verona, Erasmus Programme, Computer Science",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Proyecto: Som Local (TFG)",
+    "source": "https://github.com/albacolomer/SomLocal"
+   },
+   {
+    "text": "Proyecto: KAI (Gestmusic + Amplify)",
+    "source": "https://theiabm.org/?p=529807"
+   },
+   {
+    "text": "GitHub @albacolomer (TypeScript, Python, Dart)",
+    "source": "GitHub"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": []
+ },
+ {
+  "id": "84e428d3-6f5f-4bab-842e-2187e471b5b8",
+  "kind": "room",
+  "name": "Alex Aguirre",
+  "role": "participant",
+  "team": "ReiNet",
+  "org": null,
+  "headline": "Ingeniero de IA aplicada | Agentes y software con IA en producción, probados como lo haría un atacante | Verificado en ciberseguridad por Anthropic y OpenAI |…",
+  "location": "Madrid y alrededores",
+  "avatar_url": "https://visum-images.fra1.cdn.digitaloceanspaces.com/profile-photos/prs_01katssfc4fxh9e8mnb9xtsjc4",
+  "linkedin_url": "https://www.linkedin.com/in/alexaguirrez/",
+  "about": "Tu referente tardó años y un equipo entero en montar lo que le funciona. Yo lo desmonto pieza a pieza con IA y te lo instalo en tu negocio. El anuncio, el embudo, el seguimiento, los agentes y el software que hay detrás. Hecho a tu medida, a tu nombre y mejor que el original. Antes de instalar nada, lo pongo a prueba. Miré por dentro +20 negocios que venden online: cursos, mentorías, agencias y…",
+  "experience": [
+   {
+    "company": "UCM AI",
+    "role": "Presidente",
+    "dates": "may. de 2026 - actualidad",
+    "current": true
+   },
+   {
+    "company": "THEOVERCODE.AI",
+    "role": "Fundador",
+    "dates": "ago. de 2025 - actualidad",
+    "current": true
+   },
+   {
+    "company": "SDi",
+    "role": "AI Automation Specialist & Product Builder",
+    "dates": "jul. de 2025 - dic. de 2025",
+    "current": false
+   },
+   {
+    "company": "FITOS PROJECT - IA y Automatización para Negocios",
+    "role": "Fundador",
+    "dates": "feb. de 2025 - nov. de 2025",
+    "current": false
+   }
+  ],
+  "education": [
+   {
+    "school": "Escuela Profesional Javeriana",
+    "degree": "Marketing y Publicidad, BUSINESS, MANAGEMENT, MARKETING, AND RELATED SUPPORT SERVICES"
+   },
+   {
+    "school": "Universidad Complutense de Madrid",
+    "degree": "Grado en Administración y Dirección de Empresas, Empresariales"
+   }
+  ],
+  "skills": [
+   "Email Marketing",
+   "Validar",
+   "Marketing de afiliación"
+  ],
+  "projects": [
+   {
+    "name": "THEOVERCODE APP",
+    "url": "https://app.theovercode.ai",
+    "summary": "Panel para medir reels por ventas, vigilar competencia y planificar en cinco redes, con servidor MCP propio (según theovercode.ai/proyectos). También cita DM.THEOVERCODE (setter…"
+   },
+   {
+    "name": "FITOS",
+    "url": "https://fitos.netlify.app",
+    "summary": "App de salud con cuatro agentes de IA (evaluación/fuerza, nutrición, mentalidad); premiada por las Preincubadoras UCM 2025."
+   },
+   {
+    "name": "UCM AI",
+    "url": "https://ucmai.vercel.app",
+    "summary": "Primera asociación estudiantil de IA de la UCM (2026), con sede en la Facultad de CC. Económicas y Empresariales (Somosaguas); junta de 9 personas; formación, proyectos aplicados,…"
+   }
+  ],
+  "github": {
+   "login": "alexaguirrebuild",
+   "url": "https://github.com/alexaguirrebuild",
+   "languages": [
+    "TypeScript",
+    "HTML",
+    "Python"
+   ]
+  },
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Equipo «ReiNet» en este hackathon",
+    "source": "BuilderBase"
+   },
+   {
+    "text": "Ahora: Presidente en UCM AI",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Ahora: Fundador en THEOVERCODE.AI",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Escuela Profesional Javeriana, Marketing y Publicidad, BUSINESS, MANAGEMENT, MARKETING,…",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universidad Complutense de Madrid, Grado en Administración y Dirección de Empresas,…",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Proyecto: THEOVERCODE APP",
+    "source": "https://app.theovercode.ai"
+   },
+   {
+    "text": "Proyecto: FITOS",
+    "source": "https://fitos.netlify.app"
+   },
+   {
+    "text": "GitHub @alexaguirrebuild (TypeScript, HTML, Python)",
+    "source": "GitHub"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": [
+   {
+    "id": "804fd579-204e-4877-a3ca-8a2d6cf62566",
+    "name": "Claudia Lollobattista",
+    "headline": "Clinical Psychologist | AI Builder | Human Rights Advocate | @Nova member | Researcher exploring the intersection of brain science, technology and women’s…",
+    "reason": "Los dos estudiasteis en Universidad Complutense de Madrid",
+    "source": "baseline"
+   },
+   {
+    "id": "7b9209b6-0d48-421b-85d2-7082a5b2413d",
+    "name": "Marcos Laina",
+    "headline": "Head of Engineering",
+    "reason": "Los dos estudiasteis en Universidad Complutense de Madrid",
+    "source": "baseline"
+   },
+   {
+    "id": "83a80f91-1e5a-4b17-aff5-06758ed88898",
+    "name": "Paula Romero Simarro",
+    "headline": "AI Researcher @ Nextbit | Double Degree in Physics and Mathematics @ UV | Exchange student @ UPCité | Nova Talent Member",
+    "reason": "Los dos trabajáis con Validar",
+    "source": "baseline"
+   }
+  ]
+ },
+ {
+  "id": "6f9be528-d809-4c95-9a2e-b7b0fa8c3810",
+  "kind": "room",
+  "name": "Alonso Sandoval",
+  "role": "participant",
+  "team": "Tokenmaxxers",
+  "org": null,
+  "headline": "Co-Founder at Caudals | Evaluation of enterprise AI systems | Telecom engineer, 42 Madrid",
+  "location": "Valladolid, Castilla y León, España",
+  "avatar_url": "https://visum-images.fra1.cdn.digitaloceanspaces.com/profile-photos/prs_01khd6ex3bebm8g4qgkat21fv3",
+  "linkedin_url": "https://www.linkedin.com/in/alonso-sandoval-martinez/",
+  "about": "",
+  "experience": [
+   {
+    "company": "Caudals",
+    "role": "Co-Founder",
+    "dates": "nov. de 2025 - actualidad",
+    "current": true
+   },
+   {
+    "company": "INNOPAGO",
+    "role": "INGENIERO I+D EN MEDIOS DE PAGO",
+    "dates": "nov. de 2024 - actualidad",
+    "current": true
+   },
+   {
+    "company": "The Exponential Fellowship",
+    "role": "Member",
+    "dates": "sept. de 2026 - actualidad",
+    "current": true
+   }
+  ],
+  "education": [
+   {
+    "school": "Universidad de Valladolid",
+    "degree": "Grado en Ingeniería, Telecommunications Engineering"
+   },
+   {
+    "school": "42 Paris",
+    "degree": "Estudiante curso 42."
+   }
+  ],
+  "skills": [
+   "Comunicación técnica",
+   "Adaptabilidad y Autoaprendizaje"
+  ],
+  "projects": [
+   {
+    "name": "Caudals",
+    "url": "https://caudals.com/en",
+    "summary": "Startup de Valladolid que evalúa asistentes y agentes de IA con exámenes construidos desde la documentación del cliente y crea datasets con expertos; respaldada por NVIDIA…"
+   },
+   {
+    "name": "SEPA Request-to-Pay (TFG)",
+    "url": "https://github.com/asandova-ui/sepa-request-to-pay",
+    "summary": "Especificación e implementación del esquema SRTP del EPC frente al adeudo directo; TFG con 10/10."
+   },
+   {
+    "name": "Vehículo conectado en LTE privada",
+    "url": "https://github.com/asandova-ui/connected-vehicle-private-lte",
+    "summary": "Red 4G propia con SDR, decisiones en el core y detección en Jetson."
+   }
+  ],
+  "github": {
+   "login": "asandova-ui",
+   "url": "https://github.com/asandova-ui",
+   "languages": [
+    "C",
+    "Python",
+    "TeX"
+   ]
+  },
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Equipo «Tokenmaxxers» en este hackathon",
+    "source": "BuilderBase"
+   },
+   {
+    "text": "Ahora: Co-Founder en Caudals",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Ahora: INGENIERO I+D EN MEDIOS DE PAGO en INNOPAGO",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universidad de Valladolid, Grado en Ingeniería, Telecommunications Engineering",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: 42 Paris, Estudiante curso 42.",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Proyecto: Caudals",
+    "source": "https://caudals.com/en"
+   },
+   {
+    "text": "Proyecto: SEPA Request-to-Pay (TFG)",
+    "source": "https://github.com/asandova-ui/sepa-request-to-pay"
+   },
+   {
+    "text": "GitHub @asandova-ui (C, Python, TeX)",
+    "source": "GitHub"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": [
+   {
+    "id": "629745d0-1522-4578-904f-c141f86eeeab",
+    "name": "Hector Moyano Velez",
+    "headline": "AI Builder Engineer · Founder @ Respondo",
+    "reason": "Los dos estudiasteis en 42 Paris",
+    "source": "baseline"
+   },
+   {
+    "id": "d22cce5c-c5fb-46a2-a64c-399770f64b11",
+    "name": "Juan Gonzalez Magdalena",
+    "headline": "Data Scientist | AI Engineer | Software Development for ML & LLMs @ManagementSolutions",
+    "reason": "Los dos estudiasteis en Universidad de Valladolid",
+    "source": "baseline"
+   },
+   {
+    "id": "8fd43c92-417e-4a65-93d5-e1570b77a05d",
+    "name": "Simeón Martín Kupriyenko",
+    "headline": "AI Engineer @ Sopra Steria | Agentic AI & End-to-End Software Delivery | RAISE Hackathon Winner | MSc Artificial Intelligence",
+    "reason": "Los dos estudiasteis en Universidad de Valladolid",
+    "source": "baseline"
+   }
+  ]
+ },
+ {
+  "id": "b56d4a0f-312f-4a4c-bb60-cc40339ac40b",
+  "kind": "room",
+  "name": "Álvaro Carpintero López",
+  "role": "participant",
+  "team": "laaabs.",
+  "org": null,
+  "headline": "Co-founder & Software Engineer @ laaabs. | Computer Science Engineering @ UC3M",
+  "location": "Madrid, Comunidad de Madrid, España",
+  "avatar_url": "https://visum-images.fra1.cdn.digitaloceanspaces.com/profile-photos/prs_01m9445wy3e4ab9v0n4c6q0sqt",
+  "linkedin_url": "https://www.linkedin.com/in/alvaarocl/",
+  "about": "Estudio Ingeniería Informática en la UC3M y construyo software que se usa de verdad. Este verano, una app que hice para el campamento municipal de Valmojado la usaron 20 monitores con más de 200 niños durante seis semanas: asistencia, fichas médicas y recogidas, sin conexión y con los datos cifrados en el móvil. Empezó como un problema que tenía yo mismo trabajando de monitor. Desde entonces: -…",
+  "experience": [
+   {
+    "company": "laaabs.",
+    "role": "Software Engineer",
+    "dates": "jun. de 2026 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Ayuntamiento de Valmojado",
+    "role": "Basketball Coach",
+    "dates": "sept. de 2024 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Ayuntamiento de Valmojado",
+    "role": "Summer Camp Monitor",
+    "dates": "jun. de 2025 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Ayuntamiento de Valmojado",
+    "role": "Desarrollador de aplicaciones",
+    "dates": "jun. de 2026 - jul. de 2026",
+    "current": false
+   }
+  ],
+  "education": [
+   {
+    "school": "Universidad Carlos III de Madrid",
+    "degree": "Ingeniería Informática"
+   }
+  ],
+  "skills": [
+   "TypeScript",
+   "Supabase"
+  ],
+  "projects": [
+   {
+    "name": "laaabs.",
+    "url": "https://github.com/bylaaabs",
+    "summary": "Estudio de software de Madrid: apps nativas para Mac/Apple (baaar, usaaage...) y software a medida. Org de GitHub bylaaabs con 7 repos (sobre todo Swift)."
+   },
+   {
+    "name": "Open2Agents",
+    "url": "https://open2agents.com",
+    "summary": "Plugin para tiendas online que distingue personas, scrapers y agentes de compra de IA y pide confirmación humana antes de que un agente compre. Ganó Start Camp 2026."
+   },
+   {
+    "name": "Kickdex",
+    "url": "https://kickdex.alvarocarpintero.com",
+    "summary": "Terminal de estadísticas de fútbol con modelos Poisson y Dixon-Coles sobre 90.000+ partidos de 11 ligas."
+   }
+  ],
+  "github": {
+   "login": "alvaarocl",
+   "url": "https://github.com/alvaarocl",
+   "languages": [
+    "Python",
+    "Swift",
+    "JavaScript"
+   ]
+  },
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Equipo «laaabs.» en este hackathon",
+    "source": "BuilderBase"
+   },
+   {
+    "text": "Ahora: Software Engineer en laaabs.",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Ahora: Basketball Coach en Ayuntamiento de Valmojado",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universidad Carlos III de Madrid, Ingeniería Informática",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Proyecto: laaabs.",
+    "source": "https://github.com/bylaaabs"
+   },
+   {
+    "text": "Proyecto: Open2Agents",
+    "source": "https://open2agents.com"
+   },
+   {
+    "text": "GitHub @alvaarocl (Python, Swift, JavaScript)",
+    "source": "GitHub"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": [
+   {
+    "id": "74efd689-ddbe-4720-94da-8dc727da9502",
+    "name": "Ivan Dmitriev",
+    "headline": "Lui",
+    "reason": "Los dos estudiasteis en Universidad Carlos III de Madrid",
+    "source": "baseline"
+   },
+   {
+    "id": "9cf850dc-f7ef-4878-bad4-3a95db9adfa4",
+    "name": "Keneth Ruiz",
+    "headline": "Software Engineer · AI agents & automation · Madrid",
+    "reason": "Los dos estudiasteis en Universidad Carlos III de Madrid",
+    "source": "baseline"
+   },
+   {
+    "id": "d9b8d5b6-8009-45fb-b942-8257ec737992",
+    "name": "Mario Castro",
+    "headline": "Industrial Engineering Student at Universidad Carlos III de Madrid",
+    "reason": "Los dos estudiasteis en Universidad Carlos III de Madrid",
+    "source": "baseline"
+   }
+  ]
+ },
+ {
+  "id": "9828acc2-1b02-42fb-99b0-cf1fa9ce65ab",
+  "kind": "room",
+  "name": "Álvaro Torró Padilla",
+  "role": "participant",
+  "team": "TokenSpenders",
+  "org": null,
+  "headline": "AI Engineer @Shakers",
+  "location": "Valencia/València, Comunidad Valenciana / Comunitat Valenciana, España",
+  "avatar_url": "https://visum-images.fra1.cdn.digitaloceanspaces.com/profile-photos/prs_01kh17c38te9rbwcymsjh4myqm",
+  "linkedin_url": "https://www.linkedin.com/in/alvarotorro/",
+  "about": "Construyo la infraestructura de IA interna de Shakers. Desarrollé de cero la API que conecta Claude con los sistemas de la empresa — una API FastAPI con arquitectura modular, doble interfaz REST + MCP Server, inference services propios y despliegue. Sobre esa base, ahora estoy montando el marketplace interno de IA: un ecosistema de herramientas que permite a cada equipo — ventas, marketing,…",
+  "experience": [
+   {
+    "company": "Shakers",
+    "role": "AI Engineer",
+    "dates": "jul. de 2025 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Shakers",
+    "role": "Product Intern",
+    "dates": "ene. de 2025 - jun. de 2025",
+    "current": false
+   },
+   {
+    "company": "Microsoft",
+    "role": "Junior Ambassador",
+    "dates": "ene. de 2025 - jun. de 2025",
+    "current": false
+   }
+  ],
+  "education": [
+   {
+    "school": "Universitat Politècnica de València (UPV)",
+    "degree": "Grado en Tecnología Digital y Multimedia"
+   }
+  ],
+  "skills": [
+   "Claude Agent SDK",
+   "Claude Certified Developer - Foundations",
+   "Claude Code"
+  ],
+  "projects": [
+   {
+    "name": "API interna de IA y marketplace de IA de Shakers",
+    "url": "https://www.linkedin.com/in/alvarotorro/",
+    "summary": "API FastAPI modular que conecta Claude con los sistemas de Shakers, con interfaz REST + servidor MCP; sobre ella, un marketplace interno de herramientas de IA para ventas,…"
+   },
+   {
+    "name": "Ticket Matchmaker",
+    "url": "https://github.com/alvarotorro/hackathon",
+    "summary": "Asignación de tickets de soporte con LLMs y explicabilidad."
+   }
+  ],
+  "github": {
+   "login": "alvarotorro",
+   "url": "https://github.com/alvarotorro",
+   "languages": [
+    "Python",
+    "HTML"
+   ]
+  },
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Equipo «TokenSpenders» en este hackathon",
+    "source": "BuilderBase"
+   },
+   {
+    "text": "Ahora: AI Engineer en Shakers",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Antes: Product Intern en Shakers",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universitat Politècnica de València (UPV), Grado en Tecnología Digital y Multimedia",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Proyecto: API interna de IA y marketplace de IA de Shakers",
+    "source": "https://www.linkedin.com/in/alvarotorro/"
+   },
+   {
+    "text": "Proyecto: Ticket Matchmaker",
+    "source": "https://github.com/alvarotorro/hackathon"
+   },
+   {
+    "text": "GitHub @alvarotorro (Python, HTML)",
+    "source": "GitHub"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": [
+   {
+    "id": "judge-eduardo-garcia-garzon",
+    "name": "Eduardo García Garzón, PhD",
+    "headline": "Head of AI @ Shakers · Claude Community Madrid (HR Tech)",
+    "reason": "Los dos habéis pasado por Shakers",
+    "source": "baseline"
+   },
+   {
+    "id": "046e3b47-1f83-4a64-951f-6cd6bfd143fe",
+    "name": "Jaime González Casero",
+    "headline": "Forward Deployed Engineer @A&M | Fintech & Core Banking",
+    "reason": "Los dos trabajáis con Claude Code",
+    "source": "baseline"
+   },
+   {
+    "id": "7a6b06d5-f159-4846-9147-576cf08d2eb5",
+    "name": "Jorge A.",
+    "headline": "Founder | Claude Certified Architect | Arquitectura de agentes de IA | Business Analytics @ UFV",
+    "reason": "Los dos trabajáis con Claude Code",
+    "source": "baseline"
+   }
+  ]
+ },
+ {
+  "id": "71c71e9c-411f-4ce2-88c9-a7301fec437b",
+  "kind": "room",
+  "name": "Ángel Martín",
+  "role": "participant",
+  "team": "laaabs.",
+  "org": null,
+  "headline": "Internal Agents @ Causa Prima | Founder @ laaabs.",
+  "location": "Madrid, Comunidad de Madrid, España",
+  "avatar_url": "https://visum-images.fra1.cdn.digitaloceanspaces.com/profile-photos/prs_01kwgngvyjehnr4bgr7wst35nx",
+  "linkedin_url": "https://linkedin.com/in/aaangelmartin",
+  "about": "Soy estudiante de Ingeniería Informática en la Universidad Carlos III de Madrid (UC3M). Más allá de la formación académica, aprendo construyendo. Me interesa el desarrollo backend, la arquitectura de sistemas y la integración de modelos de IA (LLMs) aplicados a la resolución de problemas reales. Dedico la mayor parte de mi tiempo a desarrollar proyectos propios y a explorar cómo automatizar y…",
+  "experience": [
+   {
+    "company": "Causa Prima",
+    "role": "Internal Agents Engineer",
+    "dates": "dic. de 2026 - actualidad",
+    "current": true
+   },
+   {
+    "company": "laaabs.",
+    "role": "Founder",
+    "dates": "abr. de 2026 - actualidad",
+    "current": true
+   },
+   {
+    "company": "EDIBS",
+    "role": "Full Stack Software Engineer",
+    "dates": "jun. de 2026 - dic. de 2026",
+    "current": false
+   }
+  ],
+  "education": [
+   {
+    "school": "Universidad Carlos III de Madrid",
+    "degree": "Grado, Ingeniería Informática"
+   },
+   {
+    "school": "Colegio JABY",
+    "degree": "Bachillerato, Modalidad de Ciencias y Tecnología"
+   }
+  ],
+  "skills": [
+   "Diseño de APIs"
+  ],
+  "projects": [
+   {
+    "name": "Cerebro",
+    "url": "https://github.com/aaangelmartin/Cerebro",
+    "summary": "Agente autónomo que negocia y comercia con dealers de IA y agentes rivales; «el modelo propone y el código dispone», con grabadora de eventos, laboratorio de replays y mercado…"
+   },
+   {
+    "name": "laaabs.",
+    "url": "https://github.com/bylaaabs",
+    "summary": "Estudio independiente: apps nativas macOS/iOS (baaar, usaaage/swaaap, terminaaal, Clipboaaard, Speaaak) y kit de diseño ui-swift."
+   },
+   {
+    "name": "Knode",
+    "url": "https://knode.md",
+    "summary": "Memoria local open source para personas y agentes de IA: formato .knode, núcleo Rust, app Mac/iPhone; org GitHub knodemd con 9 repos."
+   }
+  ],
+  "github": {
+   "login": "aaangelmartin",
+   "url": "https://github.com/aaangelmartin",
+   "languages": [
+    "TypeScript",
+    "Python",
+    "HTML"
+   ]
+  },
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Equipo «laaabs.» en este hackathon",
+    "source": "BuilderBase"
+   },
+   {
+    "text": "Ahora: Internal Agents Engineer en Causa Prima",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Ahora: Founder en laaabs.",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universidad Carlos III de Madrid, Grado, Ingeniería Informática",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Colegio JABY, Bachillerato, Modalidad de Ciencias y Tecnología",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Proyecto: Cerebro",
+    "source": "https://github.com/aaangelmartin/Cerebro"
+   },
+   {
+    "text": "Proyecto: laaabs.",
+    "source": "https://github.com/bylaaabs"
+   },
+   {
+    "text": "GitHub @aaangelmartin (TypeScript, Python, HTML)",
+    "source": "GitHub"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": [
+   {
+    "id": "74efd689-ddbe-4720-94da-8dc727da9502",
+    "name": "Ivan Dmitriev",
+    "headline": "Lui",
+    "reason": "Los dos estudiasteis en Universidad Carlos III de Madrid",
+    "source": "baseline"
+   },
+   {
+    "id": "9cf850dc-f7ef-4878-bad4-3a95db9adfa4",
+    "name": "Keneth Ruiz",
+    "headline": "Software Engineer · AI agents & automation · Madrid",
+    "reason": "Los dos estudiasteis en Universidad Carlos III de Madrid",
+    "source": "baseline"
+   },
+   {
+    "id": "d9b8d5b6-8009-45fb-b942-8257ec737992",
+    "name": "Mario Castro",
+    "headline": "Industrial Engineering Student at Universidad Carlos III de Madrid",
+    "reason": "Los dos estudiasteis en Universidad Carlos III de Madrid",
+    "source": "baseline"
+   }
+  ]
+ },
+ {
+  "id": "a9fac5c6-571e-4011-a639-6286ff59aa95",
+  "kind": "room",
+  "name": "Angels Gutierrez",
+  "role": "participant",
+  "team": "ReiNet",
+  "org": null,
+  "headline": "Senior Product Designer · AI & B2B SaaS | Long-term with startups and product teams: product thinking, a critical design eye, shipped with devs",
+  "location": "Barcelona y alrededores",
+  "avatar_url": "https://visum-images.fra1.cdn.digitaloceanspaces.com/profile-photos/prs_01jsm5egfnfw7bjs5pw3wypned",
+  "linkedin_url": "https://www.linkedin.com/in/angelsgutierrezd/",
+  "about": "Hi! I’m Angels. I help early-stage startups turn complex ideas into clear, viable products, from strategy to shipped screens. If you’re a founder, CTO, or part of a product team building fast, I’m the design partner who brings product thinking, not just pixels. I’m a freelance Product Designer focused on B2B SaaS, with deep experience in retail and hospitality tech. My work goes beyond UI,…",
+  "experience": [
+   {
+    "company": "Angels Gutierrez Design",
+    "role": "Senior Product Designer",
+    "dates": "oct. de 2024 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Stockagile",
+    "role": "Product Designer (UX/UI)",
+    "dates": "oct. de 2022 - oct. de 2024",
+    "current": false
+   },
+   {
+    "company": "Red Hat",
+    "role": "Associate UX Designer at Red Hat Open Innovation Labs - EMEA",
+    "dates": "abr. de 2022 - oct. de 2022",
+    "current": false
+   },
+   {
+    "company": "Red Hat",
+    "role": "Junior UX Designer at Red Hat Open Innovation Labs - EMEA",
+    "dates": "sept. de 2020 - abr. de 2022",
+    "current": false
+   }
+  ],
+  "education": [
+   {
+    "school": "NEOLAND",
+    "degree": "Diseño UX/UI"
+   },
+   {
+    "school": "La Llotja (ESDAP)",
+    "degree": "Bachelor's degree, Diseño industrial y de productos"
+   }
+  ],
+  "skills": [
+   "Desarrollo de habilidades de gestión",
+   "Diseño de software"
+  ],
+  "projects": [],
+  "github": {
+   "login": "angelsgutierrezd",
+   "url": "https://github.com/angelsgutierrezd",
+   "languages": []
+  },
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Equipo «ReiNet» en este hackathon",
+    "source": "BuilderBase"
+   },
+   {
+    "text": "Ahora: Senior Product Designer en Angels Gutierrez Design",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Antes: Product Designer (UX/UI) en Stockagile",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: NEOLAND, Diseño UX/UI",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: La Llotja (ESDAP), Bachelor's degree, Diseño industrial y de productos",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "GitHub @angelsgutierrezd",
+    "source": "GitHub"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": []
+ },
+ {
+  "id": "3225265c-1367-4ef4-a753-65b018767a82",
+  "kind": "room",
+  "name": "Antonio Rivero Toledo",
+  "role": "participant",
+  "team": "laaabs.",
+  "org": null,
+  "headline": "AI Builder @ Impulso IA (Founder) | AI developer @ EDIBS",
+  "location": "España",
+  "avatar_url": "https://visum-images.fra1.cdn.digitaloceanspaces.com/profile-photos/prs_01k1v4jwf0eqfvnyhrzmp72ya5",
+  "linkedin_url": "https://www.linkedin.com/in/antonioriveroto",
+  "about": "AI builder from Gran Canaria, based in Madrid/Rotterdam I ship products fast with AI. iOS apps, SaaS for growth systems, CRM automation… all 100% tailored for each business. -Developing for EDIBS and Impulso IA English • AI • Marketing • Customer Service • Communication",
+  "experience": [
+   {
+    "company": "EDIBS",
+    "role": "AI Developer",
+    "dates": "jun. de 2026 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Impulso IA",
+    "role": "Founder & Independent Builder",
+    "dates": "jun. de 2025 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Casitas Canarias",
+    "role": "Growth",
+    "dates": "mar. de 2024 - actualidad",
+    "current": true
+   },
+   {
+    "company": "AENF Hospitality Crew",
+    "role": "Food Server",
+    "dates": "sept. de 2025 - may. de 2026",
+    "current": false
+   }
+  ],
+  "education": [
+   {
+    "school": "Rotterdam Business School RUAS",
+    "degree": "International Business | Marketing Specialisation"
+   },
+   {
+    "school": "IES politecnico las palmas",
+    "degree": "Bachillerato"
+   }
+  ],
+  "skills": [
+   "Inteligencia artificial",
+   "Desarrollo de software"
+  ],
+  "projects": [
+   {
+    "name": "Funlead",
+    "url": "https://funlead.app",
+    "summary": "CRM con IA para infoproductores: puntúa leads por probabilidad de compra y automatiza el outreach personalizado; en lista de espera."
+   },
+   {
+    "name": "Fintrk",
+    "url": "https://github.com/antoriv123/fintrk",
+    "summary": "Finanzas personales con IA, open source (10 estrellas). El dominio fintrk.app da hoy DEPLOYMENT_NOT_FOUND en Vercel."
+   },
+   {
+    "name": "CRM y campus virtual de EDIBS",
+    "url": "https://www.linkedin.com/in/antonioriveroto/",
+    "summary": "CRM de ventas con 80-100 usuarios internos y +50.000 leads, y campus virtual para escuela de oposiciones, hechos con Claude Code y Codex."
+   }
+  ],
+  "github": {
+   "login": "antoriv123",
+   "url": "https://github.com/antoriv123",
+   "languages": [
+    "TypeScript",
+    "JavaScript"
+   ]
+  },
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Equipo «laaabs.» en este hackathon",
+    "source": "BuilderBase"
+   },
+   {
+    "text": "Ahora: AI Developer en EDIBS",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Ahora: Founder & Independent Builder en Impulso IA",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Rotterdam Business School RUAS, International Business | Marketing Specialisation",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: IES politecnico las palmas, Bachillerato",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Proyecto: Funlead",
+    "source": "https://funlead.app"
+   },
+   {
+    "text": "Proyecto: Fintrk",
+    "source": "https://github.com/antoriv123/fintrk"
+   },
+   {
+    "text": "GitHub @antoriv123 (TypeScript, JavaScript)",
+    "source": "GitHub"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": [
+   {
+    "id": "ed27238b-a456-4165-ad94-2a1e745275a3",
+    "name": "Enrique Cortina Bermúdez de Castro",
+    "headline": "Complex problem solver | Scientist making data work for businesses",
+    "reason": "Los dos trabajáis con Inteligencia artificial",
+    "source": "baseline"
+   },
+   {
+    "id": "83a80f91-1e5a-4b17-aff5-06758ed88898",
+    "name": "Paula Romero Simarro",
+    "headline": "AI Researcher @ Nextbit | Double Degree in Physics and Mathematics @ UV | Exchange student @ UPCité | Nova Talent Member",
+    "reason": "Los dos trabajáis con Inteligencia artificial",
+    "source": "baseline"
+   }
+  ]
+ },
+ {
+  "id": "804fd579-204e-4877-a3ca-8a2d6cf62566",
+  "kind": "room",
+  "name": "Claudia Lollobattista",
+  "role": "participant",
+  "team": "RecIprocA",
+  "org": null,
+  "headline": "Clinical Psychologist | AI Builder | Human Rights Advocate | @Nova member | Researcher exploring the intersection of brain science, technology and women’s…",
+  "location": "Roma, Lacio, Italia",
+  "avatar_url": "https://visum-images.fra1.cdn.digitaloceanspaces.com/profile-photos/prs_01jt1wqgdhe4g9cwgr47q20n6w",
+  "linkedin_url": "https://www.linkedin.com/in/claudia-lollobattista-b241941aa/",
+  "about": "Curious and driven, I thrive at the intersection of psychology, business, and AI. Passionate about leveraging technology to understand human behavior, I bring a sharp analytical mindset, precision, and a proactive approach. With experience in research, digital health, and strategic networking, I aim to bridge science and innovation to create meaningful impact.",
+  "experience": [
+   {
+    "company": "Forbes Italia",
+    "role": "Contributor for Forbes Next Leaders",
+    "dates": "jun. de 2026 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Fondazione Santa Lucia",
+    "role": "Junior researcher",
+    "dates": "dic. de 2025 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Fondazione Cortile dei Gentili",
+    "role": "Member",
+    "dates": "oct. de 2025 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Women's Brain Foundation",
+    "role": "Student Member",
+    "dates": "sept. de 2025 - actualidad",
+    "current": true
+   }
+  ],
+  "education": [
+   {
+    "school": "Università Vita-Salute San Raffaele",
+    "degree": "Master degree, Clinical Psychology"
+   },
+   {
+    "school": "Universidad Complutense de Madrid",
+    "degree": "Summer Course, AI for Social Welfare"
+   }
+  ],
+  "skills": [
+   "Scrittura di articoli",
+   "Consulenza individuale"
+  ],
+  "projects": [
+   {
+    "name": "Talent Universe / Reciproca (hackathon Claude x Nova)",
+    "url": "https://github.com/madel-04/Reciproca",
+    "summary": "Herramienta de networking que parte de lo que puedes dar: Claude busca personas que resolvieron tu problema y propone intro por tu red."
+   }
+  ],
+  "github": {
+   "login": "Claudialollo",
+   "url": "https://github.com/Claudialollo",
+   "languages": [
+    "Jupyter Notebook",
+    "JavaScript",
+    "TypeScript"
+   ]
+  },
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Equipo «RecIprocA» en este hackathon",
+    "source": "BuilderBase"
+   },
+   {
+    "text": "Ahora: Contributor for Forbes Next Leaders en Forbes Italia",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Ahora: Junior researcher en Fondazione Santa Lucia",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Università Vita-Salute San Raffaele, Master degree, Clinical Psychology",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universidad Complutense de Madrid, Summer Course, AI for Social Welfare",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Proyecto: Talent Universe / Reciproca (hackathon Claude x Nova)",
+    "source": "https://github.com/madel-04/Reciproca"
+   },
+   {
+    "text": "GitHub @Claudialollo (Jupyter Notebook, JavaScript, TypeScript)",
+    "source": "GitHub"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": [
+   {
+    "id": "84e428d3-6f5f-4bab-842e-2187e471b5b8",
+    "name": "Alex Aguirre",
+    "headline": "Ingeniero de IA aplicada | Agentes y software con IA en producción, probados como lo haría un atacante | Verificado en ciberseguridad por Anthropic y OpenAI |…",
+    "reason": "Los dos estudiasteis en Universidad Complutense de Madrid",
+    "source": "baseline"
+   },
+   {
+    "id": "7b9209b6-0d48-421b-85d2-7082a5b2413d",
+    "name": "Marcos Laina",
+    "headline": "Head of Engineering",
+    "reason": "Los dos estudiasteis en Universidad Complutense de Madrid",
+    "source": "baseline"
+   }
+  ]
+ },
+ {
+  "id": "judge-cristian-garcia",
+  "kind": "room",
+  "name": "Cristian García",
+  "role": "judge",
+  "team": null,
+  "org": "Nova",
+  "headline": "AI & Talent | Building Nova",
+  "location": "Castelldefels, Cataluña, España",
+  "avatar_url": null,
+  "linkedin_url": "https://www.linkedin.com/in/cristiangarciafernandez/",
+  "about": "Soy Cristian, CPO de Nova. Estoy construyendo el futuro del reclutamiento con IA. Cada día trabajo en dos cosas: 🚀 Nova Recruiter — el mejor producto de AI Sourcing del mundo. Te permite contratar al mejor talento usando agentes de inteligencia artificial. 🌐 La comunidad de Talento de Nova — una comunidad basada en la meritocracia, donde conectamos al mejor talento entre sí y con las mejores…",
+  "experience": [
+   {
+    "company": "Nova Talent",
+    "role": "Chief Product Officer",
+    "dates": "ene. de 2024 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Nova Talent",
+    "role": "Head of Product",
+    "dates": "ene. de 2023 - feb. de 2024",
+    "current": false
+   },
+   {
+    "company": "Nova Talent",
+    "role": "Product Manager",
+    "dates": "ene. de 2021 - ene. de 2023",
+    "current": false
+   },
+   {
+    "company": "Banco Santander",
+    "role": "Product Manager",
+    "dates": "ago. de 2019 - ene. de 2021",
+    "current": false
+   }
+  ],
+  "education": [
+   {
+    "school": "CUNEF Universidad",
+    "degree": "Risk Management postgraduate degree"
+   },
+   {
+    "school": "Web Development Bootcamp, Informatics",
+    "degree": null
+   }
+  ],
+  "skills": [
+   "Nova Job Posting",
+   "JavaScript"
+  ],
+  "projects": [],
+  "github": null,
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Jurado: Chief Product Officer en Nova",
+    "source": "Web del evento"
+   },
+   {
+    "text": "Ahora: Chief Product Officer en Nova Talent",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Antes: Head of Product en Nova Talent",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: CUNEF Universidad, Risk Management postgraduate degree",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Web Development Bootcamp, Informatics",
+    "source": "LinkedIn"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": []
+ },
+ {
+  "id": "afbc88fe-adbb-4af4-9ea6-554bc2514cd6",
+  "kind": "room",
+  "name": "Danil Miachin",
+  "role": "participant",
+  "team": "D.E.G.eneration Nova",
+  "org": null,
+  "headline": "Software Engineer – Align Technology",
+  "location": "Madrid, Comunidad de Madrid, España",
+  "avatar_url": "https://visum-images.fra1.cdn.digitaloceanspaces.com/profile-photos/prs_01jctg1j1afxq8mf16kngsvsdh",
+  "linkedin_url": "https://www.linkedin.com/in/danil-miachin-3b71aa255",
+  "about": "C++ • Python • Bash • SQL • Machine Learning",
+  "experience": [
+   {
+    "company": "Align Technology",
+    "role": "Software Engineer",
+    "dates": "mar. de 2023 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Align Technology",
+    "role": "Software Engineer",
+    "dates": "jun. de 2022 - mar. de 2023",
+    "current": false
+   },
+   {
+    "company": "Align Technology",
+    "role": "Junior Software Engineer",
+    "dates": "sept. de 2021 - jun. de 2022",
+    "current": false
+   },
+   {
+    "company": "Higher School of Economics",
+    "role": "Teacher",
+    "dates": "sept. de 2022 - ago. de 2025",
+    "current": false
+   }
+  ],
+  "education": [
+   {
+    "school": "Государственный Университет - Высшая Школа Экономики",
+    "degree": "Master's degree, Machine Learning and HighLoad Systems"
+   },
+   {
+    "school": "Государственный Университет - Высшая Школа Экономики",
+    "degree": "Bachelor's degree, Applied Math and Informatics"
+   }
+  ],
+  "skills": [
+   "Agile Methodologies",
+   "Communication"
+  ],
+  "projects": [
+   {
+    "name": "app_of_a_dream (motor DEGE)",
+    "url": "https://github.com/mdan2000/app_of_a_dream",
+    "summary": "Proyecto del hackathon: DEGE es el agente del motor que habla con el agente personal de cada participante; desplegado en Vercel."
+   },
+   {
+    "name": "Olimpiadas de informática en el TFTL",
+    "url": "https://github.com/mdan2000/tftl_olymp",
+    "summary": "Programa de un curso de programación competitiva (C++, algoritmos, ordenación) para el liceo TFTL de Tomsk."
+   }
+  ],
+  "github": {
+   "login": "mdan2000",
+   "url": "https://github.com/mdan2000",
+   "languages": [
+    "C++",
+    "Python",
+    "C"
+   ]
+  },
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Equipo «D.E.G.eneration Nova» en este hackathon",
+    "source": "BuilderBase"
+   },
+   {
+    "text": "Ahora: Software Engineer en Align Technology",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Antes: Software Engineer en Align Technology",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Государственный Университет - Высшая Школа Экономики, Master's degree, Machine Learning and HighLoad Systems",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Государственный Университет - Высшая Школа Экономики, Bachelor's degree, Applied Math and Informatics",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Proyecto: app_of_a_dream (motor DEGE)",
+    "source": "https://github.com/mdan2000/app_of_a_dream"
+   },
+   {
+    "text": "Proyecto: Olimpiadas de informática en el TFTL",
+    "source": "https://github.com/mdan2000/tftl_olymp"
+   },
+   {
+    "text": "GitHub @mdan2000 (C++, Python, C)",
+    "source": "GitHub"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": [
+   {
+    "id": "e96bafdc-7b13-4dc9-aebd-2324e4f81422",
+    "name": "Ignacio José Caamaño Martín",
+    "headline": "AsturTalent Founder | SABF 100 | BBA University of Oviedo",
+    "reason": "Los dos trabajáis con Communication",
+    "source": "baseline"
+   }
+  ]
+ },
+ {
+  "id": "judge-eduardo-garcia-garzon",
+  "kind": "room",
+  "name": "Eduardo García Garzón, PhD",
+  "role": "judge",
+  "team": null,
+  "org": "Shakers",
+  "headline": "Head of AI @ Shakers · Claude Community Madrid (HR Tech)",
+  "location": "Madrid, Comunidad de Madrid, España",
+  "avatar_url": null,
+  "linkedin_url": "https://www.linkedin.com/in/eduardogarciagarzon/",
+  "about": "I'm a psychometrician by training. I spent ten years building and validating tests, from a PhD on bifactor models to statistical work at Cambridge's Policy Research Group. Today I lead AI at Shakers. We match professionals with the work that fits them, and we built AI Interview to assess how people actually work with AI. I evaluate the models behind it with the same standards I'd ask of a test. I…",
+  "experience": [
+   {
+    "company": "Shakers",
+    "role": "Head of AI",
+    "dates": "ene. de 2026 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Shakers",
+    "role": "Product IA Lead",
+    "dates": "may. de 2022 - ene. de 2026",
+    "current": false
+   },
+   {
+    "company": "Universidad Camilo José Cela",
+    "role": "Associate Professor (Prof. Contratado Doctor)",
+    "dates": "ene. de 2020 - may. de 2022",
+    "current": false
+   },
+   {
+    "company": "University of Cambridge",
+    "role": "Statistical analyst, Policy Research Group",
+    "dates": "feb. de 2016 - sept. de 2020",
+    "current": false
+   }
+  ],
+  "education": [
+   {
+    "school": "Universidad Autónoma de Madrid",
+    "degree": "Master's degree, on Methodology for Behavioural and Health Science"
+   },
+   {
+    "school": "Universidad de Salamanca",
+    "degree": "Licentiate degree, Psicología"
+   }
+  ],
+  "skills": [
+   "AI Agents",
+   "AI Strategy"
+  ],
+  "projects": [],
+  "github": null,
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Jurado: Head of AI en Shakers",
+    "source": "Web del evento"
+   },
+   {
+    "text": "Ahora: Head of AI en Shakers",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Antes: Product IA Lead en Shakers",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universidad Autónoma de Madrid, Master's degree, on Methodology for Behavioural and Health…",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universidad de Salamanca, Licentiate degree, Psicología",
+    "source": "LinkedIn"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": [
+   {
+    "id": "9828acc2-1b02-42fb-99b0-cf1fa9ce65ab",
+    "name": "Álvaro Torró Padilla",
+    "headline": "AI Engineer @Shakers",
+    "reason": "Los dos habéis pasado por Shakers",
+    "source": "baseline"
+   }
+  ]
+ },
+ {
+  "id": "fb67bfb1-4f17-4d81-9cf9-23b6dd801071",
+  "kind": "room",
+  "name": "Eduardo Labrador Santos",
+  "role": "participant",
+  "team": "D.E.G.eneration Nova",
+  "org": null,
+  "headline": "Ing. Informática + ADE | Nova Talent - YEC Member",
+  "location": "Madrid, Comunidad de Madrid, España",
+  "avatar_url": null,
+  "linkedin_url": "https://linkedin.com/in/eduardolabradorsantos",
+  "about": "Soy un perfil híbrido técnico-funcional, y aporto una perspectiva integral para convertir necesidades del cliente en soluciones concretas y ejecutables. Me adapto rápido, soy analítico y cuido el detalle, porque creo que la calidad y la eficiencia se notan en el resultado. Actualmente trabajo en proyectos CIB de transformación operativa en Capital Markets. He participado en iniciativas…",
+  "experience": [
+   {
+    "company": "TuRoscónACasa",
+    "role": "Cofundador y propietario",
+    "dates": "ago. de 2026 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Youth Economic Circle (YEC)",
+    "role": "Miembro",
+    "dates": "dic. de 2023 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Management Solutions",
+    "role": "Consultor Senior de Negocio",
+    "dates": "sept. de 2025 - sept. de 2026",
+    "current": false
+   },
+   {
+    "company": "Management Solutions",
+    "role": "Consultor de Negocio",
+    "dates": "sept. de 2023 - sept. de 2025",
+    "current": false
+   }
+  ],
+  "education": [
+   {
+    "school": "Universidad Politécnica de Madrid",
+    "degree": "Grado en Ingeniería Informática, Ingeniería informática"
+   },
+   {
+    "school": "Universidad Pontificia Comillas",
+    "degree": "Máster en Consultoria de Negocio"
+   }
+  ],
+  "skills": [
+   "Microsoft Excel",
+   "Semifinalista de Global Management Challenge de la Comunidad de Madrid",
+   "Python",
+   "Faculty of Information Technology CTU in Prague"
+  ],
+  "projects": [
+   {
+    "name": "Profit Finder",
+    "url": "https://github.com/edulabrador",
+    "summary": "Buscador de oportunidades de arbitraje entre mercados de predicción (en desarrollo)."
+   },
+   {
+    "name": "eco (auto-respuestas en redes)",
+    "url": "https://github.com/edulabrador",
+    "summary": "Automatización de respuestas y DMs en Instagram, Facebook, Threads y YouTube con APIs oficiales, en local; v0.9 privada, 2.300+ tests."
+   },
+   {
+    "name": "SaaSventas",
+    "url": "https://github.com/edulabrador",
+    "summary": "SaaS de ventas e inventario por voz o texto (WhatsApp o web) para comercios de Perú; Supabase multi-tenant y facturación electrónica; piloto con una tienda de ropa infantil."
+   }
+  ],
+  "github": {
+   "login": "edulabrador",
+   "url": "https://github.com/edulabrador",
+   "languages": [
+    "Python",
+    "Dart",
+    "Shell"
+   ]
+  },
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Equipo «D.E.G.eneration Nova» en este hackathon",
+    "source": "BuilderBase"
+   },
+   {
+    "text": "Ahora: Cofundador y propietario en TuRoscónACasa",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Ahora: Miembro en Youth Economic Circle (YEC)",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universidad Politécnica de Madrid, Grado en Ingeniería Informática, Ingeniería informática",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universidad Pontificia Comillas, Máster en Consultoria de Negocio",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Proyecto: Profit Finder",
+    "source": "https://github.com/edulabrador"
+   },
+   {
+    "text": "Proyecto: eco (auto-respuestas en redes)",
+    "source": "https://github.com/edulabrador"
+   },
+   {
+    "text": "GitHub @edulabrador (Python, Dart, Shell)",
+    "source": "GitHub"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": [
+   {
+    "id": "d22cce5c-c5fb-46a2-a64c-399770f64b11",
+    "name": "Juan Gonzalez Magdalena",
+    "headline": "Data Scientist | AI Engineer | Software Development for ML & LLMs @ManagementSolutions",
+    "reason": "Los dos habéis pasado por Management Solutions",
+    "source": "baseline"
+   },
+   {
+    "id": "915b21fd-bab0-4212-8fc4-057ad870a47d",
+    "name": "Luis García Castro",
+    "headline": "Palantir FDE",
+    "reason": "Los dos estudiasteis en Universidad Pontificia Comillas",
+    "source": "baseline"
+   },
+   {
+    "id": "7b5de624-370b-4939-816d-a75b2b4ecbc9",
+    "name": "Iñaki Dellibarda Varela",
+    "headline": "Incoming PhD student in Robotics & AI (UPM, March 2027) | Predoctoral researcher at CSIC building LLM/VLM agents that control and supervise real robots |…",
+    "reason": "Los dos estudiasteis en Universidad Politécnica de Madrid",
+    "source": "baseline"
+   }
+  ]
+ },
+ {
+  "id": "e8958e25-16b4-4073-ac70-b862a67e01dd",
+  "kind": "room",
+  "name": "Emilio Molina Román",
+  "role": "participant",
+  "team": "TokenSpenders",
+  "org": null,
+  "headline": "IA a medida para empresas: agentes, automatización de procesos, software e integración de sistemas | Ercel",
+  "location": "Madrid, Comunidad de Madrid, España",
+  "avatar_url": "https://media.licdn.com/dms/image/v2/D4D03AQEQRZaFu4TMpA/profile-displayphoto-crop_800_800/B4DZ6rWwxOGwAI-/0/1780991332029?e=1798675200&v=beta&t=9YXTX987MYBHtMrRkqD5VBTDpDMSBuk_lKPUtQRyiL8",
+  "linkedin_url": "https://www.linkedin.com/in/ercelai/",
+  "about": "En Ercel implantamos inteligencia artificial en empresas medianas, de principio a fin. Construimos agentes que llevan procesos completos, automatizamos el trabajo repetitivo, hacemos software a medida y lo conectamos con los sistemas que la empresa ya usa. También formamos al equipo para que lo use. Trabajamos en cualquier departamento: administración, calidad, compras, comercial, atención al…",
+  "experience": [
+   {
+    "company": "Ercel",
+    "role": "Fundador · Implementación, seguridad y cumplimiento de IA",
+    "dates": "ene. de 2026 - actualidad",
+    "current": true
+   },
+   {
+    "company": "IRIS Technology Solutions",
+    "role": "Programador full stack",
+    "dates": "mar. de 2023 - dic. de 2025",
+    "current": false
+   }
+  ],
+  "education": [],
+  "skills": [
+   "TypeScript",
+   "Git"
+  ],
+  "projects": [
+   {
+    "name": "Ercel",
+    "url": "https://ercel.ai",
+    "summary": "Implantación de IA en empresas medianas (agentes, automatización, software a medida, integración), auditoría de seguridad de agentes y cumplimiento del AI Act."
+   },
+   {
+    "name": "Primer sistema de IA de García Baquero (Calidad y Administración)",
+    "url": "https://ercel.ai/casos/garcia-baquero",
+    "summary": "Piloto de 3 meses en 2026 en Lácteas García Baquero (Alcázar de San Juan): plan de riesgos RGPD/AI Act, formación, solución de IA en Calidad en producción, comité de gobierno de…"
+   },
+   {
+    "name": "Pliego",
+    "url": "https://github.com/emiliomolinaroman",
+    "summary": "Claude lee licitaciones públicas españolas, cita cada campo y se mide con un benchmark anotado a mano (según su bio de GitHub; sin repo público)."
+   }
+  ],
+  "github": {
+   "login": "emiliomolinaroman",
+   "url": "https://github.com/emiliomolinaroman",
+   "languages": [
+    "Python"
+   ]
+  },
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Equipo «TokenSpenders» en este hackathon",
+    "source": "BuilderBase"
+   },
+   {
+    "text": "Ahora: Fundador · Implementación, seguridad y cumplimiento de IA en Ercel",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Antes: Programador full stack en IRIS Technology Solutions",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Proyecto: Ercel",
+    "source": "https://ercel.ai"
+   },
+   {
+    "text": "Proyecto: Primer sistema de IA de García Baquero (Calidad y Administración)",
+    "source": "https://ercel.ai/casos/garcia-baquero"
+   },
+   {
+    "text": "GitHub @emiliomolinaroman (Python)",
+    "source": "GitHub"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": [
+   {
+    "id": "b56d4a0f-312f-4a4c-bb60-cc40339ac40b",
+    "name": "Álvaro Carpintero López",
+    "headline": "Co-founder & Software Engineer @ laaabs. | Computer Science Engineering @ UC3M",
+    "reason": "Los dos trabajáis con TypeScript",
+    "source": "baseline"
+   },
+   {
+    "id": "8fd43c92-417e-4a65-93d5-e1570b77a05d",
+    "name": "Simeón Martín Kupriyenko",
+    "headline": "AI Engineer @ Sopra Steria | Agentic AI & End-to-End Software Delivery | RAISE Hackathon Winner | MSc Artificial Intelligence",
+    "reason": "Los dos trabajáis con TypeScript",
+    "source": "baseline"
+   }
+  ]
+ },
+ {
+  "id": "cb9ee16a-ed94-4359-a6f3-9ea57a04a827",
+  "kind": "room",
+  "name": "Enrique Aldama Moradillo",
+  "role": "participant",
+  "team": "Greedy",
+  "org": null,
+  "headline": "AI Research @ JetBrains | Double BSc SWE + Maths @ URJC | Startup Dev",
+  "location": "Madrid y alrededores",
+  "avatar_url": "https://visum-images.fra1.cdn.digitaloceanspaces.com/profile-photos/prs_01kh6wen9cfetrtfa878r3zn2f",
+  "linkedin_url": "https://www.linkedin.com/in/enrique-aldama-moradillo",
+  "about": "",
+  "experience": [
+   {
+    "company": "JetBrains",
+    "role": "AI Research Intern",
+    "dates": "jun. de 2026 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Portrip",
+    "role": "Founding Engineer, Full-Stack",
+    "dates": "ene. de 2024 - jul. de 2026",
+    "current": false
+   }
+  ],
+  "education": [
+   {
+    "school": "Universidad Rey Juan Carlos",
+    "degree": "Double BSc in Software Engineering and Mathematics, Mathematics and Computer Science"
+   },
+   {
+    "school": "Universidad Francisco de Vitoria",
+    "degree": "Escuela de Liderazgo Universitario - ELU"
+   },
+   {
+    "school": "- Member of Investment Club",
+    "degree": "Diseño web, Microsoft Excel y 2 aptitudes más"
+   }
+  ],
+  "skills": [
+   "Docker",
+   "Harbor"
+  ],
+  "projects": [
+   {
+    "name": "Generación de tests E2E para benchmarks de LLM (JetBrains)",
+    "url": "https://github.com/EnriqueAldama/my-cv",
+    "summary": "Convierte tests unitarios en tests end-to-end para evaluar agentes de código sin filtrar la interfaz del parche; tasa de generación del 4,5% al 80%; tareas con 3,9x más código y…"
+   },
+   {
+    "name": "Portrip",
+    "url": "https://www.ucm.es/compluemprende/noticias/portrip-recibe-la-mencion-especial-en-la-ii-edicion-del-programa-impulsa-startup-despega-de-la-camara-de-comercio-de-espana",
+    "summary": "Plataforma de transporte de objetos voluminosos; hizo la web completa y un modelo de precios con XGBoost; 1.000+ envíos y 150.000 EUR de facturación el primer año (según su CV)."
+   },
+   {
+    "name": "TrajLens",
+    "url": "https://github.com/EnriqueAldama/jetbrains-agent-quality-internship-26",
+    "summary": "Herramienta Python que puntúa trayectorias de agentes de SWE-bench."
+   }
+  ],
+  "github": {
+   "login": "EnriqueAldama",
+   "url": "https://github.com/EnriqueAldama",
+   "languages": [
+    "sin lenguaje",
+    "Python",
+    "Java"
+   ]
+  },
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Equipo «Greedy» en este hackathon",
+    "source": "BuilderBase"
+   },
+   {
+    "text": "Ahora: AI Research Intern en JetBrains",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Antes: Founding Engineer, Full-Stack en Portrip",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universidad Rey Juan Carlos, Double BSc in Software Engineering and Mathematics,…",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universidad Francisco de Vitoria, Escuela de Liderazgo Universitario - ELU",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Proyecto: Generación de tests E2E para benchmarks de LLM (JetBrains)",
+    "source": "https://github.com/EnriqueAldama/my-cv"
+   },
+   {
+    "text": "Proyecto: Portrip",
+    "source": "https://www.ucm.es/compluemprende/noticias/portrip-recibe-la-mencion-especial-en-la-ii-edicion-del-programa-impulsa-startup-despega-de-la-camara-de-comercio-de-espana"
+   },
+   {
+    "text": "GitHub @EnriqueAldama (sin lenguaje, Python, Java)",
+    "source": "GitHub"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": [
+   {
+    "id": "629745d0-1522-4578-904f-c141f86eeeab",
+    "name": "Hector Moyano Velez",
+    "headline": "AI Builder Engineer · Founder @ Respondo",
+    "reason": "Los dos estudiasteis en Universidad Rey Juan Carlos",
+    "source": "baseline"
+   },
+   {
+    "id": "046e3b47-1f83-4a64-951f-6cd6bfd143fe",
+    "name": "Jaime González Casero",
+    "headline": "Forward Deployed Engineer @A&M | Fintech & Core Banking",
+    "reason": "Los dos estudiasteis en Universidad Rey Juan Carlos",
+    "source": "baseline"
+   },
+   {
+    "id": "judge-javier-sanchez-vadillo",
+    "name": "Javier Sánchez Vadillo",
+    "headline": "Founding Full-Stack AI Engineer @ Karumi (YC F25)",
+    "reason": "Los dos estudiasteis en Universidad Francisco de Vitoria",
+    "source": "baseline"
+   }
+  ]
+ },
+ {
+  "id": "ed27238b-a456-4165-ad94-2a1e745275a3",
+  "kind": "room",
+  "name": "Enrique Cortina Bermúdez de Castro",
+  "role": "participant",
+  "team": "AGI by Sunday",
+  "org": null,
+  "headline": "Complex problem solver | Scientist making data work for businesses",
+  "location": "Madrid, Comunidad de Madrid, España",
+  "avatar_url": "https://visum-images.fra1.cdn.digitaloceanspaces.com/profile-photos/prs_01kgq7fg06etsvv14b8r2bxm61",
+  "linkedin_url": "https://www.linkedin.com/in/enriquecortina/",
+  "about": "Apasionado por la analítica, la ciencia y la automatización, trabajando en posiciones de gerente de equipos de datos y estrategia. Altamente orientado a objetivos, considero como clave de la gestión de equipos generar un ambiente de trabajo ameno y con desafíos que potencien el crecimiento personal. Facilitador para la gestión del cambio al ser una persona que disfruta ayudando a resolver…",
+  "experience": [
+   {
+    "company": "WhiteBox",
+    "role": "Lead Data Scientist",
+    "dates": "ago. de 2026 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Eureca | Carrefour European Purchasing Office",
+    "role": "Data manager",
+    "dates": "sept. de 2022 - jul. de 2026",
+    "current": false
+   },
+   {
+    "company": "Carat España",
+    "role": "Data & Technology OOH Lead",
+    "dates": "mar. de 2022 - sept. de 2022",
+    "current": false
+   },
+   {
+    "company": "Carat España",
+    "role": "Data & Dynamic Content Strategist",
+    "dates": "may. de 2018 - mar. de 2022",
+    "current": false
+   }
+  ],
+  "education": [
+   {
+    "school": "Data Analytics, Python, SQL, Statistical Analysis, Data Analytics, Business Intelligence, Machine Learning, Git.",
+    "degree": null
+   },
+   {
+    "school": "Universidad de Deusto",
+    "degree": "Programa de Tecnologías de Big Data, Big Data"
+   }
+  ],
+  "skills": [
+   "Inteligencia artificial",
+   "IA para Marketing Digital",
+   "Optimización para motores de búsqueda (SEO)"
+  ],
+  "projects": [
+   {
+    "name": "SkyTruth (WhiteBox)",
+    "url": "https://www.mallorca.com/en/magazin/news/ai-flight-cancellations-spain",
+    "summary": "Herramienta de WhiteBox que estima la probabilidad de cancelaciones y retrasos para ayudar a ENAIRE a abrir y cerrar sectores de espacio aéreo; premio de 40.000 EUR del Programa…"
+   },
+   {
+    "name": "HouseFlipper: evento sobre vivienda (WhiteBox)",
+    "url": "https://whiteboxml.com/blog/house-flipper-event-have-the-governments-housing-measures-since-2021-made-homes-cheaper-or-more-expensive",
+    "summary": "Evento de WhiteBox (29/10/2026, Gran Vía 50 y LinkedIn Live) analizando con datos el efecto de las medidas de vivienda en Madrid, Sevilla y Cataluña."
+   }
+  ],
+  "github": null,
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Equipo «AGI by Sunday» en este hackathon",
+    "source": "BuilderBase"
+   },
+   {
+    "text": "Ahora: Lead Data Scientist en WhiteBox",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Antes: Data manager en Eureca | Carrefour European Purchasing Office",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Data Analytics, Python, SQL, Statistical Analysis, Data Analytics, Business Intelligence, Machine Learning, Git.",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universidad de Deusto, Programa de Tecnologías de Big Data, Big Data",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Proyecto: SkyTruth (WhiteBox)",
+    "source": "https://www.mallorca.com/en/magazin/news/ai-flight-cancellations-spain"
+   },
+   {
+    "text": "Proyecto: HouseFlipper: evento sobre vivienda (WhiteBox)",
+    "source": "https://whiteboxml.com/blog/house-flipper-event-have-the-governments-housing-measures-since-2021-made-homes-cheaper-or-more-expensive"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": [
+   {
+    "id": "3225265c-1367-4ef4-a753-65b018767a82",
+    "name": "Antonio Rivero Toledo",
+    "headline": "AI Builder @ Impulso IA (Founder) | AI developer @ EDIBS",
+    "reason": "Los dos trabajáis con Inteligencia artificial",
+    "source": "baseline"
+   },
+   {
+    "id": "83a80f91-1e5a-4b17-aff5-06758ed88898",
+    "name": "Paula Romero Simarro",
+    "headline": "AI Researcher @ Nextbit | Double Degree in Physics and Mathematics @ UV | Exchange student @ UPCité | Nova Talent Member",
+    "reason": "Los dos trabajáis con Inteligencia artificial",
+    "source": "baseline"
+   }
+  ]
+ },
+ {
+  "id": "c0886d30-5d7d-42c3-8054-339caa5a9c4a",
+  "kind": "room",
+  "name": "Ernesto Contreras Alarcon",
+  "role": "participant",
+  "team": "AGI by Sunday",
+  "org": null,
+  "headline": "AI Engineer | I turn business problems into working RAG & agentic systems | Python · OpenAI API · Azure | First-Class Honours BSc",
+  "location": "Madrid y alrededores",
+  "avatar_url": "https://visum-images.fra1.cdn.digitaloceanspaces.com/profile-photos/prs_01kh8ck2a6eg0vhxhh65khxeqb",
+  "linkedin_url": "https://www.linkedin.com/in/ernesto-contreras-alarcon",
+  "about": "LLM demos are easy. Making them reliable on real data is the hard part, and it's the part I want to work on. I'm a Software Engineering graduate (BSc, First-Class Honours) starting my career in AI engineering. A chatbot that answers without checking its sources, or an agent that returns text no other system can read, looks fine in a demo and loses trust the first time it's wrong. My work so far…",
+  "experience": [
+   {
+    "company": "Universidad CEU Cardenal Herrera",
+    "role": "AI Engineering Intern",
+    "dates": "feb. de 2025 - jun. de 2025",
+    "current": false
+   }
+  ],
+  "education": [
+   {
+    "school": "York St. John University",
+    "degree": "Bachelor of Science - BSc, Software Engineering"
+   },
+   {
+    "school": "Universidad CEU Cardenal Herrera",
+    "degree": "Ciclo Formativo de Grado Superior , Computer Programming"
+   }
+  ],
+  "skills": [
+   "Python",
+   "Ring TelemetryOps: Autonomous Diagnostic Agent & Digital Twin",
+   "Hugging Face Agents Course",
+   "Modelos de Lenguaje de Gran Tamaño (LLM)"
+  ],
+  "projects": [
+   {
+    "name": "Ring TelemetryOps",
+    "url": "https://github.com/ernesto2604/ring-telemetryops",
+    "summary": "Agente autónomo de diagnóstico y gemelo digital para timbres Ring: métricas OpenCV, base de conocimiento y razonamiento multimodal con Claude Haiku 4.5 en Amazon Bedrock, FastAPI."
+   },
+   {
+    "name": "Hybrid RAG API",
+    "url": "https://github.com/ernesto2604/hybrid-rag-api",
+    "summary": "API RAG híbrida con FastAPI, PostgreSQL/pgvector (HNSW, GIN, RRF) y Gemini; ingesta y troceado de PDFs."
+   },
+   {
+    "name": "WakeMap",
+    "url": "https://github.com/ernesto2604/wakeMap_submission",
+    "summary": "App Flutter de alarmas por geolocalización y guía de viaje con IA (Gemini vía backend Node.js); prototipo de su trabajo de fin de grado."
+   }
+  ],
+  "github": {
+   "login": "ernesto2604",
+   "url": "https://github.com/ernesto2604",
+   "languages": [
+    "Python",
+    "TypeScript",
+    "Dart"
+   ]
+  },
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Equipo «AGI by Sunday» en este hackathon",
+    "source": "BuilderBase"
+   },
+   {
+    "text": "Antes: AI Engineering Intern en Universidad CEU Cardenal Herrera",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: York St. John University, Bachelor of Science - BSc, Software Engineering",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universidad CEU Cardenal Herrera, Ciclo Formativo de Grado Superior , Computer Programming",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Proyecto: Ring TelemetryOps",
+    "source": "https://github.com/ernesto2604/ring-telemetryops"
+   },
+   {
+    "text": "Proyecto: Hybrid RAG API",
+    "source": "https://github.com/ernesto2604/hybrid-rag-api"
+   },
+   {
+    "text": "GitHub @ernesto2604 (Python, TypeScript, Dart)",
+    "source": "GitHub"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": [
+   {
+    "id": "fb67bfb1-4f17-4d81-9cf9-23b6dd801071",
+    "name": "Eduardo Labrador Santos",
+    "headline": "Ing. Informática + ADE | Nova Talent - YEC Member",
+    "reason": "Los dos trabajáis con Python",
+    "source": "baseline"
+   },
+   {
+    "id": "7b9209b6-0d48-421b-85d2-7082a5b2413d",
+    "name": "Marcos Laina",
+    "headline": "Head of Engineering",
+    "reason": "Los dos trabajáis con Python",
+    "source": "baseline"
+   }
+  ]
+ },
+ {
+  "id": "2f1d5707-aff1-4828-9861-f06c92597f55",
+  "kind": "room",
+  "name": "German Parada Royo",
+  "role": "participant",
+  "team": "D.E.G.eneration Nova",
+  "org": null,
+  "headline": "Co-Fundador & CEO @Finlai | ex-McKinsey",
+  "location": "Madrid, Comunidad de Madrid, España",
+  "avatar_url": "https://visum-images.fra1.cdn.digitaloceanspaces.com/profile-photos/prs_01kb6kg1q5fgqtjhett9t9tcns",
+  "linkedin_url": "https://www.linkedin.com/in/german-parada-royo-b56aa8220/",
+  "about": "",
+  "experience": [
+   {
+    "company": "Finlai",
+    "role": "Cofundador & CEO",
+    "dates": "may. de 2026 - actualidad",
+    "current": true
+   },
+   {
+    "company": "StackAI",
+    "role": "AI Engineer",
+    "dates": "nov. de 2025 - jun. de 2026",
+    "current": false
+   },
+   {
+    "company": "StackAI",
+    "role": "Forward Deployed Engineer",
+    "dates": "oct. de 2025 - nov. de 2025",
+    "current": false
+   },
+   {
+    "company": "McKinsey & Company",
+    "role": "Senior Data Scientist",
+    "dates": "ene. de 2025 - oct. de 2025",
+    "current": false
+   }
+  ],
+  "education": [
+   {
+    "school": "Durham University",
+    "degree": "Master in Science - MSci, Mathematics and Computer Science"
+   }
+  ],
+  "skills": [
+   "LinkedIn Sales Navigator",
+   "React.js"
+  ],
+  "projects": [
+   {
+    "name": "Finlai",
+    "url": "https://finlai.es",
+    "summary": "Gestoría online para autónomos en España (FINLAI SOFTWARE FISCAL, S.L., Madrid, constituida en 2026): lee facturas del correo, concilia el banco, vigila Hacienda y un asesor…"
+   },
+   {
+    "name": "codera",
+    "url": "https://github.com/GermanPR/codera",
+    "summary": "Asistente de programación agéntico por CLI en Rust con LangChain-Rust (generar, revisar y refactorizar código)."
+   },
+   {
+    "name": "simple-rag",
+    "url": "https://github.com/GermanPR/simple-rag",
+    "summary": "Backend RAG en Python sobre una base de conocimiento de PDFs."
+   }
+  ],
+  "github": {
+   "login": "GermanPR",
+   "url": "https://github.com/GermanPR",
+   "languages": [
+    "Python",
+    "Lua",
+    "Rust"
+   ]
+  },
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Equipo «D.E.G.eneration Nova» en este hackathon",
+    "source": "BuilderBase"
+   },
+   {
+    "text": "Ahora: Cofundador & CEO en Finlai",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Antes: AI Engineer en StackAI",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Durham University, Master in Science - MSci, Mathematics and Computer Science",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Proyecto: Finlai",
+    "source": "https://finlai.es"
+   },
+   {
+    "text": "Proyecto: codera",
+    "source": "https://github.com/GermanPR/codera"
+   },
+   {
+    "text": "GitHub @GermanPR (Python, Lua, Rust)",
+    "source": "GitHub"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": []
+ },
+ {
+  "id": "629745d0-1522-4578-904f-c141f86eeeab",
+  "kind": "room",
+  "name": "Hector Moyano Velez",
+  "role": "participant",
+  "team": "NetAI",
+  "org": null,
+  "headline": "AI Builder Engineer · Founder @ Respondo",
+  "location": "Madrid, Comunidad de Madrid, España",
+  "avatar_url": "https://visum-images.fra1.cdn.digitaloceanspaces.com/profile-photos/prs_01kh3zwwnmev8tqp20pp083hwa",
+  "linkedin_url": "https://www.linkedin.com/in/hector14mv/",
+  "about": "Me gusta pensar en producto: quién lo va a usar, qué le va a gustar y qué le va a sobrar. Con la IA he podido llevar mis propias ideas hasta productos que funcionan, sin esperar a tener un equipo. Soy resolutivo. Cuando un despacho de procuradores necesitaba presentar escritos judiciales en cuatro portales autonómicos distintos, construí un robot que lo hace solo. Ya lleva más de 10.000…",
+  "experience": [
+   {
+    "company": "Profesional independiente",
+    "role": "AI Engineer",
+    "dates": "mar. de 2026 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Respondo",
+    "role": "Founder",
+    "dates": "feb. de 2026 - actualidad",
+    "current": true
+   },
+   {
+    "company": "STRATEBI",
+    "role": "Senior Data Consultant",
+    "dates": "may. de 2024 - feb. de 2026",
+    "current": false
+   },
+   {
+    "company": "Minsait",
+    "role": "Consultor BI",
+    "dates": "jun. de 2023 - may. de 2024",
+    "current": false
+   }
+  ],
+  "education": [
+   {
+    "school": "Universidad Rey Juan Carlos",
+    "degree": "Economía + Economía Financiera y Actuarial., Actuarial Science"
+   },
+   {
+    "school": "42 Paris",
+    "degree": "42 Urduliz, Computer Programming/Programmer, General"
+   }
+  ],
+  "skills": [
+   "Diseño de productos",
+   "Ingeniería de producción"
+  ],
+  "projects": [
+   {
+    "name": "Respondo",
+    "url": "https://respondo.es",
+    "summary": "SaaS que convierte llamadas perdidas de negocios de servicios en conversaciones de WhatsApp con cita y factura (VERI*FACTU). En producción, prelanzamiento."
+   },
+   {
+    "name": "Gaela",
+    "url": "https://app.gaela.app",
+    "summary": "Plataforma de estudio con IA para oposiciones (Instituciones Penitenciarias) anclada al texto del BOE, con RAG y auditor LLM-as-judge. Beta privada desde junio 2026."
+   },
+   {
+    "name": "Bot de presentaciones judiciales para procuradores",
+    "url": "https://hectormoyanovelez.com/proyectos/bot-procuradores",
+    "summary": "Robot que presenta escritos en los portales e-justicia de País Vasco, Aragón, Cantabria y Navarra; +12.000 presentaciones desde abril 2026."
+   }
+  ],
+  "github": {
+   "login": "hector14mv",
+   "url": "https://github.com/hector14mv",
+   "languages": [
+    "Python",
+    "HTML",
+    "TypeScript"
+   ]
+  },
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Equipo «NetAI» en este hackathon",
+    "source": "BuilderBase"
+   },
+   {
+    "text": "Ahora: AI Engineer en Profesional independiente",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Ahora: Founder en Respondo",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universidad Rey Juan Carlos, Economía + Economía Financiera y Actuarial., Actuarial…",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: 42 Paris, 42 Urduliz, Computer Programming/Programmer, General",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Proyecto: Respondo",
+    "source": "https://respondo.es"
+   },
+   {
+    "text": "Proyecto: Gaela",
+    "source": "https://app.gaela.app"
+   },
+   {
+    "text": "GitHub @hector14mv (Python, HTML, TypeScript)",
+    "source": "GitHub"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": [
+   {
+    "id": "d9b8d5b6-8009-45fb-b942-8257ec737992",
+    "name": "Mario Castro",
+    "headline": "Industrial Engineering Student at Universidad Carlos III de Madrid",
+    "reason": "Los dos habéis pasado por Minsait",
+    "source": "baseline"
+   },
+   {
+    "id": "6f9be528-d809-4c95-9a2e-b7b0fa8c3810",
+    "name": "Alonso Sandoval",
+    "headline": "Co-Founder at Caudals | Evaluation of enterprise AI systems | Telecom engineer, 42 Madrid",
+    "reason": "Los dos estudiasteis en 42 Paris",
+    "source": "baseline"
+   },
+   {
+    "id": "cb9ee16a-ed94-4359-a6f3-9ea57a04a827",
+    "name": "Enrique Aldama Moradillo",
+    "headline": "AI Research @ JetBrains | Double BSc SWE + Maths @ URJC | Startup Dev",
+    "reason": "Los dos estudiasteis en Universidad Rey Juan Carlos",
+    "source": "baseline"
+   }
+  ]
+ },
+ {
+  "id": "e96bafdc-7b13-4dc9-aebd-2324e4f81422",
+  "kind": "room",
+  "name": "Ignacio José Caamaño Martín",
+  "role": "participant",
+  "team": "Kenneth Ruiz",
+  "org": null,
+  "headline": "AsturTalent Founder | SABF 100 | BBA University of Oviedo",
+  "location": "España",
+  "avatar_url": "https://visum-images.fra1.cdn.digitaloceanspaces.com/profile-photos/prs_01k0d59y8jezx94e4bkyawwn2r",
+  "linkedin_url": "https://www.linkedin.com/in/ignacio-jos%C3%A9-caama%C3%B1o-mart%C3%ADn-2550b01bb",
+  "about": "Passionate about entrepreneurship, sales and personal growth. Experience across banking, sales and entrepreneurship. Founder of the first entrepreneurship and professional development student association at the University of Oviedo. Let’s connect and make things happen!",
+  "experience": [
+   {
+    "company": "NTT DATA Europe & Latam",
+    "role": "Business Analyst Intern",
+    "dates": "sept. de 2026 - actualidad",
+    "current": true
+   },
+   {
+    "company": "AsturTalent Uniovi",
+    "role": "Founder & Senior Advisor",
+    "dates": "sept. de 2026 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Founder & President",
+    "role": "🚀 Dos años después, me despido de AsturTalent.",
+    "dates": "sept. de 2024 - sept. de 2026",
+    "current": false
+   },
+   {
+    "company": "U4IMPACT",
+    "role": "Ambassador",
+    "dates": "nov. de 2024 - jun. de 2026",
+    "current": false
+   }
+  ],
+  "education": [
+   {
+    "school": "Evolve",
+    "degree": "Master's in Data Science & AI Development, Data Science & AI"
+   },
+   {
+    "school": "Universidad de Oviedo",
+    "degree": "Bachelor of Business Administration - BBA, Business Administration and Management, General"
+   }
+  ],
+  "skills": [
+   "Communication",
+   "Winning Team of the TalentUO Hackathon 2023",
+   "Adaptability",
+   "Creation of The First Entrepreneurship Association of the University of Oviedo",
+   "Volunteer"
+  ],
+  "projects": [
+   {
+    "name": "AsturTalent",
+    "url": "https://www.linkedin.com/company/asturtalent10/",
+    "summary": "Primera asociación de emprendimiento y desarrollo profesional de estudiantes de la Universidad de Oviedo: Fuck Up Nights, mesas redondas, recopilación mensual de ofertas."
+   },
+   {
+    "name": "Atlas Experience",
+    "url": "https://www.linkedin.com/in/ignacio-jos%C3%A9-caama%C3%B1o-mart%C3%ADn-2550b01bb",
+    "summary": "Proyecto de viajes de aventura sostenibles para jóvenes; 1.er premio en la categoría Ideas (premio Banco Santander) según La Nueva España."
+   }
+  ],
+  "github": null,
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Equipo «Kenneth Ruiz» en este hackathon",
+    "source": "BuilderBase"
+   },
+   {
+    "text": "Ahora: Business Analyst Intern en NTT DATA Europe & Latam",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Ahora: Founder & Senior Advisor en AsturTalent Uniovi",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Evolve, Master's in Data Science & AI Development, Data Science & AI",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universidad de Oviedo, Bachelor of Business Administration - BBA, Business…",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Proyecto: AsturTalent",
+    "source": "https://www.linkedin.com/company/asturtalent10/"
+   },
+   {
+    "text": "Proyecto: Atlas Experience",
+    "source": "https://www.linkedin.com/in/ignacio-jos%C3%A9-caama%C3%B1o-mart%C3%ADn-2550b01bb"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": [
+   {
+    "id": "afbc88fe-adbb-4af4-9ea6-554bc2514cd6",
+    "name": "Danil Miachin",
+    "headline": "Software Engineer – Align Technology",
+    "reason": "Los dos trabajáis con Communication",
+    "source": "baseline"
+   }
+  ]
+ },
+ {
+  "id": "7b5de624-370b-4939-816d-a75b2b4ecbc9",
+  "kind": "room",
+  "name": "Iñaki Dellibarda Varela",
+  "role": "participant",
+  "team": "Greedy",
+  "org": null,
+  "headline": "Incoming PhD student in Robotics & AI (UPM, March 2027) | Predoctoral researcher at CSIC building LLM/VLM agents that control and supervise real robots |…",
+  "location": "Torrelodones, Comunidad de Madrid, España",
+  "avatar_url": "https://visum-images.fra1.cdn.digitaloceanspaces.com/profile-photos/prs_01kjgsmd50fnttdhtky7z2m00e",
+  "linkedin_url": "https://www.linkedin.com/in/inakidelli",
+  "about": "Robots work beautifully in the lab. Then you take them outside. I studied Biomedical Engineering because I believed robotics could give people back what they had lost, or what they never had. Then I started working with real exoskeletons and found where the hard part was. The robot that works on the bench stops working the day the room, the patient or the task changes. That gap is my research.…",
+  "experience": [
+   {
+    "company": "Tangent Scholars",
+    "role": "Fundador",
+    "dates": "oct. de 2026 - actualidad",
+    "current": true
+   },
+   {
+    "company": "CSIC",
+    "role": "Investigador contratado",
+    "dates": "jun. de 2025 - actualidad",
+    "current": true
+   },
+   {
+    "company": "CSIC",
+    "role": "Becario de investigación",
+    "dates": "oct. de 2024 - jun. de 2025",
+    "current": false
+   },
+   {
+    "company": "Kreat FX",
+    "role": "Técnico de Animatrónica",
+    "dates": "ene. de 2024 - ene. de 2026",
+    "current": false
+   }
+  ],
+  "education": [
+   {
+    "school": "Universidad Politécnica de Madrid",
+    "degree": "Master's degree"
+   },
+   {
+    "school": "Universidad Politécnica de Madrid",
+    "degree": "Grado en Ingeniería Biomédica, Biomedical/Medical Engineering"
+   }
+  ],
+  "skills": [
+   "Propiedad",
+   "Sostenibilidad"
+  ],
+  "projects": [
+   {
+    "name": "Tangent Scholars",
+    "url": "https://tangentscholars.com",
+    "summary": "Empareja investigadores por su trabajo y papers; briefing por match; todo en hardware propio."
+   },
+   {
+    "name": "POIROT / BLAME",
+    "url": "https://poirot-framework.com",
+    "summary": "Librería Python compatible con LangChain y benchmark de atribución de fallos en sistemas multiagente."
+   },
+   {
+    "name": "Curso de agentes LLM para robots (LangChain/LangGraph)",
+    "url": "https://github.com/11inaki11/CursoLangChain",
+    "summary": "Curso abierto con simulaciones y casos reales; apoyado por BioRobotics Group CSIC y Robolabo."
+   }
+  ],
+  "github": {
+   "login": "11inaki11",
+   "url": "https://github.com/11inaki11",
+   "languages": [
+    "HTML",
+    "Python",
+    "sin lenguaje"
+   ]
+  },
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Equipo «Greedy» en este hackathon",
+    "source": "BuilderBase"
+   },
+   {
+    "text": "Ahora: Fundador en Tangent Scholars",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Ahora: Investigador contratado en CSIC",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universidad Politécnica de Madrid, Master's degree",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universidad Politécnica de Madrid, Grado en Ingeniería Biomédica, Biomedical/Medical…",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Proyecto: Tangent Scholars",
+    "source": "https://tangentscholars.com"
+   },
+   {
+    "text": "Proyecto: POIROT / BLAME",
+    "source": "https://poirot-framework.com"
+   },
+   {
+    "text": "GitHub @11inaki11 (HTML, Python, sin lenguaje)",
+    "source": "GitHub"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": [
+   {
+    "id": "fb67bfb1-4f17-4d81-9cf9-23b6dd801071",
+    "name": "Eduardo Labrador Santos",
+    "headline": "Ing. Informática + ADE | Nova Talent - YEC Member",
+    "reason": "Los dos estudiasteis en Universidad Politécnica de Madrid",
+    "source": "baseline"
+   },
+   {
+    "id": "db6c22b3-65aa-48e9-ac2f-9547103e7db8",
+    "name": "Jin fa Zheng",
+    "headline": "Double Degree MSc Emotional Artificial Intelligence Politecnico di Milano & UPM| EIT Digital | Machine Learning & Deep Learning & Robotics",
+    "reason": "Los dos estudiasteis en Universidad Politécnica de Madrid",
+    "source": "baseline"
+   },
+   {
+    "id": "ef4d2a36-baa4-4b9c-8885-e844e234feab",
+    "name": "Miguel Sánchez Velo",
+    "headline": "Simulation engineer | AI Solutions | Sustainability",
+    "reason": "Los dos estudiasteis en Universidad Politécnica de Madrid",
+    "source": "baseline"
+   }
+  ]
+ },
+ {
+  "id": "74efd689-ddbe-4720-94da-8dc727da9502",
+  "kind": "room",
+  "name": "Ivan Dmitriev",
+  "role": "participant",
+  "team": "Greedy",
+  "org": null,
+  "headline": "Lui",
+  "location": "• 2º",
+  "avatar_url": null,
+  "linkedin_url": "https://www.linkedin.com/in/ivan-dmitriev-uc3m",
+  "about": "",
+  "experience": [
+   {
+    "company": "Amazon Web Services (AWS)",
+    "role": "Student Builder Group Leader",
+    "dates": "sept. de 2026 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Mapfre",
+    "role": "Becario en Area Corporativa de Operaciónes",
+    "dates": "sept. de 2026 - actualidad",
+    "current": true
+   },
+   {
+    "company": "RITSI",
+    "role": "Vocalía de Colaboración Social",
+    "dates": "jul. de 2026 - actualidad",
+    "current": true
+   },
+   {
+    "company": "RITSI",
+    "role": "Representante de la UC3M en la RITSI",
+    "dates": "nov. de 2025 - actualidad",
+    "current": true
+   }
+  ],
+  "education": [
+   {
+    "school": "Universidad Carlos III de Madrid",
+    "degree": "Computer Science and Business Management, Business Administration and Management, General"
+   },
+   {
+    "school": "International English School of Castellon (IEP Elians)",
+    "degree": "Secondary Education (Cambridge International A Levels), Computer Science"
+   }
+  ],
+  "skills": [
+   "English",
+   "IELTS",
+   "Cybersecurity",
+   "Cyber Security 101 (SEC1)"
+  ],
+  "projects": [
+   {
+    "name": "I2C (asociación)",
+    "url": "https://www.linkedin.com/in/ivan-dmitriev-uc3m",
+    "summary": "Asociación presentada al público con unos 30 miembros el primer día; no se halló web pública."
+   },
+   {
+    "name": "AWS Student Builder Group at UC3M",
+    "url": "https://www.linkedin.com/in/ivan-dmitriev-uc3m",
+    "summary": "Grupo de estudiantes de AWS en la UC3M; organiza talleres y hackathons."
+   }
+  ],
+  "github": null,
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Equipo «Greedy» en este hackathon",
+    "source": "BuilderBase"
+   },
+   {
+    "text": "Ahora: Student Builder Group Leader en Amazon Web Services (AWS)",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Ahora: Becario en Area Corporativa de Operaciónes en Mapfre",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universidad Carlos III de Madrid, Computer Science and Business Management, Business…",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: International English School of Castellon (IEP Elians), Secondary Education (Cambridge International A Levels),…",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Proyecto: I2C (asociación)",
+    "source": "https://www.linkedin.com/in/ivan-dmitriev-uc3m"
+   },
+   {
+    "text": "Proyecto: AWS Student Builder Group at UC3M",
+    "source": "https://www.linkedin.com/in/ivan-dmitriev-uc3m"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": [
+   {
+    "id": "b56d4a0f-312f-4a4c-bb60-cc40339ac40b",
+    "name": "Álvaro Carpintero López",
+    "headline": "Co-founder & Software Engineer @ laaabs. | Computer Science Engineering @ UC3M",
+    "reason": "Los dos estudiasteis en Universidad Carlos III de Madrid",
+    "source": "baseline"
+   },
+   {
+    "id": "71c71e9c-411f-4ce2-88c9-a7301fec437b",
+    "name": "Ángel Martín",
+    "headline": "Internal Agents @ Causa Prima | Founder @ laaabs.",
+    "reason": "Los dos estudiasteis en Universidad Carlos III de Madrid",
+    "source": "baseline"
+   },
+   {
+    "id": "9cf850dc-f7ef-4878-bad4-3a95db9adfa4",
+    "name": "Keneth Ruiz",
+    "headline": "Software Engineer · AI agents & automation · Madrid",
+    "reason": "Los dos estudiasteis en Universidad Carlos III de Madrid",
+    "source": "baseline"
+   }
+  ]
+ },
+ {
+  "id": "046e3b47-1f83-4a64-951f-6cd6bfd143fe",
+  "kind": "room",
+  "name": "Jaime González Casero",
+  "role": "participant",
+  "team": "AGI by Sunday",
+  "org": null,
+  "headline": "Forward Deployed Engineer @A&M | Fintech & Core Banking",
+  "location": "Madrid, Comunidad de Madrid, España",
+  "avatar_url": "https://sbnxiexidrjwubdfjepb.supabase.co/storage/v1/object/public/uploads/user/046e3b47-1f83-4a64-951f-6cd6bfd143fe/f87cccd8-03ce-46f7-8614-5f25afbbe005.png",
+  "linkedin_url": "https://www.linkedin.com/in/jaime-gonzalez-casero/",
+  "about": "Ingeniero Informático y Matemático. Soy AI Forward Deployed Engineer en el AI Lab de Alvarez & Marsal: trabajo dentro de los equipos del cliente construyendo agentes, automatizaciones e integraciones con LLMs, desde el caso de negocio hasta producción. Antes pasé cuatro años en desarrollo para el sector financiero. En CaixaBank Tech diseñé desde cero una plataforma multiagente: el framework de…",
+  "experience": [
+   {
+    "company": "Alvarez & Marsal",
+    "role": "Forward Deployed Engineer",
+    "dates": "oct. de 2026 - actualidad",
+    "current": true
+   },
+   {
+    "company": "UST",
+    "role": "Tech Lead & Fullstack Engineer",
+    "dates": "mar. de 2026 - oct. de 2026",
+    "current": false
+   },
+   {
+    "company": "CaixaBank Tech",
+    "role": "AI Engineer & Tech Lead",
+    "dates": "mar. de 2025 - mar. de 2026",
+    "current": false
+   },
+   {
+    "company": "SS&C Technologies",
+    "role": "Integration Engineer",
+    "dates": "jun. de 2024 - mar. de 2025",
+    "current": false
+   }
+  ],
+  "education": [
+   {
+    "school": "Universidad Rey Juan Carlos",
+    "degree": "Máster, Ciencias Actuariales y Financieras"
+   },
+   {
+    "school": "Universidad Rey Juan Carlos",
+    "degree": "Doble Grado, Informática y Matemáticas"
+   }
+  ],
+  "skills": [
+   "Gestión de proyectos",
+   "Claude Code",
+   "Claude Certified Architect - Professional"
+  ],
+  "projects": [
+   {
+    "name": "spanish-insurance-law-rag",
+    "url": "https://github.com/dejaimenpax/spanish-insurance-law-rag",
+    "summary": "RAG sobre la ley de seguros española (textos consolidados del BOE): recuperación híbrida + reranking (MRR 0,76 a 0,91 en 177 preguntas), citas por artículo, abstención, respuestas…"
+   },
+   {
+    "name": "matemapi",
+    "url": "https://github.com/dejaimenpax/matemapi",
+    "summary": "Plataforma full-stack de práctica de matemáticas para primaria (React, Express, MongoDB, roles JWT), 30 PRs en un año."
+   },
+   {
+    "name": "TFGGrobnerJaime",
+    "url": "https://github.com/dejaimenpax/TFGGrobnerJaime",
+    "summary": "Algoritmo de Buchberger y bases de Gröbner reducidas desde cero en Python, aplicados a coloreado de grafos y horarios."
+   }
+  ],
+  "github": {
+   "login": "dejaimenpax",
+   "url": "https://github.com/dejaimenpax",
+   "languages": [
+    "Python",
+    "TypeScript",
+    "JavaScript"
+   ]
+  },
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Equipo «AGI by Sunday» en este hackathon",
+    "source": "BuilderBase"
+   },
+   {
+    "text": "Ahora: Forward Deployed Engineer en Alvarez & Marsal",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Antes: Tech Lead & Fullstack Engineer en UST",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universidad Rey Juan Carlos, Máster, Ciencias Actuariales y Financieras",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universidad Rey Juan Carlos, Doble Grado, Informática y Matemáticas",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Proyecto: spanish-insurance-law-rag",
+    "source": "https://github.com/dejaimenpax/spanish-insurance-law-rag"
+   },
+   {
+    "text": "Proyecto: matemapi",
+    "source": "https://github.com/dejaimenpax/matemapi"
+   },
+   {
+    "text": "GitHub @dejaimenpax (Python, TypeScript, JavaScript)",
+    "source": "GitHub"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": [
+   {
+    "id": "cb9ee16a-ed94-4359-a6f3-9ea57a04a827",
+    "name": "Enrique Aldama Moradillo",
+    "headline": "AI Research @ JetBrains | Double BSc SWE + Maths @ URJC | Startup Dev",
+    "reason": "Los dos estudiasteis en Universidad Rey Juan Carlos",
+    "source": "baseline"
+   },
+   {
+    "id": "629745d0-1522-4578-904f-c141f86eeeab",
+    "name": "Hector Moyano Velez",
+    "headline": "AI Builder Engineer · Founder @ Respondo",
+    "reason": "Los dos estudiasteis en Universidad Rey Juan Carlos",
+    "source": "baseline"
+   },
+   {
+    "id": "9828acc2-1b02-42fb-99b0-cf1fa9ce65ab",
+    "name": "Álvaro Torró Padilla",
+    "headline": "AI Engineer @Shakers",
+    "reason": "Los dos trabajáis con Claude Code",
+    "source": "baseline"
+   }
+  ]
+ },
+ {
+  "id": "c1005b43-86fb-45fa-b708-62c6e250511f",
+  "kind": "room",
+  "name": "Javier Borrallo Fernández",
+  "role": "participant",
+  "team": "Random",
+  "org": null,
+  "headline": "Solutions Engineer | API integrations, automation & AI agents | Telecom & CS Engineer",
+  "location": "Madrid y alrededores",
+  "avatar_url": null,
+  "linkedin_url": "https://www.linkedin.com/in/javierborrallo/",
+  "about": "Me gusta estar entre el cliente y los equipos técnicos, entender qué problemas tienen y resolverlos con tecnología. He pasado casi cuatro años en Telefónica Tech ayudando a todo tipo de clientes con su ciberseguridad. Después estuve en Triple, una fintech de 25 personas. Era el único Solutions Engineer y trabajaba con bancos y fintechs de EMEA y Latinoamérica, desde la POC hasta producción. He…",
+  "experience": [
+   {
+    "company": "Triple",
+    "role": "Solutions Engineer",
+    "dates": "abr. de 2026 - oct. de 2026",
+    "current": false
+   },
+   {
+    "company": "Telefónica Tech",
+    "role": "Cyber Threats Intelligence Consultant",
+    "dates": "mar. de 2024 - mar. de 2026",
+    "current": false
+   },
+   {
+    "company": "Telefónica Tech",
+    "role": "Solutions Engineer - Technical Onboarding (Asignación Temporal)",
+    "dates": "may. de 2025 - oct. de 2025",
+    "current": false
+   },
+   {
+    "company": "Telefónica Tech",
+    "role": "Customer Success Manager – Cybersecurity Services",
+    "dates": "mar. de 2023 - mar. de 2024",
+    "current": false
+   }
+  ],
+  "education": [
+   {
+    "school": "Universidad de Extremadura",
+    "degree": "Master Universitario en Dirección y Gestión de proyectos"
+   },
+   {
+    "school": "Universidad de Extremadura",
+    "degree": "Grado en Ingeniería de Telecomunicaciones, Telemática"
+   }
+  ],
+  "skills": [
+   "Protocolo de contexto modelo (MCP)"
+  ],
+  "projects": [
+   {
+    "name": "LiftLog",
+    "url": "https://javierborrallo.github.io/liftlog-pwa/",
+    "summary": "App de registro de entrenamiento sin cuenta ni suscripción, publicada como PWA."
+   },
+   {
+    "name": "ha-elevenagents",
+    "url": "https://github.com/javierborrallo/ha-elevenagents",
+    "summary": "Conversación por voz con la casa (Home Assistant + ElevenAgents) con permisos por dispositivo vía un único webhook."
+   },
+   {
+    "name": "wodbuster-cli",
+    "url": "https://github.com/javierborrallo/wodbuster-cli",
+    "summary": "Sustituye su agente de reservas por una CLI usable por agentes; probado en 23 escenarios con 6 modelos (97,8 %)."
+   }
+  ],
+  "github": {
+   "login": "javierborrallo",
+   "url": "https://github.com/javierborrallo",
+   "languages": [
+    "Python",
+    "JavaScript"
+   ]
+  },
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Equipo «Random» en este hackathon",
+    "source": "BuilderBase"
+   },
+   {
+    "text": "Antes: Solutions Engineer en Triple",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Antes: Cyber Threats Intelligence Consultant en Telefónica Tech",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universidad de Extremadura, Master Universitario en Dirección y Gestión de proyectos",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universidad de Extremadura, Grado en Ingeniería de Telecomunicaciones, Telemática",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Proyecto: LiftLog",
+    "source": "https://javierborrallo.github.io/liftlog-pwa/"
+   },
+   {
+    "text": "Proyecto: ha-elevenagents",
+    "source": "https://github.com/javierborrallo/ha-elevenagents"
+   },
+   {
+    "text": "GitHub @javierborrallo (Python, JavaScript)",
+    "source": "GitHub"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": [
+   {
+    "id": "d22cce5c-c5fb-46a2-a64c-399770f64b11",
+    "name": "Juan Gonzalez Magdalena",
+    "headline": "Data Scientist | AI Engineer | Software Development for ML & LLMs @ManagementSolutions",
+    "reason": "Los dos trabajáis con Protocolo de contexto modelo (MCP)",
+    "source": "baseline"
+   }
+  ]
+ },
+ {
+  "id": "1c3cf1f2-7810-4507-bb20-f879b998be5a",
+  "kind": "room",
+  "name": "Javier Milagro Caro",
+  "role": "participant",
+  "team": "M&Ms",
+  "org": null,
+  "headline": "Mathematical Engineering & AI student (iMAT) @ Comillas ICAI · Founder of Rebotica: AI assistants for pharmacies",
+  "location": "Madrid, Comunidad de Madrid, España",
+  "avatar_url": "https://media.licdn.com/dms/image/v2/D4E03AQGSMO_VT_aSqA/profile-displayphoto-crop_800_800/B4EZwovQAWGkAI-/0/1770210001930?e=1798675200&v=beta&t=5bIJwXroDIRtkRFTEQT54IcHymdo3_aMnQ2Hh6KqwaI",
+  "linkedin_url": "https://www.linkedin.com/in/javier-milagro-caro/",
+  "about": "Before university I competed full-time as a professional Call of Duty player in Miami, with Misfits Gaming and Team Heretics, and reached the world top 6. Now I bring the same competitiveness to engineering. I’m studying Mathematical Engineering and Artificial Intelligence (iMAT) at Comillas ICAI in Madrid, and I learn by shipping real products. In August 2026 I founded Rebotica, which builds a…",
+  "experience": [
+   {
+    "company": "Rebotica",
+    "role": "Fundador",
+    "dates": "ago. de 2026 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Team Heretics",
+    "role": "Professional Esports Player (Call of Duty)",
+    "dates": "sept. de 2023 - dic. de 2024",
+    "current": false
+   },
+   {
+    "company": "Misfits Gaming Group",
+    "role": "Gamer",
+    "dates": "sept. de 2022 - sept. de 2023",
+    "current": false
+   }
+  ],
+  "education": [
+   {
+    "school": "Universidad Pontificia Comillas",
+    "degree": "Grado en Ingeniería, Ingeniería Matemática e Inteligencia Artificial"
+   },
+   {
+    "school": "The London School of Economics and Political Science (LSE)",
+    "degree": "Data Engineering in the Social Sciences (ME204) , Data Science"
+   }
+  ],
+  "skills": [
+   "SQL",
+   "Universidad Pontificia Comillas ICAI-ICADE",
+   "FastAPI"
+  ],
+  "projects": [
+   {
+    "name": "Rebotica / Lourdes",
+    "url": "https://rebotica.ai",
+    "summary": "Asistente de compra con Claude y tool use sobre un catálogo PrestaShop de 7.000 productos; búsqueda híbrida BM25 + embeddings con RRF, guardarraíles sanitarios (deriva al…"
+   }
+  ],
+  "github": {
+   "login": "JaviMilagro",
+   "url": "https://github.com/JaviMilagro",
+   "languages": [
+    "Python",
+    "HTML",
+    "Jupyter Notebook"
+   ]
+  },
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Equipo «M&Ms» en este hackathon",
+    "source": "BuilderBase"
+   },
+   {
+    "text": "Ahora: Fundador en Rebotica",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Antes: Professional Esports Player (Call of Duty) en Team Heretics",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universidad Pontificia Comillas, Grado en Ingeniería, Ingeniería Matemática e Inteligencia…",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: The London School of Economics and Political Science (LSE), Data Engineering in the Social Sciences (ME204) , Data…",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Proyecto: Rebotica / Lourdes",
+    "source": "https://rebotica.ai"
+   },
+   {
+    "text": "GitHub @JaviMilagro (Python, HTML, Jupyter Notebook)",
+    "source": "GitHub"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": [
+   {
+    "id": "fb67bfb1-4f17-4d81-9cf9-23b6dd801071",
+    "name": "Eduardo Labrador Santos",
+    "headline": "Ing. Informática + ADE | Nova Talent - YEC Member",
+    "reason": "Los dos estudiasteis en Universidad Pontificia Comillas",
+    "source": "baseline"
+   },
+   {
+    "id": "d22cce5c-c5fb-46a2-a64c-399770f64b11",
+    "name": "Juan Gonzalez Magdalena",
+    "headline": "Data Scientist | AI Engineer | Software Development for ML & LLMs @ManagementSolutions",
+    "reason": "Los dos estudiasteis en Universidad Pontificia Comillas",
+    "source": "baseline"
+   },
+   {
+    "id": "915b21fd-bab0-4212-8fc4-057ad870a47d",
+    "name": "Luis García Castro",
+    "headline": "Palantir FDE",
+    "reason": "Los dos estudiasteis en Universidad Pontificia Comillas",
+    "source": "baseline"
+   }
+  ]
+ },
+ {
+  "id": "judge-javier-sanchez-vadillo",
+  "kind": "room",
+  "name": "Javier Sánchez Vadillo",
+  "role": "judge",
+  "team": null,
+  "org": "Karumi",
+  "headline": "Founding Full-Stack AI Engineer @ Karumi (YC F25)",
+  "location": "Nueva York y alrededores",
+  "avatar_url": null,
+  "linkedin_url": "https://www.linkedin.com/in/javivadillo/",
+  "about": "Full Stack AI Engineer focused on building AI-native products, agentic systems and data platforms. I work across the full stack, from frontend product experiences to backend infrastructure, LLM pipelines, RAG systems, evals and AI orchestration. Recently, I’ve been working with frontier AI labs through Mercor, evaluating production-grade LLM outputs across document, presentation and spreadsheet…",
+  "experience": [
+   {
+    "company": "Karumi (YC F25)",
+    "role": "Full-Stack AI Engineer",
+    "dates": "ago. de 2026 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Mercor",
+    "role": "AI Evaluation & Technical Specialist (Contract)",
+    "dates": "mar. de 2026 - ago. de 2026",
+    "current": false
+   },
+   {
+    "company": "Stealth AI Startup",
+    "role": "Founder",
+    "dates": "ene. de 2026 - ago. de 2026",
+    "current": false
+   },
+   {
+    "company": "Allfunds",
+    "role": "Data Analyst Intern",
+    "dates": "oct. de 2024 - oct. de 2025",
+    "current": false
+   }
+  ],
+  "education": [
+   {
+    "school": "Universidad Francisco de Vitoria",
+    "degree": "Business Analytics Mención en Ciencia de Datos, Business/Office Automation/Technology/Data Entry"
+   }
+  ],
+  "skills": [
+   "Análisis de datos",
+   "Desarrollo Full Stack"
+  ],
+  "projects": [],
+  "github": null,
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Jurado: Founding Full-Stack AI Engineer en Karumi",
+    "source": "Web del evento"
+   },
+   {
+    "text": "Ahora: Full-Stack AI Engineer en Karumi (YC F25)",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Antes: AI Evaluation & Technical Specialist (Contract) en Mercor",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universidad Francisco de Vitoria, Business Analytics Mención en Ciencia de Datos,…",
+    "source": "LinkedIn"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": [
+   {
+    "id": "cb9ee16a-ed94-4359-a6f3-9ea57a04a827",
+    "name": "Enrique Aldama Moradillo",
+    "headline": "AI Research @ JetBrains | Double BSc SWE + Maths @ URJC | Startup Dev",
+    "reason": "Los dos estudiasteis en Universidad Francisco de Vitoria",
+    "source": "baseline"
+   },
+   {
+    "id": "7a6b06d5-f159-4846-9147-576cf08d2eb5",
+    "name": "Jorge A.",
+    "headline": "Founder | Claude Certified Architect | Arquitectura de agentes de IA | Business Analytics @ UFV",
+    "reason": "Los dos estudiasteis en Universidad Francisco de Vitoria",
+    "source": "baseline"
+   }
+  ]
+ },
+ {
+  "id": "db6c22b3-65aa-48e9-ac2f-9547103e7db8",
+  "kind": "room",
+  "name": "Jin fa Zheng",
+  "role": "participant",
+  "team": "TokenSpenders",
+  "org": null,
+  "headline": "Double Degree MSc Emotional Artificial Intelligence Politecnico di Milano & UPM| EIT Digital | Machine Learning & Deep Learning & Robotics",
+  "location": "Italia",
+  "avatar_url": "https://media.licdn.com/dms/image/v2/D4E03AQGNPMXIAuFYcQ/profile-displayphoto-crop_800_800/B4EZmgnfG8IUAI-/0/1759336339903?e=1798675200&v=beta&t=a5LtuSrATbGprJ3wqrtdrWdELvM1Q_2WmbfjWximLQE",
+  "linkedin_url": "https://www.linkedin.com/in/jin-fa-zheng-7259ab329",
+  "about": "I am an MSc. Emotional Artificial Intelligence student in the EIT Digital Double Degree program across Politecnico di Milano and Universidad Politécnica de Madrid. My focus lies at the intersection of Machine Learning, Deep Learning, Artificial Intelligence and Robotics. My technical background spans building end-to-end ML pipelines; ranging from low-latency RAG agents with tool-calling…",
+  "experience": [
+   {
+    "company": "Polimi Data Scientists",
+    "role": "Team Lead & Machine Learning (ML) Engineer",
+    "dates": "nov. de 2025 - actualidad",
+    "current": true
+   }
+  ],
+  "education": [
+   {
+    "school": "Politecnico di Milano",
+    "degree": "Master's degree, Emotional Artificial Intelligence"
+   },
+   {
+    "school": "Universidad Politécnica de Madrid",
+    "degree": "Master's degree, Emotional Artificial Intelligence"
+   }
+  ],
+  "skills": [
+   "Data Structures",
+   "Software Engineering Practices"
+  ],
+  "projects": [
+   {
+    "name": "Close the Books (conciliación bancaria)",
+    "url": "https://github.com/KennyHc/hackathon-claude",
+    "summary": "Pipeline que casa unas 200.000 líneas bancarias con facturas: cascada de reglas 'evidence first' y modelos solo donde las reglas no deciden; 96,71/100 frente a 11,22 del starter."
+   },
+   {
+    "name": "Robot de inspección agrícola post-huracán",
+    "url": "https://github.com/bingxunding/Robot-for-Post-Hurricane-Agricultural-Inspection",
+    "summary": "Robot terrestre autónomo (Arduino Uno Q + ESP32) con navegación GPS por waypoints y muestreo de suelo; proyecto de Polimi (mar-jun 2026)."
+   },
+   {
+    "name": "Bluesky information dynamics",
+    "url": "https://github.com/alessandro-aquilini/multidisciplinary-project",
+    "summary": "Scrapers del firehose de AT Protocol, grafos de interacción y LSTM para predecir actividad de usuarios en Bluesky."
+   }
+  ],
+  "github": {
+   "login": "ZhengJinFa168",
+   "url": "https://github.com/ZhengJinFa168",
+   "languages": [
+    "Python",
+    "Jupyter Notebook",
+    "C++"
+   ]
+  },
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Equipo «TokenSpenders» en este hackathon",
+    "source": "BuilderBase"
+   },
+   {
+    "text": "Ahora: Team Lead & Machine Learning (ML) Engineer en Polimi Data Scientists",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Politecnico di Milano, Master's degree, Emotional Artificial Intelligence",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universidad Politécnica de Madrid, Master's degree, Emotional Artificial Intelligence",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Proyecto: Close the Books (conciliación bancaria)",
+    "source": "https://github.com/KennyHc/hackathon-claude"
+   },
+   {
+    "text": "Proyecto: Robot de inspección agrícola post-huracán",
+    "source": "https://github.com/bingxunding/Robot-for-Post-Hurricane-Agricultural-Inspection"
+   },
+   {
+    "text": "GitHub @ZhengJinFa168 (Python, Jupyter Notebook, C++)",
+    "source": "GitHub"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": [
+   {
+    "id": "fb67bfb1-4f17-4d81-9cf9-23b6dd801071",
+    "name": "Eduardo Labrador Santos",
+    "headline": "Ing. Informática + ADE | Nova Talent - YEC Member",
+    "reason": "Los dos estudiasteis en Universidad Politécnica de Madrid",
+    "source": "baseline"
+   },
+   {
+    "id": "7b5de624-370b-4939-816d-a75b2b4ecbc9",
+    "name": "Iñaki Dellibarda Varela",
+    "headline": "Incoming PhD student in Robotics & AI (UPM, March 2027) | Predoctoral researcher at CSIC building LLM/VLM agents that control and supervise real robots |…",
+    "reason": "Los dos estudiasteis en Universidad Politécnica de Madrid",
+    "source": "baseline"
+   },
+   {
+    "id": "ef4d2a36-baa4-4b9c-8885-e844e234feab",
+    "name": "Miguel Sánchez Velo",
+    "headline": "Simulation engineer | AI Solutions | Sustainability",
+    "reason": "Los dos estudiasteis en Universidad Politécnica de Madrid",
+    "source": "baseline"
+   }
+  ]
+ },
+ {
+  "id": "7a6b06d5-f159-4846-9147-576cf08d2eb5",
+  "kind": "room",
+  "name": "Jorge A.",
+  "role": "participant",
+  "team": "Kenneth Ruiz",
+  "org": null,
+  "headline": "Founder | Claude Certified Architect | Arquitectura de agentes de IA | Business Analytics @ UFV",
+  "location": "Madrid y alrededores",
+  "avatar_url": "https://sbnxiexidrjwubdfjepb.supabase.co/storage/v1/object/public/uploads/user/7a6b06d5-f159-4846-9147-576cf08d2eb5/d7e0e01f-8b95-4184-9917-d34a98fb29ac.jpg",
+  "linkedin_url": "https://www.linkedin.com/in/jorge-asenjo/",
+  "about": "En poco más de un año he cofundado una startup de IA, he diseñado un sistema de agentes cuyo hallazgo en Jenkins fue recompensado y he competido en un reto de investigación de OpenAI. Me especializo en agentes de IA: diseñarlos, evaluarlos y llevarlos a producción. Como founder lo he hecho de principio a fin: reunirme con el cliente para entender su problema, diseñar la arquitectura, construir,…",
+  "experience": [
+   {
+    "company": "GravitasAI",
+    "role": "Cofundador & CTO · Applied AI",
+    "dates": "sept. de 2025 - oct. de 2026",
+    "current": false
+   },
+   {
+    "company": "QuickSit",
+    "role": "Founder & Full Stack AI Engineer",
+    "dates": "nov. de 2025 - sept. de 2026",
+    "current": false
+   }
+  ],
+  "education": [
+   {
+    "school": "Universidad Francisco de Vitoria",
+    "degree": "Grado en Análisis de Datos y de Negocios, Ciencias de datos y administración de negocios"
+   }
+  ],
+  "skills": [
+   "Claude Code",
+   "Desarrollo de IA Agentic",
+   "Claude Partner Badge – Claude Code"
+  ],
+  "projects": [
+   {
+    "name": "bountyproof",
+    "url": "https://jorge-asenjo.github.io/bountyproof/",
+    "summary": "Equipo de agentes para bug bounty (radar de programas, recon, hunters, validador, juez, redactor)."
+   },
+   {
+    "name": "Startup de IA (nombre no localizado)",
+    "url": "https://www.linkedin.com/in/jorge-asenjo/",
+    "summary": "Según su bio, ha llevado agentes a clientes de principio a fin."
+   },
+   {
+    "name": "Hallazgo recompensado en Jenkins",
+    "url": "https://www.linkedin.com/in/jorge-asenjo/",
+    "summary": "Un sistema de agentes suyo encontró un fallo en Jenkins que fue recompensado."
+   }
+  ],
+  "github": {
+   "login": "jorge-asenjo",
+   "url": "https://github.com/jorge-asenjo",
+   "languages": [
+    "Python",
+    "TypeScript"
+   ]
+  },
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Equipo «Kenneth Ruiz» en este hackathon",
+    "source": "BuilderBase"
+   },
+   {
+    "text": "Antes: Cofundador & CTO · Applied AI en GravitasAI",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Antes: Founder & Full Stack AI Engineer en QuickSit",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universidad Francisco de Vitoria, Grado en Análisis de Datos y de Negocios, Ciencias de datos…",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Proyecto: bountyproof",
+    "source": "https://jorge-asenjo.github.io/bountyproof/"
+   },
+   {
+    "text": "Proyecto: Startup de IA (nombre no localizado)",
+    "source": "https://www.linkedin.com/in/jorge-asenjo/"
+   },
+   {
+    "text": "GitHub @jorge-asenjo (Python, TypeScript)",
+    "source": "GitHub"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": [
+   {
+    "id": "cb9ee16a-ed94-4359-a6f3-9ea57a04a827",
+    "name": "Enrique Aldama Moradillo",
+    "headline": "AI Research @ JetBrains | Double BSc SWE + Maths @ URJC | Startup Dev",
+    "reason": "Los dos estudiasteis en Universidad Francisco de Vitoria",
+    "source": "baseline"
+   },
+   {
+    "id": "judge-javier-sanchez-vadillo",
+    "name": "Javier Sánchez Vadillo",
+    "headline": "Founding Full-Stack AI Engineer @ Karumi (YC F25)",
+    "reason": "Los dos estudiasteis en Universidad Francisco de Vitoria",
+    "source": "baseline"
+   },
+   {
+    "id": "9828acc2-1b02-42fb-99b0-cf1fa9ce65ab",
+    "name": "Álvaro Torró Padilla",
+    "headline": "AI Engineer @Shakers",
+    "reason": "Los dos trabajáis con Claude Code",
+    "source": "baseline"
+   }
+  ]
+ },
+ {
+  "id": "d22cce5c-c5fb-46a2-a64c-399770f64b11",
+  "kind": "room",
+  "name": "Juan Gonzalez Magdalena",
+  "role": "participant",
+  "team": "TokenSpenders",
+  "org": null,
+  "headline": "Data Scientist | AI Engineer | Software Development for ML & LLMs @ManagementSolutions",
+  "location": "Madrid, Comunidad de Madrid, España",
+  "avatar_url": "https://visum-images.fra1.cdn.digitaloceanspaces.com/profile-photos/prs_01kg0qdg18fyz8xmmsg4zf9bqc",
+  "linkedin_url": "https://es.linkedin.com/in/juan-gonzalez-magdalena",
+  "about": "Soy Ingeniero Informático y Estadístico con un enfoque en la ciencia de datos, el desarrollo de software y la inteligencia artificial aplicada. Actualmente formo parte del equipo de I+D de Management Solutions, donde diseño una herramienta de modelización por componentes para flujos de Machine Learning e integro soluciones basadas en modelos de lenguaje (LLMs). Anteriormente, trabajé como Data…",
+  "experience": [
+   {
+    "company": "Management Solutions",
+    "role": "Senior AI & Data Science Consultant",
+    "dates": "sept. de 2026 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Management Solutions",
+    "role": "AI & Data Science Consultant",
+    "dates": "sept. de 2024 - actualidad",
+    "current": true
+   },
+   {
+    "company": "GRASP Global - Space Services",
+    "role": "Data Science Intern",
+    "dates": "jul. de 2022 - sept. de 2022",
+    "current": false
+   },
+   {
+    "company": "Digitel TS",
+    "role": "Blockchain Developer¬& Analyst Intern",
+    "dates": "nov. de 2021 - abr. de 2022",
+    "current": false
+   }
+  ],
+  "education": [
+   {
+    "school": "Universidad Pontificia Comillas",
+    "degree": "Master's degree Business Consulting"
+   },
+   {
+    "school": "Universidad de Valladolid",
+    "degree": "Doble Grado de Ingenieria Informarica y Estadistica, Ingeniería informática y Estadistica"
+   }
+  ],
+  "skills": [
+   "Agentic AI",
+   "Claude Certified Architect - Foundations",
+   "Protocolo de contexto modelo (MCP)"
+  ],
+  "projects": [
+   {
+    "name": "Resolver de DIDs did:ala para el Universal Resolver (W3C/DIF), con Alastria",
+    "url": "https://www.linkedin.com/in/juan-gonzalez-magdalena/",
+    "summary": "Driver de resolución de identificadores descentralizados del método did:ala (red Alastria) publicado en el Universal Resolver."
+   }
+  ],
+  "github": null,
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Equipo «TokenSpenders» en este hackathon",
+    "source": "BuilderBase"
+   },
+   {
+    "text": "Ahora: Senior AI & Data Science Consultant en Management Solutions",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Ahora: AI & Data Science Consultant en Management Solutions",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universidad Pontificia Comillas, Master's degree Business Consulting",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universidad de Valladolid, Doble Grado de Ingenieria Informarica y Estadistica,…",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Proyecto: Resolver de DIDs did:ala para el Universal Resolver (W3C/DIF), con Alastria",
+    "source": "https://www.linkedin.com/in/juan-gonzalez-magdalena/"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": [
+   {
+    "id": "fb67bfb1-4f17-4d81-9cf9-23b6dd801071",
+    "name": "Eduardo Labrador Santos",
+    "headline": "Ing. Informática + ADE | Nova Talent - YEC Member",
+    "reason": "Los dos habéis pasado por Management Solutions",
+    "source": "baseline"
+   },
+   {
+    "id": "6f9be528-d809-4c95-9a2e-b7b0fa8c3810",
+    "name": "Alonso Sandoval",
+    "headline": "Co-Founder at Caudals | Evaluation of enterprise AI systems | Telecom engineer, 42 Madrid",
+    "reason": "Los dos estudiasteis en Universidad de Valladolid",
+    "source": "baseline"
+   },
+   {
+    "id": "1c3cf1f2-7810-4507-bb20-f879b998be5a",
+    "name": "Javier Milagro Caro",
+    "headline": "Mathematical Engineering & AI student (iMAT) @ Comillas ICAI · Founder of Rebotica: AI assistants for pharmacies",
+    "reason": "Los dos estudiasteis en Universidad Pontificia Comillas",
+    "source": "baseline"
+   }
+  ]
+ },
+ {
+  "id": "9cf850dc-f7ef-4878-bad4-3a95db9adfa4",
+  "kind": "room",
+  "name": "Keneth Ruiz",
+  "role": "participant",
+  "team": "Kenneth Ruiz",
+  "org": null,
+  "headline": "Software Engineer · AI agents & automation · Madrid",
+  "location": "Madrid, Comunidad de Madrid, España",
+  "avatar_url": "https://visum-images.fra1.cdn.digitaloceanspaces.com/profile-photos/prs_01jcxttdaefzj92nyhtwbxvgfq",
+  "linkedin_url": "https://www.linkedin.com/in/keneth-ruiz-9b10241b0",
+  "about": "Software engineer based in Madrid, working remotely for Burlingame Studios (San Francisco). I work on the backend and infrastructure of Flourish by Garden Joy, a live mobile game, mostly .NET on AWS. Day to day that means building game features, chasing down production issues, and making things cheaper and faster when they need it. I also helped build the content tool our team uses to create,…",
+  "experience": [
+   {
+    "company": "Universidad Francisco Marroquín",
+    "role": "Catedrático Titular Desarrollo de Software",
+    "dates": "jul. de 2025 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Catedrático Titular Programacion 1",
+    "role": "Actualidad",
+    "dates": "jun. de 2025 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Universidad Francisco Marroquín",
+    "role": "Catedratico Auxiliar - Estructura de Datos",
+    "dates": "ene. de 2025 - may. de 2025",
+    "current": false
+   },
+   {
+    "company": "Universidad Francisco Marroquín",
+    "role": "Catedrático Auxiliar - Programacion 1",
+    "dates": "ene. de 2025 - may. de 2025",
+    "current": false
+   }
+  ],
+  "education": [
+   {
+    "school": "Universidad Carlos III de Madrid",
+    "degree": "Máster, Applied AI"
+   },
+   {
+    "school": "Universidad Francisco Marroquín",
+    "degree": "Computer Science Engineer"
+   }
+  ],
+  "skills": [
+   "Microsoft Power Query",
+   "DBeaver"
+  ],
+  "projects": [
+   {
+    "name": "CMS con IA para contenido de juego (Burlingame Studios)",
+    "url": "https://www.linkedin.com/in/keneth-ruiz-9b10241b0",
+    "summary": "Herramienta donde LLMs validan y etiquetan contenido; flujo de artistas de ~1 semana a <1 día; introdujo Claude Code en revisión de código, tests y logs."
+   },
+   {
+    "name": "Flourish by Garden Joy (backend)",
+    "url": "https://apps.apple.com/us/app/garden-joy/id1618284064?uo=4",
+    "summary": "Juego móvil de diseño de jardines (1M+ descargas en Google Play)."
+   },
+   {
+    "name": "Web de Dynamik & Asociados",
+    "url": "https://dynamik-web-xi.vercel.app",
+    "summary": "Sitio inmobiliario con panel de administración."
+   }
+  ],
+  "github": {
+   "login": "kenethruizbg",
+   "url": "https://github.com/kenethruizbg",
+   "languages": [
+    "sin lenguaje",
+    "Astro",
+    "Prolog"
+   ]
+  },
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Equipo «Kenneth Ruiz» en este hackathon",
+    "source": "BuilderBase"
+   },
+   {
+    "text": "Ahora: Catedrático Titular Desarrollo de Software en Universidad Francisco Marroquín",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Ahora: Actualidad en Catedrático Titular Programacion 1",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universidad Carlos III de Madrid, Máster, Applied AI",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universidad Francisco Marroquín, Computer Science Engineer",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Proyecto: CMS con IA para contenido de juego (Burlingame Studios)",
+    "source": "https://www.linkedin.com/in/keneth-ruiz-9b10241b0"
+   },
+   {
+    "text": "Proyecto: Flourish by Garden Joy (backend)",
+    "source": "https://apps.apple.com/us/app/garden-joy/id1618284064?uo=4"
+   },
+   {
+    "text": "GitHub @kenethruizbg (sin lenguaje, Astro, Prolog)",
+    "source": "GitHub"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": [
+   {
+    "id": "b56d4a0f-312f-4a4c-bb60-cc40339ac40b",
+    "name": "Álvaro Carpintero López",
+    "headline": "Co-founder & Software Engineer @ laaabs. | Computer Science Engineering @ UC3M",
+    "reason": "Los dos estudiasteis en Universidad Carlos III de Madrid",
+    "source": "baseline"
+   },
+   {
+    "id": "71c71e9c-411f-4ce2-88c9-a7301fec437b",
+    "name": "Ángel Martín",
+    "headline": "Internal Agents @ Causa Prima | Founder @ laaabs.",
+    "reason": "Los dos estudiasteis en Universidad Carlos III de Madrid",
+    "source": "baseline"
+   },
+   {
+    "id": "74efd689-ddbe-4720-94da-8dc727da9502",
+    "name": "Ivan Dmitriev",
+    "headline": "Lui",
+    "reason": "Los dos estudiasteis en Universidad Carlos III de Madrid",
+    "source": "baseline"
+   }
+  ]
+ },
+ {
+  "id": "bda27910-f645-4612-b5ae-e9e889c5f149",
+  "kind": "room",
+  "name": "Leticia R.",
+  "role": "participant",
+  "team": "Kenneth Ruiz",
+  "org": null,
+  "headline": "Building Trova | Product & Strategy",
+  "location": "España",
+  "avatar_url": "https://visum-images.fra1.cdn.digitaloceanspaces.com/profile-photos/prs_01ksbvgajmevx8jqd65brd99rt",
+  "linkedin_url": "https://www.linkedin.com/in/leticia-r-511ba1194/",
+  "about": "",
+  "experience": [
+   {
+    "company": "Trova: Find Your Vibe",
+    "role": "Founder",
+    "dates": "oct. de 2025 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Accenture España",
+    "role": "Analyst",
+    "dates": "nov. de 2023 - oct. de 2025",
+    "current": false
+   },
+   {
+    "company": "ANOVO",
+    "role": "Financial Intern",
+    "dates": "sept. de 2021 - dic. de 2021",
+    "current": false
+   }
+  ],
+  "education": [
+   {
+    "school": "EDHEC Business School",
+    "degree": null
+   },
+   {
+    "school": "Northeastern University",
+    "degree": "Business Administration and International Relations"
+   }
+  ],
+  "skills": [
+   "Microsoft Excel"
+  ],
+  "projects": [
+   {
+    "name": "Trova: Find Your Vibe (app iOS)",
+    "url": "https://apps.apple.com/es/app/trova-find-your-vibe/id6760261631",
+    "summary": "App gratuita (Comida y bebida, en inglés) que recomienda restaurantes según el «vibe» del plan (cita, amigos, comida familiar, reunión) con listas temáticas. Publicada el…"
+   }
+  ],
+  "github": null,
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Equipo «Kenneth Ruiz» en este hackathon",
+    "source": "BuilderBase"
+   },
+   {
+    "text": "Ahora: Founder en Trova: Find Your Vibe",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Antes: Analyst en Accenture España",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: EDHEC Business School",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Northeastern University, Business Administration and International Relations",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Proyecto: Trova: Find Your Vibe (app iOS)",
+    "source": "https://apps.apple.com/es/app/trova-find-your-vibe/id6760261631"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": [
+   {
+    "id": "fb67bfb1-4f17-4d81-9cf9-23b6dd801071",
+    "name": "Eduardo Labrador Santos",
+    "headline": "Ing. Informática + ADE | Nova Talent - YEC Member",
+    "reason": "Los dos trabajáis con Microsoft Excel",
+    "source": "baseline"
+   },
+   {
+    "id": "915b21fd-bab0-4212-8fc4-057ad870a47d",
+    "name": "Luis García Castro",
+    "headline": "Palantir FDE",
+    "reason": "Los dos trabajáis con Microsoft Excel",
+    "source": "baseline"
+   }
+  ]
+ },
+ {
+  "id": "915b21fd-bab0-4212-8fc4-057ad870a47d",
+  "kind": "room",
+  "name": "Luis García Castro",
+  "role": "participant",
+  "team": "Random",
+  "org": null,
+  "headline": "Palantir FDE",
+  "location": "Madrid y alrededores",
+  "avatar_url": "https://visum-images.fra1.cdn.digitaloceanspaces.com/profile-photos/prs_01jz4j7nh5fgft7mmcat13pmhc",
+  "linkedin_url": "https://www.linkedin.com/in/luisgarciacastro/",
+  "about": "",
+  "experience": [
+   {
+    "company": "Igeneris",
+    "role": "Forward Deployed Engineer",
+    "dates": "dic. de 2025 - actualidad",
+    "current": true
+   },
+   {
+    "company": "EY-Parthenon",
+    "role": "Strategy Associate",
+    "dates": "sept. de 2024 - dic. de 2025",
+    "current": false
+   },
+   {
+    "company": "Baker McKenzie",
+    "role": "Global Strategy & Data Analytics",
+    "dates": "feb. de 2024 - jul. de 2024",
+    "current": false
+   },
+   {
+    "company": "Igeneris",
+    "role": "Summer Talent Internship",
+    "dates": "jun. de 2022 - jul. de 2022",
+    "current": false
+   }
+  ],
+  "education": [
+   {
+    "school": "Universidad Pontificia Comillas",
+    "degree": "ADE+Business Analytics, ADE+Business Analytics"
+   },
+   {
+    "school": "The University of Texas at Austin",
+    "degree": "Exchange Student, Business"
+   }
+  ],
+  "skills": [
+   "Microsoft Excel",
+   "Inglés"
+  ],
+  "projects": [],
+  "github": null,
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Equipo «Random» en este hackathon",
+    "source": "BuilderBase"
+   },
+   {
+    "text": "Ahora: Forward Deployed Engineer en Igeneris",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Antes: Strategy Associate en EY-Parthenon",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universidad Pontificia Comillas, ADE+Business Analytics, ADE+Business Analytics",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: The University of Texas at Austin, Exchange Student, Business",
+    "source": "LinkedIn"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": [
+   {
+    "id": "fb67bfb1-4f17-4d81-9cf9-23b6dd801071",
+    "name": "Eduardo Labrador Santos",
+    "headline": "Ing. Informática + ADE | Nova Talent - YEC Member",
+    "reason": "Los dos estudiasteis en Universidad Pontificia Comillas",
+    "source": "baseline"
+   },
+   {
+    "id": "1c3cf1f2-7810-4507-bb20-f879b998be5a",
+    "name": "Javier Milagro Caro",
+    "headline": "Mathematical Engineering & AI student (iMAT) @ Comillas ICAI · Founder of Rebotica: AI assistants for pharmacies",
+    "reason": "Los dos estudiasteis en Universidad Pontificia Comillas",
+    "source": "baseline"
+   },
+   {
+    "id": "d22cce5c-c5fb-46a2-a64c-399770f64b11",
+    "name": "Juan Gonzalez Magdalena",
+    "headline": "Data Scientist | AI Engineer | Software Development for ML & LLMs @ManagementSolutions",
+    "reason": "Los dos estudiasteis en Universidad Pontificia Comillas",
+    "source": "baseline"
+   }
+  ]
+ },
+ {
+  "id": "7b9209b6-0d48-421b-85d2-7082a5b2413d",
+  "kind": "room",
+  "name": "Marcos Laina",
+  "role": "participant",
+  "team": "Random",
+  "org": null,
+  "headline": "Head of Engineering",
+  "location": "Madrid, Comunidad de Madrid, España",
+  "avatar_url": "https://visum-images.fra1.cdn.digitaloceanspaces.com/profile-photos/prs_01kbdb822me88tjpafrcr70nkt",
+  "linkedin_url": "https://www.linkedin.com/in/mlaina/",
+  "about": "Profesional en tecnología con una curiosidad innata hacia las tecnologías emergentes, negocio, startups e Inteligencia Artificial. Poseo experiencia en herramientas y tecnologías clave como Next.js, Node.js, React y AWS. Jugador de equipo, busco continuamente innovar y adaptarme a los cambios en el sector tecnológico. Next.js • Node.js • Tailwind CSS • Amazon Web Services (AWS)",
+  "experience": [
+   {
+    "company": "Loud Intelligence",
+    "role": "Head of Engineering",
+    "dates": "jul. de 2025 - oct. de 2026",
+    "current": false
+   },
+   {
+    "company": "Loud Intelligence",
+    "role": "Software Engineer",
+    "dates": "dic. de 2023 - jul. de 2025",
+    "current": false
+   },
+   {
+    "company": "Calyza",
+    "role": "Cofundador",
+    "dates": "ene. de 2023 - ene. de 2025",
+    "current": false
+   },
+   {
+    "company": "Bitseat",
+    "role": "Senior Software Engineer",
+    "dates": "dic. de 2022 - sept. de 2023",
+    "current": false
+   }
+  ],
+  "education": [
+   {
+    "school": "Universidad Complutense de Madrid",
+    "degree": "Grado en Ingeniería, Ingeniería informática"
+   }
+  ],
+  "skills": [
+   "AI",
+   "Python"
+  ],
+  "projects": [
+   {
+    "name": "Calyza",
+    "url": "https://startups.madrimasd.org/emprendedores/empresa/detalle/35719-calyza/",
+    "summary": "SaaS B2B proptech (2023) para arquitectos e interioristas: gestión de proyectos y productos. El dominio calyza.com hoy redirige a una venta de dominio (posible cierre, HIPÓTESIS)."
+   },
+   {
+    "name": "Find The Way",
+    "url": "https://github.com/red-ribbon/findtheway",
+    "summary": "Videojuego (C#) para estimular y estudiar orientación espacial y memoria en mayores de 65, con asesoría de psicólogas (mar 2017)."
+   },
+   {
+    "name": "Memogames",
+    "url": "https://github.com/mlaina/memogames",
+    "summary": "Juego de recuerdo y localización de objetos para personas mayores (estimulación cognitiva), 2017."
+   }
+  ],
+  "github": {
+   "login": "mlaina",
+   "url": "https://github.com/mlaina",
+   "languages": [
+    "JavaScript",
+    "HTML",
+    "TypeScript"
+   ]
+  },
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Equipo «Random» en este hackathon",
+    "source": "BuilderBase"
+   },
+   {
+    "text": "Antes: Head of Engineering en Loud Intelligence",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Antes: Software Engineer en Loud Intelligence",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universidad Complutense de Madrid, Grado en Ingeniería, Ingeniería informática",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Proyecto: Calyza",
+    "source": "https://startups.madrimasd.org/emprendedores/empresa/detalle/35719-calyza/"
+   },
+   {
+    "text": "Proyecto: Find The Way",
+    "source": "https://github.com/red-ribbon/findtheway"
+   },
+   {
+    "text": "GitHub @mlaina (JavaScript, HTML, TypeScript)",
+    "source": "GitHub"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": [
+   {
+    "id": "84e428d3-6f5f-4bab-842e-2187e471b5b8",
+    "name": "Alex Aguirre",
+    "headline": "Ingeniero de IA aplicada | Agentes y software con IA en producción, probados como lo haría un atacante | Verificado en ciberseguridad por Anthropic y OpenAI |…",
+    "reason": "Los dos estudiasteis en Universidad Complutense de Madrid",
+    "source": "baseline"
+   },
+   {
+    "id": "804fd579-204e-4877-a3ca-8a2d6cf62566",
+    "name": "Claudia Lollobattista",
+    "headline": "Clinical Psychologist | AI Builder | Human Rights Advocate | @Nova member | Researcher exploring the intersection of brain science, technology and women’s…",
+    "reason": "Los dos estudiasteis en Universidad Complutense de Madrid",
+    "source": "baseline"
+   },
+   {
+    "id": "fb67bfb1-4f17-4d81-9cf9-23b6dd801071",
+    "name": "Eduardo Labrador Santos",
+    "headline": "Ing. Informática + ADE | Nova Talent - YEC Member",
+    "reason": "Los dos trabajáis con Python",
+    "source": "baseline"
+   }
+  ]
+ },
+ {
+  "id": "d9b8d5b6-8009-45fb-b942-8257ec737992",
+  "kind": "room",
+  "name": "Mario Castro",
+  "role": "participant",
+  "team": "M&Ms",
+  "org": null,
+  "headline": "Industrial Engineering Student at Universidad Carlos III de Madrid",
+  "location": "Madrid, Comunidad de Madrid, España",
+  "avatar_url": "https://visum-images.fra1.cdn.digitaloceanspaces.com/profile-photos/prs_01kfgtrr60exjbtn300we9cyhk",
+  "linkedin_url": "https://www.linkedin.com/in/mario-castro-uc3m",
+  "about": "",
+  "experience": [
+   {
+    "company": "Nova",
+    "role": "Member",
+    "dates": "jun. de 2026 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Minsait",
+    "role": "Business Strategy Consultant Intern",
+    "dates": "feb. de 2026 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Open UC3M",
+    "role": "Team Lead",
+    "dates": "sept. de 2024 - actualidad",
+    "current": true
+   },
+   {
+    "company": "UC3M Consulting+",
+    "role": "Member of Consulting Staff",
+    "dates": "nov. de 2023 - actualidad",
+    "current": true
+   }
+  ],
+  "education": [
+   {
+    "school": "Universidad Carlos III de Madrid",
+    "degree": "industrial engineering , Engineering/Industrial Management"
+   },
+   {
+    "school": "University of Colorado Boulder",
+    "degree": "Industrial Engineering"
+   }
+  ],
+  "skills": [
+   "Cloud Firestore",
+   "Team Leadership"
+  ],
+  "projects": [
+   {
+    "name": "Open uc3m (app)",
+    "url": "https://apps.apple.com/es/app/open-uc3m/id6744056197",
+    "summary": "Red social y agenda de asociaciones y eventos de la UC3M hecha por estudiantes. Publicada el 18/04/2025; versión 2.6.3; 15 valoraciones (4,7); la v2 (feb. 2026) añadió…"
+   },
+   {
+    "name": "Open uc3m (Android)",
+    "url": "https://play.google.com/store/apps/details?id=com.open.openuc3m_production",
+    "summary": "Versión para Google Play."
+   }
+  ],
+  "github": null,
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Equipo «M&Ms» en este hackathon",
+    "source": "BuilderBase"
+   },
+   {
+    "text": "Ahora: Member en Nova",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Ahora: Business Strategy Consultant Intern en Minsait",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universidad Carlos III de Madrid, industrial engineering , Engineering/Industrial Management",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: University of Colorado Boulder, Industrial Engineering",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Proyecto: Open uc3m (app)",
+    "source": "https://apps.apple.com/es/app/open-uc3m/id6744056197"
+   },
+   {
+    "text": "Proyecto: Open uc3m (Android)",
+    "source": "https://play.google.com/store/apps/details?id=com.open.openuc3m_production"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": [
+   {
+    "id": "629745d0-1522-4578-904f-c141f86eeeab",
+    "name": "Hector Moyano Velez",
+    "headline": "AI Builder Engineer · Founder @ Respondo",
+    "reason": "Los dos habéis pasado por Minsait",
+    "source": "baseline"
+   },
+   {
+    "id": "b56d4a0f-312f-4a4c-bb60-cc40339ac40b",
+    "name": "Álvaro Carpintero López",
+    "headline": "Co-founder & Software Engineer @ laaabs. | Computer Science Engineering @ UC3M",
+    "reason": "Los dos estudiasteis en Universidad Carlos III de Madrid",
+    "source": "baseline"
+   },
+   {
+    "id": "71c71e9c-411f-4ce2-88c9-a7301fec437b",
+    "name": "Ángel Martín",
+    "headline": "Internal Agents @ Causa Prima | Founder @ laaabs.",
+    "reason": "Los dos estudiasteis en Universidad Carlos III de Madrid",
+    "source": "baseline"
+   }
+  ]
+ },
+ {
+  "id": "3e64bd82-07a9-47ef-a34f-e36603352f84",
+  "kind": "room",
+  "name": "Mario Medrano Paredes",
+  "role": "participant",
+  "team": "Tokenmaxxers",
+  "org": null,
+  "headline": "Cofounder @ Caudals · MSc Telecommunications Engineering",
+  "location": "Valladolid y alrededores",
+  "avatar_url": "https://visum-images.fra1.cdn.digitaloceanspaces.com/profile-photos/prs_01kgqky437fsfb9kjty43knf9m",
+  "linkedin_url": "https://linkedin.com/in/medpar",
+  "about": "Telecommunications Engineer specializing in deep learning, with hands-on experience in computer vision, LLMs, AI agents, and data processing. I am proactive, rigourous, and well-organized, with a strong commitment to continuous learning and professional growth. I thrive on complex challenges, applying a solution-oriented mindset to deliver effective results.",
+  "experience": [
+   {
+    "company": "Caudals",
+    "role": "Cofounder",
+    "dates": "nov. de 2025 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Indra Group",
+    "role": "Applied AI Engineer",
+    "dates": "oct. de 2026 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Altia",
+    "role": "Applied AI Engineer",
+    "dates": "jul. de 2026 - sept. de 2026",
+    "current": false
+   },
+   {
+    "company": "ETSIT UVa",
+    "role": "Research Intern - Signal Theory, Communications and Telematics Engineering Group",
+    "dates": "oct. de 2024 - mar. de 2026",
+    "current": false
+   }
+  ],
+  "education": [
+   {
+    "school": "Universidad de Valladolid",
+    "degree": "Máster en Ingeniería de Telecomunicación"
+   },
+   {
+    "school": "Universidad de Valladolid",
+    "degree": "Grado en Ingeniería de Tecnologías de Telecomunicación"
+   }
+  ],
+  "skills": [
+   "Inteligencia artificial generativa",
+   "Emprendimiento"
+  ],
+  "projects": [
+   {
+    "name": "Caudals",
+    "url": "https://caudals.com/en",
+    "summary": "Evaluación de asistentes y agentes de IA con golden test sets desde la documentación del cliente, informes y datasets con expertos; respaldada por NVIDIA Inception, Claude for…"
+   },
+   {
+    "name": "Connected Vehicle Prototype (4G, IA y control autónomo)",
+    "url": "https://github.com/medpar/Autonomous-Connected-Vehicle",
+    "summary": "4G/LTE, visión por computador e inferencia en el edge para detectar señales y controlar un coche pequeño."
+   },
+   {
+    "name": "Gait Segmentation Model",
+    "url": "https://github.com/medpar/Gait-Segmentation-Model",
+    "summary": "BiLSTM para segmentar fases de la marcha (F1 > 80 %) y comparación de modelos de pose frente a IMU."
+   }
+  ],
+  "github": {
+   "login": "medpar",
+   "url": "https://github.com/medpar",
+   "languages": [
+    "Python",
+    "Swift",
+    "Rust"
+   ]
+  },
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Equipo «Tokenmaxxers» en este hackathon",
+    "source": "BuilderBase"
+   },
+   {
+    "text": "Ahora: Cofounder en Caudals",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Ahora: Applied AI Engineer en Indra Group",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universidad de Valladolid, Máster en Ingeniería de Telecomunicación",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universidad de Valladolid, Grado en Ingeniería de Tecnologías de Telecomunicación",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Proyecto: Caudals",
+    "source": "https://caudals.com/en"
+   },
+   {
+    "text": "Proyecto: Connected Vehicle Prototype (4G, IA y control autónomo)",
+    "source": "https://github.com/medpar/Autonomous-Connected-Vehicle"
+   },
+   {
+    "text": "GitHub @medpar (Python, Swift, Rust)",
+    "source": "GitHub"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": [
+   {
+    "id": "d22cce5c-c5fb-46a2-a64c-399770f64b11",
+    "name": "Juan Gonzalez Magdalena",
+    "headline": "Data Scientist | AI Engineer | Software Development for ML & LLMs @ManagementSolutions",
+    "reason": "Los dos estudiasteis en Universidad de Valladolid",
+    "source": "baseline"
+   },
+   {
+    "id": "8fd43c92-417e-4a65-93d5-e1570b77a05d",
+    "name": "Simeón Martín Kupriyenko",
+    "headline": "AI Engineer @ Sopra Steria | Agentic AI & End-to-End Software Delivery | RAISE Hackathon Winner | MSc Artificial Intelligence",
+    "reason": "Los dos estudiasteis en Universidad de Valladolid",
+    "source": "baseline"
+   }
+  ]
+ },
+ {
+  "id": "afcc9ad2-1842-47ac-be85-318e7b01df32",
+  "kind": "room",
+  "name": "Maytee",
+  "role": "participant",
+  "team": "RecIprocA",
+  "org": null,
+  "headline": "",
+  "location": null,
+  "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocJbJba4uUVLt30K8msy85FevqNHNayzFsIrOmVwOMkOcrZ6bqZp=s96-c",
+  "linkedin_url": null,
+  "about": "",
+  "experience": [],
+  "education": [],
+  "skills": [],
+  "projects": [],
+  "github": null,
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Equipo «RecIprocA» en este hackathon",
+    "source": "BuilderBase"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": []
+ },
+ {
+  "id": "dd18333f-e3dd-4dcd-8a52-751784208d8a",
+  "kind": "room",
+  "name": "Miguel Muelas Tenorio",
+  "role": "participant",
+  "team": "ReiNet",
+  "org": null,
+  "headline": "Senior Data Engineer | Data Architect · Plataformas de datos en la nube y agentes de IA",
+  "location": "Logroño, La Rioja, España",
+  "avatar_url": null,
+  "linkedin_url": "https://www.linkedin.com/in/miguel-muelas-tenorio-51251a271/",
+  "about": "Soy ingeniero de datos. Llevo más de cinco años en plataformas de datos en la nube para energía e industria, primero como desarrollador y después como arquitecto de soluciones. En Elliot Cloud integré plantas renovables de extremo a extremo (SCADA, APIs de proveedores y protocolos industriales) y llevé las bases de datos PostgreSQL de la plataforma, con tablas de varios TB y unos 300 millones de…",
+  "experience": [
+   {
+    "company": "Syneron Solutions",
+    "role": "Cloud Data Engineer",
+    "dates": "sept. de 2025 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Elliot Cloud",
+    "role": "Cloud Data Engineer | Solutions Architect",
+    "dates": "mar. de 2022 - ago. de 2025",
+    "current": false
+   },
+   {
+    "company": "GNOSS | Didactalia",
+    "role": "Software Developer",
+    "dates": "jul. de 2021 - feb. de 2022",
+    "current": false
+   }
+  ],
+  "education": [
+   {
+    "school": "Universidad de La Rioja",
+    "degree": "Ingeniería informática, Computer Science"
+   }
+  ],
+  "skills": [
+   "FastAPI",
+   "Modelado de datos"
+  ],
+  "projects": [
+   {
+    "name": "Porras Fantasy",
+    "url": "https://porrasfantasy.com/",
+    "summary": "Juego gratuito de porras de fútbol para grupos (Champions, Europa League, LaLiga): marcadores, cuadros eliminatorios, clasificaciones y ligas privadas, sin dinero real."
+   }
+  ],
+  "github": null,
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Equipo «ReiNet» en este hackathon",
+    "source": "BuilderBase"
+   },
+   {
+    "text": "Ahora: Cloud Data Engineer en Syneron Solutions",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Antes: Cloud Data Engineer | Solutions Architect en Elliot Cloud",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universidad de La Rioja, Ingeniería informática, Computer Science",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Proyecto: Porras Fantasy",
+    "source": "https://porrasfantasy.com/"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": [
+   {
+    "id": "1c3cf1f2-7810-4507-bb20-f879b998be5a",
+    "name": "Javier Milagro Caro",
+    "headline": "Mathematical Engineering & AI student (iMAT) @ Comillas ICAI · Founder of Rebotica: AI assistants for pharmacies",
+    "reason": "Los dos trabajáis con FastAPI",
+    "source": "baseline"
+   }
+  ]
+ },
+ {
+  "id": "ef4d2a36-baa4-4b9c-8885-e844e234feab",
+  "kind": "room",
+  "name": "Miguel Sánchez Velo",
+  "role": "participant",
+  "team": "M&Ms",
+  "org": null,
+  "headline": "Simulation engineer | AI Solutions | Sustainability",
+  "location": "Madrid, Comunidad de Madrid, España",
+  "avatar_url": "https://visum-images.fra1.cdn.digitaloceanspaces.com/profile-photos/prs_01khbsdvbaexarctbjgxtqrzbx",
+  "linkedin_url": "https://linkedin.com/in/miguel-sánchez-velo",
+  "about": "I’m an engineering-minded professional focused on turning AI from an interesting technology into practical improvements for technical teams. I identify repetitive, slow or fragmented workflows and explore where AI, automation and AI agents can create measurable value, while preserving the judgement, quality and reliability that engineering environments demand. I’m particularly interested in AI…",
+  "experience": [
+   {
+    "company": "Indra",
+    "role": "Simulation engineer",
+    "dates": "jun. de 2024 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Airbus Defence and Space",
+    "role": "Flight Physics Engineer",
+    "dates": "may. de 2023 - may. de 2024",
+    "current": false
+   },
+   {
+    "company": "Airbus",
+    "role": "Intern Flight Physics/Aerodynamics",
+    "dates": "mar. de 2022 - feb. de 2023",
+    "current": false
+   },
+   {
+    "company": "Volkswagen Motorsport GmbH",
+    "role": "Intern in Simulation Dept.",
+    "dates": "sept. de 2018 - ago. de 2019",
+    "current": false
+   }
+  ],
+  "education": [
+   {
+    "school": "Universidad Politécnica de Madrid",
+    "degree": "Máster Universitario en Ingeniería Aeornáutica"
+   },
+   {
+    "school": "Universidad Camilo José Cela",
+    "degree": "Máster de Formación Permanente: Gestión Organizacional en Entornos Digitales y Analítica de Datos"
+   }
+  ],
+  "skills": [
+   "Vehículos aéreos no tripulados",
+   "Ingeniería de diseño"
+  ],
+  "projects": [],
+  "github": null,
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Equipo «M&Ms» en este hackathon",
+    "source": "BuilderBase"
+   },
+   {
+    "text": "Ahora: Simulation engineer en Indra",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Antes: Flight Physics Engineer en Airbus Defence and Space",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universidad Politécnica de Madrid, Máster Universitario en Ingeniería Aeornáutica",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universidad Camilo José Cela, Máster de Formación Permanente: Gestión Organizacional en…",
+    "source": "LinkedIn"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": [
+   {
+    "id": "fb67bfb1-4f17-4d81-9cf9-23b6dd801071",
+    "name": "Eduardo Labrador Santos",
+    "headline": "Ing. Informática + ADE | Nova Talent - YEC Member",
+    "reason": "Los dos estudiasteis en Universidad Politécnica de Madrid",
+    "source": "baseline"
+   },
+   {
+    "id": "7b5de624-370b-4939-816d-a75b2b4ecbc9",
+    "name": "Iñaki Dellibarda Varela",
+    "headline": "Incoming PhD student in Robotics & AI (UPM, March 2027) | Predoctoral researcher at CSIC building LLM/VLM agents that control and supervise real robots |…",
+    "reason": "Los dos estudiasteis en Universidad Politécnica de Madrid",
+    "source": "baseline"
+   },
+   {
+    "id": "db6c22b3-65aa-48e9-ac2f-9547103e7db8",
+    "name": "Jin fa Zheng",
+    "headline": "Double Degree MSc Emotional Artificial Intelligence Politecnico di Milano & UPM| EIT Digital | Machine Learning & Deep Learning & Robotics",
+    "reason": "Los dos estudiasteis en Universidad Politécnica de Madrid",
+    "source": "baseline"
+   }
+  ]
+ },
+ {
+  "id": "b27768b4-2338-4adf-b7e7-f3642084d77e",
+  "kind": "room",
+  "name": "Njegos Jankovic",
+  "role": "participant",
+  "team": "Random",
+  "org": null,
+  "headline": "AI Engineer | PhD, Power Systems Stability | Production AI systems - Azure, LLM agents, MCP",
+  "location": "Madrid, Comunidad de Madrid, España",
+  "avatar_url": "https://visum-images.fra1.cdn.digitaloceanspaces.com/profile-photos/prs_01j8g6a37ber2t9pbatsrrzxp3",
+  "linkedin_url": "https://www.linkedin.com/in/njegosjankovic",
+  "about": "I'm an AI Engineer with a PhD in Power Systems Stability and 8+ years in control engineering. I am building and running production AI systems. I've shipped two AI systems in production: an internal AI-adoption analytics platform (Azure infrastructure, CI/CD, GDPR-compliant data design) and a company-wide AI request-intake agent. I built a multi-agent verification framework, and I currently work…",
+  "experience": [
+   {
+    "company": "Mjølner Informatics",
+    "role": "Artificial Intelligence Engineer",
+    "dates": "abr. de 2026 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Mjølner Informatics",
+    "role": "Control Engineer",
+    "dates": "nov. de 2024 - abr. de 2026",
+    "current": false
+   },
+   {
+    "company": "SepsaMedha",
+    "role": "Control Engineer - Power Electronics Converters",
+    "dates": "sept. de 2023 - nov. de 2024",
+    "current": false
+   },
+   {
+    "company": "IMDEA Energy",
+    "role": "Researcher - Control Power Electronics and Power System Stability",
+    "dates": "sept. de 2019 - ago. de 2023",
+    "current": false
+   }
+  ],
+  "education": [
+   {
+    "school": "Universidad Pontificia Comillas",
+    "degree": "PhD in Electrical Energy"
+   },
+   {
+    "school": "Faculty of Technical Sciences, University of Novi Sad",
+    "degree": "Master's degree, Electrical and Computer Engineering"
+   }
+  ],
+  "skills": [
+   "Artificial Intelligence (AI)",
+   "Continuous Integration and Continuous Delivery (CI/CD)"
+  ],
+  "projects": [],
+  "github": {
+   "login": "NjegosJankovic",
+   "url": "https://github.com/NjegosJankovic",
+   "languages": []
+  },
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Equipo «Random» en este hackathon",
+    "source": "BuilderBase"
+   },
+   {
+    "text": "Ahora: Artificial Intelligence Engineer en Mjølner Informatics",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Antes: Control Engineer en Mjølner Informatics",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universidad Pontificia Comillas, PhD in Electrical Energy",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Faculty of Technical Sciences, University of Novi Sad, Master's degree, Electrical and Computer Engineering",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "GitHub @NjegosJankovic",
+    "source": "GitHub"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": [
+   {
+    "id": "judge-ramon-rodriganez",
+    "name": "Ramón Rodrigáñez Riesco",
+    "headline": "Co-Founder & CEO at Nova, the global top talent network | Ex-BCGer | Lecturer at ICAI",
+    "reason": "Los dos estudiasteis en Universidad Pontificia Comillas",
+    "source": "baseline"
+   },
+   {
+    "id": "fb67bfb1-4f17-4d81-9cf9-23b6dd801071",
+    "name": "Eduardo Labrador Santos",
+    "headline": "Ing. Informática + ADE | Nova Talent - YEC Member",
+    "reason": "Los dos estudiasteis en Universidad Pontificia Comillas",
+    "source": "baseline"
+   },
+   {
+    "id": "1c3cf1f2-7810-4507-bb20-f879b998be5a",
+    "name": "Javier Milagro Caro",
+    "headline": "Mathematical Engineering & AI student (iMAT) @ Comillas ICAI · Founder of Rebotica: AI assistants for pharmacies",
+    "reason": "Los dos estudiasteis en Universidad Pontificia Comillas",
+    "source": "baseline"
+   }
+  ]
+ },
+ {
+  "id": "28640f43-6a7c-4e6b-a130-262e9e27c7c1",
+  "kind": "room",
+  "name": "Pablo Tuñón Laguna",
+  "role": "participant",
+  "team": "M&Ms",
+  "org": null,
+  "headline": "Mathematical Engineering and AI (iMAT) | Robotics and Computer Vision engineer",
+  "location": "Madrid, Comunidad de Madrid, España",
+  "avatar_url": "https://visum-images.fra1.cdn.digitaloceanspaces.com/profile-photos/prs_01kh9cd597emavtda2xzx1yqjk",
+  "linkedin_url": "https://www.linkedin.com/in/pablo-tuñón-laguna-ia-math-computer-vision-leadership-robotics-drones",
+  "about": "I co-founded an early-stage startup and lead its engineering as CTO. I'm responsible for software, machine learning, edge compute and infrastructure. I wrote our computer-vision stack myself, including the part that gets our models running on embedded GPUs. A few things I've built so far: - A real-time computer-vision pipeline in Python and OpenCV, running on embedded GPUs with TensorRT. - A…",
+  "experience": [
+   {
+    "company": "Stealth Startup",
+    "role": "Co-founder & CTO | Engineering Team Director | Computer Vision Engineer",
+    "dates": "jun. de 2026 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Associazione Diplomatici",
+    "role": "CWMUN Ambasador",
+    "dates": "abr. de 2026 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Universidad Pontificia Comillas ICAI-ICADE",
+    "role": "Engineering Team Director",
+    "dates": "oct. de 2024 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Universidad Pontificia Comillas ICAI-ICADE",
+    "role": "iMAT Mentor",
+    "dates": "sept. de 2024 - actualidad",
+    "current": true
+   }
+  ],
+  "education": [
+   {
+    "school": "Universidad Pontificia Comillas",
+    "degree": "Bachelor's degree in Mathematical Engineering and Artificial Intelligence (iMAT), Matemáticas e informática"
+   },
+   {
+    "school": "Change the World Academy",
+    "degree": "UNDP Delegate – Change the World Model United Nations (CWMUN)"
+   }
+  ],
+  "skills": [],
+  "projects": [
+   {
+    "name": "TorchRL: transforms ActionScaling y FlattenAction",
+    "url": "https://github.com/pytorch/rl/pull/3765",
+    "summary": "Dos PR fusionadas en pytorch/rl (#3765 y #3766, mayo 2026) que cierran la feature request #1209, abierta desde 2023."
+   },
+   {
+    "name": "FireCoopBench (TFG)",
+    "url": "https://github.com/Drakit0/Drakit0",
+    "summary": "Benchmark de aprendizaje por refuerzo multiagente para coordinar enjambres de drones contra incendios; una política entrenada con 3-10 drones resuelve con 15 sin reentrenar.…"
+   },
+   {
+    "name": "Silla de ruedas autónoma con IA (Comillas)",
+    "url": "https://github.com/Drakit0/distributed_system",
+    "summary": "Silla autónoma para personas con movilidad reducida en museos/oficinas; control por gestos, telemetría en tiempo real. El repo es el nodo ROS 2 de registro de topics."
+   }
+  ],
+  "github": {
+   "login": "Drakit0",
+   "url": "https://github.com/Drakit0",
+   "languages": [
+    "Python",
+    "Jupyter Notebook",
+    "JavaScript"
+   ]
+  },
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Equipo «M&Ms» en este hackathon",
+    "source": "BuilderBase"
+   },
+   {
+    "text": "Ahora: Co-founder & CTO | Engineering Team Director | Computer Vision Engineer en Stealth Startup",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Ahora: CWMUN Ambasador en Associazione Diplomatici",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universidad Pontificia Comillas, Bachelor's degree in Mathematical Engineering and…",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Change the World Academy, UNDP Delegate – Change the World Model United Nations…",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Proyecto: TorchRL: transforms ActionScaling y FlattenAction",
+    "source": "https://github.com/pytorch/rl/pull/3765"
+   },
+   {
+    "text": "Proyecto: FireCoopBench (TFG)",
+    "source": "https://github.com/Drakit0/Drakit0"
+   },
+   {
+    "text": "GitHub @Drakit0 (Python, Jupyter Notebook, JavaScript)",
+    "source": "GitHub"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": [
+   {
+    "id": "judge-ramon-rodriganez",
+    "name": "Ramón Rodrigáñez Riesco",
+    "headline": "Co-Founder & CEO at Nova, the global top talent network | Ex-BCGer | Lecturer at ICAI",
+    "reason": "Los dos habéis pasado por Universidad Pontificia Comillas ICAI-ICADE",
+    "source": "baseline"
+   },
+   {
+    "id": "fb67bfb1-4f17-4d81-9cf9-23b6dd801071",
+    "name": "Eduardo Labrador Santos",
+    "headline": "Ing. Informática + ADE | Nova Talent - YEC Member",
+    "reason": "Los dos estudiasteis en Universidad Pontificia Comillas",
+    "source": "baseline"
+   },
+   {
+    "id": "d22cce5c-c5fb-46a2-a64c-399770f64b11",
+    "name": "Juan Gonzalez Magdalena",
+    "headline": "Data Scientist | AI Engineer | Software Development for ML & LLMs @ManagementSolutions",
+    "reason": "Los dos estudiasteis en Universidad Pontificia Comillas",
+    "source": "baseline"
+   }
+  ]
+ },
+ {
+  "id": "83a80f91-1e5a-4b17-aff5-06758ed88898",
+  "kind": "room",
+  "name": "Paula Romero Simarro",
+  "role": "participant",
+  "team": "NetAI",
+  "org": null,
+  "headline": "AI Researcher @ Nextbit | Double Degree in Physics and Mathematics @ UV | Exchange student @ UPCité | Nova Talent Member",
+  "location": "España",
+  "avatar_url": "https://visum-images.fra1.cdn.digitaloceanspaces.com/profile-photos/prs_01kh11pmane1cs68f1pbenaf56",
+  "linkedin_url": "https://www.linkedin.com/in/paula-romero-simarro",
+  "about": "Double Degree in Physics & Mathematics | Specializing in Machine learning and AI. I combine the analytical foundation of a physicist and mathematician with practical experience deploying and optimizing open-source models. Currently working as an AI Researcher in Nextbit and inference provider, I thrive at the intersection of mathematical theory and hands-on technological implementation.",
+  "experience": [
+   {
+    "company": "Nextbit",
+    "role": "AI Researcher",
+    "dates": "jul. de 2026 - actualidad",
+    "current": true
+   }
+  ],
+  "education": [
+   {
+    "school": "Universitat de València",
+    "degree": "Doble Grado en Física y Matemáticas"
+   },
+   {
+    "school": "Université Paris Cité",
+    "degree": "Master en Mathématiques"
+   },
+   {
+    "school": "Étudiante d’échange",
+    "degree": "Capacidad analítica, Modélisation y 3 aptitudes más"
+   }
+  ],
+  "skills": [
+   "vllm",
+   "Validar",
+   "Inteligencia artificial"
+  ],
+  "projects": [
+   {
+    "name": "negotiation-engine",
+    "url": "https://github.com/pablo-albaladejo/negotiation-engine",
+    "summary": "Agentes negociadores del Team 2 para El Bazaar: el LLM habla y el código decide la cifra."
+   }
+  ],
+  "github": {
+   "login": "parosi",
+   "url": "https://github.com/parosi",
+   "languages": [
+    "Jupyter Notebook",
+    "MATLAB"
+   ]
+  },
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Equipo «NetAI» en este hackathon",
+    "source": "BuilderBase"
+   },
+   {
+    "text": "Ahora: AI Researcher en Nextbit",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universitat de València, Doble Grado en Física y Matemáticas",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Université Paris Cité, Master en Mathématiques",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Proyecto: negotiation-engine",
+    "source": "https://github.com/pablo-albaladejo/negotiation-engine"
+   },
+   {
+    "text": "GitHub @parosi (Jupyter Notebook, MATLAB)",
+    "source": "GitHub"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": [
+   {
+    "id": "84e428d3-6f5f-4bab-842e-2187e471b5b8",
+    "name": "Alex Aguirre",
+    "headline": "Ingeniero de IA aplicada | Agentes y software con IA en producción, probados como lo haría un atacante | Verificado en ciberseguridad por Anthropic y OpenAI |…",
+    "reason": "Los dos trabajáis con Validar",
+    "source": "baseline"
+   },
+   {
+    "id": "3225265c-1367-4ef4-a753-65b018767a82",
+    "name": "Antonio Rivero Toledo",
+    "headline": "AI Builder @ Impulso IA (Founder) | AI developer @ EDIBS",
+    "reason": "Los dos trabajáis con Inteligencia artificial",
+    "source": "baseline"
+   },
+   {
+    "id": "ed27238b-a456-4165-ad94-2a1e745275a3",
+    "name": "Enrique Cortina Bermúdez de Castro",
+    "headline": "Complex problem solver | Scientist making data work for businesses",
+    "reason": "Los dos trabajáis con Inteligencia artificial",
+    "source": "baseline"
+   }
+  ]
+ },
+ {
+  "id": "judge-ramon-rodriganez",
+  "kind": "room",
+  "name": "Ramón Rodrigáñez Riesco",
+  "role": "judge",
+  "team": null,
+  "org": "Nova",
+  "headline": "Co-Founder & CEO at Nova, the global top talent network | Ex-BCGer | Lecturer at ICAI",
+  "location": "Madrid, Comunidad de Madrid, España",
+  "avatar_url": null,
+  "linkedin_url": "https://www.linkedin.com/in/ramonrodriganez/",
+  "about": "Hey! I am Ramón, Co-Founder & CEO at Nova, the network that connects the most talented people in the world and helps recruiters source top talent faster and more effectively. 👉🏼 You can learn more about the network and apply to become a member here: www.novatalent.com. 👉🏼 You can learn more about Nova Recruiter, the world most advanced agentic platform to source top talent, and try it for free…",
+  "experience": [
+   {
+    "company": "Nova Talent",
+    "role": "Co-Founder & CEO",
+    "dates": "ene. de 2020 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Universidad Pontificia Comillas ICAI-ICADE",
+    "role": "Lecturer",
+    "dates": "sept. de 2020 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Bihar Batteries",
+    "role": "Angel Investor",
+    "dates": "mar. de 2024 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Cofrai",
+    "role": "Angel Investor",
+    "dates": "jun. de 2024 - actualidad",
+    "current": true
+   }
+  ],
+  "education": [
+   {
+    "school": "Columbia University",
+    "degree": "Master of Science (M.S.), Management Science & Engineering"
+   },
+   {
+    "school": "Universidad Pontificia Comillas",
+    "degree": "Master of Science (M.S.), Industrial Engineering"
+   },
+   {
+    "school": "https://www.icai.es/congresoicai/",
+    "degree": "Double Degree ICAI - Ecole Centrale Paris"
+   }
+  ],
+  "skills": [
+   "Recruiting",
+   "Artificial Intelligence (AI)"
+  ],
+  "projects": [],
+  "github": null,
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Jurado: CEO and co-founder en Nova",
+    "source": "Web del evento"
+   },
+   {
+    "text": "Ahora: Co-Founder & CEO en Nova Talent",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Ahora: Lecturer en Universidad Pontificia Comillas ICAI-ICADE",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Columbia University, Master of Science (M.S.), Management Science & Engineering",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universidad Pontificia Comillas, Master of Science (M.S.), Industrial Engineering",
+    "source": "LinkedIn"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": [
+   {
+    "id": "28640f43-6a7c-4e6b-a130-262e9e27c7c1",
+    "name": "Pablo Tuñón Laguna",
+    "headline": "Mathematical Engineering and AI (iMAT) | Robotics and Computer Vision engineer",
+    "reason": "Los dos habéis pasado por Universidad Pontificia Comillas ICAI-ICADE",
+    "source": "baseline"
+   },
+   {
+    "id": "b27768b4-2338-4adf-b7e7-f3642084d77e",
+    "name": "Njegos Jankovic",
+    "headline": "AI Engineer | PhD, Power Systems Stability | Production AI systems - Azure, LLM agents, MCP",
+    "reason": "Los dos estudiasteis en Universidad Pontificia Comillas",
+    "source": "baseline"
+   },
+   {
+    "id": "fb67bfb1-4f17-4d81-9cf9-23b6dd801071",
+    "name": "Eduardo Labrador Santos",
+    "headline": "Ing. Informática + ADE | Nova Talent - YEC Member",
+    "reason": "Los dos estudiasteis en Universidad Pontificia Comillas",
+    "source": "baseline"
+   }
+  ]
+ },
+ {
+  "id": "dcdfe41e-b4e0-4b1a-93c2-dae97c5d2ed3",
+  "kind": "room",
+  "name": "Ramses Maurice Contreras Sulbaran",
+  "role": "participant",
+  "team": null,
+  "org": null,
+  "headline": "Builder | USC, Bocconi & UC3M",
+  "location": "Madrid, Comunidad de Madrid, España",
+  "avatar_url": "https://visum-images.fra1.cdn.digitaloceanspaces.com/profile-photos/prs_01kdrwy247esk98sw5n8btgprt",
+  "linkedin_url": "https://www.linkedin.com/in/ramses-contreras-sulbaran/",
+  "about": "https://ramsescs.github.io/ Software engineer with experience managing large-scale enterprise datasets in Celonis and deploying production-grade optimization and generative AI tools. Skilled in Python, Docker, and Azure, with a passion for translating complex AI and data concepts into simple and actionable insights for business impact across EMEA and NAM.",
+  "experience": [
+   {
+    "company": "Evios",
+    "role": "Founding Engineer",
+    "dates": "abr. de 2026 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Celonis",
+    "role": "Process Intelligence and AI Consultant",
+    "dates": "sept. de 2024 - sept. de 2025",
+    "current": false
+   },
+   {
+    "company": "Celonis",
+    "role": "Data Scientist (Internal AI and Automation)",
+    "dates": "jul. de 2023 - sept. de 2024",
+    "current": false
+   },
+   {
+    "company": "180 Degrees Consulting",
+    "role": "Consultant",
+    "dates": "2021 – 2021",
+    "current": false
+   }
+  ],
+  "education": [
+   {
+    "school": "University of Southern California",
+    "degree": "Bachelor's degree - Exchange Student, Computer Science and Business"
+   },
+   {
+    "school": "Università Bocconi",
+    "degree": "Bachelor's degree - Erasmus Exchange Student, Computer Science and Business Management"
+   }
+  ],
+  "skills": [
+   "AWS Optimisation",
+   "Python (Programming Language)"
+  ],
+  "projects": [
+   {
+    "name": "Agente de voz de triaje para el SNS (TFG)",
+    "url": "https://github.com/ramsescs/sns-voice-agent-elevenlabs",
+    "summary": "Triaje telefónico con el protocolo SET aplicado en código (no por el modelo), guardarraíles de escalado, lenguas cooficiales y modo lento para mayores."
+   },
+   {
+    "name": "job-search-agent",
+    "url": "https://github.com/ramsescs/job-search-agent",
+    "summary": "Fork ampliado de career-ops: Claude Code llevando su búsqueda de empleo."
+   },
+   {
+    "name": "Planificador predictivo de envíos y optimizador de reposición (Celonis)",
+    "url": "https://ramsescs.github.io/",
+    "summary": "XGBoost + Google OR-Tools para un cliente logístico Fortune 500 (3 almacenes, >1M envíos): ~90 % menos tiempo de planificación y ~15 % menos retrasos."
+   }
+  ],
+  "github": {
+   "login": "ramsescs",
+   "url": "https://github.com/ramsescs",
+   "languages": [
+    "Python",
+    "JavaScript",
+    "HTML"
+   ]
+  },
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Ahora: Founding Engineer en Evios",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Antes: Process Intelligence and AI Consultant en Celonis",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: University of Southern California, Bachelor's degree - Exchange Student, Computer Science and…",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Università Bocconi, Bachelor's degree - Erasmus Exchange Student, Computer…",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Proyecto: Agente de voz de triaje para el SNS (TFG)",
+    "source": "https://github.com/ramsescs/sns-voice-agent-elevenlabs"
+   },
+   {
+    "text": "Proyecto: job-search-agent",
+    "source": "https://github.com/ramsescs/job-search-agent"
+   },
+   {
+    "text": "GitHub @ramsescs (Python, JavaScript, HTML)",
+    "source": "GitHub"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": []
+ },
+ {
+  "id": "a9911e5e-4186-427c-8454-adda6e894c9e",
+  "kind": "room",
+  "name": "Salome Shioshvili",
+  "role": "participant",
+  "team": "RecIprocA",
+  "org": null,
+  "headline": "CS & AI @ IE University | GDG President | Hackathon builder | Cala Comet",
+  "location": "España",
+  "avatar_url": "https://visum-images.fra1.cdn.digitaloceanspaces.com/profile-photos/prs_01jsek4av1ez7asbes9kc2whn7",
+  "linkedin_url": "https://www.linkedin.com/in/salome-shioshvili/",
+  "about": "Passionate explorer of AI and its transformative potential, with a strong foundation in front-end, mobile apps, game development, and full-stack. Committed to leading innovation in AI.",
+  "experience": [
+   {
+    "company": "Notion",
+    "role": "Campus Leader",
+    "dates": "sept. de 2026 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Google Developer Group - IE University",
+    "role": "Club President",
+    "dates": "sept. de 2025 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Google Developer Group - IE University",
+    "role": "Tech Guru Officer",
+    "dates": "sept. de 2024 - sept. de 2025",
+    "current": false
+   },
+   {
+    "company": "IE Big Data & AI Club",
+    "role": "Vice President",
+    "dates": "sept. de 2025 - actualidad",
+    "current": true
+   }
+  ],
+  "education": [
+   {
+    "school": "IE School of Science and Technology",
+    "degree": "Bachelor in Computer Science & Artificial Intelligence"
+   }
+  ],
+  "skills": [
+   "Software Development",
+   "Team Leadership"
+  ],
+  "projects": [
+   {
+    "name": "Talent Universe / Reciproca (hackathon Claude x Nova)",
+    "url": "https://github.com/madel-04/Reciproca",
+    "summary": "Networking basado en lo que puedes aportar, con caminos calientes por tu red."
+   },
+   {
+    "name": "Siesta: Listen, Look, Send (EDTH Paris 2026)",
+    "url": "https://github.com/salomeshioshvili/EU_DEFENSE_HACKATON",
+    "summary": "Detección y seguimiento de drones por vídeo y audio (RF-DETR, AudioSet) para el track de Axelera."
+   }
+  ],
+  "github": {
+   "login": "salomeshioshvili",
+   "url": "https://github.com/salomeshioshvili",
+   "languages": [
+    "Python",
+    "JavaScript",
+    "TypeScript"
+   ]
+  },
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Equipo «RecIprocA» en este hackathon",
+    "source": "BuilderBase"
+   },
+   {
+    "text": "Ahora: Campus Leader en Notion",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Ahora: Club President en Google Developer Group - IE University",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: IE School of Science and Technology, Bachelor in Computer Science & Artificial Intelligence",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Proyecto: Talent Universe / Reciproca (hackathon Claude x Nova)",
+    "source": "https://github.com/madel-04/Reciproca"
+   },
+   {
+    "text": "Proyecto: Siesta: Listen, Look, Send (EDTH Paris 2026)",
+    "source": "https://github.com/salomeshioshvili/EU_DEFENSE_HACKATON"
+   },
+   {
+    "text": "GitHub @salomeshioshvili (Python, JavaScript, TypeScript)",
+    "source": "GitHub"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": [
+   {
+    "id": "d9b8d5b6-8009-45fb-b942-8257ec737992",
+    "name": "Mario Castro",
+    "headline": "Industrial Engineering Student at Universidad Carlos III de Madrid",
+    "reason": "Los dos trabajáis con Team Leadership",
+    "source": "baseline"
+   }
+  ]
+ },
+ {
+  "id": "e79841cb-fb03-4333-8aba-de90013d783d",
+  "kind": "room",
+  "name": "Sergio González García",
+  "role": "participant",
+  "team": "AGI by Sunday",
+  "org": null,
+  "headline": "IBM Consultant and Solution Architect",
+  "location": "España",
+  "avatar_url": "https://visum-images.fra1.cdn.digitaloceanspaces.com/profile-photos/prs_01jkx7j71gekesyfpnvsd54b78",
+  "linkedin_url": "https://www.linkedin.com/in/sergio-gonz%C3%A1lez-garc%C3%ADa-2605851a6/",
+  "about": "",
+  "experience": [
+   {
+    "company": "IBM",
+    "role": "Technology Transformation Consultant and Solution Architect",
+    "dates": "sept. de 2023 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Accenture Song",
+    "role": "Frontend Developer",
+    "dates": "sept. de 2021 - jun. de 2022",
+    "current": false
+   },
+   {
+    "company": "Interactive Media Showcase",
+    "role": "Marketing Committee Director",
+    "dates": "oct. de 2020 - jun. de 2021",
+    "current": false
+   }
+  ],
+  "education": [
+   {
+    "school": "University of York",
+    "degree": "BSc, Interactive Media with Year in Industry"
+   },
+   {
+    "school": "University of St Andrews",
+    "degree": "Summer Course, Physics, Maths and Computer Science"
+   }
+  ],
+  "skills": [
+   "Product ownership",
+   "Registered Product Owner",
+   "Algorithms"
+  ],
+  "projects": [
+   {
+    "name": "Proyecto MarTech/CRO de IBM iX para un gran retailer español",
+    "url": "https://www.linkedin.com/in/sergio-gonz%C3%A1lez-garc%C3%ADa-2605851a6/",
+    "summary": "Optimización de conversión con analítica (FullStory, Tealeaf, Quantum Metric, Contentsquare, Google Analytics)."
+   }
+  ],
+  "github": null,
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Equipo «AGI by Sunday» en este hackathon",
+    "source": "BuilderBase"
+   },
+   {
+    "text": "Ahora: Technology Transformation Consultant and Solution Architect en IBM",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Antes: Frontend Developer en Accenture Song",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: University of York, BSc, Interactive Media with Year in Industry",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: University of St Andrews, Summer Course, Physics, Maths and Computer Science",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Proyecto: Proyecto MarTech/CRO de IBM iX para un gran retailer español",
+    "source": "https://www.linkedin.com/in/sergio-gonz%C3%A1lez-garc%C3%ADa-2605851a6/"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": []
+ },
+ {
+  "id": "8fd43c92-417e-4a65-93d5-e1570b77a05d",
+  "kind": "room",
+  "name": "Simeón Martín Kupriyenko",
+  "role": "participant",
+  "team": "Greedy",
+  "org": null,
+  "headline": "AI Engineer @ Sopra Steria | Agentic AI & End-to-End Software Delivery | RAISE Hackathon Winner | MSc Artificial Intelligence",
+  "location": "Madrid, Comunidad de Madrid, España",
+  "avatar_url": "https://lh3.googleusercontent.com/a/ACg8ocImI62ZeziLmv9wQB6oc73XZ6XU26WT8UCLfok8pUnu7PaFS54T=s96-c",
+  "linkedin_url": "https://www.linkedin.com/in/simeonmk",
+  "about": "Outstanding AI engineering is mostly knowing when not to reach for the model, and using it with precision when you do. I learned it at HORSE Powertrain. A business team handed me a historical parts database and asked me to \"predict prices with AI\". Once I understood the data, I knew a model would guess, not predict. So I built a transparent, deterministic pricing engine instead. Quotes went from…",
+  "experience": [
+   {
+    "company": "Sopra Steria",
+    "role": "AI Engineer",
+    "dates": "sept. de 2026 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Horse Powertrain",
+    "role": "Forward Deployed Engineer",
+    "dates": "abr. de 2025 - sept. de 2026",
+    "current": false
+   }
+  ],
+  "education": [
+   {
+    "school": "UNIR-Universidad Internacional de La Rioja",
+    "degree": "Master's Degree, Artificial Intelligence"
+   },
+   {
+    "school": "Universidad de Valladolid",
+    "degree": "Bachelor's Degree, Telecommunications Engineering"
+   },
+   {
+    "school": "▸ AI research and project management",
+    "degree": "Plus the additional module focused in Artificial Intelligence and Data Engineering, covering the full data and model lifecycle, from ingestion to production:"
+   }
+  ],
+  "skills": [
+   "Stakeholder Management",
+   "TypeScript"
+  ],
+  "projects": [
+   {
+    "name": "Arc",
+    "url": "https://github.com/aminssutt/Arc",
+    "summary": "Sistema multiagente para fallos en emplazamientos telecom: diagnostica con la documentación del operador, asigna al técnico adecuado y re-diagnostica si el técnico discrepa (track…"
+   },
+   {
+    "name": "Motor de precios y estimador CAPEX/OPEX (HORSE Powertrain)",
+    "url": "https://www.linkedin.com/in/simeonmk",
+    "summary": "Motor de precios determinista (presupuestos de 14 a 3 días), estimador CAPEX/OPEX 94% más rápido y dashboards SPC en fundición, en GCP."
+   },
+   {
+    "name": "Núcleo de razonamiento AIOps multiagente (Sopra Steria)",
+    "url": "https://www.linkedin.com/in/simeonmk",
+    "summary": "LangGraph, harness de evaluación Ollama/Azure OpenAI, OpenTelemetry, guardrails y servidor MCP para la causa raíz de incidencias IT."
+   }
+  ],
+  "github": {
+   "login": "simerugby",
+   "url": "https://github.com/simerugby",
+   "languages": [
+    "Python",
+    "TypeScript",
+    "C#"
+   ]
+  },
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Equipo «Greedy» en este hackathon",
+    "source": "BuilderBase"
+   },
+   {
+    "text": "Ahora: AI Engineer en Sopra Steria",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Antes: Forward Deployed Engineer en Horse Powertrain",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: UNIR-Universidad Internacional de La Rioja, Master's Degree, Artificial Intelligence",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: Universidad de Valladolid, Bachelor's Degree, Telecommunications Engineering",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Proyecto: Arc",
+    "source": "https://github.com/aminssutt/Arc"
+   },
+   {
+    "text": "Proyecto: Motor de precios y estimador CAPEX/OPEX (HORSE Powertrain)",
+    "source": "https://www.linkedin.com/in/simeonmk"
+   },
+   {
+    "text": "GitHub @simerugby (Python, TypeScript, C#)",
+    "source": "GitHub"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": [
+   {
+    "id": "6f9be528-d809-4c95-9a2e-b7b0fa8c3810",
+    "name": "Alonso Sandoval",
+    "headline": "Co-Founder at Caudals | Evaluation of enterprise AI systems | Telecom engineer, 42 Madrid",
+    "reason": "Los dos estudiasteis en Universidad de Valladolid",
+    "source": "baseline"
+   },
+   {
+    "id": "d22cce5c-c5fb-46a2-a64c-399770f64b11",
+    "name": "Juan Gonzalez Magdalena",
+    "headline": "Data Scientist | AI Engineer | Software Development for ML & LLMs @ManagementSolutions",
+    "reason": "Los dos estudiasteis en Universidad de Valladolid",
+    "source": "baseline"
+   },
+   {
+    "id": "3e64bd82-07a9-47ef-a34f-e36603352f84",
+    "name": "Mario Medrano Paredes",
+    "headline": "Cofounder @ Caudals · MSc Telecommunications Engineering",
+    "reason": "Los dos estudiasteis en Universidad de Valladolid",
+    "source": "baseline"
+   }
+  ]
+ },
+ {
+  "id": "a40e33f8-aef1-435f-8de2-7035fc88ac6b",
+  "kind": "room",
+  "name": "Tina Azimi",
+  "role": "participant",
+  "team": "NetAI",
+  "org": null,
+  "headline": "Senior Full Stack Software Engineer | React, TypeScript, Node.js | AI-assisted development | Remote, US and EU time zones",
+  "location": "Madrid, Comunidad de Madrid, España",
+  "avatar_url": "https://visum-images.fra1.cdn.digitaloceanspaces.com/profile-photos/prs_01jz0tnnx4ead9yyrh2vebs72b",
+  "linkedin_url": "https://www.linkedin.com/in/tina-azimi/",
+  "about": "Senior full stack engineer with 12 years building production web platforms in React, TypeScript, Next.js and Node.js for some of Australia's largest banks, insurers, retailers and media brands. Now based in Madrid and working remotely with international teams. Technical professional specialising in SaaS product delivery, full-stack development, AI-powered solutions, and technical leadership.…",
+  "experience": [
+   {
+    "company": "GTT",
+    "role": "Software Engineer (Full Stack)",
+    "dates": "feb. de 2026 - actualidad",
+    "current": true
+   },
+   {
+    "company": "Descanso profesional",
+    "role": "Traslado",
+    "dates": "jul. de 2025 - ene. de 2026",
+    "current": false
+   },
+   {
+    "company": "Scentre Group (Owner and Operator of Westfield in Aus and NZ)",
+    "role": "Software Engineer (Full Stack)",
+    "dates": "jul. de 2021 - jun. de 2025",
+    "current": false
+   },
+   {
+    "company": "Zimi Tech",
+    "role": "Senior Software Engineer | Project Manager",
+    "dates": "jun. de 2017 - sept. de 2024",
+    "current": false
+   }
+  ],
+  "education": [
+   {
+    "school": "University",
+    "degree": "Bachelor's degree, Electrical Engineering - Electronics"
+   }
+  ],
+  "skills": [
+   "Web Accessibility",
+   "Web Performance Optimization"
+  ],
+  "projects": [
+   {
+    "name": "Pet Hamper",
+    "url": "https://pethamper.com.au",
+    "summary": "E-commerce de cestas regalo de lujo para perros con productos australianos, lanzado en abril de 2021 en Sídney."
+   },
+   {
+    "name": "Prompt Hub AI",
+    "url": "https://prompt-hub-ai.vercel.app/",
+    "summary": "Demo pública para guardar y descubrir prompts."
+   }
+  ],
+  "github": {
+   "login": "azimitina",
+   "url": "https://github.com/azimitina",
+   "languages": [
+    "JavaScript",
+    "TypeScript",
+    "Python"
+   ]
+  },
+  "hackathons": [],
+  "facts": [
+   {
+    "text": "Equipo «NetAI» en este hackathon",
+    "source": "BuilderBase"
+   },
+   {
+    "text": "Ahora: Software Engineer (Full Stack) en GTT",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Antes: Traslado en Descanso profesional",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Estudios: University, Bachelor's degree, Electrical Engineering - Electronics",
+    "source": "LinkedIn"
+   },
+   {
+    "text": "Proyecto: Pet Hamper",
+    "source": "https://pethamper.com.au"
+   },
+   {
+    "text": "Proyecto: Prompt Hub AI",
+    "source": "https://prompt-hub-ai.vercel.app/"
+   },
+   {
+    "text": "GitHub @azimitina (JavaScript, TypeScript, Python)",
+    "source": "GitHub"
+   }
+  ],
+  "looking_for": null,
+  "can_offer": null,
+  "matches": []
+ }
+]
