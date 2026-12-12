@@ -1,0 +1,18 @@
+{
+  "fuente": "Luma Discover, lugar Madrid (discplace-03jiEcS4mvwJuDa), vía Firecrawl Alexandria luma-com/events/discover_events",
+  "consultado": "2026-12-12",
+  "nota": "Eventos públicos reales. Para la demo se pueden refrescar en vivo con la misma llamada.",
+  "eventos": [
+    {"nombre": "Pop-Up Market in The Miners San Bernardo Coffee", "inicio": "2026-12-13T09:00:00Z", "lugar": "The Miners Coffee San Bernardo, Chamberí", "inscritos": 29, "gratis": true, "aprobacion": false, "calendario": "Personal", "url": "https://luma.com/hy46b4s4"},
+    {"nombre": "Grok Bot Madrid Workshop #2", "inicio": "2026-12-14T16:00:00Z", "lugar": "Madrid", "inscritos": 35, "gratis": true, "aprobacion": true, "calendario": "SpaceXSI for Madrid, Spain", "anfitriones": ["Felipe Basurto", "AI Founders"], "url": "https://luma.com/grokbotmadrid3"},
+    {"nombre": "Christmas Ritual: Somatic Sweat, Run + After Party", "inicio": "2026-12-15T18:00:00Z", "lugar": "Say No More, Gran Vía 11", "inscritos": 0, "gratis": true, "aprobacion": false, "calendario": "Nômade Temple Madrid", "url": "https://luma.com/nmade-meso"},
+    {"nombre": "La buena vecindad: lecturas de patio", "inicio": "2026-12-15T18:00:00Z", "lugar": "Infinito Delicias, Arganzuela", "inscritos": 0, "gratis": true, "aprobacion": false, "calendario": "Infinito Delicias", "url": "https://luma.com/qlkfdoup"},
+    {"nombre": "El poder de tu imagen", "inicio": "2026-12-15T18:30:00Z", "lugar": "Terraza Hotel Emperador, Gran Vía 53", "inscritos": 36, "gratis": true, "aprobacion": false, "calendario": "Personal", "url": "https://luma.com/ahyiz8ta"},
+    {"nombre": "mad.builders café X AI Founders Week", "inicio": "2026-12-17T09:00:00Z", "lugar": "MIL (Madrid Innovation Lab), Bravo Murillo 39", "inscritos": 16, "gratis": true, "aprobacion": true, "calendario": "Mad Builders", "anfitriones": ["Txema Puch", "AI Founders", "Alvaro Fragoso"], "url": "https://luma.com/pc0lcrrv"},
+    {"nombre": "ME | WREATHS, HOT CHOCOLATE & CHRISTMAS MAGIC", "inicio": "2026-12-17T10:00:00Z", "lugar": "Deluem, Salamanca", "inscritos": 0, "gratis": false, "aprobacion": true, "calendario": "Personal", "url": "https://luma.com/CHRISTMASMAGIC"},
+    {"nombre": "6k Social Run Xmas Edition", "inicio": "2026-12-19T09:30:00Z", "lugar": "Brownie Coffee Club, Hermosilla 26", "inscritos": 9, "gratis": true, "aprobacion": false, "calendario": "Personal", "url": "https://luma.com/phzhicd0"},
+    {"nombre": "Bisagra", "inicio": "2026-12-20T09:45:00Z", "lugar": "C. de Juan de Dios 9, Centro", "inscritos": 4, "gratis": false, "aprobacion": true, "calendario": "Personal", "url": "https://luma.com/ans8c955"},
+    {"nombre": "Christmas Evening w/ the Girls", "inicio": "2026-12-20T16:30:00Z", "lugar": "BAMA Sport Core, Centro", "inscritos": 6, "gratis": false, "aprobacion": false, "calendario": "Anta Girls Club", "url": "https://luma.com/ujdkn8n9"},
+    {"nombre": "Veintisiete - Baile de Mascaras", "inicio": "2026-12-31T22:59:00Z", "lugar": "Nômade Temple Madrid, Gran Vía 11", "inscritos": 0, "gratis": false, "aprobacion": false, "calendario": "Nômade Temple Madrid", "url": "https://luma.com/nmade-fnwg"}
+  ]
+}

@@ -1,0 +1,331 @@
+{
+"judge-cristian-garcia": {
+"titular": "CPO at Nova: AI recruiting product (Nova Recruiter)",
+"ofrece": ["Product feedback on AI applied to talent and recruiting", "A view on how to bring AI agents into a B2B product"],
+"busca": ["Likely: AI projects with real traction and good product judgment"],
+"hechos": ["Is Chief Product Officer at Nova.", "Nova launched Nova Recruiter, an AI and agent-based talent sourcing platform, in beta in December 2025 and publicly in April 2026.", "Nova Recruiter searches over 800M profiles, ranks them by merit and automates multichannel outreach.", "His public profile describes him as CPO of Nova, building AI recruiting."],
+"nota": "Identity based on role and company (CPO of Nova). LinkedIn was not scraped; only the search engine snippet was used."
+},
+"ed27238b-a456-4165-ad94-2a1e745275a3": {
+"titular": "Data and strategy profile with multinational experience since 2012",
+"ofrece": ["Strategy and business vision close to management", "Analytics and automation experience in multinationals"],
+"busca": [],
+"hechos": ["Has worked as a Data Manager and in strategy since 2012 at several companies.", "Has worked in multinational environments and close to management positions.", "Collaborates on humanitarian projects to help people in need."],
+"nota": "Only a first name and a generic bio with no specific company; no web search was done to avoid mixing up identities."
+},
+"afbc88fe-adbb-4af4-9ea6-554bc2514cd6": {
+"titular": "Software Engineer at Align Technology",
+"ofrece": ["Software engineering at a health technology company"],
+"busca": [],
+"hechos": ["Is a Software Engineer at Align Technology."],
+"nota": "One-line bio; no web search done."
+},
+"74efd689-ddbe-4720-94da-8dc727da9502": {
+"titular": "Member of the Greedy team",
+"ofrece": [],
+"busca": [],
+"hechos": [],
+"nota": "No bio; no web search done. The LinkedIn URL suggests a link to UC3M, but this is not confirmed."
+},
+"7a6b06d5-f159-4846-9147-576cf08d2eb5": {
+"titular": "Co-founder of an AI startup; designs and deploys agents",
+"ofrece": ["Designing, evaluating and taking AI agents to production", "Work with Claude Code, Codex, MCP, the Claude API and Python", "End-to-end client experience: problem, architecture, deployment and training"],
+"busca": ["Bring his builder mindset to companies defining the next years of AI"],
+"hechos": ["Co-founded an AI startup in just over a year.", "Designed an agent system whose Jenkins finding was rewarded.", "Competed in an OpenAI research challenge.", "Has been starting businesses since he was 14.", "Studies Data Analysis and Business at Universidad Francisco de Vitoria, with a minor in AI and Data Science."],
+"nota": "Web searches only returned people with other names (Manuel Asenjo, Fernando Asenjo); discarded. Profile based on the bio only. The team appears as 'Kenneth Ruiz' in the entry (looks like a person's name, not a team)."
+},
+"3225265c-1367-4ef4-a753-65b018767a82": {
+"titular": "AI builder: CRMs, SaaS and AI apps; AI builder at EDIBS",
+"ofrece": ["Building full-stack products with AI fast (CRM, automations, iOS apps)", "Custom lead-generation systems and CRMs for each business", "AI lead scoring and Stripe payment dashboards"],
+"busca": ["Likely: clients and projects with real problems to automate with AI"],
+"hechos": ["Is from Gran Canaria and lives between Madrid and Rotterdam; develops for EDIBS and Impulso IA.", "Has been an AI builder at EDIBS Business School since June 2026: internal CRM, Stripe payments dashboard and the virtual campus of Vértice Oposiciones.", "Built FunLead, an AI CRM with hybrid lead scoring and more than 5,000 leads managed.", "Author of Fintrk, an open-source AI finance app that reads bank statements (36+ banks).", "Has Ivenios (custom AI systems for companies) and Artios (alpha Mac app that alerts you when Claude Code or Codex are waiting).", "Says he has been building with AI since 2024 using Claude Code, with his own skills and agents."],
+"nota": "Identity confirmed: his own website cites EDIBS and the same projects as the bio."
+},
+"ef4d2a36-baa4-4b9c-8885-e844e234feab": {
+"titular": "Engineer focused on bringing AI and agents to technical and industrial teams",
+"ofrece": ["Spotting repetitive or fragmented workflows and automating them with AI", "AI adoption and process improvement in engineering and industrial settings"],
+"busca": ["Join teams that build and deploy useful AI solutions", "Connect with people working on applied AI, engineering transformation or intelligent automation"],
+"hechos": ["Focuses on turning AI into practical improvements for technical teams.", "Interested in AI adoption, workflow automation and digital transformation in industrial organizations."],
+"nota": "The bio names no company or specific project to verify identity; common name. No web search done."
+},
+"a40e33f8-aef1-435f-8de2-7035fc88ac6b": {
+"titular": "Senior full-stack engineer (React/Next.js), 12 years; now in Madrid, remote",
+"ofrece": ["Full-stack and front-end development with React, TypeScript, Next.js and Node", "Technical leadership and project management for SaaS products", "AI-assisted development with Claude and Gemini"],
+"busca": ["Senior full-stack or front-end remote roles with companies outside Spain"],
+"hechos": ["Has 12 years of experience building web platforms for major banks, insurers and retailers in Australia.", "Placed second at a global AI hackathon in Sydney with an AI job application platform.", "Led delivery of the Special Olympics USA sports platform and contributed to the Westfield retailer portal."],
+"nota": "GitHub attributed with reasonable confidence: same name, Spain and Australian banking/insurance (NAB, IAG, Macquarie) as in her bio. Her GitHub profile links a LinkedIn with a different slug (tina-azimi-197b346b) than the BuilderBase one. [GitHub removed: identity not confirmed from her own profile]"
+},
+"b27768b4-2338-4adf-b7e7-f3642084d77e": {
+"titular": "AI engineer with a PhD in power system stability",
+"ofrece": ["Taking AI systems to production (Azure, CI/CD, GDPR-compliant data)", "Multi-agent verification frameworks", "Knowledge of converter control and power grids"],
+"busca": ["Likely: contacts to commercialize an AI software evaluation product"],
+"hechos": ["Has a PhD in power system stability and more than 8 years in control engineering.", "Has put into production an internal AI adoption analytics platform and a company-wide AI request intake agent.", "Is working on commercializing an AI-based software evaluation product.", "Author of the paper on power oscillation damping that accounts for grid reconfiguration, with Comillas and IMDEA Energy, published in 2025 with SINTEF.", "His doctorate was a collaboration agreement between Universidad Pontificia Comillas and IMDEA Energy."],
+"nota": "Identity confirmed: the bio cites IMDEA Energy and SINTEF, which match the publications. The Scholar profile was not read, it only appeared in the search engine."
+},
+"a9911e5e-4186-427c-8454-adda6e894c9e": {
+"titular": "Front-end, mobile, game and full-stack developer, focused on AI",
+"ofrece": ["Front-end, mobile app and game development", "Full-stack development"],
+"busca": ["Likely: AI projects where she can lead innovation"],
+"hechos": ["Has a background in front-end, mobile apps, game development and full-stack.", "Describes herself as an explorer of AI and its transformative potential."],
+"nota": "Generic bio with no verifiable company or project; no web search done."
+},
+"6f9be528-d809-4c95-9a2e-b7b0fa8c3810": {
+"titular": "Co-founder of Caudals: evaluation of enterprise AI systems",
+"ofrece": ["Evaluating AI assistants, chatbots and agents with questions drawn from the client's documentation", "Answer validation with domain experts", "Telecommunications engineering perspective"],
+"busca": ["Likely: companies that want to measure the quality of their AI assistants"],
+"hechos": ["Is a co-founder of Caudals and evaluates enterprise AI systems.", "Is a telecommunications engineer and studies or studied at 42 Madrid.", "Caudals offers independent evaluation of AI assistants, chatbots and agents with questions from the client's own documentation and expert-validated answers."],
+"nota": "City Madrid inferred from 42 Madrid (not stated explicitly). Company Caudals identified by name and a description matching the bio; the website was not scraped, only the search engine snippet."
+},
+"d22cce5c-c5fb-46a2-a64c-399770f64b11": {
+"titular": "Data scientist and AI engineer in R&D at Management Solutions",
+"ofrece": ["Component-based modeling and Machine Learning workflows", "Integrating solutions with LLMs", "Data pipelines and remote sensing", "Self-sovereign identity (DIDs)"],
+"busca": [],
+"hechos": ["Is a computer and statistics engineer, focused on data science and applied AI.", "Works in R&D at Management Solutions, designing a component-based modeling tool for ML workflows and integrating LLMs.", "Was a Data Scientist at GRASP Global with remote sensing tools presented at the AGU 2022 conference (Chicago).", "At DigitelTS he developed a DID resolver published in the W3C Universal Resolver with Alastria."],
+"nota": "The search only returned his LinkedIn, which confirms GRASP Global and AGU 2022 but was not scraped. Nothing beyond the bio. The surname in the entry ('Magadalena') looks like a typo of 'Magdalena'."
+},
+"judge-eduardo-garcia-garzon": {
+"titular": "Head of AI at Shakers: matching and agents in production under the AI Act",
+"ofrece": ["Judgment on AI in production: evaluation, agent architecture and model routing", "Experience complying with the AI Act in real matching systems", "A psychometrics view on measuring whether AI works"],
+"busca": [],
+"hechos": ["Leads AI at Shakers, a talent marketplace in Madrid; his team builds the matching and agent systems for about 15,000 freelancers and 600 companies.", "Did a PhD in psychometrics before moving into AI.", "Writes a blog about what breaks when AI reaches production (evaluation, agents, organization design); latest post, 2 Dec 2026.", "His website links to the first AI Act AI sandbox in Spain (1 of 12) and the Adigital algorithmic transparency certificate tied to Shakers matching.", "Listed as an ambassador of the Claude Code community in Madrid.", "Has spoken in a session on AI consumption at scale alongside leaders from Aurgi, Nestlé and Wallapop."],
+"nota": null
+},
+"c0886d30-5d7d-42c3-8054-339caa5a9c4a": {
+"titular": "Junior AI engineer: hybrid RAG and reliable agents with real data",
+"ofrece": ["RAG over your own documents (embeddings, pgvector, FastAPI)", "Agents with structured JSON output that other systems can read", "Experience connecting Snowflake to an AI tutor"],
+"busca": ["His first AI Engineer role, on a team where he can learn fast building things real users use"],
+"hechos": ["Graduated in Software Engineering (BSc, First-Class Honours).", "Internship at Universidad CEU Cardenal Herrera: personalized AI tutor with OpenAI and Azure, Snowflake data; tested with about 20 real users.", "On that project he optimized SQL queries and cut data retrieval from about 12 hours to 2 seconds.", "Published projects: Ring TelemetryOps (Python, FastAPI, OpenCV), a hybrid RAG API (PostgreSQL 16) and WakeMap (Flutter).", "Hugging Face AI agents course certificate (2026); stack with Claude on Amazon Bedrock.", "Based in Madrid and open to relocating."],
+"nota": "Identity confirmed: the website is the one his bio links to and it repeats his projects. His website shows a personal email; it was not copied."
+},
+"fb67bfb1-4f17-4d81-9cf9-23b6dd801071": {
+"titular": "Member of the D.E.G.eneration Nova team (no published bio)",
+"ofrece": [],
+"busca": [],
+"hechos": [],
+"nota": "No bio or organization: no web search done to avoid confusing him with a namesake. The LinkedIn URL came with the stray text 'Copiar', which was removed."
+},
+"7b5de624-370b-4939-816d-a75b2b4ecbc9": {
+"titular": "Biomedical engineer at CSIC; founder of Tangent Scholars",
+"ofrece": ["Experience with agentic LLMs controlling real robots (gait exoskeletons)", "Semantic matching between researchers from any field or country", "Connections to labs and PhD programs"],
+"busca": ["Predocs, PhD students and postdocs who create their profile on Tangent for free", "Lab or PhD program heads who want their group on Tangent"],
+"hechos": ["Biomedical engineer and researcher at the Spanish National Research Council (CSIC).", "His research puts agentic LLMs in charge of gait exoskeletons for children with cerebral palsy.", "Created Tangent Scholars, which connects researchers by affinity of work, excludes those who have already published with them and generates a briefing with what to read first and an opening message.", "Tangent runs on its own hardware: researchers' data does not go to external AI services.", "Tangent's website presents it as semantic matching for early-career researchers, beyond their lab or field."],
+"nota": "Tangent's website only returned its metadata description (the page loads via JavaScript). City not given."
+},
+"9cf850dc-f7ef-4878-bad4-3a95db9adfa4": {
+"titular": "Software engineer in Madrid: AI agents and automations with measured cost",
+"ofrece": ["Agents and automations that teams actually use", "How to measure cost and observability for each agent run", "How to bring Claude Code into day-to-day work: code review, tests and production logs"],
+"busca": [],
+"hechos": ["At Burlingame Studios (San Francisco, remote) he built an AI CMS where LLMs validate and tag content; the artists' workflow went from a week to under a day.", "Integrated Claude Code into the team's daily work: code review, tests and production logs.", "Is doing the Master's in Applied AI at Universidad Carlos III de Madrid.", "Teaches software development at UFM.", "Has a public GitHub profile (kenethruizbg) with Pull Shark and Pair Extraordinaire achievements."],
+"nota": "The GitHub profile showed no bio or company, so it is only used as his own link and for the visible achievements. The team name looks like his own name."
+},
+"71c71e9c-411f-4ce2-88c9-a7301fec437b": {
+"titular": "Computer Science student at UC3M: backend, architecture and applied AI",
+"ofrece": ["Backend and complex API integration in TypeScript and Node.js", "Relational and vector databases", "Automation and optimization of software workflows"],
+"busca": ["Likely: people to talk with about code, architectures and new challenges"],
+"hechos": ["Studies Computer Engineering at Universidad Carlos III de Madrid (UC3M).", "Spends most of his time on his own projects, at infrastructure level: integrating complex APIs and AI models (LLMs).", "Stack: TypeScript, Node.js, relational and vector databases."],
+"nota": "The bio gives no website, GitHub or named projects: no search done to avoid confusing him with a namesake."
+},
+"28640f43-6a7c-4e6b-a130-262e9e27c7c1": {
+"titular": "Co-founder and CTO: computer vision on embedded GPUs and drones",
+"ofrece": ["Real-time computer vision on embedded GPUs (Python, OpenCV, TensorRT)", "Model optimization for the edge with targets measured beforehand", "Setting up agent workflows: managed rules and a shared skills plugin"],
+"busca": ["People working on edge AI, drones or embedded vision, and investors in that field"],
+"hechos": ["Co-founded an early-stage startup and leads its engineering as CTO: software, machine learning, edge compute and infrastructure.", "Wrote the computer vision stack himself, including the part that brings models to embedded GPUs.", "Achieved a 1.79x speedup in one pipeline stage on the same hardware with the same outputs.", "Logged as a failure a first attempt that missed the pre-set threshold (by 1%) and tried another approach.", "In November he found that his offline benchmark favored the models and moved to evaluating with data closer to production."],
+"nota": "The bio does not name the startup, so nothing could be verified on the web with certainty about identity."
+},
+"c1005b43-86fb-45fa-b708-62c6e250511f": {
+"titular": "Solutions Engineer for banks and fintechs in Europe, LATAM and Asia",
+"ofrece": ["API integrations and technical pre-sales with enterprise clients", "Security questionnaires, due diligence and proofs of concept through to production", "Cybersecurity and threat intelligence perspective"],
+"busca": ["Likely: conversations about API integrations, technical pre-sales and how AI is changing the industry"],
+"hechos": ["As a Solutions Engineer, he handles the technical side of the client relationship: proofs of concept, integration design, security questionnaires and due diligence.", "Currently works with banks and fintechs in Europe, LATAM and Asia.", "Trained in Telecommunications and Computer Science, with a Master's in Project Management.", "Almost four years in cybersecurity, from enterprise account management to threat intelligence; kept 100% renewal on his accounts.", "Recognized in Nova 111 Top Talent Spain (2023).", "Automates his home and life with AI pipelines and agents; works in Spanish, English and Portuguese."],
+"nota": "Only a first name on the platform and no named company: no web search done."
+},
+"f987bd5f-d69b-4c93-a68c-d59852549895": {
+"titular": "Computer Science graduate with startup experience; looking for AI and product roles",
+"ofrece": ["Software engineering with direct contact with users", "Customer-oriented technical profile who understands the problem before building"],
+"busca": ["AI, product or customer-facing technical roles, on fast-moving teams"],
+"hechos": ["Computer Science graduate, with experience in software engineering and startups.", "Likes working at the intersection of technology and people: understanding problems and building useful solutions with users."],
+"nota": "Bio without website, company or specific projects: no search done to avoid namesakes."
+},
+"84e428d3-6f5f-4bab-842e-2187e471b5b8": {
+"titular": "Installs lead-generation systems and AI agents for businesses that sell online",
+"ofrece": ["An X-ray of your online business: what I would copy, what I would fix and where you are losing customers", "Custom installation of ads, funnel, follow-up, AI agents and software, owned by the client", "Security review for businesses that sell online"],
+"busca": ["Businesses that sell online (courses, mentorships, agencies, software) that want to see what I would install for them"],
+"hechos": ["Says he has reviewed from the inside more than 20 businesses that sell online; in 18 he found at least one security flaw and in 7 it was serious.", "Declares he is in Anthropic's Cyber Verification Program and OpenAI's Daybreak Blue to do security work with AI.", "Always starts with an X-ray and then installs the team of agents and software; paid once, no monthly licenses.", "Works only 1:1 and takes on at most 3 projects at a time per month."],
+"nota": "Profile built from the bio only. The audit figures and the verifications are what he declares; they have not been checked."
+},
+"3e64bd82-07a9-47ef-a34f-e36603352f84": {
+"titular": "Co-founder and CEO of Caudals: finds agent failures and creates the data that fixes them",
+"ofrece": ["Detecting where a company's agents fail and building expert datasets that correct it", "Experience in machine learning, LLMs, autonomous agents and computer vision", "Background in signal processing, communication networks and embedded hardware"],
+"busca": ["Likely: collaborative teams with complex technical challenges to turn ambitious ideas into products"],
+"hechos": ["Telecommunications engineer, specialized in machine learning, LLMs, autonomous agents and computer vision.", "Published researcher and founder of an active startup.", "Co-founder and CEO of Caudals, which helps companies discover where their AI agents fail and build the expert datasets that fix them.", "His GitHub (medpar) links him to the Caudals organization and his personal portfolio."],
+"nota": "Identity confirmed: his website and GitHub match the name and specialties in the bio. The GitHub says 'Spain' but gives no city."
+},
+"9828acc2-1b02-42fb-99b0-cf1fa9ce65ab": {
+"titular": "Builds Shakers' internal AI infrastructure (API with Claude and MCP)",
+"ofrece": ["Designing APIs that connect Claude to a company's internal systems (FastAPI, REST + MCP server)", "Internal marketplace of AI tools adapted to sales, marketing and talent workflows", "Stack: Python, FastAPI, Docker, PostgreSQL, MongoDB, OAuth2"],
+"busca": [],
+"hechos": ["At Shakers he built from scratch the modular FastAPI API that connects Claude to the company's systems, with a dual REST interface and MCP server, and his own inference services.", "Is now building Shakers' internal AI marketplace so each team (sales, marketing, talent) works with AI adapted to its workflows.", "Previously did simultaneous internships at Shakers and Microsoft (Innovation & Prototyping), where he says he won the GIGPLUS AI Skills Fest hackathon with an LLM ticket assignment system.", "Graduate in Digital and Multimedia Technology from UPV."],
+"nota": "The web search for the GIGPLUS hackathon returned nothing that confirms or denies it (only Microsoft AI Skills Fest pages), so the prize remains as declared in his bio. He works at Shakers, like judge Eduardo García-Garzón; no relationship between them has been assumed."
+},
+"judge-javier-sanchez-vadillo": {
+"titular": "Founding Full-Stack AI Engineer at Karumi (YC F25)",
+"ofrece": ["Product judgment and full-stack engineering with AI", "Experience in agentic systems and data platforms"],
+"busca": [],
+"hechos": ["Founding Full-Stack AI Engineer at Karumi, a Y Combinator (F25) startup.", "Focuses on AI-native products, agentic systems and data platforms.", "Started his career as a data analyst at Allfunds; data science and full-stack AI profile."],
+"nota": "Data from LinkedIn search snippets (LinkedIn was not scraped). There is a portfolio 'porfolio-jv.vercel.app' of a Javier Sánchez Vadillo (founder and product engineer) but I could not confirm it is the same person; not included."
+},
+"046e3b47-1f83-4a64-951f-6cd6bfd143fe": {
+"titular": "Software engineer; leads a pricing squad at Julius Baer",
+"ofrece": ["Designing multi-agent platforms in production", "API governance for LLM calls and observability (Elastic, OpenTelemetry)", "Coordinating engineering teams"],
+"busca": [],
+"hechos": ["More than 4 years building full-stack systems with applied AI for the financial sector.", "At CaixaBank Tech he designed and built from scratch a multi-agent platform in production: Python orchestration framework, API governance layer on Apigee and observability with Elastic Stack and OpenTelemetry.", "Today he leads a squad delivering pricing solutions for private banking at Julius Baer.", "Trained in Actuarial and Financial Sciences."],
+"nota": "No personal website or GitHub in the bio; profile from the bio only."
+},
+"2f1d5707-aff1-4828-9861-f06c92597f55": {
+"titular": "Co-founder and CEO of Finlai, an online AI tax advisory for freelancers",
+"ofrece": ["Experience founding a fintech AI startup from scratch", "Strategy and business vision (ex-McKinsey)"],
+"busca": [],
+"hechos": ["Co-founder and CEO of Finlai; ex-McKinsey.", "Finlai is an online tax advisory based in Madrid for freelancers (taxes, invoicing and advisory platform), founded in May 2026 and not yet funded.", "Before Finlai he worked at Stack AI, McKinsey & Company and Opensee; studied at Durham University.", "Co-founder of Finlai together with Adrián Molina López."],
+"nota": "Identity confirmed: Dealroom lists German Parada Royo as a founder of Finlai, with McKinsey in his history, which matches the bio."
+},
+"8fd43c92-417e-4a65-93d5-e1570b77a05d": {
+"titular": "AI engineer at Sopra Steria: AIOps multi-agent system",
+"ofrece": ["Multi-agent orchestration with LangGraph and reproducible model evaluation", "AI security and governance: prompt injection, data redaction, spending limits, human in the loop", "Full-stack application engineering in production on GCP"],
+"busca": ["Likely: an ambitious AI team to build with"],
+"hechos": ["At Sopra Steria he builds the AI reasoning core of a multi-agent AIOps system that finds the root cause of IT incidents.", "At HORSE Powertrain, as a Forward Deployed Engineer, he was the sole engineer behind four full-stack applications in production and a fifth in development.", "His deterministic pricing engine cut quotes from 14 to 3 days and saves six figures a year.", "His CAPEX/OPEX estimator cut first estimates by 94% (from 3 hours to 10 minutes).", "With Arc he placed 2nd at the RAISE Summit AI Hackathon 2026: telecom alarms turned into repair plans that a technician approves.", "Telecommunications engineer; doing a Master's in Artificial Intelligence."],
+"nota": "The web search found no independent confirmation of the prize or of Arc; everything comes from the bio."
+},
+"bda27910-f645-4612-b5ae-e9e889c5f149": {
+"titular": "Participant with no published bio",
+"ofrece": [],
+"busca": [],
+"hechos": [],
+"nota": "The bio is just ';)'. With no data to identify her with certainty, no search was done."
+},
+"1c3cf1f2-7810-4507-bb20-f879b998be5a": {
+"titular": "Founder of Rebotica: AI assistants for online pharmacies",
+"ofrece": ["Reliable AI agents: retrieval, tool use, guardrails and evaluation", "A real case of an AI assistant in production for a health retailer", "Launching real products fast"],
+"busca": ["Likely: pilot pharmacies for Rebotica (5 spots open)"],
+"hechos": ["Studies Mathematical Engineering and Artificial Intelligence (iMAT) at Comillas ICAI, Madrid.", "Was a professional Call of Duty player (Misfits Gaming, Team Heretics) and reached the world top 6.", "Founded Rebotica in August 2026: a personalized AI assistant for each pharmacy's online store.", "His assistant Lourdes works at Farmacia Norte (Marbella): recommends real products with price and stock, and refers health questions to the pharmacist.", "Rebotica is looking for 5 pilot pharmacies to set up their own assistant with their catalog."],
+"nota": "Rebotica's website presents itself as 'Javier, founder', consistent with the bio, which links rebotica.ai. The GitHub was not reviewed."
+},
+"629745d0-1522-4578-904f-c141f86eeeab": {
+"titular": "Freelance AI engineer and founder of Respondo and Gaela (Madrid)",
+"ofrece": ["Taking real business processes to production with AI agents", "Cross-review method for agent-written code using two model families", "Automation with Playwright, FastAPI and Next.js", "AI-assisted development workshops"],
+"busca": ["Talk with teams that take AI to production"],
+"hechos": ["Seven years in data and BI; at StrateBI he gave an AI development workshop to the technical team and management.", "Built a bot that files court documents on four regional portals (Basque Country, Aragón, Cantabria, Navarra) for a firm of court procurators; in production since April 2026 with more than 12,000 filings.", "Own product Respondo: turns missed calls from service businesses into WhatsApp conversations, appointments and invoices.", "Own product Gaela: AI study tool for prison-service civil service exams, anchored to the literal text of the law in the BOE.", "At StrateBI he designed and led an 11-agent system that migrates Pentaho to dbt on Snowflake.", "The Bazaar hackathon (Causa Prima × Nova, Madrid, October 2026): 4th of 18 teams and 1st in agent negotiation together with Thiago Amaro."],
+"nota": "Data from his personal website, linked in his bio. The filings figure is more recent than the bio (more than 10,000)."
+},
+"915b21fd-bab0-4212-8fc4-057ad870a47d": {
+"titular": "Forward Deployed Engineer at Palantir",
+"ofrece": ["Experience deploying data software at real clients"],
+"busca": [],
+"hechos": ["Forward Deployed Engineer at Palantir."],
+"nota": "Very common name and one-line bio; no search done to avoid confusing him with a namesake."
+},
+"804fd579-204e-4877-a3ca-8a2d6cf62566": {
+"titular": "Profile in psychology, business and AI with digital health experience",
+"ofrece": ["A psychology and human behavior perspective applied to product", "Experience in research and digital health", "Strategic analysis and networking"],
+"busca": ["Likely: impact projects that bring together science and innovation"],
+"hechos": ["Works at the intersection of psychology, business and AI.", "Has experience in research, digital health and strategic networking."],
+"nota": "Generic bio, with no specific company or project to verify; no search done."
+},
+"a9fac5c6-571e-4011-a639-6286ff59aa95": {
+"titular": "Freelance B2B SaaS Product Designer; designs AI agents at haddock",
+"ofrece": ["Product design for startups: from strategy to screens", "Design systems, research and data visualization", "Honest product feedback"],
+"busca": ["Founders, CTOs and product teams that build fast"],
+"hechos": ["Freelance Product Designer focused on B2B SaaS, with experience in retail and hospitality technology.", "Currently designs AI agents for the restaurant sector at haddock.", "Works on product strategy with the leadership of Stockagile, an omnichannel retail platform.", "Has designed for mobile, tablet and desktop, from 0→1 MVPs to onboarding, activation and retention improvements.", "Based in Spain and works with teams around the world."],
+"nota": "Only a first name on BuilderBase; the surname comes from the LinkedIn link. Profile from the bio only, no web search."
+},
+"e8958e25-16b4-4073-ac70-b862a67e01dd": {
+"titular": "Founder of Ercel: AI implementation in mid-sized companies",
+"ofrece": ["Implementing agents and automating office processes end to end", "Custom software connected to the company's systems", "Team training in the use of AI"],
+"busca": ["Companies with a process that eats up hours every week"],
+"hechos": ["Ercel implements AI in mid-sized companies: agents, automation, custom software and integration with existing systems, plus team training.", "Method in three rules: human review of the output, every data point with its source and phased work with a written acceptance criterion.", "Ercel was founded in January 2026 in Alcázar de San Juan (Ciudad Real) and Emilio is listed as its founder.", "García Baquero is a client of Ercel."],
+"nota": "Identity confirmed: Ercel's website names Emilio Molina Román as founder, matching the bio. The entry links to the LinkedIn company page (/in/ercelai); the website links to /in/emiliomolinaroman, not included."
+},
+"dcdfe41e-b4e0-4b1a-93c2-dae97c5d2ed3": {
+"titular": "Software engineer with experience in Celonis, data and generative AI",
+"ofrece": ["Managing large-scale enterprise datasets with Celonis", "Optimization tools and generative AI in production", "Translating data and AI concepts into business impact"],
+"busca": [],
+"hechos": ["Software engineer with experience managing large-scale enterprise datasets at Celonis.", "Has deployed production-grade optimization and generative AI tools.", "Proficient in Python, Docker and Azure; works for business in EMEA and North America."],
+"nota": "The website in the bio (ramsescs.github.io) returns 404 on GitHub Pages; only the link is kept. Profile from the bio only."
+},
+"judge-ramon-rodriganez": {
+"titular": "CEO and co-founder of Nova, a global talent network",
+"ofrece": ["B2B product and business vision in talent", "Experience founding startups since 2015", "Access to Nova's talent network"],
+"busca": [],
+"hechos": ["Co-founder and CEO of Nova; leads the B2B business and Product", "Has co-founded three companies since 2015: Nova Talent, Daskit.com and TagToShop.com", "Mentor at Talentum Program; passionate about startups, technology and communities"],
+"nota": null
+},
+"e79841cb-fb03-4333-8aba-de90013d783d": {
+"titular": "IBM consultant and MarTech architect",
+"ofrece": ["MarTech architecture", "Technology consulting in a corporate environment"],
+"busca": [],
+"hechos": ["IBM consultant and MarTech architect"],
+"nota": "Very short bio; no web search since identity could not be ensured."
+},
+"cb9ee16a-ed94-4359-a6f3-9ea57a04a827": {
+"titular": "AI research at JetBrains and double degree in Software + Mathematics",
+"ofrece": ["Applied AI research", "Startup development", "Technical and mathematical profile"],
+"busca": [],
+"hechos": ["Does AI research at JetBrains", "Double degree in Software Engineering and Mathematics at URJC", "Has worked as a developer at startups", "Listed as a Research Intern at JetBrains, with studies at URJC"],
+"nota": "GitHub linked because it matches the Maths+SWE double degree; not confirmed from his own profile. [GitHub removed: identity not confirmed from his own profile]"
+},
+"e96bafdc-7b13-4dc9-aebd-2324e4f81422": {
+"titular": "Entrepreneurship and sales; founded a student association in Oviedo",
+"ofrece": ["Sales and business development", "Banking experience", "Building student communities"],
+"busca": ["Connect with people to start businesses"],
+"hechos": ["Experience in banking, sales and entrepreneurship", "Founded the first student entrepreneurship and professional development association at the University of Oviedo"],
+"nota": null
+},
+"b56d4a0f-312f-4a4c-bb60-cc40339ac40b": {
+"titular": "Computer Science student (UC3M) and co-founder of the studio laaabs.",
+"ofrece": ["End-to-end product, code, deployment and pitch", "Native Mac/Apple apps and custom software", "Offline apps with encrypted data"],
+"busca": ["Internships or projects as a software or AI developer, in Madrid or remote"],
+"hechos": ["Co-founded laaabs., a studio for native Apple apps and custom software", "Open2Agents: 1st place at Start Camp 2026 (plugin for AI agent shopping in e-commerce)", "Embarca: 2nd place and best pitch at Hackathon Iberoamérica 2030", "HiveMind: Top 3 at BEST UC3M x JetBrains", "Priv8: privacy layer for AI agents that use screens, at Hackfinance", "Knode: local open-source memory in Rust for AI agents, via MCP"],
+"nota": null
+},
+"d9b8d5b6-8009-45fb-b942-8257ec737992": {
+"titular": "Industrial Engineering student at UC3M",
+"ofrece": [],
+"busca": [],
+"hechos": ["Studies Industrial Engineering at Universidad Carlos III de Madrid"],
+"nota": null
+},
+"83a80f91-1e5a-4b17-aff5-06758ed88898": {
+"titular": "Final-year student of the Physics and Mathematics double degree",
+"ofrece": ["Quantitative analysis and mathematical rigor"],
+"busca": ["Internships in data, machine learning or fintech"],
+"hechos": ["Final year of the double degree in Physics and Mathematics"],
+"nota": null
+},
+"7b9209b6-0d48-421b-85d2-7082a5b2413d": {
+"titular": "Tech professional with Next.js, Node, React and AWS",
+"ofrece": ["Full-stack web development (Next.js, Node, React)", "AWS experience"],
+"busca": [],
+"hechos": ["Experience in Next.js, Node.js, React and AWS; interested in startups and AI"],
+"nota": null
+},
+"afcc9ad2-1842-47ac-be85-318e7b01df32": {
+"titular": "Member of the RecIprocA team",
+"ofrece": [],
+"busca": [],
+"hechos": [],
+"nota": "Only a first name and no bio; not searched."
+},
+"dd18333f-e3dd-4dcd-8a52-751784208d8a": {
+"titular": "Member of the ReiNet team",
+"ofrece": [],
+"busca": [],
+"hechos": [],
+"nota": "No bio; not searched."
+},
+"db6c22b3-65aa-48e9-ac2f-9547103e7db8": {
+"titular": "MSc in Emotional AI (Politecnico di Milano and UPM), ML and robotics",
+"ofrece": ["End-to-end ML pipelines", "RAG agents with tool calling", "Recommendation systems and generative medical imaging"],
+"busca": ["Internships or thesis in ML, AI research, data engineering or robotics"],
+"hechos": ["MSc Emotional AI, EIT Digital double degree between Politecnico di Milano and UPM", "Stack: Python, PyTorch, C++, SQL, Docker, ROS2, Scikit-learn, XGBoost"],
+"nota": null
+}
+}

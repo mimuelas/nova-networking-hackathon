@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f1f0ec">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>ReiNet · how it works</title>
+<link rel="stylesheet" href="site.css">
+<style>
+/* móvil primero. Marca: aluminio, tinta y un solo naranja (el punto que se mueve o la acción principal). */
+section{padding-top:64px}
+.lede{margin-top:12px}
+.sheet{background:#fff;border-radius:var(--r-card);box-shadow:var(--soft)}
+.block{margin-top:24px}
+
+/* portada */
+.hero{padding-top:36px}
+.hero .lede{margin-top:18px}
+.cta{display:grid;gap:10px;margin-top:24px}
+.dep{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:36px}
+.dep div{background:var(--alu-3);border:1px solid var(--hair);border-radius:20px;padding:14px 16px}
+.dep b{display:block;font-weight:700;font-size:clamp(28px,6vw,40px);line-height:1;letter-spacing:-.025em;font-variation-settings:"wdth" 112;font-variant-numeric:tabular-nums}
+.dep b i{font-style:normal;font-size:.5em;color:var(--grey);font-weight:500;margin-left:3px}
+.dep span{display:block;font-size:13.5px;color:var(--grey);margin-top:8px;line-height:1.35}
+
+/* problema, necesidad, solución, cómo */
+.case{display:grid;gap:36px}
+.problem mark{background:var(--orange-pale);color:inherit;padding:0 .12em;border-radius:.18em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.pairs{margin-top:22px}
+.pair{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:baseline;padding:12px 0;border-top:1px solid var(--hair);font-size:15px;color:var(--ink-2)}
+.pair b{font-weight:700;font-size:22px;letter-spacing:-.02em;font-variation-settings:"wdth" 112;font-variant-numeric:tabular-nums;color:var(--ink)}
+.fine{font-size:12.5px;color:var(--grey);margin-top:10px}
+.answers{list-style:none;margin:0;padding:0}
+.answers li{position:relative;padding:0 0 24px 28px}
+.answers li:last-child{padding-bottom:0}
+.answers li::before{content:"";position:absolute;left:0;top:8px;width:11px;height:11px;border-radius:50%;background:var(--ink)}
+.answers li::after{content:"";position:absolute;left:5px;top:24px;bottom:-4px;width:1.5px;background:var(--line)}
+.answers li:last-child::after{display:none}
+.answers .label{display:block}
+.answers p{font-weight:600;font-size:18.5px;line-height:1.3;letter-spacing:-.01em;margin-top:2px;text-wrap:pretty}
+.says{display:grid;gap:10px;margin-top:40px}
+.says p{background:var(--alu-3);border:1px solid var(--hair);border-radius:20px;padding:16px 18px;font-weight:650;font-size:17.5px;line-height:1.3;letter-spacing:-.01em;text-wrap:balance}
+.says .label{display:block;margin-top:10px;font-weight:500}
+
+/* el recorrido: en móvil, una lista; desde 860 px, el plano */
+.flow{padding:18px}
+.flow .label{display:block;margin:0 2px 8px}
+.flow .chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:10px 16px;border-radius:999px;background:var(--alu-2);border:1px solid transparent;font-size:15px;transition:background .2s,color .2s}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--alu-2)}
+.flow .down{display:block;width:1.5px;height:22px;background:var(--line);margin:10px 0 10px 22px}
+.flow .hubs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.flow .hubs .chip{border-radius:var(--r-key);font-weight:650;text-align:center;background:var(--alu-3);border-color:var(--hair);box-shadow:0 2px 0 var(--line)}
+.flow .hubs .chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);box-shadow:0 2px 0 #000}
+.map{display:none;width:100%;height:auto;padding:10px 6px 0}
+.map text{font-family:var(--f);fill:var(--ink)}
+.map .lbl{font-weight:650;font-size:15px;letter-spacing:-.01em}
+.map .sub{font-size:12px;fill:var(--grey);font-weight:500}
+.map .hubl{font-weight:700;font-size:16px;letter-spacing:-.01em}
+.map path{fill:none;stroke:var(--alu-0);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.map path.trunk{stroke:var(--ink);stroke-width:7}
+.map .st{cursor:pointer}
+.map .st circle{fill:#fff;stroke:var(--ink);stroke-width:4;transition:r .2s var(--ease),fill .2s}
+.map .st:hover circle,.map .st.on circle{r:12}
+.map .st.on circle{fill:var(--ink)}
+.map .st rect{fill:var(--alu-3);stroke:var(--ink);stroke-width:4;transition:fill .2s}
+.map .st.on rect{fill:var(--ink)}
+.map .st.on+.hubl{fill:var(--alu-2)}
+.map .st:focus-visible{outline:none}.map .st:focus-visible circle,.map .st:focus-visible rect{stroke:var(--orange)}
+.map .train{fill:var(--orange)}
+.info{background:var(--lcd);color:var(--lcd-ink);border-radius:22px;margin:14px 8px 8px;padding:18px 20px;min-height:132px}
+.info h3{font-weight:700;font-size:18px;letter-spacing:-.015em;line-height:1.2;font-variation-settings:"wdth" 108}
+.info p{font-size:14.5px;color:#c9c8c2;margin-top:6px}
+.stt{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--lcd-dim);margin-top:12px}
+.stt i{width:8px;height:8px;border-radius:50%;background:var(--led)}
+.stt.w i{background:var(--orange)}.stt.p i{background:var(--lcd-dim)}
+
+/* cuatro momentos */
+.rows{padding:4px 20px}
+.row{display:grid;gap:4px;padding:16px 0;border-top:1px solid var(--alu-2)}
+.row:first-child{border-top:0}
+.row b{font-weight:650;font-size:17px;line-height:1.3;letter-spacing:-.01em}
+.row span{font-size:14.5px;color:var(--ink-2)}
+.row .via{color:var(--grey);font-size:13px}
+
+/* quién habla con quién */
+.seqwrap{display:grid;gap:32px}
+.seq{padding:18px 16px 16px}
+.lanes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;font-weight:600;font-size:12px}
+.lanes span{padding:8px 2px;border-radius:12px;background:var(--alu-2);line-height:1.2}
+.lanes .me{background:var(--ink);color:var(--alu-2)}
+.msgs{list-style:none;margin:12px 0 0;padding:0;position:relative}
+.msgs::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(12.5% - .75px),var(--hair) calc(12.5% - .75px),var(--hair) calc(12.5% + .75px),transparent calc(12.5% + .75px),transparent 25%);pointer-events:none}
+.msgs li{position:relative;height:54px;opacity:.22;transition:opacity .4s}
+.msgs li.on{opacity:1}
+.msgs .ar{position:absolute;top:34px;height:3px;border-radius:2px;background:var(--ink);left:calc(var(--a)*25% + 12.5%);width:calc((var(--b) - var(--a))*25%);transform-origin:left;transform:scaleX(0);transition:transform .6s var(--ease)}
+.msgs .ar.back{left:calc(var(--b)*25% + 12.5%);width:calc((var(--a) - var(--b))*25%);transform-origin:right;background:var(--grey)}
+.msgs li.on .ar{transform:scaleX(1)}
+.msgs .ar::after{content:"";position:absolute;right:-1px;top:-4.5px;border:6px solid transparent;border-left-color:var(--ink);border-right:0}
+.msgs .ar.back::after{right:auto;left:-1px;border-left:0;border-right:6px solid var(--grey)}
+.msgs .tx{position:absolute;top:6px;left:8px;right:8px;font-size:13px;font-weight:550;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msgs .tx span{background:#fff;padding:0 4px;border-radius:4px}
+.seq .key{margin-top:12px}
+.whys{display:grid;gap:22px}
+.whys h3{font-weight:700;font-size:20px;letter-spacing:-.015em;line-height:1.2;font-variation-settings:"wdth" 108}
+.whys p{font-size:15px;color:var(--ink-2);margin-top:6px;max-width:46ch}
+
+/* el vigía */
+.wt{list-style:none;margin:24px 0 0;padding:0}
+.wt li{position:relative;padding:0 0 24px 28px}
+.wt li:last-child{padding-bottom:0}
+.wt li::before{content:"";position:absolute;left:0;top:6px;width:11px;height:11px;border-radius:50%;background:var(--ink)}
+.wt li:first-child::before{background:var(--orange);animation:breathe 2.4s ease-in-out infinite}
+.wt li::after{content:"";position:absolute;left:5px;top:22px;bottom:-2px;width:1.5px;background:var(--line)}
+.wt li:last-child::after{display:none}
+.wt time{font-size:13.5px;color:var(--grey);font-weight:500;font-variant-numeric:tabular-nums}
+.wt b{display:block;font-weight:700;font-size:19px;letter-spacing:-.015em;line-height:1.2;font-variation-settings:"wdth" 108;margin-top:2px}
+.wt p{font-size:14.5px;color:var(--ink-2);margin-top:4px;max-width:34ch}
+
+/* precios */
+.plans{display:grid;gap:14px}
+.plan{padding:22px 20px 10px}
+.plan h3{font-weight:700;font-size:22px;letter-spacing:-.02em;font-variation-settings:"wdth" 112}
+.plan .amt{display:block;font-weight:700;font-size:34px;line-height:1;letter-spacing:-.03em;font-variation-settings:"wdth" 112;font-variant-numeric:tabular-nums;margin-top:12px}
+.plan .amt i{font-style:normal;font-size:14px;font-weight:500;color:var(--grey);letter-spacing:0;margin-left:8px;font-variation-settings:"wdth" 100}
+.plan>p{font-size:15px;color:var(--ink-2);margin-top:10px}
+.plan .pick{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:6px 12px;border-radius:999px;background:var(--orange-pale);font-size:13px;font-weight:600}
+.plan .pairs{margin-top:16px}
+.plan .pair{grid-template-columns:96px 1fr;border-top-color:var(--alu-2)}
+.plan .pair .label{font-size:13.5px}
+.free{margin-top:16px;font-size:15px;color:var(--ink-2);max-width:70ch}
+.free b{color:var(--ink);font-weight:650}
+
+/* fuentes */
+.srcs{padding:4px 20px}
+.srow{display:grid;gap:4px;padding:14px 0;border-top:1px solid var(--alu-2);font-size:15px}
+.srow:first-child{border-top:0}
+.srow b{font-weight:650}.srow span{color:var(--ink-2)}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--grey);font-style:normal}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--line)}
+.tag.u::before{background:var(--led)}.tag.w::before{background:var(--orange)}
+
+/* cierre: una pantalla LCD */
+.end{margin-top:72px;background:var(--lcd);color:var(--lcd-ink);padding:56px 0 64px}
+.end .lede{color:#c9c8c2}
+.end .key:not(.primary){background:transparent;color:var(--lcd-ink);border-color:var(--lcd-rule);box-shadow:none}
+.end .key.primary{color:var(--ink)}
+.honest{display:grid;gap:28px;margin-top:40px;border-top:1px solid var(--lcd-rule);padding-top:24px}
+.honest h3{font-size:14px;font-weight:600;color:var(--lcd-dim)}
+.honest ul{margin:10px 0 0;padding:0 0 0 18px;font-size:14.5px;color:#c9c8c2;display:grid;gap:6px}
+
+.rv{opacity:0;transform:translateY(12px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+@media(min-width:560px){
+  .cta{grid-template-columns:auto auto;justify-content:start}
+  .dep{grid-template-columns:repeat(4,1fr)}
+  .says{grid-template-columns:repeat(3,1fr)}
+  .row{grid-template-columns:120px 1fr;gap:4px 20px}.row .when{grid-row:1/4}
+  .srow{grid-template-columns:190px 1fr 140px;gap:16px;align-items:baseline}
+  .plans{grid-template-columns:1fr 1fr}
+  .seq{padding:22px 22px 18px}.lanes{font-size:13.5px}.msgs .tx{font-size:14px}
+  .honest{grid-template-columns:1fr 1fr}
+}
+@media(min-width:860px){
+  section{padding-top:96px}
+  .hero{padding-top:72px}
+  .case{grid-template-columns:1.05fr 1fr;gap:64px;align-items:start}
+  .flow{display:none}.map{display:block}
+  .info{display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:center;min-height:112px;padding:20px 26px}
+  .info p{grid-column:1;max-width:76ch}.stt{grid-column:2;grid-row:1/3;margin-top:0}
+  .row{grid-template-columns:140px 1.1fr 1.5fr 110px;align-items:baseline}.row .when{grid-row:auto}
+  .seqwrap{grid-template-columns:1.2fr 1fr;gap:56px;align-items:start}
+  .wt{display:grid;grid-template-columns:repeat(4,1fr)}
+  .wt li{padding:34px 22px 0 0}
+  .wt li::before{top:0}
+  .wt li::after{left:22px;right:8px;top:5px;bottom:auto;width:auto;height:1.5px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="ReiNet"><i></i><b>ReiNet</b></a>
+  <nav><a href="index.html">Room</a><a href="live.html">Live</a><a href="how.html" aria-current="page">How it works</a></nav>
+</div></header>
+
+<main>
+<section class="wrap hero">
+  <h1 class="display">You know who you want to reach. We tell you how to open.</h1>
+  <p class="lede">ReiNet reads what people publish, decides by code who is worth your five minutes, and gives you a first message with a real reason behind it. Then it keeps looking.</p>
+  <div class="cta"><a class="key primary" href="live.html">Try it live</a><a class="key" href="#map">See how it moves</a></div>
+  <div class="dep" id="dep"></div>
+</section>
+
+<section class="wrap"><div class="case rv">
+  <div>
+    <p class="title problem">You leave every event with forty names and <mark>write to none of them.</mark></p>
+    <div class="pairs" id="proof"></div>
+  </div>
+  <ol class="answers">
+    <li><span class="label">The need</span><p>Know who is worth your five minutes, why them, and how to open without sounding like a template.</p></li>
+    <li><span class="label">What it is</span><p>A profile of each person built from what they publish, the people chosen by code, and a draft that mentions something real.</p></li>
+    <li><span class="label">How</span><p>Sources in, reasons out. Good people the first time, for what you came for. After that it checks every morning and only writes when something changed.</p></li>
+  </ol>
+</div>
+<div class="says rv">
+  <p>Apollo gives you the email. ReiNet tells you who, why and how to open.<span class="label">For the pitch</span></p>
+  <p>The first search is free. After that it only writes when there is someone new worth meeting.<span class="label">For whoever uses it</span></p>
+  <p>MCP talks to MCP, agent to agent. In the end, one person writes to another.<span class="label">For the jury</span></p>
+</div></section>
+
+<section class="wrap" id="map">
+  <h2 class="title rv">Follow a fact from where it was read to your inbox.</h2>
+  <p class="lede rv">Six sources bring in what people publish. They meet in the profile, pass through an engine that never guesses, and reach you three ways. Tap any stop.</p>
+  <div class="sheet block rv">
+    <div class="flow" id="flow"></div>
+    <svg class="map" viewBox="0 0 1200 470" role="img" aria-label="How a fact travels through ReiNet"><g id="lines"></g><g id="trains"></g><g id="stations"></g></svg>
+    <div class="info" id="info" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 class="title rv">Four moments it is built for.</h2>
+  <div class="sheet rows block rv">
+    <div class="row"><span class="label when">At an event</span><b>Meet the right five, not the nearest five.</b><span>Orders the room for what you came for, shows the reason and where it was read, and drafts how to open in the next break.</span><span class="via">web · QR</span></div>
+    <div class="row"><span class="label when">Hiring</span><b>Someone who ships, and wants to move.</b><span>Finds builders who say in public that they are looking, in the room and outside it through Nova's search.</span><span class="via">web · Nova MCP</span></div>
+    <div class="row"><span class="label when">Founding</span><b>A co-founder, a first client, an investor.</b><span>The same people, weighed for each reason. Someone who sells meets buyers; someone who builds meets someone who sells.</span><span class="via">web · your AI</span></div>
+    <div class="row"><span class="label when">Next week</span><b>A reason to write that is not “just checking in”.</b><span>It notices that one of your people just posted or that an event for you opened, and emails you the reason and a draft.</span><span class="via">email · cron</span></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 class="title rv">Your AI asks. The code answers. The model only helps you write.</h2>
+  <div class="seqwrap block">
+    <div class="sheet seq rv">
+      <div class="lanes"><span class="me">You</span><span>Your AI</span><span>ReiNet MCP</span><span>Engine</span></div>
+      <ol class="msgs" id="msgs">
+        <li><i class="ar" style="--a:0;--b:1"></i><span class="tx"><span>“Who should I write to today?”</span></span></li>
+        <li><i class="ar" style="--a:1;--b:2"></i><span class="tx"><span>calls <code>sala_recomendaciones</code></span></span></li>
+        <li><i class="ar" style="--a:2;--b:3"></i><span class="tx"><span>compares every pair, keeps the reasons</span></span></li>
+        <li><i class="ar back" style="--a:3;--b:2"></i><span class="tx"><span>5 people, each reason with its source</span></span></li>
+        <li><i class="ar" style="--a:1;--b:2"></i><span class="tx"><span>calls <code>leer_publicaciones</code></span></span></li>
+        <li><i class="ar back" style="--a:2;--b:1"></i><span class="tx"><span>their latest post, to mention</span></span></li>
+        <li><i class="ar back" style="--a:1;--b:0"></i><span class="tx"><span>a draft the way you write. You send it.</span></span></li>
+      </ol>
+      <button class="key sm" id="replay">Play again</button>
+    </div>
+    <div class="whys rv">
+      <div><h3>It cannot invent a person.</h3><p>Who and why come out of a function with fixed weights. The model never chooses; it gets the people and the reasons as data.</p></div>
+      <div><h3>Every fact says where it was read.</h3><p>A reason without a source does not ship. The tests fail if a fact loses its source or an email address slips in.</p></div>
+      <div><h3>One set of tools, three doors.</h3><p id="doors"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2 class="title rv">It looks always on. It is a job that wakes up.</h2>
+  <p class="lede rv">Nothing sits awake all day spending tokens. A morning check is plain code with no model call, so it costs close to nothing per person.</p>
+  <ol class="wt rv">
+    <li><time>08:00</time><b>The job starts</b><p>One round for everyone who asked it to keep looking.</p></li>
+    <li><time>Under a second</time><b>It compares</b><p>New people, events in the next ten days, who just posted. Against what it already told you.</p></li>
+    <li><time>If something is new</time><b>It writes, five things at most</b><p>Each with its reason, where it was read and a draft. Answer STOP and it stops.</p></li>
+    <li><time>If nothing is</time><b>It says nothing</b><p>No change, no email. That is why people keep it on.</p></li>
+  </ol>
+</section>
+
+<section class="wrap">
+  <h2 class="title rv">Two ways to charge for it.</h2>
+  <p class="lede rv">Both are the team's proposal. Neither price has been tested with anyone yet.</p>
+  <div class="plans block rv">
+    <div class="sheet plan"><h3>Subscription</h3><span class="amt">≈ €29<i>a month</i></span>
+      <p>The morning check, post reading, your reasons to be there, 200 profiles a month.</p>
+      <span class="pick">We would launch with this</span>
+      <div class="pairs"><div class="pair"><span class="label">Fits when</span><span>You meet people every week: founders, freelancers, salespeople.</span></div>
+        <div class="pair"><span class="label">Why it is fair</span><span>Predictable. A check costs us almost nothing; the cost is in the reading and the drafts.</span></div>
+        <div class="pair"><span class="label">The catch</span><span>You pay in the months when nothing happened.</span></div></div></div>
+    <div class="sheet plan"><h3>Pay per answer</h3><span class="amt">per reply<i>price not set</i></span>
+      <p>You pay when the other person answers. Never per message sent.</p>
+      <div class="pairs"><div class="pair"><span class="label">Fits when</span><span>You have one push: a raise, a launch, a hire.</span></div>
+        <div class="pair"><span class="label">Why it is fair</span><span>We only earn if the reason was good enough to get an answer.</span></div>
+        <div class="pair"><span class="label">The catch</span><span>We have to see the reply: a connected inbox, or you telling us they answered.</span></div></div></div>
+  </div>
+  <p class="free rv"><b>Always free:</b> getting in, your own profile, the first search with its reasons and drafts, and the tools in your own AI. Platforms and event organisers pay per event or share revenue.</p>
+</section>
+
+<section class="wrap">
+  <h2 class="title rv">Where the data comes from.</h2>
+  <p class="lede rv">Public and professional only. No emails, no phone numbers, no lists of who follows whom. City at most.</p>
+  <div class="sheet srcs block rv" id="srcs"></div>
+</section>
+</main>
+
+<div class="end"><div class="wrap">
+  <h2 class="title">See it answer for real.</h2>
+  <p class="lede">The live page calls the same tools your AI would, on this machine, and shows every call as it happens.</p>
+  <div class="cta"><a class="key primary" href="live.html">Try it live</a><a class="key" href="index.html">Open the room</a></div>
+  <div class="honest">
+    <div><h3>Real today</h3><ul id="real"></ul></div>
+    <div><h3>Not yet</h3><ul><li>Reading an outside Instagram or LinkedIn profile is wired through Apify but not tested live.</li><li>Sending the email needs an SMTP account; the demo only drafts it.</li><li>Tested at protocol level over stdio and HTTP; hosting it needs sign-in per person first.</li><li>The 200-person dataset from the organisers has simulated answers.</li></ul></div>
+  </div>
+</div></div>
+
+<script src="stats.js"></script>
+<script>
+(() => {
+  const S = window.REINET_STATS || null;
+  const $ = (s) => document.querySelector(s);
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (n, a = {}, t) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; return e; };
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // cifras calculadas por el motor (web/stats.js lo genera scripts/build.py): aquí no hay números escritos a mano
+  if (S) {
+    $('#dep').innerHTML = `<div><b>${S.personas}</b><span>people in the room, read from what they publish</span></div>
+      <div><b>${S.datos}</b><span>facts, each with its source</span></div>
+      <div><b>${S.ganchos}<i>of ${S.personas}</i></b><span>people with something recent to mention</span></div>
+      <div><b>${S.tools}</b><span>MCP tools, the same ones the web calls</span></div>`;
+    if (S.kit) $('#proof').innerHTML = `<div class="pair"><b>${S.kit.mas_de_un_ano}</b><span>of ${S.kit.relaciones} relationships have gone more than a year without a word.</span></div>
+      <div class="pair"><b>${S.kit.no_pedirian_favor}</b><span>of them would not dare ask for a favour.</span></div>
+      <div class="pair"><b>${S.kit.canal_antiguos_companeros}</b><span>people say former colleagues help most. Only ${S.kit.canal_linkedin} say LinkedIn.</span></div>
+      <p class="fine">The organisers' dataset, with simulated answers. It guides us; it is not market data.</p>`;
+  }
+  $('#doors').textContent = `The web, your AI and the morning check call the same ${S ? S.tools : ''} tools. There is no second logic to drift.`;
+  $('#real').innerHTML = [`${S ? S.personas : 'The'} real profiles with ${S ? S.datos : 'their'} sourced facts`, 'People chosen for what you came for, with reasons and a draft', `Post reading for ${S ? S.ganchos : 'most'} people in the room`,
+    'The morning check and the email it drafts', `Nova as a read-only source: companies, and careers for ${S ? S.nova : 'some'} people`, `${S ? S.eventos : 'Real'} Luma events in Madrid, checked ${S ? S.luma_consultado : 'this week'}`].map((t) => `<li>${t}</li>`).join('');
+
+  const SR = [['BuilderBase', 'The room list and the bio each person wrote.', 'u', 'used'], ['LinkedIn', 'Headline, company, studies, posts. Read one by one in our own browser.', 'u', 'used'],
+    ['Firecrawl', 'Their site, press and company pages.', 'u', 'used'], ['GitHub', 'Public profile, repos, who builds with whom this weekend.', 'u', 'used'],
+    ['Nova Recruiter MCP', 'Company size, round and year; career history. Read-only, no credits spent.', 'u', 'used'], ['Luma', 'Events in Madrid for the next days.', 'u', 'used'],
+    ['Apify', 'Posts of one outside Instagram or LinkedIn profile, on demand. How many follow, never who.', 'w', 'wired, not tested'],
+    ['Shakers MCP', 'Role, AI level and projects of the person who connects it.', 'p', 'analysed'], ['Unipile · ContactOut', 'What Nova uses for inbox and contact data. We do not touch contact data.', 'p', 'not used']];
+  $('#srcs').innerHTML = SR.map(([a, b, c, d]) => `<div class="srow"><b>${a}</b><span>${b}</span><i class="tag ${c}">${d}</i></div>`).join('');
+
+  // ---------- el recorrido ----------
+  const N = (k, d) => (S ? S[k] : d);
+  const SRC = [
+    ['bb', 'BuilderBase', 'the room and their own bio', 'Where it starts', `The hackathon list: ${N('personas', 47)} people and the bio each one wrote. Every other source attaches to it.`, 'u', 'used'],
+    ['li', 'LinkedIn', 'headline, studies, posts', 'LinkedIn, read the way a person would', 'Headline, company, studies and recent posts, opened one profile at a time in our own browser. The posts are what the draft can mention.', 'u', 'used'],
+    ['fc', 'Web and GitHub', 'what they link to', 'Their site, their repos, the press', 'Firecrawl reads the pages people link and what is published about their work. GitHub shows who is building with whom this weekend.', 'u', 'used'],
+    ['nv', 'Nova MCP', 'companies and careers', 'Nova as a source, MCP to MCP', `Company size, round and year, and the career of ${N('nova', 16)} people, checked against their LinkedIn. Read-only: 300 credits before, 300 after.`, 'u', 'used'],
+    ['lu', 'Luma', 'events in Madrid', 'What is happening in Madrid', `${N('eventos', 11)} real events, crossed with your topics. The morning check only mentions the ones in the next ten days.`, 'u', 'used'],
+    ['ap', 'Apify', 'outside profiles', 'Someone outside the room', 'Reads the public posts of one Instagram or LinkedIn profile when you ask. Returns how many follow, never who. Without a token the tool answers “not connected”.', 'w', 'wired, not tested'],
+  ];
+  const OUT = [
+    ['web', 'The web', 'scan the QR, find yourself', 115, 'The web: good people on day one', 'Say what you came for and get the people, the reason and a draft. The live page shows each tool call.', 'u', 'works'],
+    ['ai', 'Your own AI', 'Claude, Cursor, MCP agents', 235, 'Your AI, through MCP', `${N('tools', 16)} tools and a ready prompt. Over stdio for Claude Code and Desktop, over HTTP with a token for other agents.`, 'u', 'works on this machine'],
+    ['in', 'Your inbox', 'only when something is new', 355, 'Your inbox, through the morning check', 'A scheduled round compares today with what it already told you and drafts one email with five things at most. Sending needs SMTP.', 'w', 'drafts only'],
+  ];
+  const info = {
+    hub: { t: 'The profile: one person, every fact with its source', d: `What they do, what they look for, what they offer, where they have worked. ${N('datos', '')} facts today. If two sources disagree about who someone is, the fact is dropped, not guessed.`, c: 'u', st: 'real' },
+    eng: { t: 'The engine: who and why, decided by code', d: 'What you look for against what they offer weighs 3; being able to help, 2; roles that complete each other, 2; same school or company, 2; each shared sector, 1. What you came for adds up to 3. No model here, so the same input always gives the same people.', c: 'u', st: 'same input, same answer' },
+    wat: { t: 'The morning check: a scheduled job, not a server', d: 'Wakes at 08:00, compares with what it already sent, writes only if something is new. It never contacts anyone for you.', c: 'u', st: 'works on this machine' },
+  };
+  SRC.forEach(([id, , , t, d, c, st]) => { info[id] = { t, d, c, st }; });
+  OUT.forEach(([id, , , , t, d, c, st]) => { info[id] = { t, d, c, st }; });
+
+  // móvil: la misma información como una lista que se toca
+  const chip = (id, label) => `<button class="chip" data-id="${id}" aria-pressed="false">${label}</button>`;
+  $('#flow').innerHTML = `<span class="label">Read from</span><div class="chips">${SRC.map(([id, n]) => chip(id, n)).join('')}</div><i class="down"></i>
+    <div class="hubs">${chip('hub', 'Profile')}${chip('eng', 'Engine')}</div><i class="down"></i>
+    <span class="label">Reaches you by</span><div class="chips">${OUT.map(([id, n]) => chip(id, n)).join('')}${chip('wat', 'Morning check')}</div>`;
+
+  // escritorio: el plano. Todas las líneas en aluminio; lo único naranja es lo que se mueve
+  const gL = $('#lines'), gT = $('#trains'), gS = $('#stations');
+  const HUB = [510, 235], ENG = [690, 235], ys = [60, 130, 200, 270, 340, 410];
+  const train = (pid, dur, begin) => {
+    if (reduced) return;
+    const c = el('circle', { r: 5, class: 'train' });
+    const am = el('animateMotion', { dur: dur + 's', begin: -begin + 's', repeatCount: 'indefinite', calcMode: 'linear' });
+    am.append(el('mpath', { href: '#' + pid })); c.append(am); gT.append(c);
+  };
+  const station = (id, x, y, w) => {
+    const g = el('g', { class: 'st', tabindex: 0, role: 'button', 'data-id': id, 'aria-label': info[id].t });
+    g.append(w ? el('rect', { x: x - w / 2, y: y - 22, width: w, height: 44, rx: 22 }) : el('circle', { cx: x, cy: y, r: 9 }));
+    gS.append(g);
+  };
+  SRC.forEach(([id, name, sub], i) => {
+    const y = ys[i], dy = Math.abs(HUB[1] - y), bend = 350 - dy * 0.25;
+    gL.append(el('path', { id: 'p-' + id, d: `M 230 ${y} H ${bend} L ${bend + dy} ${HUB[1]} H ${HUB[0]}` }));
+    station(id, 230, y);
+    gS.append(el('text', { x: 210, y: y - 2, 'text-anchor': 'end', class: 'lbl' }, name), el('text', { x: 210, y: y + 15, 'text-anchor': 'end', class: 'sub' }, sub));
+    train('p-' + id, 6 + i * 0.6, i * 1.1);
+  });
+  gL.append(el('path', { id: 'p-trunk', class: 'trunk', d: `M ${HUB[0]} ${HUB[1]} H ${ENG[0]}` }));
+  OUT.forEach(([id, name, sub, y], i) => {
+    const dy = Math.abs(y - ENG[1]);
+    gL.append(el('path', { id: 'p-' + id, d: `M ${ENG[0]} ${ENG[1]} H 800 L ${800 + dy} ${y} H 990` }));
+    station(id, 990, y);
+    gS.append(el('text', { x: 1010, y: y - 2, class: 'lbl' }, name), el('text', { x: 1010, y: y + 15, class: 'sub' }, sub));
+    train('p-' + id, 5, 1 + i * 1.6);
+  });
+  station('hub', HUB[0], HUB[1], 116); gS.append(el('text', { x: HUB[0], y: HUB[1] + 6, 'text-anchor': 'middle', class: 'hubl', 'pointer-events': 'none' }, 'Profile'));
+  station('eng', ENG[0], ENG[1], 116); gS.append(el('text', { x: ENG[0], y: ENG[1] + 6, 'text-anchor': 'middle', class: 'hubl', 'pointer-events': 'none' }, 'Engine'));
+  station('wat', 860, 295); gS.append(el('text', { x: 842, y: 324, 'text-anchor': 'end', class: 'sub' }, 'morning check · 08:00'));
+
+  let auto = !reduced, at = 0;
+  const order = ['hub', 'eng', 'bb', 'li', 'fc', 'nv', 'lu', 'ap', 'web', 'ai', 'wat', 'in'];
+  function show(id) {
+    const x = info[id];
+    document.querySelectorAll('.st').forEach((s) => s.classList.toggle('on', s.dataset.id === id));
+    document.querySelectorAll('#flow .chip').forEach((c) => c.setAttribute('aria-pressed', c.dataset.id === id));
+    $('#info').innerHTML = `<h3>${x.t}</h3><p>${x.d}</p><span class="stt ${x.c === 'u' ? '' : x.c}"><i></i>${x.st}</span>`;
+  }
+  const pick = (e) => { const g = e.target.closest('[data-id]'); if (g) { auto = false; show(g.dataset.id); } };
+  gS.addEventListener('click', pick); $('#flow').addEventListener('click', pick);
+  gS.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(e); } });
+  show('hub');
+  setInterval(() => { if (auto) { at = (at + 1) % order.length; show(order[at]); } }, 4200);
+
+  // ---------- quién habla con quién ----------
+  const steps = [...document.querySelectorAll('#msgs li')];
+  let timer;
+  function play() {
+    clearInterval(timer); steps.forEach((s) => s.classList.remove('on'));
+    if (reduced) return steps.forEach((s) => s.classList.add('on'));
+    let i = 0; timer = setInterval(() => { if (i < steps.length) steps[i++].classList.add('on'); else clearInterval(timer); }, 1100);
+  }
+  $('#replay').onclick = play;
+
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in'); io.unobserve(e.target);
+    if (e.target.classList.contains('seq')) play();
+  }), { threshold: 0.15 });
+  document.querySelectorAll('.rv').forEach((x) => io.observe(x));
+})();
+</script>
+</body>
+</html>

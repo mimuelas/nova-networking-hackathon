@@ -1,0 +1,239 @@
+{
+ "_nota": "Perfiles preparados antes de la demo. Jurado: solo lo que cada persona publica ella misma (LinkedIn, web, blog), con la URL al lado de cada dato (investigado en investigacion/jurado_y_organizadores.md). En esas fuentes ninguno publica email ni Instagram: se muestra «no publicado». Si alguien los publica, van en social.email / social.instagram como {\"valor\": ..., \"url\": <donde lo publica>}. Ubicación: solo ciudad o zona, nunca dirección. Equipo: hueco por rellenar.",
+ "perfiles": [
+  {
+   "id": "J-RAMON",
+   "grupo": "jurado",
+   "nombre": "Ramón Rodrigáñez",
+   "cargo": "CEO y cofundador",
+   "empresa": "Nova",
+   "ciudad": null,
+   "perfil": "https://www.novatalent.com/team",
+   "temas": [
+    "Talento y contratación",
+    "Cofundó Nova en 2020",
+    "Ex consultor de BCG"
+   ],
+   "busca_en_dataset": {
+    "contrata": true,
+    "tema": "contrat|talento|candidat|oferta"
+   },
+   "url_grupo": "https://luma.com/claude-xmxw",
+   "fuente_grupo": "perfil público",
+   "social": {
+    "linkedin": "https://es.linkedin.com/in/ramonrodriganez",
+    "web": "https://www.novatalent.com/author/ramon-rodriganez/",
+    "zona": null,
+    "publica": [
+     {
+      "texto": "«The right people in the right place at the right time»: la visión de Nova",
+      "url": "https://www.linkedin.com/posts/ramonrodriganez_putting-the-right-people-in-the-right-place-activity-7513493432666058752-FJC8"
+     },
+     {
+      "texto": "Cinco skills de Claude para reclutamiento inbound",
+      "url": "https://www.linkedin.com/posts/ramonrodriganez_5-claude-skills-to-manage-hundreds-of-applications-activity-7475805084459712512-gp9t"
+     },
+     {
+      "texto": "Talento por mérito (blog de Nova)",
+      "url": "https://www.novatalent.com/blog/what-is-top-talent-part-1/"
+     }
+    ],
+    "email": null,
+    "instagram": null,
+    "en_comun": [
+     {
+      "texto": "Claude Community Madrid y el hackathon del 13-dic",
+      "url": "https://luma.com/claude-xmxw"
+     }
+    ],
+    "fuente_doc": "investigacion/jurado_y_organizadores.md"
+   }
+  },
+  {
+   "id": "J-CRISTIAN",
+   "grupo": "jurado",
+   "nombre": "Cristian García",
+   "cargo": "Chief Product Officer",
+   "empresa": "Nova",
+   "ciudad": null,
+   "perfil": "https://www.novatalent.com/team",
+   "temas": [
+    "AI & Talent",
+    "Producto de Nova"
+   ],
+   "busca_en_dataset": {
+    "usa_ia": true,
+    "tema": "ia|inteligencia|automat|recomend"
+   },
+   "url_grupo": "https://luma.com/claude-xmxw",
+   "fuente_grupo": "perfil público",
+   "social": {
+    "linkedin": "https://es.linkedin.com/in/cristiangarciafernandez",
+    "web": "https://www.novatalent.com/author/cristian-garcia/",
+    "zona": null,
+    "publica": [
+     {
+      "texto": "Curso gratuito «Become an AI Recruiter» con Claude Code y MCP",
+      "url": "https://becomeanairecruiter.novatalent.com/"
+     },
+     {
+      "texto": "En Signal by Nova: un equipo pequeño que hace producto como uno diez veces mayor",
+      "url": "https://www.linkedin.com/posts/nova_signalbynova-novatalent-productmanagement-activity-7442573142654521344-2YDZ"
+     }
+    ],
+    "email": null,
+    "instagram": null,
+    "en_comun": [
+     {
+      "texto": "Claude Community Madrid y el hackathon del 13-dic",
+      "url": "https://luma.com/claude-xmxw"
+     }
+    ],
+    "fuente_doc": "investigacion/jurado_y_organizadores.md"
+   }
+  },
+  {
+   "id": "J-JAVIER",
+   "grupo": "jurado",
+   "nombre": "Javier Sánchez Vadillo",
+   "cargo": "Founding Full-Stack AI Engineer",
+   "empresa": "Karumi (YC F25)",
+   "ciudad": "Nueva York y alrededores",
+   "perfil": "https://www.linkedin.com/in/javivadillo",
+   "temas": [
+    "Agentes de IA que hacen demos de producto",
+    "Ingeniería full-stack"
+   ],
+   "busca_en_dataset": {
+    "usa_ia": true,
+    "area": "Tecnología"
+   },
+   "url_grupo": "https://luma.com/claude-xmxw",
+   "fuente_grupo": "perfil público",
+   "social": {
+    "linkedin": "https://www.linkedin.com/in/javivadillo",
+    "web": "https://karumi.ai/blog/run-ai-demo-agent-on-real-product",
+    "zona": {
+     "valor": "Nueva York y alrededores",
+     "url": "https://www.linkedin.com/in/javivadillo"
+    },
+    "publica": [
+     {
+      "texto": "Cómo hacer una demo con un agente sobre tu producto real (blog de Karumi)",
+      "url": "https://karumi.ai/blog/run-ai-demo-agent-on-real-product"
+     }
+    ],
+    "email": null,
+    "instagram": null,
+    "en_comun": [
+     {
+      "texto": "Claude Community Madrid y el hackathon del 13-dic",
+      "url": "https://luma.com/claude-xmxw"
+     }
+    ],
+    "fuente_doc": "investigacion/jurado_y_organizadores.md"
+   }
+  },
+  {
+   "id": "J-EDUARDO",
+   "grupo": "jurado",
+   "nombre": "Eduardo García-Garzón",
+   "cargo": "Head of AI",
+   "empresa": "Shakers · Claude Community Madrid",
+   "ciudad": null,
+   "perfil": "https://eduardogarciagarzon.com/about",
+   "temas": [
+    "Matchmaking de talento explicable con LLM",
+    "Lidera la comunidad de Claude en Madrid"
+   ],
+   "busca_en_dataset": {
+    "usa_ia": true,
+    "tema": "freelance|proyecto|encargo|ia"
+   },
+   "url_grupo": "https://luma.com/claude-xmxw",
+   "fuente_grupo": "perfil público",
+   "social": {
+    "linkedin": "https://www.linkedin.com/in/eduardogarciagarzon",
+    "web": "https://eduardogarciagarzon.com/about",
+    "zona": null,
+    "publica": [
+     {
+      "texto": "El coste de revisar: generar es barato, revisar no",
+      "url": "https://eduardogarciagarzon.com/blog/the-review-bill"
+     },
+     {
+      "texto": "La entrevista técnica está saturada",
+      "url": "https://eduardogarciagarzon.com/blog/coding-interview-saturated"
+     },
+     {
+      "texto": "Exposición no es uso: medir lo que la IA hizo de verdad",
+      "url": "https://eduardogarciagarzon.com/blog/exposure-is-not-use"
+     }
+    ],
+    "email": null,
+    "instagram": null,
+    "en_comun": [
+     {
+      "texto": "Claude Community Madrid y el hackathon del 13-dic",
+      "url": "https://luma.com/claude-xmxw"
+     }
+    ],
+    "fuente_doc": "investigacion/jurado_y_organizadores.md"
+   }
+  },
+  {
+   "id": "T-ALEX",
+   "grupo": "equipo",
+   "nombre": "Alex",
+   "cargo": "Seguridad y growth",
+   "empresa": "Equipo ReiNet",
+   "ciudad": "Madrid",
+   "vacio": false,
+   "temas": [
+    "(rellenar en data/perfiles_preparados.json)"
+   ],
+   "busca_en_dataset": {
+    "usa_ia": true,
+    "area": "Tecnología"
+   },
+   "motivo_grupo": "Sois del mismo equipo en el hackathon",
+   "fuente_grupo": "preparado"
+  },
+  {
+   "id": "T-MIGUEL",
+   "grupo": "equipo",
+   "nombre": "Miguel",
+   "cargo": "Investigación",
+   "empresa": "Equipo ReiNet",
+   "ciudad": "Madrid",
+   "vacio": false,
+   "temas": [
+    "(rellenar en data/perfiles_preparados.json)"
+   ],
+   "busca_en_dataset": {
+    "usa_ia": true,
+    "tema": "ia|datos"
+   },
+   "motivo_grupo": "Sois del mismo equipo en el hackathon",
+   "fuente_grupo": "preparado"
+  },
+  {
+   "id": "T-ANGIE",
+   "grupo": "equipo",
+   "nombre": "Angie",
+   "cargo": "Diseño y producto",
+   "empresa": "Equipo ReiNet",
+   "ciudad": "Madrid",
+   "vacio": false,
+   "temas": [
+    "(rellenar en data/perfiles_preparados.json)"
+   ],
+   "busca_en_dataset": {
+    "area": "Cultura, medios y diseño",
+    "usa_ia": true
+   },
+   "motivo_grupo": "Sois del mismo equipo en el hackathon",
+   "fuente_grupo": "preparado"
+  }
+ ]
+}

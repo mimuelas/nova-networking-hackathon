@@ -1,0 +1,59 @@
+{
+  "fuente": "Nova Recruiter MCP · agent_search_criteria + search_update + search_execute + search_results",
+  "consultado": "2026-12-12",
+  "search_id": 4153,
+  "frase": "AI engineer in Madrid who has built agents or LLM apps in production, ideally with startup experience (Seed or Series A), open to joining an early-stage team",
+  "criterios": "Roles: AI / ML / LLM Engineer (current or past) · Madrid + 50 km · must: agents OR LLM · nice: LangChain, LlamaIndex, RAG, CrewAI, production · nice: Seed or Series A company",
+  "total": 500,
+  "nota": "500 is the most Nova returns. Staging account: Nova anonymises names (first name + initial) and gives no public link. No contact was revealed and no credit was spent.",
+  "perfiles": [
+    {
+      "nombre": "María P.",
+      "cargo": "Artificial Intelligence Engineer",
+      "empresa": "Revisa Master",
+      "titular": "AI Engineer | Forward Deployed Engineer | GenAI · LLM · RAG · Multi-Agent Systems",
+      "anos": 5,
+      "match": 81
+    },
+    {
+      "nombre": "Irene E.",
+      "cargo": "Senior AI Engineer",
+      "empresa": "OpenUp",
+      "titular": "Senior AI Engineer @ OpenUp | RAG, Retrieval & Ranking Systems | Production LLMs & Agentic AI",
+      "anos": 5,
+      "match": 91
+    },
+    {
+      "nombre": "Marta N.",
+      "cargo": "Lead ML Engineer",
+      "empresa": "BankCheck by Lacuna Solutions",
+      "titular": "Lead ML Engineer at BankCheck by Lacuna Solutions",
+      "anos": 4,
+      "match": 70
+    },
+    {
+      "nombre": "Iván M.",
+      "cargo": "Artificial Intelligence Engineer",
+      "empresa": "AILY LABS",
+      "titular": "AI Engineer | GenAI Specialist",
+      "anos": 3,
+      "match": 85
+    },
+    {
+      "nombre": "Ainhoa D.",
+      "cargo": "Machine Learning Engineer",
+      "empresa": "Caixabank Tech",
+      "titular": "AI Engineer | Machine Learning Engineer @Caixabank Tech | MSc. Artificial Intelligence @UPM",
+      "anos": 3,
+      "match": 79
+    },
+    {
+      "nombre": "Alejandra E.",
+      "cargo": "Senior Machine Learning Engineer",
+      "empresa": "BASF",
+      "titular": "Senior AI/ML Engineer | GenAI | MLops | AI Platform and solutions Architect",
+      "anos": 7,
+      "match": 87
+    }
+  ]
+}

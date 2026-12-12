@@ -38,6 +38,7 @@ Hackathon Claude Community × Nova «Reinventing Networking in the AI Era» (Mad
 | `docs/producto/brand-book-v1.pdf` | **Brand book v1 de ReiNet** (12/12): claim, creencias, personalidad, posicionamiento, logotipo, color y contraste, tipografía (solo Archivo), los tres controles, voz, tono, vocabulario, microcopy, deck, vídeo y post. Lo marcado «Propuesta» está sin validar; los tokens en código están en `prototypes/app/app.css` (`:root`) |
 | `docs/producto/brief-marca.md` | Encargo con el que se hizo el brand book. Su sección 8 está superada: IBM Plex Mono se retiró, manda el brand book |
 | `docs/producto/flujos.md` | ReiNet: decisiones de producto, usuarios, flujos numerados, caso de demo (Claudia G., R097) y las tres variantes de prototipo |
+| `docs/producto/encargo-noche-stack.md` | Encargo para un agente nocturno (sin lanzar): Vite sin React, `app.js` partido por pantallas, servidor Node con Claude escribiendo los borradores (con plan B) y README de instalación, en una rama aparte y sin push |
 | `docs/post-linkedin.md` | Borradores del post de LinkedIn (sin publicar) |
 | `kit/` | Kit del reto tal cual lo dan los organizadores: diapositivas (`Nova_Hackathon_The_Challenge.pdf`), `LEEME.md`, frase de entrevista y el dataset en Excel, `csv/` y `json/` |
 | `analisis/scripts/` | Scripts de Python que producen las cifras de los tres análisis del dataset (solo librería estándar) |

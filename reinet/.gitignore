@@ -1,0 +1,21 @@
+# generado por scripts/serve.py (la IP de la red local)
+web/config.js
+# web/data.js sí va al repo: así la web se abre con doble clic, sin Python (para diseño). Regenerar con scripts/build.py
+__pycache__/
+*.pyc
+
+# nunca al repo
+.env
+.env.*
+*.har
+*.pem
+*.key
+
+# herramientas locales
+.impeccable/
+.claude/
+.DS_Store
+Thumbs.db
+
+# vigía: suscripciones con email, estado y borradores de correo (nunca al repo)
+out/

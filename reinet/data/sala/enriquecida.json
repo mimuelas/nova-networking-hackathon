@@ -1,0 +1,2351 @@
+[
+ {
+  "id": "judge-cristian-garcia",
+  "nombre": "Cristian García Fernández",
+  "equipo": null,
+  "titular": "CPO de Nova: producto de reclutamiento con IA (Nova Recruiter)",
+  "ciudad": null,
+  "roles": [
+   "producto",
+   "jurado"
+  ],
+  "sectores": [
+   "talento-rrhh",
+   "ia-llm",
+   "agentes",
+   "saas-b2b"
+  ],
+  "ofrece": [
+   "Feedback de producto sobre IA aplicada a talento y reclutamiento",
+   "Visión de cómo llevar agentes de IA a un producto B2B"
+  ],
+  "busca": [
+   "Probable: proyectos de IA con tracción real y buen criterio de producto"
+  ],
+  "hechos": [
+   {
+    "texto": "Es Chief Product Officer de Nova.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Nova lanzó Nova Recruiter, una plataforma de sourcing de talento con IA y agentes, en beta en diciembre de 2025 y lanzamiento público en abril de 2026.",
+    "fuente": "web de la empresa",
+    "url": "https://www.novatalent.com/blog/nova-in-2026-an-ai-recruiting-tool-a-funding-extension-and-why-intelligence-is-no-longer-the-bottleneck/"
+   },
+   {
+    "texto": "Nova Recruiter busca entre más de 800M de perfiles, los ordena por mérito y automatiza el contacto multicanal.",
+    "fuente": "web de la empresa",
+    "url": "https://www.novarecruiter.ai/"
+   },
+   {
+    "texto": "Su perfil público lo describe como CPO de Nova, construyendo reclutamiento con IA.",
+    "fuente": "otra web",
+    "url": "https://es.linkedin.com/in/cristiangarciafernandez/en"
+   }
+  ],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://www.linkedin.com/in/cristiangarciafernandez/"
+   }
+  ],
+  "busquedas_hechas": 2,
+  "nota": "Identidad apoyada en cargo y empresa (CPO de Nova). No se ha scrapeado LinkedIn; solo se usó el extracto del buscador."
+ },
+ {
+  "id": "ed27238b-a456-4165-ad94-2a1e745275a3",
+  "nombre": "Enrique",
+  "equipo": "AGI by Sunday",
+  "titular": "Perfil de datos y estrategia con experiencia en multinacionales desde 2012",
+  "ciudad": null,
+  "roles": [
+   "negocio",
+   "datos-ia"
+  ],
+  "sectores": [
+   "datos",
+   "impacto-social"
+  ],
+  "ofrece": [
+   "Visión de estrategia y negocio cerca de dirección",
+   "Experiencia en analítica y automatización en multinacionales"
+  ],
+  "busca": [],
+  "hechos": [
+   {
+    "texto": "Trabaja como Data Manager y en estrategia desde 2012 en distintas empresas.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Ha trabajado en entornos multinacionales y cerca de posiciones de dirección.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Colabora en proyectos humanitarios para ayudar a personas sin recursos.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   }
+  ],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://www.linkedin.com/in/enriquecortina/"
+   }
+  ],
+  "busquedas_hechas": 0,
+  "nota": "Solo nombre de pila y bio genérica sin empresa concreta; no se buscó en la web para evitar confundir identidades."
+ },
+ {
+  "id": "afbc88fe-adbb-4af4-9ea6-554bc2514cd6",
+  "nombre": "Danil Miachin",
+  "equipo": "D.E.G.eneration Nova",
+  "titular": "Software Engineer en Align Technology",
+  "ciudad": null,
+  "roles": [
+   "ingeniero"
+  ],
+  "sectores": [
+   "salud"
+  ],
+  "ofrece": [
+   "Ingeniería de software en una empresa tecnológica de salud"
+  ],
+  "busca": [],
+  "hechos": [
+   {
+    "texto": "Es Software Engineer en Align Technology.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   }
+  ],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://www.linkedin.com/in/danil-miachin-3b71aa255"
+   }
+  ],
+  "busquedas_hechas": 0,
+  "nota": "Bio de una línea; no se buscó en la web."
+ },
+ {
+  "id": "74efd689-ddbe-4720-94da-8dc727da9502",
+  "nombre": "Ivan Dmitriev",
+  "equipo": "Greedy",
+  "titular": "Participante del equipo Greedy",
+  "ciudad": null,
+  "roles": [],
+  "sectores": [],
+  "ofrece": [],
+  "busca": [],
+  "hechos": [],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://www.linkedin.com/in/ivan-dmitriev-uc3m"
+   }
+  ],
+  "busquedas_hechas": 0,
+  "nota": "Sin bio; no se buscó en la web. La URL de LinkedIn sugiere vínculo con UC3M, pero no se confirma."
+ },
+ {
+  "id": "7a6b06d5-f159-4846-9147-576cf08d2eb5",
+  "nombre": "Jorge Asenjo",
+  "equipo": "Kenneth Ruiz",
+  "titular": "Cofundador de una startup de IA; diseña y despliega agentes",
+  "ciudad": null,
+  "roles": [
+   "fundador",
+   "estudiante"
+  ],
+  "sectores": [
+   "agentes",
+   "ia-llm",
+   "devtools",
+   "saas-b2b"
+  ],
+  "ofrece": [
+   "Diseñar, evaluar y llevar agentes de IA a producción",
+   "Trabajo con Claude Code, Codex, MCP, API de Claude y Python",
+   "Experiencia de cliente de principio a fin: problema, arquitectura, despliegue y formación"
+  ],
+  "busca": [
+   "Llevar su mentalidad de builder a empresas que definen la IA de los próximos años"
+  ],
+  "hechos": [
+   {
+    "texto": "Cofundó una startup de IA en poco más de un año.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Diseñó un sistema de agentes cuyo hallazgo en Jenkins fue recompensado.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Compitió en un reto de investigación de OpenAI.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Emprende desde los 14 años.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Estudia Análisis de Datos y Negocios en la Universidad Francisco de Vitoria, con minor en IA y Data Science.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   }
+  ],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://www.linkedin.com/in/jorge-asenjo/"
+   }
+  ],
+  "busquedas_hechas": 2,
+  "nota": "Las búsquedas web solo devolvieron personas con otro nombre (Manuel Asenjo, Fernando Asenjo); descartadas. Perfil solo de la bio. El equipo figura como 'Kenneth Ruiz' en la entrada (parece un nombre de persona, no de equipo)."
+ },
+ {
+  "id": "3225265c-1367-4ef4-a753-65b018767a82",
+  "nombre": "Antonio Rivero Toledo",
+  "equipo": "laaabs.",
+  "titular": "AI builder: CRMs, SaaS y apps con IA; builder de IA en EDIBS",
+  "ciudad": "Madrid",
+  "roles": [
+   "fundador",
+   "ingeniero"
+  ],
+  "sectores": [
+   "ia-llm",
+   "saas-b2b",
+   "marketing-growth",
+   "fintech"
+  ],
+  "ofrece": [
+   "Construir producto full-stack con IA rápido (CRM, automatizaciones, apps iOS)",
+   "Sistemas de captación y CRM a medida para cada negocio",
+   "Lead scoring con IA y paneles de cobros con Stripe"
+  ],
+  "busca": [
+   "Probable: clientes y proyectos con problemas reales que automatizar con IA"
+  ],
+  "hechos": [
+   {
+    "texto": "Es de Gran Canaria y vive entre Madrid y Rotterdam; desarrolla para EDIBS e Impulso IA.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Es builder de IA en EDIBS Business School desde junio de 2026: CRM interno, panel de cobros con Stripe y campus virtual de Vértice Oposiciones.",
+    "fuente": "web propia",
+    "url": "https://antonioriveroto.com/"
+   },
+   {
+    "texto": "Ha construido FunLead, un CRM con IA y lead scoring híbrido con más de 5.000 leads gestionados.",
+    "fuente": "web propia",
+    "url": "https://antonioriveroto.com/"
+   },
+   {
+    "texto": "Es autor de Fintrk, app de finanzas con IA de código abierto que lee extractos bancarios (36+ bancos).",
+    "fuente": "web propia",
+    "url": "https://antonioriveroto.com/"
+   },
+   {
+    "texto": "Tiene Ivenios (sistemas con IA a medida para empresas) y Artios (app de Mac en alpha que avisa cuando Claude Code o Codex esperan).",
+    "fuente": "web propia",
+    "url": "https://antonioriveroto.com/"
+   },
+   {
+    "texto": "Dice construir con IA desde 2024 usando Claude Code, con skills y agentes propios.",
+    "fuente": "web propia",
+    "url": "https://antonioriveroto.com/"
+   }
+  ],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://www.linkedin.com/in/antonioriveroto"
+   },
+   {
+    "tipo": "web",
+    "url": "https://antonioriveroto.com/"
+   },
+   {
+    "tipo": "proyecto",
+    "url": "https://funlead.app/"
+   },
+   {
+    "tipo": "proyecto",
+    "url": "https://ivenios.com/"
+   },
+   {
+    "tipo": "github",
+    "url": "https://github.com/antoriv123/fintrk"
+   }
+  ],
+  "busquedas_hechas": 1,
+  "nota": "Identidad confirmada: su web propia cita EDIBS y los mismos proyectos que la bio."
+ },
+ {
+  "id": "ef4d2a36-baa4-4b9c-8885-e844e234feab",
+  "nombre": "Miguel Sánchez Velo",
+  "equipo": "M&Ms",
+  "titular": "Ingeniero enfocado en llevar IA y agentes a equipos técnicos e industriales",
+  "ciudad": null,
+  "roles": [
+   "ingeniero",
+   "negocio"
+  ],
+  "sectores": [
+   "industria",
+   "agentes",
+   "ia-llm"
+  ],
+  "ofrece": [
+   "Detectar flujos repetitivos o fragmentados y automatizarlos con IA",
+   "Adopción de IA y mejora de procesos en entornos de ingeniería e industria"
+  ],
+  "busca": [
+   "Unirse a equipos que construyen y despliegan soluciones de IA útiles",
+   "Contactar con quien trabaje en IA aplicada, transformación de ingeniería o automatización inteligente"
+  ],
+  "hechos": [
+   {
+    "texto": "Se centra en convertir la IA en mejoras prácticas para equipos técnicos.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Le interesan la adopción de IA, la automatización de flujos y la transformación digital en organizaciones industriales.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   }
+  ],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://linkedin.com/in/miguel-sánchez-velo"
+   }
+  ],
+  "busquedas_hechas": 0,
+  "nota": "La bio no cita empresa ni proyecto concreto que permita verificar identidad; nombre común. No se buscó en la web."
+ },
+ {
+  "id": "a40e33f8-aef1-435f-8de2-7035fc88ac6b",
+  "nombre": "Tina Azimi",
+  "equipo": "NetAI",
+  "titular": "Ingeniera full stack sénior (React/Next.js), 12 años; ahora en Madrid en remoto",
+  "ciudad": "Madrid",
+  "roles": [
+   "ingeniero"
+  ],
+  "sectores": [
+   "saas-b2b",
+   "ia-llm",
+   "devtools"
+  ],
+  "ofrece": [
+   "Desarrollo full stack y front con React, TypeScript, Next.js y Node",
+   "Liderazgo técnico y gestión de proyectos de producto SaaS",
+   "Desarrollo asistido por IA con Claude y Gemini"
+  ],
+  "busca": [
+   "Roles sénior full stack o front en remoto con empresas fuera de España"
+  ],
+  "hechos": [
+   {
+    "texto": "Tiene 12 años de experiencia en plataformas web para grandes bancos, aseguradoras y retailers de Australia.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Quedó segunda en un hackathon global de IA en Sídney con una plataforma de candidaturas a empleo con IA.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Lideró la entrega de la plataforma deportiva de Special Olympics USA y contribuyó al portal de retailers de Westfield.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   }
+  ],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://www.linkedin.com/in/tina-azimi/"
+   },
+   {
+    "tipo": "web",
+    "url": "https://tinazimi.tech/"
+   }
+  ],
+  "busquedas_hechas": 1,
+  "nota": "GitHub atribuido con confianza razonable: mismo nombre, España y banca/seguros australianos (NAB, IAG, Macquarie) como en su bio. Su perfil de GitHub enlaza un LinkedIn con otro slug (tina-azimi-197b346b) que el de BuilderBase. [GitHub quitado: identidad no confirmada desde su propio perfil]"
+ },
+ {
+  "id": "b27768b4-2338-4adf-b7e7-f3642084d77e",
+  "nombre": "Njegos Jankovic",
+  "equipo": "Random",
+  "titular": "Ingeniero de IA con doctorado en estabilidad de sistemas eléctricos",
+  "ciudad": null,
+  "roles": [
+   "ingeniero",
+   "investigador"
+  ],
+  "sectores": [
+   "ia-llm",
+   "agentes",
+   "clima-energia",
+   "industria"
+  ],
+  "ofrece": [
+   "Llevar sistemas de IA a producción (Azure, CI/CD, datos conformes a GDPR)",
+   "Marcos de verificación multiagente",
+   "Conocimiento de control de convertidores y redes eléctricas"
+  ],
+  "busca": [
+   "Probable: contactos para comercializar un producto de evaluación de software con IA"
+  ],
+  "hechos": [
+   {
+    "texto": "Tiene un PhD en estabilidad de sistemas de potencia y más de 8 años en ingeniería de control.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Ha puesto en producción una plataforma interna de analítica de adopción de IA y un agente de entrada de peticiones de IA para toda una empresa.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Trabaja en comercializar un producto de evaluación de software basado en IA.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Es autor del artículo sobre amortiguación de oscilaciones de potencia que tiene en cuenta la reconfiguración de red, con Comillas e IMDEA Energy, publicado en 2025 con SINTEF.",
+    "fuente": "otra web",
+    "url": "https://www.sintef.no/en/publications/publication/0198cc426ba2-6595efba-37b6-4705-bd16-874c1069b3cd/"
+   },
+   {
+    "texto": "Su doctorado fue un acuerdo de colaboración entre la Universidad Pontificia Comillas e IMDEA Energy.",
+    "fuente": "otra web",
+    "url": "https://ar5iv.labs.arxiv.org/html/2304.06555"
+   }
+  ],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://www.linkedin.com/in/njegosjankovic"
+   },
+   {
+    "tipo": "proyecto",
+    "url": "https://scholar.google.com/citations?user=lokM_JMAAAAJ&hl=en"
+   }
+  ],
+  "busquedas_hechas": 1,
+  "nota": "Identidad confirmada: la bio cita IMDEA Energy y SINTEF y coinciden con las publicaciones. El perfil de Scholar no se leyó, solo salió en el buscador."
+ },
+ {
+  "id": "a9911e5e-4186-427c-8454-adda6e894c9e",
+  "nombre": "Salome Shioshvili",
+  "equipo": "RecIprocA",
+  "titular": "Desarrolladora front, móvil, juegos y full-stack, centrada en IA",
+  "ciudad": null,
+  "roles": [
+   "ingeniero"
+  ],
+  "sectores": [
+   "ia-llm",
+   "apps-moviles"
+  ],
+  "ofrece": [
+   "Desarrollo front-end, apps móviles y juegos",
+   "Desarrollo full-stack"
+  ],
+  "busca": [
+   "Probable: proyectos de IA donde liderar innovación"
+  ],
+  "hechos": [
+   {
+    "texto": "Tiene base en front-end, apps móviles, desarrollo de juegos y full-stack.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Se define como exploradora de la IA y su potencial transformador.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   }
+  ],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://www.linkedin.com/in/salome-shioshvili/"
+   }
+  ],
+  "busquedas_hechas": 0,
+  "nota": "Bio genérica sin empresa ni proyecto verificable; no se buscó en la web."
+ },
+ {
+  "id": "6f9be528-d809-4c95-9a2e-b7b0fa8c3810",
+  "nombre": "Alonso Sandoval",
+  "equipo": "Tokenmaxxers",
+  "titular": "Cofundador de Caudals: evaluación de sistemas de IA empresariales",
+  "ciudad": "Madrid",
+  "roles": [
+   "fundador",
+   "ingeniero"
+  ],
+  "sectores": [
+   "ia-llm",
+   "agentes",
+   "saas-b2b"
+  ],
+  "ofrece": [
+   "Evaluar asistentes, chatbots y agentes de IA con preguntas sacadas de la documentación del cliente",
+   "Validación de respuestas con expertos de dominio",
+   "Visión de ingeniería de telecomunicaciones"
+  ],
+  "busca": [
+   "Probable: empresas que quieran medir la calidad de sus asistentes de IA"
+  ],
+  "hechos": [
+   {
+    "texto": "Es cofundador de Caudals y evalúa sistemas de IA empresariales.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Es ingeniero de telecomunicaciones y estudia o estudió en 42 Madrid.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Caudals ofrece evaluación independiente de asistentes, chatbots y agentes de IA con preguntas de la propia documentación del cliente y respuestas validadas por expertos.",
+    "fuente": "web de la empresa",
+    "url": "https://caudals.com/es"
+   }
+  ],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://www.linkedin.com/in/alonso-sandoval-martinez/"
+   },
+   {
+    "tipo": "proyecto",
+    "url": "https://caudals.com/es"
+   }
+  ],
+  "busquedas_hechas": 2,
+  "nota": "Ciudad Madrid deducida de 42 Madrid (no la dice explícitamente). Empresa Caudals identificada por nombre y descripción coincidente con la bio; la web no se scrapeó, solo extracto del buscador."
+ },
+ {
+  "id": "d22cce5c-c5fb-46a2-a64c-399770f64b11",
+  "nombre": "Juan González Magadalena",
+  "equipo": "TokenSpenders",
+  "titular": "Data scientist e ingeniero de IA en I+D de Management Solutions",
+  "ciudad": null,
+  "roles": [
+   "datos-ia",
+   "ingeniero"
+  ],
+  "sectores": [
+   "datos",
+   "ia-llm",
+   "fintech"
+  ],
+  "ofrece": [
+   "Modelización y flujos de Machine Learning por componentes",
+   "Integración de soluciones con LLMs",
+   "Pipelines de datos y teledetección",
+   "Identidad soberana (DIDs)"
+  ],
+  "busca": [],
+  "hechos": [
+   {
+    "texto": "Es ingeniero informático y estadístico, enfocado en ciencia de datos y IA aplicada.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Está en I+D de Management Solutions, diseñando una herramienta de modelización por componentes para flujos de ML e integrando LLMs.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Fue Data Scientist en GRASP Global con herramientas de teledetección presentadas en el congreso AGU 2022 (Chicago).",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "En DigitelTS desarrolló un resolver de DIDs publicado en el Universal Resolver del W3C con Alastria.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   }
+  ],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://es.linkedin.com/in/juan-gonzalez-magdalena"
+   }
+  ],
+  "busquedas_hechas": 1,
+  "nota": "La búsqueda solo devolvió su LinkedIn, que confirma GRASP Global y AGU 2022 pero no se scrapeó. Nada más fuera de la bio. El apellido en la entrada ('Magadalena') parece erratas de 'Magdalena'."
+ },
+ {
+  "id": "judge-eduardo-garcia-garzon",
+  "nombre": "Eduardo García-Garzón",
+  "equipo": null,
+  "titular": "Head of AI en Shakers: matching y agentes en producción bajo el AI Act",
+  "ciudad": "Madrid",
+  "roles": [
+   "jurado",
+   "datos-ia"
+  ],
+  "sectores": [
+   "ia-llm",
+   "agentes",
+   "talento-rrhh",
+   "legal"
+  ],
+  "ofrece": [
+   "Criterio sobre IA en producción: evaluación, arquitectura de agentes y enrutado de modelos",
+   "Experiencia cumpliendo el AI Act en sistemas reales de matching",
+   "Visión de psicometría aplicada a medir si la IA funciona"
+  ],
+  "busca": [],
+  "hechos": [
+   {
+    "texto": "Lidera la IA en Shakers, marketplace de talento en Madrid; su equipo construye los sistemas de matching y agentes para unos 15.000 freelancers y 600 empresas.",
+    "fuente": "web propia",
+    "url": "https://eduardogarciagarzon.com/"
+   },
+   {
+    "texto": "Hizo un doctorado en psicometría antes de dedicarse a la IA.",
+    "fuente": "web propia",
+    "url": "https://eduardogarciagarzon.com/"
+   },
+   {
+    "texto": "Escribe un blog sobre lo que falla cuando la IA llega a producción (evaluación, agentes, diseño de organizaciones); último artículo, 2 dic 2026.",
+    "fuente": "web propia",
+    "url": "https://eduardogarciagarzon.com/"
+   },
+   {
+    "texto": "En su web enlaza el primer entorno de pruebas de IA del AI Act en España (1 de 12) y el certificado de transparencia algorítmica de Adigital asociado al matching de Shakers.",
+    "fuente": "web propia",
+    "url": "https://eduardogarciagarzon.com/"
+   },
+   {
+    "texto": "Aparece como embajador de la comunidad Claude Code en Madrid.",
+    "fuente": "otra web",
+    "url": "https://clauders.com/leaders/eduardo-garca-garzn/"
+   },
+   {
+    "texto": "Ha sido ponente en una sesión sobre consumo de IA a escala junto a líderes de Aurgi, Nestlé y Wallapop.",
+    "fuente": "otra web",
+    "url": "https://superpowerdaily.com/events/ai-group-therapy-consumption-at-scale-what-worked-what-didn-t-and-what-we-learned-6aa5f50a-76eb-41fc-a025-9bdf1c086514"
+   }
+  ],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://www.linkedin.com/in/eduardogarciagarzon/"
+   },
+   {
+    "tipo": "web",
+    "url": "https://eduardogarciagarzon.com/"
+   },
+   {
+    "tipo": "agenda",
+    "url": "https://cal.com/eduardo-garcia-garzon/30min"
+   }
+  ],
+  "busquedas_hechas": 2,
+  "nota": null
+ },
+ {
+  "id": "c0886d30-5d7d-42c3-8054-339caa5a9c4a",
+  "nombre": "Ernesto Contreras Alarcón",
+  "equipo": "AGI by Sunday",
+  "titular": "Ingeniero de IA junior: RAG híbrido y agentes fiables con datos reales",
+  "ciudad": "Madrid",
+  "roles": [
+   "ingeniero",
+   "datos-ia"
+  ],
+  "sectores": [
+   "ia-llm",
+   "agentes",
+   "datos",
+   "educacion"
+  ],
+  "ofrece": [
+   "RAG sobre documentos propios (embeddings, pgvector, FastAPI)",
+   "Agentes con salida estructurada en JSON que otros sistemas pueden leer",
+   "Experiencia conectando Snowflake con un tutor de IA"
+  ],
+  "busca": [
+   "Su primer puesto de AI Engineer, en un equipo donde aprender rápido construyendo cosas que usen usuarios reales"
+  ],
+  "hechos": [
+   {
+    "texto": "Graduado en Ingeniería del Software (BSc, First-Class Honours).",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Prácticas en la Universidad CEU Cardenal Herrera: tutor de IA personalizado con OpenAI y Azure, datos de Snowflake; probado con unos 20 usuarios reales.",
+    "fuente": "web propia",
+    "url": "https://ernesto2604.github.io"
+   },
+   {
+    "texto": "En ese proyecto optimizó consultas SQL y bajó la recuperación de datos de unas 12 horas a 2 segundos.",
+    "fuente": "web propia",
+    "url": "https://ernesto2604.github.io"
+   },
+   {
+    "texto": "Proyectos publicados: Ring TelemetryOps (Python, FastAPI, OpenCV), una API de RAG híbrido (PostgreSQL 16) y WakeMap (Flutter).",
+    "fuente": "web propia",
+    "url": "https://ernesto2604.github.io"
+   },
+   {
+    "texto": "Certificado del curso de agentes de IA de Hugging Face (2026); stack con Claude en Amazon Bedrock.",
+    "fuente": "web propia",
+    "url": "https://ernesto2604.github.io"
+   },
+   {
+    "texto": "Basado en Madrid y disponible para reubicarse.",
+    "fuente": "web propia",
+    "url": "https://ernesto2604.github.io"
+   }
+  ],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://www.linkedin.com/in/ernesto-contreras-alarcon"
+   },
+   {
+    "tipo": "web",
+    "url": "https://ernesto2604.github.io"
+   },
+   {
+    "tipo": "github",
+    "url": "https://github.com/ernesto2604"
+   }
+  ],
+  "busquedas_hechas": 1,
+  "nota": "Identidad confirmada: la web es la que enlaza su bio y repite sus proyectos. Su web muestra un email personal; no se ha copiado."
+ },
+ {
+  "id": "fb67bfb1-4f17-4d81-9cf9-23b6dd801071",
+  "nombre": "Edu Labrador",
+  "equipo": "D.E.G.eneration Nova",
+  "titular": "Participante del equipo D.E.G.eneration Nova (sin bio publicada)",
+  "ciudad": null,
+  "roles": [],
+  "sectores": [],
+  "ofrece": [],
+  "busca": [],
+  "hechos": [],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://linkedin.com/in/eduardolabradorsantos"
+   }
+  ],
+  "busquedas_hechas": 0,
+  "nota": "Sin bio ni organización: no se ha buscado en la web para evitar confundirlo con un homónimo. La URL de LinkedIn venía con el texto sobrante 'Copiar', que se ha quitado."
+ },
+ {
+  "id": "7b5de624-370b-4939-816d-a75b2b4ecbc9",
+  "nombre": "Iñaki Dellibarda",
+  "equipo": "Greedy",
+  "titular": "Ingeniero biomédico en el CSIC; fundador de Tangent Scholars",
+  "ciudad": null,
+  "roles": [
+   "investigador",
+   "fundador"
+  ],
+  "sectores": [
+   "salud",
+   "ia-llm",
+   "agentes",
+   "investigacion"
+  ],
+  "ofrece": [
+   "Experiencia en LLMs agénticos que controlan robots reales (exoesqueletos de marcha)",
+   "Matching semántico entre investigadores de cualquier campo o país",
+   "Conexión con laboratorios y programas de doctorado"
+  ],
+  "busca": [
+   "Predocs, doctorandos y postdocs que creen su perfil gratis en Tangent",
+   "Responsables de laboratorios o programas de doctorado que quieran a su grupo en Tangent"
+  ],
+  "hechos": [
+   {
+    "texto": "Ingeniero biomédico e investigador en el Consejo Superior de Investigaciones Científicas (CSIC).",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Su investigación pone a LLMs agénticos al mando de exoesqueletos de marcha para niños con parálisis cerebral.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Creó Tangent Scholars, que conecta a investigadores por afinidad de trabajo, excluye a quien ya ha publicado con ellos y genera un briefing con qué leer primero y un primer mensaje.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Tangent se ejecuta en hardware propio: los datos de los investigadores no van a servicios externos de IA.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "La web de Tangent se presenta como matching semántico para investigadores en inicio de carrera, más allá de su laboratorio o campo.",
+    "fuente": "web de la empresa",
+    "url": "https://tangentscholars.com"
+   }
+  ],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://www.linkedin.com/in/inakidelli"
+   },
+   {
+    "tipo": "proyecto",
+    "url": "https://tangentscholars.com"
+   }
+  ],
+  "busquedas_hechas": 1,
+  "nota": "La web de Tangent solo devolvió su descripción de metadatos (la página carga por JavaScript). Ciudad no indicada."
+ },
+ {
+  "id": "9cf850dc-f7ef-4878-bad4-3a95db9adfa4",
+  "nombre": "Keneth Guillermo Ruiz Martinez",
+  "equipo": "Kenneth Ruiz",
+  "titular": "Ingeniero de software en Madrid: agentes de IA y automatizaciones con coste medido",
+  "ciudad": "Madrid",
+  "roles": [
+   "ingeniero",
+   "estudiante"
+  ],
+  "sectores": [
+   "ia-llm",
+   "agentes",
+   "devtools",
+   "creadores"
+  ],
+  "ofrece": [
+   "Agentes y automatizaciones que los equipos usan de verdad",
+   "Cómo medir coste y observabilidad de cada ejecución de un agente",
+   "Cómo meter Claude Code en el día a día: revisión de código, tests y logs de producción"
+  ],
+  "busca": [],
+  "hechos": [
+   {
+    "texto": "En Burlingame Studios (San Francisco, en remoto) construyó un CMS con IA donde los LLMs validan y etiquetan contenido; el flujo de los artistas pasó de una semana a menos de un día.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Integró Claude Code en el trabajo diario del equipo: revisión de código, tests y logs de producción.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Cursa el máster en IA Aplicada de la Universidad Carlos III de Madrid.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Da clase de desarrollo de software en UFM.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Tiene perfil público en GitHub (kenethruizbg) con logros de Pull Shark y Pair Extraordinaire.",
+    "fuente": "GitHub",
+    "url": "https://github.com/kenethruizbg"
+   }
+  ],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://www.linkedin.com/in/keneth-ruiz-9b10241b0"
+   },
+   {
+    "tipo": "github",
+    "url": "https://github.com/kenethruizbg"
+   }
+  ],
+  "busquedas_hechas": 1,
+  "nota": "El perfil de GitHub no mostraba bio ni empresa, así que solo se usa como enlace propio y para los logros visibles. El nombre de equipo parece su propio nombre."
+ },
+ {
+  "id": "71c71e9c-411f-4ce2-88c9-a7301fec437b",
+  "nombre": "ángel martín",
+  "equipo": "laaabs.",
+  "titular": "Estudiante de Informática en UC3M: backend, arquitectura e IA aplicada",
+  "ciudad": null,
+  "roles": [
+   "estudiante",
+   "ingeniero"
+  ],
+  "sectores": [
+   "ia-llm",
+   "devtools",
+   "datos"
+  ],
+  "ofrece": [
+   "Backend e integración de APIs complejas en TypeScript y Node.js",
+   "Bases de datos relacionales y vectoriales",
+   "Automatización y optimización de flujos de software"
+  ],
+  "busca": [
+   "Probable: gente con quien hablar de código, arquitecturas y retos nuevos"
+  ],
+  "hechos": [
+   {
+    "texto": "Estudia Ingeniería Informática en la Universidad Carlos III de Madrid (UC3M).",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Dedica la mayor parte del tiempo a proyectos propios, a nivel de infraestructura: integra APIs complejas y modelos de IA (LLMs).",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Stack: TypeScript, Node.js, bases de datos relacionales y vectoriales.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   }
+  ],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://linkedin.com/in/aaangelmartin"
+   }
+  ],
+  "busquedas_hechas": 0,
+  "nota": "La bio no da web, GitHub ni proyectos con nombre: no se ha buscado para no confundirlo con un homónimo."
+ },
+ {
+  "id": "28640f43-6a7c-4e6b-a130-262e9e27c7c1",
+  "nombre": "Pablo Tuñón Laguna",
+  "equipo": "M&Ms",
+  "titular": "Cofundador y CTO: visión por computador en GPUs embebidas y drones",
+  "ciudad": null,
+  "roles": [
+   "fundador",
+   "ingeniero"
+  ],
+  "sectores": [
+   "ia-llm",
+   "industria",
+   "movilidad",
+   "devtools"
+  ],
+  "ofrece": [
+   "Visión por computador en tiempo real sobre GPUs embebidas (Python, OpenCV, TensorRT)",
+   "Optimización de modelos para edge con medición previa de objetivos",
+   "Montaje de entornos de trabajo con agentes: reglas gestionadas y plugin de skills compartido"
+  ],
+  "busca": [
+   "Gente que trabaje en IA en el borde, drones o visión embebida, e inversores en ese campo"
+  ],
+  "hechos": [
+   {
+    "texto": "Cofundó una startup en fase temprana y dirige su ingeniería como CTO: software, machine learning, cómputo en el borde e infraestructura.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Escribió él mismo el stack de visión por computador, incluida la parte que lleva los modelos a GPUs embebidas.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Consiguió una aceleración de 1,79x en una etapa del pipeline en el mismo hardware y con las mismas salidas.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Registró como fallo un primer intento que no llegó al umbral fijado de antemano (por un 1 %) y probó otro enfoque.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "En noviembre detectó que su benchmark offline favorecía a los modelos y pasó a evaluar con datos más cercanos a producción.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   }
+  ],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://www.linkedin.com/in/pablo-tuñón-laguna-ia-math-computer-vision-leadership-robotics-drones"
+   }
+  ],
+  "busquedas_hechas": 0,
+  "nota": "La bio no nombra la startup, así que no se ha podido verificar nada en la web con seguridad de identidad."
+ },
+ {
+  "id": "c1005b43-86fb-45fa-b708-62c6e250511f",
+  "nombre": "Javier",
+  "equipo": "Random",
+  "titular": "Solutions Engineer para bancos y fintechs de Europa, LATAM y Asia",
+  "ciudad": null,
+  "roles": [
+   "ingeniero",
+   "negocio"
+  ],
+  "sectores": [
+   "fintech",
+   "ciberseguridad",
+   "saas-b2b",
+   "agentes"
+  ],
+  "ofrece": [
+   "Integraciones por API y preventa técnica con clientes enterprise",
+   "Cuestionarios de seguridad, due diligence y pruebas de concepto hasta producción",
+   "Visión de ciberseguridad e inteligencia de amenazas"
+  ],
+  "busca": [
+   "Probable: conversar sobre integraciones por API, preventa técnica y cómo cambia la IA el sector"
+  ],
+  "hechos": [
+   {
+    "texto": "Como Solutions Engineer, lleva el lado técnico de la relación con el cliente: pruebas de concepto, diseño de integraciones, cuestionarios de seguridad y due diligence.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Trabaja ahora con bancos y fintechs de Europa, LATAM y Asia.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Formación en Telecomunicaciones e Informática, y máster en Gestión de Proyectos.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Casi cuatro años en ciberseguridad, de gestión de cuentas enterprise a inteligencia de amenazas; mantuvo un 100 % de renovación en sus cuentas.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Reconocido en Nova 111 Top Talent Spain (2023).",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Automatiza su casa y su vida con pipelines y agentes de IA; trabaja en español, inglés y portugués.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   }
+  ],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://www.linkedin.com/in/javierborrallo/"
+   }
+  ],
+  "busquedas_hechas": 0,
+  "nota": "Solo nombre de pila en la plataforma y sin empresa nombrada: no se ha buscado en la web."
+ },
+ {
+  "id": "f987bd5f-d69b-4c93-a68c-d59852549895",
+  "nombre": "Alba Colomer Soler",
+  "equipo": "RecIprocA",
+  "titular": "Graduada en Informática con experiencia en startups; busca roles de IA y producto",
+  "ciudad": null,
+  "roles": [
+   "ingeniero",
+   "producto"
+  ],
+  "sectores": [
+   "ia-llm",
+   "saas-b2b"
+  ],
+  "ofrece": [
+   "Ingeniería de software con trato directo con usuarios",
+   "Perfil técnico orientado a cliente y a entender el problema antes de construir"
+  ],
+  "busca": [
+   "Roles en IA, producto o técnicos de cara a cliente, en equipos que se mueven rápido"
+  ],
+  "hechos": [
+   {
+    "texto": "Graduada en Informática, con experiencia en ingeniería de software y startups.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Le gusta trabajar en la intersección entre tecnología y personas: entender problemas y construir soluciones útiles con los usuarios.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   }
+  ],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://www.linkedin.com/in/alba-colomer"
+   }
+  ],
+  "busquedas_hechas": 0,
+  "nota": "Bio sin web, empresa ni proyectos concretos: no se ha buscado para evitar homónimos."
+ },
+ {
+  "id": "84e428d3-6f5f-4bab-842e-2187e471b5b8",
+  "nombre": "Alex Aguirre",
+  "equipo": "ReiNet",
+  "titular": "Instala sistemas de captación y agentes de IA para negocios que venden online",
+  "ciudad": null,
+  "roles": [
+   "fundador",
+   "negocio"
+  ],
+  "sectores": [
+   "marketing-growth",
+   "agentes",
+   "ciberseguridad",
+   "creadores"
+  ],
+  "ofrece": [
+   "Rayos X de tu negocio online: qué copiaría, qué arreglaría y por dónde se te escapan clientes",
+   "Instalación a medida de anuncio, embudo, seguimiento, agentes de IA y software, en propiedad del cliente",
+   "Revisión de seguridad de negocios que venden online"
+  ],
+  "busca": [
+   "Negocios que venden online (cursos, mentorías, agencias, software) que quieran ver qué les instalaría"
+  ],
+  "hechos": [
+   {
+    "texto": "Dice haber revisado por dentro más de 20 negocios que venden online; en 18 halló al menos un fallo de seguridad y en 7 era grave.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Declara estar en el Cyber Verification Program de Anthropic y en Daybreak Blue de OpenAI para hacer trabajo de seguridad con IA.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Empieza siempre por un Rayos X y después instala el equipo de agentes y software; se paga una vez, sin licencias mensuales.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Trabaja solo 1:1 y monta como máximo 3 proyectos a la vez al mes.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   }
+  ],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://www.linkedin.com/in/alexaguirrez/"
+   },
+   {
+    "tipo": "agenda",
+    "url": "https://cal.theovercode.ai"
+   }
+  ],
+  "busquedas_hechas": 0,
+  "nota": "Perfil hecho solo con la bio. Las cifras de auditorías y las verificaciones son lo que él declara; no se han contrastado."
+ },
+ {
+  "id": "3e64bd82-07a9-47ef-a34f-e36603352f84",
+  "nombre": "Mario Medrano",
+  "equipo": "Tokenmaxxers",
+  "titular": "Cofundador y CEO de Caudals: detecta fallos de agentes y crea los datos que los arreglan",
+  "ciudad": null,
+  "roles": [
+   "fundador",
+   "investigador"
+  ],
+  "sectores": [
+   "ia-llm",
+   "agentes",
+   "datos",
+   "investigacion"
+  ],
+  "ofrece": [
+   "Detectar dónde fallan los agentes de una empresa y construir datasets de expertos que lo corrijan",
+   "Experiencia en machine learning, LLMs, agentes autónomos y visión por computador",
+   "Base en procesado de señal, redes de comunicaciones y hardware embebido"
+  ],
+  "busca": [
+   "Probable: equipos colaborativos con retos técnicos complejos para llevar ideas ambiciosas a producto"
+  ],
+  "hechos": [
+   {
+    "texto": "Ingeniero de Telecomunicación, especializado en machine learning, LLMs, agentes autónomos y visión por computador.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Investigador con publicaciones y fundador de una startup activa.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Cofundador y CEO de Caudals, que ayuda a las empresas a descubrir dónde fallan sus agentes de IA y a construir los datasets de expertos que los corrigen.",
+    "fuente": "web propia",
+    "url": "https://mariomedpar.com"
+   },
+   {
+    "texto": "Su GitHub (medpar) lo vincula a la organización Caudals y a su portfolio personal.",
+    "fuente": "GitHub",
+    "url": "https://github.com/medpar"
+   }
+  ],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://linkedin.com/in/medpar"
+   },
+   {
+    "tipo": "web",
+    "url": "https://mariomedpar.com"
+   },
+   {
+    "tipo": "github",
+    "url": "https://github.com/medpar"
+   },
+   {
+    "tipo": "proyecto",
+    "url": "https://caudals.com/"
+   }
+  ],
+  "busquedas_hechas": 2,
+  "nota": "Identidad confirmada: su web y su GitHub coinciden con el nombre y las especialidades de la bio. El GitHub indica 'Spain' pero no ciudad."
+ },
+ {
+  "id": "9828acc2-1b02-42fb-99b0-cf1fa9ce65ab",
+  "nombre": "Álvaro Torró",
+  "equipo": "TokenSpenders",
+  "titular": "Construye la infraestructura de IA interna de Shakers (API con Claude y MCP)",
+  "ciudad": null,
+  "roles": [
+   "ingeniero",
+   "datos-ia"
+  ],
+  "sectores": [
+   "ia-llm",
+   "agentes",
+   "saas-b2b",
+   "talento-rrhh"
+  ],
+  "ofrece": [
+   "Diseño de APIs que conectan Claude con los sistemas internos de una empresa (FastAPI, REST + servidor MCP)",
+   "Marketplace interno de herramientas de IA adaptadas a los flujos de ventas, marketing y talento",
+   "Stack: Python, FastAPI, Docker, PostgreSQL, MongoDB, OAuth2"
+  ],
+  "busca": [],
+  "hechos": [
+   {
+    "texto": "Desarrolló desde cero en Shakers la API FastAPI modular que conecta Claude con los sistemas de la empresa, con doble interfaz REST y servidor MCP, y servicios de inferencia propios.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Ahora monta el marketplace interno de IA de Shakers para que cada equipo (ventas, marketing, talento) trabaje con IA adaptada a sus flujos.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Antes hizo prácticas simultáneas en Shakers y Microsoft (Innovation & Prototyping), donde dice haber ganado el hackathon GIGPLUS AI Skills Fest con un sistema LLM de asignación de tickets.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Graduado en Tecnología Digital y Multimedia por la UPV.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   }
+  ],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://www.linkedin.com/in/alvarotorro/"
+   }
+  ],
+  "busquedas_hechas": 1,
+  "nota": "La búsqueda web del hackathon GIGPLUS no devolvió nada que lo confirme ni lo desmienta (solo páginas del AI Skills Fest de Microsoft), así que el premio queda como declarado en su bio. Trabaja en Shakers, igual que el jurado Eduardo García-Garzón; no se ha asumido ninguna relación entre ellos."
+ },
+ {
+  "id": "judge-javier-sanchez-vadillo",
+  "nombre": "Javier Sánchez Vadillo",
+  "equipo": null,
+  "titular": "Founding Full-Stack AI Engineer en Karumi (YC F25)",
+  "ciudad": null,
+  "roles": [
+   "ingeniero",
+   "jurado"
+  ],
+  "sectores": [
+   "ia-llm",
+   "agentes",
+   "saas-b2b",
+   "datos"
+  ],
+  "ofrece": [
+   "Criterio de producto e ingeniería full-stack con IA",
+   "Experiencia en sistemas agénticos y plataformas de datos"
+  ],
+  "busca": [],
+  "hechos": [
+   {
+    "texto": "Founding Full-Stack AI Engineer en Karumi, startup de Y Combinator (F25).",
+    "fuente": "otra web",
+    "url": "https://www.linkedin.com/in/javivadillo/en"
+   },
+   {
+    "texto": "Se centra en productos nativos de IA, sistemas agénticos y plataformas de datos.",
+    "fuente": "otra web",
+    "url": "https://www.linkedin.com/in/javivadillo/en"
+   },
+   {
+    "texto": "Empezó su carrera como analista de datos en Allfunds; perfil de data science y full-stack AI.",
+    "fuente": "otra web",
+    "url": "https://www.linkedin.com/posts/karumi-ai_new-member-alert-meet-javier-s%C3%A1nchez-activity-7501624786901639168-NPN6"
+   }
+  ],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://www.linkedin.com/in/javivadillo/"
+   }
+  ],
+  "busquedas_hechas": 1,
+  "nota": "Datos de fragmentos de búsqueda de LinkedIn (no se ha scrapeado LinkedIn). Existe un portfolio 'porfolio-jv.vercel.app' de un Javier Sánchez Vadillo (founder y product engineer) pero no he podido confirmar que sea el mismo; no se incluye."
+ },
+ {
+  "id": "046e3b47-1f83-4a64-951f-6cd6bfd143fe",
+  "nombre": "Jaime González Casero",
+  "equipo": "AGI by Sunday",
+  "titular": "Ingeniero de software; lidera un squad de pricing en Julius Baer",
+  "ciudad": null,
+  "roles": [
+   "ingeniero",
+   "datos-ia"
+  ],
+  "sectores": [
+   "fintech",
+   "agentes",
+   "ia-llm",
+   "datos"
+  ],
+  "ofrece": [
+   "Diseño de plataformas multiagente en producción",
+   "Gobierno de APIs para llamadas a LLM y observabilidad (Elastic, OpenTelemetry)",
+   "Coordinación de equipos de ingeniería"
+  ],
+  "busca": [],
+  "hechos": [
+   {
+    "texto": "Más de 4 años construyendo sistemas fullstack con IA aplicada para el sector financiero.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "En CaixaBank Tech diseñó y construyó desde cero una plataforma multiagente en producción: framework de orquestación en Python, capa de gobierno de APIs sobre Apigee y observabilidad con Elastic Stack y OpenTelemetry.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Hoy lidera un squad que entrega soluciones de pricing para banca privada en Julius Baer.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Formación en Ciencias Actuariales y Financieras.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   }
+  ],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://www.linkedin.com/in/jaime-gonzalez-casero/"
+   }
+  ],
+  "busquedas_hechas": 0,
+  "nota": "Sin web propia ni GitHub en la bio; perfil solo de la bio."
+ },
+ {
+  "id": "2f1d5707-aff1-4828-9861-f06c92597f55",
+  "nombre": "German Parada",
+  "equipo": "D.E.G.eneration Nova",
+  "titular": "Co-fundador y CEO de Finlai, gestoría online con IA para autónomos",
+  "ciudad": "Madrid",
+  "roles": [
+   "fundador",
+   "negocio"
+  ],
+  "sectores": [
+   "fintech",
+   "ia-llm",
+   "legal"
+  ],
+  "ofrece": [
+   "Experiencia fundando una startup de IA fintech desde cero",
+   "Visión de estrategia y negocio (ex-McKinsey)"
+  ],
+  "busca": [],
+  "hechos": [
+   {
+    "texto": "Co-fundador y CEO de Finlai; ex-McKinsey.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Finlai es una gestoría online con sede en Madrid para autónomos (plataforma de impuestos, facturación y asesoría), fundada en mayo de 2026 y aún sin financiación.",
+    "fuente": "otra web",
+    "url": "https://dealroom.co/just-founded/finlai/"
+   },
+   {
+    "texto": "Antes de Finlai trabajó en Stack AI, McKinsey & Company y Opensee; estudió en Durham University.",
+    "fuente": "otra web",
+    "url": "https://dealroom.co/just-founded/finlai/"
+   },
+   {
+    "texto": "Cofundador de Finlai junto a Adrián Molina López.",
+    "fuente": "otra web",
+    "url": "https://dealroom.co/just-founded/finlai/"
+   }
+  ],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://www.linkedin.com/in/german-parada-royo-b56aa8220/"
+   },
+   {
+    "tipo": "proyecto",
+    "url": "https://finlai.es/"
+   }
+  ],
+  "busquedas_hechas": 2,
+  "nota": "Identidad confirmada: Dealroom lista a German Parada Royo como fundador de Finlai, con McKinsey en su historial, que coincide con la bio."
+ },
+ {
+  "id": "8fd43c92-417e-4a65-93d5-e1570b77a05d",
+  "nombre": "Simeón Martín Kupriyenko",
+  "equipo": "Greedy",
+  "titular": "Ingeniero de IA en Sopra Steria: sistema multiagente AIOps",
+  "ciudad": null,
+  "roles": [
+   "ingeniero",
+   "datos-ia"
+  ],
+  "sectores": [
+   "agentes",
+   "ia-llm",
+   "industria",
+   "devtools"
+  ],
+  "ofrece": [
+   "Orquestación multiagente con LangGraph y evaluación reproducible de modelos",
+   "Seguridad y gobierno de IA: prompt-injection, redacción de datos, límites de gasto, humano en el bucle",
+   "Ingeniería de aplicaciones fullstack en producción sobre GCP"
+  ],
+  "busca": [
+   "Probable: equipo ambicioso con IA con el que construir"
+  ],
+  "hechos": [
+   {
+    "texto": "En Sopra Steria construye el núcleo de razonamiento de IA de un sistema AIOps multiagente que encuentra la causa raíz de incidentes de TI.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "En HORSE Powertrain, como Forward Deployed Engineer, fue el único ingeniero tras cuatro aplicaciones fullstack en producción y una quinta en desarrollo.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Su motor de precios determinista redujo los presupuestos de 14 a 3 días y ahorra seis cifras al año.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Su estimador CAPEX/OPEX recortó un 94 % las primeras estimaciones (de 3 horas a 10 minutos).",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Con Arc quedó 2.º en el RAISE Summit AI Hackathon 2026: alarmas de telecom convertidas en planes de reparación que aprueba un técnico.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Ingeniero de telecomunicaciones; cursa un máster en Inteligencia Artificial.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   }
+  ],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://www.linkedin.com/in/simeonmk"
+   }
+  ],
+  "busquedas_hechas": 1,
+  "nota": "La búsqueda web no encontró confirmación independiente del premio ni de Arc; todo sale de la bio."
+ },
+ {
+  "id": "bda27910-f645-4612-b5ae-e9e889c5f149",
+  "nombre": "Leticia Ramos",
+  "equipo": "Kenneth Ruiz",
+  "titular": "Participante sin bio publicada",
+  "ciudad": null,
+  "roles": [],
+  "sectores": [],
+  "ofrece": [],
+  "busca": [],
+  "hechos": [],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://www.linkedin.com/in/leticia-r-511ba1194/"
+   }
+  ],
+  "busquedas_hechas": 0,
+  "nota": "La bio es solo ';)'. Sin datos con los que identificarla con seguridad, no se ha buscado."
+ },
+ {
+  "id": "1c3cf1f2-7810-4507-bb20-f879b998be5a",
+  "nombre": "Javier Milagro Caro",
+  "equipo": "M&Ms",
+  "titular": "Fundador de Rebotica: asistentes de IA para farmacias online",
+  "ciudad": "Madrid",
+  "roles": [
+   "fundador",
+   "estudiante"
+  ],
+  "sectores": [
+   "salud",
+   "ia-llm",
+   "agentes",
+   "ecommerce"
+  ],
+  "ofrece": [
+   "Agentes de IA fiables: retrieval, uso de herramientas, guardrails y evaluación",
+   "Caso real de asistente de IA en producción para un comercio de salud",
+   "Lanzar productos reales rápido"
+  ],
+  "busca": [
+   "Probable: farmacias piloto para Rebotica (5 plazas abiertas)"
+  ],
+  "hechos": [
+   {
+    "texto": "Estudia Ingeniería Matemática e Inteligencia Artificial (iMAT) en Comillas ICAI, Madrid.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Fue jugador profesional de Call of Duty (Misfits Gaming, Team Heretics) y llegó al top 6 mundial.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Fundó Rebotica en agosto de 2026: un asistente de IA personalizado para la tienda online de cada farmacia.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Su asistente Lourdes atiende en Farmacia Norte (Marbella): recomienda productos reales con precio y stock, y deriva las consultas de salud al farmacéutico.",
+    "fuente": "web propia",
+    "url": "https://rebotica.ai/"
+   },
+   {
+    "texto": "Rebotica busca 5 farmacias piloto para montar su propio asistente con su catálogo.",
+    "fuente": "web propia",
+    "url": "https://rebotica.ai/"
+   }
+  ],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://www.linkedin.com/in/javier-milagro-caro/"
+   },
+   {
+    "tipo": "web",
+    "url": "https://rebotica.ai/"
+   },
+   {
+    "tipo": "github",
+    "url": "https://github.com/JaviMilagro"
+   }
+  ],
+  "busquedas_hechas": 1,
+  "nota": "La web de Rebotica se presenta como 'Javier, fundador', coherente con la bio, que enlaza rebotica.ai. No se ha revisado el GitHub."
+ },
+ {
+  "id": "629745d0-1522-4578-904f-c141f86eeeab",
+  "nombre": "Héctor Moyano Vélez",
+  "equipo": "NetAI",
+  "titular": "Ingeniero de IA freelance y fundador de Respondo y Gaela (Madrid)",
+  "ciudad": "Madrid",
+  "roles": [
+   "ingeniero",
+   "fundador"
+  ],
+  "sectores": [
+   "agentes",
+   "legal",
+   "educacion",
+   "devtools"
+  ],
+  "ofrece": [
+   "Llevar procesos reales de negocio a producción con agentes de IA",
+   "Método de revisión cruzada de código escrito por agentes de dos familias de modelos",
+   "Automatización con Playwright, FastAPI y Next.js",
+   "Talleres de desarrollo asistido por IA"
+  ],
+  "busca": [
+   "Hablar con equipos que llevan IA a producción"
+  ],
+  "hechos": [
+   {
+    "texto": "Siete años en datos y BI; en StrateBI dio un taller de desarrollo con IA al equipo técnico y a la dirección.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Construyó un bot que presenta escritos judiciales en cuatro portales autonómicos (País Vasco, Aragón, Cantabria, Navarra) para un despacho de procuradores; en producción desde abril de 2026 con más de 12.000 presentaciones.",
+    "fuente": "web propia",
+    "url": "https://hectormoyanovelez.com"
+   },
+   {
+    "texto": "Producto propio Respondo: convierte llamadas perdidas de negocios de servicios en conversaciones de WhatsApp, citas y facturas.",
+    "fuente": "web propia",
+    "url": "https://hectormoyanovelez.com"
+   },
+   {
+    "texto": "Producto propio Gaela: estudio con IA para oposiciones de prisiones, anclado al texto literal de la ley del BOE.",
+    "fuente": "web propia",
+    "url": "https://hectormoyanovelez.com"
+   },
+   {
+    "texto": "Diseñó y lideró en StrateBI un sistema de 11 agentes que migra Pentaho a dbt sobre Snowflake.",
+    "fuente": "web propia",
+    "url": "https://hectormoyanovelez.com"
+   },
+   {
+    "texto": "Hackathon The Bazaar (Causa Prima × Nova, Madrid, octubre 2026): 4.º de 18 equipos y 1.º en negociación de agentes junto a Thiago Amaro.",
+    "fuente": "web propia",
+    "url": "https://hectormoyanovelez.com"
+   }
+  ],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://www.linkedin.com/in/hector14mv/"
+   },
+   {
+    "tipo": "web",
+    "url": "https://hectormoyanovelez.com"
+   },
+   {
+    "tipo": "github",
+    "url": "https://github.com/hector14mv"
+   }
+  ],
+  "busquedas_hechas": 1,
+  "nota": "Datos de su web personal, enlazada en su bio. La cifra de presentaciones está actualizada respecto a la bio (más de 10.000)."
+ },
+ {
+  "id": "915b21fd-bab0-4212-8fc4-057ad870a47d",
+  "nombre": "Luis Garcia Castro",
+  "equipo": "Random",
+  "titular": "Forward Deployed Engineer en Palantir",
+  "ciudad": null,
+  "roles": [
+   "ingeniero"
+  ],
+  "sectores": [
+   "datos"
+  ],
+  "ofrece": [
+   "Experiencia desplegando software de datos en clientes reales"
+  ],
+  "busca": [],
+  "hechos": [
+   {
+    "texto": "Forward Deployed Engineer en Palantir.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   }
+  ],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://www.linkedin.com/in/luisgarciacastro/"
+   }
+  ],
+  "busquedas_hechas": 0,
+  "nota": "Nombre muy común y bio de una línea; no se ha buscado para evitar confundirlo con un homónimo."
+ },
+ {
+  "id": "804fd579-204e-4877-a3ca-8a2d6cf62566",
+  "nombre": "Claudia Lollobattista",
+  "equipo": "RecIprocA",
+  "titular": "Perfil en psicología, negocio e IA con experiencia en salud digital",
+  "ciudad": null,
+  "roles": [
+   "investigador"
+  ],
+  "sectores": [
+   "salud",
+   "ia-llm",
+   "investigacion"
+  ],
+  "ofrece": [
+   "Mirada de psicología y comportamiento humano aplicada a producto",
+   "Experiencia en investigación y salud digital",
+   "Análisis y networking estratégico"
+  ],
+  "busca": [
+   "Probable: proyectos de impacto que unan ciencia e innovación"
+  ],
+  "hechos": [
+   {
+    "texto": "Trabaja en la intersección de psicología, negocio e IA.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Tiene experiencia en investigación, salud digital y networking estratégico.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   }
+  ],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://www.linkedin.com/in/claudia-lollobattista-b241941aa/"
+   }
+  ],
+  "busquedas_hechas": 0,
+  "nota": "Bio genérica, sin empresa ni proyecto concretos que verificar; no se ha buscado."
+ },
+ {
+  "id": "a9fac5c6-571e-4011-a639-6286ff59aa95",
+  "nombre": "Angels",
+  "equipo": "ReiNet",
+  "titular": "Product Designer freelance B2B SaaS; diseña agentes de IA en haddock",
+  "ciudad": null,
+  "roles": [
+   "diseño",
+   "producto"
+  ],
+  "sectores": [
+   "saas-b2b",
+   "agentes",
+   "ecommerce",
+   "turismo"
+  ],
+  "ofrece": [
+   "Diseño de producto para startups: de la estrategia a las pantallas",
+   "Sistemas de diseño, research y visualización de datos",
+   "Feedback honesto sobre producto"
+  ],
+  "busca": [
+   "Founders, CTOs y equipos de producto que construyan rápido"
+  ],
+  "hechos": [
+   {
+    "texto": "Product Designer freelance centrada en B2B SaaS, con experiencia en tecnología para retail y hostelería.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Actualmente diseña agentes de IA para el sector de la restauración en haddock.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Colabora en la estrategia de producto con la dirección de Stockagile, plataforma omnicanal de retail.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Ha diseñado para móvil, tablet y escritorio, de MVPs 0→1 a mejoras de onboarding, activación y retención.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Basada en España y trabaja con equipos de todo el mundo.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   }
+  ],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://www.linkedin.com/in/angelsgutierrezd/"
+   },
+   {
+    "tipo": "agenda",
+    "url": "https://calendly.com/angels-gutierrez-d"
+   }
+  ],
+  "busquedas_hechas": 0,
+  "nota": "Solo nombre de pila en BuilderBase; el apellido sale del enlace a LinkedIn. Perfil solo de la bio, sin búsqueda web."
+ },
+ {
+  "id": "e8958e25-16b4-4073-ac70-b862a67e01dd",
+  "nombre": "Emilio Molina Román",
+  "equipo": "TokenSpenders",
+  "titular": "Fundador de Ercel: implantación de IA en empresas medianas",
+  "ciudad": "Alcázar de San Juan",
+  "roles": [
+   "fundador",
+   "negocio"
+  ],
+  "sectores": [
+   "ia-llm",
+   "agentes",
+   "saas-b2b",
+   "industria"
+  ],
+  "ofrece": [
+   "Implantar agentes y automatizar procesos de oficina de principio a fin",
+   "Software a medida conectado a los sistemas de la empresa",
+   "Formación de equipos en el uso de IA"
+  ],
+  "busca": [
+   "Empresas con un proceso que consuma horas cada semana"
+  ],
+  "hechos": [
+   {
+    "texto": "Ercel implanta IA en empresas medianas: agentes, automatización, software a medida e integración con los sistemas existentes, más formación del equipo.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Método en tres reglas: revisión humana del resultado, cada dato con su origen y trabajo por fases con criterio de aceptación escrito.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Ercel fue fundada en enero de 2026 en Alcázar de San Juan (Ciudad Real) y Emilio figura como su fundador.",
+    "fuente": "web de la empresa",
+    "url": "https://ercel.ai/en/about"
+   },
+   {
+    "texto": "García Baquero es cliente de Ercel.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   }
+  ],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://www.linkedin.com/in/ercelai/"
+   },
+   {
+    "tipo": "web",
+    "url": "https://ercel.ai"
+   }
+  ],
+  "busquedas_hechas": 1,
+  "nota": "Identidad confirmada: la web de Ercel nombra a Emilio Molina Román como fundador, y coincide con la bio. La entrada enlaza a la página de empresa de LinkedIn (/in/ercelai); la web enlaza a /in/emiliomolinaroman, no incluido."
+ },
+ {
+  "id": "dcdfe41e-b4e0-4b1a-93c2-dae97c5d2ed3",
+  "nombre": "Ramses Contreras",
+  "equipo": null,
+  "titular": "Ingeniero de software con experiencia en Celonis, datos e IA generativa",
+  "ciudad": null,
+  "roles": [
+   "ingeniero",
+   "datos-ia"
+  ],
+  "sectores": [
+   "datos",
+   "ia-llm",
+   "saas-b2b"
+  ],
+  "ofrece": [
+   "Gestión de datasets empresariales a gran escala con Celonis",
+   "Herramientas de optimización e IA generativa en producción",
+   "Traducir conceptos de datos e IA en impacto de negocio"
+  ],
+  "busca": [],
+  "hechos": [
+   {
+    "texto": "Ingeniero de software con experiencia gestionando datasets empresariales a gran escala en Celonis.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Ha desplegado herramientas de optimización e IA generativa de nivel producción.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Domina Python, Docker y Azure; trabaja para negocio en EMEA y Norteamérica.",
+    "fuente": "bio BuilderBase",
+    "url": null
+   }
+  ],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://www.linkedin.com/in/ramses-contreras-sulbaran/"
+   },
+   {
+    "tipo": "web",
+    "url": "https://ramsescs.github.io/"
+   }
+  ],
+  "busquedas_hechas": 0,
+  "nota": "La web de la bio (ramsescs.github.io) devuelve 404 en GitHub Pages; solo se conserva el enlace. Perfil solo de la bio."
+ },
+ {
+  "id": "judge-ramon-rodriganez",
+  "nombre": "Ramón Rodrigáñez Riesco",
+  "equipo": null,
+  "titular": "CEO y cofundador de Nova, red global de talento",
+  "ciudad": null,
+  "roles": [
+   "fundador",
+   "jurado"
+  ],
+  "sectores": [
+   "talento-rrhh",
+   "saas-b2b"
+  ],
+  "ofrece": [
+   "Visión de producto y negocio B2B en talento",
+   "Experiencia fundando startups desde 2015",
+   "Acceso a la red de talento de Nova"
+  ],
+  "busca": [],
+  "hechos": [
+   {
+    "texto": "Cofundador y CEO de Nova; lidera el negocio B2B y Producto",
+    "fuente": "web de la empresa",
+    "url": "https://www.novatalent.com/author/ramon-rodriganez/"
+   },
+   {
+    "texto": "Ha cofundado tres empresas desde 2015: Nova Talent, Daskit.com y TagToShop.com",
+    "fuente": "otra web",
+    "url": "https://cadmusjournal.org/author/ramon-rodriganez-riesco"
+   },
+   {
+    "texto": "Mentor en Talentum Program; le apasionan startups, tecnología y comunidades",
+    "fuente": "otra web",
+    "url": "https://talentumprogram.com/mentors/ramon-rodriga%C3%B1ez"
+   }
+  ],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://www.linkedin.com/in/ramonrodriganez/"
+   }
+  ],
+  "busquedas_hechas": 1,
+  "nota": null
+ },
+ {
+  "id": "e79841cb-fb03-4333-8aba-de90013d783d",
+  "nombre": "Sergio González",
+  "equipo": "AGI by Sunday",
+  "titular": "Consultor en IBM y arquitecto MarTech",
+  "ciudad": null,
+  "roles": [
+   "ingeniero",
+   "negocio"
+  ],
+  "sectores": [
+   "marketing-growth",
+   "saas-b2b"
+  ],
+  "ofrece": [
+   "Arquitectura MarTech",
+   "Consultoría tecnológica en entorno corporativo"
+  ],
+  "busca": [],
+  "hechos": [
+   {
+    "texto": "Consultor en IBM y arquitecto MarTech",
+    "fuente": "bio BuilderBase",
+    "url": null
+   }
+  ],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://www.linkedin.com/in/sergio-gonz%C3%A1lez-garc%C3%ADa-2605851a6/"
+   }
+  ],
+  "busquedas_hechas": 0,
+  "nota": "Bio muy corta; sin búsqueda web por no poder asegurar identidad."
+ },
+ {
+  "id": "cb9ee16a-ed94-4359-a6f3-9ea57a04a827",
+  "nombre": "Enrique Aldama",
+  "equipo": "Greedy",
+  "titular": "Investigación en IA en JetBrains y doble grado Software + Matemáticas",
+  "ciudad": "Madrid",
+  "roles": [
+   "investigador",
+   "estudiante"
+  ],
+  "sectores": [
+   "ia-llm",
+   "investigacion",
+   "devtools"
+  ],
+  "ofrece": [
+   "Investigación aplicada en IA",
+   "Desarrollo en startups",
+   "Perfil técnico y matemático"
+  ],
+  "busca": [],
+  "hechos": [
+   {
+    "texto": "Investiga en IA en JetBrains",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Doble grado en Ingeniería del Software y Matemáticas en la URJC",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Ha trabajado como desarrollador en startups",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Figura como Research Intern en JetBrains, con estudios en la URJC",
+    "fuente": "otra web",
+    "url": "https://theorg.com/org/jetbrains/person/enrique-aldama-moradillo"
+   }
+  ],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://www.linkedin.com/in/enrique-aldama-moradillo"
+   }
+  ],
+  "busquedas_hechas": 1,
+  "nota": "GitHub enlazado por coincidir con el doble grado Maths+SWE; no confirmado desde su perfil propio. [GitHub quitado: identidad no confirmada desde su propio perfil]"
+ },
+ {
+  "id": "e96bafdc-7b13-4dc9-aebd-2324e4f81422",
+  "nombre": "Ignacio José Caamaño Martín",
+  "equipo": "Kenneth Ruiz",
+  "titular": "Emprendimiento y ventas; fundó una asociación estudiantil en Oviedo",
+  "ciudad": "Oviedo",
+  "roles": [
+   "negocio",
+   "fundador"
+  ],
+  "sectores": [
+   "marketing-growth",
+   "educacion"
+  ],
+  "ofrece": [
+   "Ventas y desarrollo comercial",
+   "Experiencia en banca",
+   "Creación de comunidades estudiantiles"
+  ],
+  "busca": [
+   "Conectar con gente para emprender"
+  ],
+  "hechos": [
+   {
+    "texto": "Experiencia en banca, ventas y emprendimiento",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Fundó la primera asociación de emprendimiento y desarrollo profesional estudiantil de la Universidad de Oviedo",
+    "fuente": "bio BuilderBase",
+    "url": null
+   }
+  ],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://www.linkedin.com/in/ignacio-jos%C3%A9-caama%C3%B1o-mart%C3%ADn-2550b01bb"
+   }
+  ],
+  "busquedas_hechas": 0,
+  "nota": null
+ },
+ {
+  "id": "b56d4a0f-312f-4a4c-bb60-cc40339ac40b",
+  "nombre": "Alvaro Carpintero",
+  "equipo": "laaabs.",
+  "titular": "Estudiante de Informática (UC3M) y cofundador del estudio laaabs.",
+  "ciudad": "Madrid",
+  "roles": [
+   "ingeniero",
+   "fundador"
+  ],
+  "sectores": [
+   "ia-llm",
+   "apps-moviles",
+   "agentes",
+   "devtools"
+  ],
+  "ofrece": [
+   "Producto, código, despliegue y pitch de extremo a extremo",
+   "Apps nativas para Mac/Apple y software a medida",
+   "Apps offline con datos cifrados"
+  ],
+  "busca": [
+   "Prácticas o proyectos como desarrollador de software o IA, en Madrid o remoto"
+  ],
+  "hechos": [
+   {
+    "texto": "Cofundó laaabs., estudio de apps nativas Apple y software a medida",
+    "fuente": "web propia",
+    "url": "https://alvarocarpintero.com/"
+   },
+   {
+    "texto": "Open2Agents: 1.º puesto en Start Camp 2026 (plugin para compras de agentes de IA en e-commerce)",
+    "fuente": "web propia",
+    "url": "https://alvarocarpintero.com/"
+   },
+   {
+    "texto": "Embarca: 2.º puesto y mejor pitch en Hackathon Iberoamérica 2030",
+    "fuente": "web propia",
+    "url": "https://alvarocarpintero.com/"
+   },
+   {
+    "texto": "HiveMind: Top 3 en BEST UC3M x JetBrains",
+    "fuente": "web propia",
+    "url": "https://alvarocarpintero.com/"
+   },
+   {
+    "texto": "Priv8: capa de privacidad para agentes de IA que usan pantallas, en Hackfinance",
+    "fuente": "web propia",
+    "url": "https://alvarocarpintero.com/"
+   },
+   {
+    "texto": "Knode: memoria local open source en Rust para agentes de IA, vía MCP",
+    "fuente": "web propia",
+    "url": "https://alvarocarpintero.com/"
+   }
+  ],
+  "enlaces": [
+   {
+    "tipo": "web",
+    "url": "https://alvarocarpintero.com"
+   },
+   {
+    "tipo": "linkedin",
+    "url": "https://www.linkedin.com/in/alvaarocl/"
+   },
+   {
+    "tipo": "github",
+    "url": "https://github.com/bylaaabs"
+   },
+   {
+    "tipo": "proyecto",
+    "url": "https://knode.md/"
+   }
+  ],
+  "busquedas_hechas": 1,
+  "nota": null
+ },
+ {
+  "id": "d9b8d5b6-8009-45fb-b942-8257ec737992",
+  "nombre": "Mario Castro",
+  "equipo": "M&Ms",
+  "titular": "Estudiante de Ingeniería Industrial en UC3M",
+  "ciudad": "Madrid",
+  "roles": [
+   "estudiante"
+  ],
+  "sectores": [
+   "industria"
+  ],
+  "ofrece": [],
+  "busca": [],
+  "hechos": [
+   {
+    "texto": "Estudia Ingeniería Industrial en la Universidad Carlos III de Madrid",
+    "fuente": "bio BuilderBase",
+    "url": null
+   }
+  ],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://www.linkedin.com/in/mario-castro-uc3m"
+   }
+  ],
+  "busquedas_hechas": 0,
+  "nota": null
+ },
+ {
+  "id": "83a80f91-1e5a-4b17-aff5-06758ed88898",
+  "nombre": "Paula Romero Simarro",
+  "equipo": "NetAI",
+  "titular": "Estudiante de último año del doble grado Física y Matemáticas",
+  "ciudad": null,
+  "roles": [
+   "estudiante",
+   "datos-ia"
+  ],
+  "sectores": [
+   "datos",
+   "fintech",
+   "ia-llm"
+  ],
+  "ofrece": [
+   "Análisis cuantitativo y rigor matemático"
+  ],
+  "busca": [
+   "Prácticas en datos, machine learning o fintech"
+  ],
+  "hechos": [
+   {
+    "texto": "Último curso del doble grado en Física y Matemáticas",
+    "fuente": "bio BuilderBase",
+    "url": null
+   }
+  ],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://www.linkedin.com/in/paula-romero-simarro"
+   }
+  ],
+  "busquedas_hechas": 0,
+  "nota": null
+ },
+ {
+  "id": "7b9209b6-0d48-421b-85d2-7082a5b2413d",
+  "nombre": "Marcos Laina",
+  "equipo": "Random",
+  "titular": "Profesional tech con Next.js, Node, React y AWS",
+  "ciudad": null,
+  "roles": [
+   "ingeniero"
+  ],
+  "sectores": [
+   "ia-llm",
+   "saas-b2b"
+  ],
+  "ofrece": [
+   "Desarrollo web full stack (Next.js, Node, React)",
+   "Experiencia con AWS"
+  ],
+  "busca": [],
+  "hechos": [
+   {
+    "texto": "Experiencia en Next.js, Node.js, React y AWS; interés en startups e IA",
+    "fuente": "bio BuilderBase",
+    "url": null
+   }
+  ],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://www.linkedin.com/in/mlaina/"
+   }
+  ],
+  "busquedas_hechas": 0,
+  "nota": null
+ },
+ {
+  "id": "afcc9ad2-1842-47ac-be85-318e7b01df32",
+  "nombre": "Maytee",
+  "equipo": "RecIprocA",
+  "titular": "Participante del equipo RecIprocA",
+  "ciudad": null,
+  "roles": [],
+  "sectores": [],
+  "ofrece": [],
+  "busca": [],
+  "hechos": [],
+  "enlaces": [],
+  "busquedas_hechas": 0,
+  "nota": "Solo nombre de pila y sin bio; no se busca."
+ },
+ {
+  "id": "dd18333f-e3dd-4dcd-8a52-751784208d8a",
+  "nombre": "Miguel Muelas Tenorio",
+  "equipo": "ReiNet",
+  "titular": "Participante del equipo ReiNet",
+  "ciudad": null,
+  "roles": [],
+  "sectores": [],
+  "ofrece": [],
+  "busca": [],
+  "hechos": [],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://www.linkedin.com/in/miguel-muelas-tenorio-51251a271/"
+   }
+  ],
+  "busquedas_hechas": 0,
+  "nota": "Sin bio; no se busca."
+ },
+ {
+  "id": "db6c22b3-65aa-48e9-ac2f-9547103e7db8",
+  "nombre": "Jin fa Zheng",
+  "equipo": "TokenSpenders",
+  "titular": "MSc en IA Emocional (Politecnico di Milano y UPM), ML y robótica",
+  "ciudad": null,
+  "roles": [
+   "estudiante",
+   "datos-ia"
+  ],
+  "sectores": [
+   "ia-llm",
+   "datos",
+   "investigacion"
+  ],
+  "ofrece": [
+   "Pipelines de ML de extremo a extremo",
+   "Agentes RAG con tool-calling",
+   "Sistemas de recomendación e imagen médica generativa"
+  ],
+  "busca": [
+   "Prácticas o tesis en ML, investigación en IA, ingeniería de datos o robótica"
+  ],
+  "hechos": [
+   {
+    "texto": "MSc Emotional AI, doble titulación EIT Digital entre Politecnico di Milano y UPM",
+    "fuente": "bio BuilderBase",
+    "url": null
+   },
+   {
+    "texto": "Stack: Python, PyTorch, C++, SQL, Docker, ROS2, Scikit-learn, XGBoost",
+    "fuente": "bio BuilderBase",
+    "url": null
+   }
+  ],
+  "enlaces": [
+   {
+    "tipo": "linkedin",
+    "url": "https://www.linkedin.com/in/jin-fa-zheng-7259ab329"
+   }
+  ],
+  "busquedas_hechas": 0,
+  "nota": null
+ }
+]

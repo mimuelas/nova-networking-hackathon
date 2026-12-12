@@ -1,0 +1,1067 @@
+{
+ "_nota": "Todas las cifras son 'X de 200 personas' salvo indicación. Datos simulados (LEEME.md): hipótesis, no validación. Temas de preguntas abiertas = codificación por palabras clave (±10 %), no clasificación manual completa.",
+ "muestra": {
+  "n": 200,
+  "fechas_respuesta": [
+   "2026-11-16",
+   "2026-12-05"
+  ],
+  "p01_situacion": {
+   "Empleado/a y buscando cambio": 69,
+   "Empleado/a por cuenta ajena": 60,
+   "Autónomo/a o freelance": 41,
+   "Fundador/a o socio/a": 14,
+   "Buscando empleo": 7,
+   "Funcionario/a": 7,
+   "Estudiando": 2
+  },
+  "seniority": {
+   "Senior": 79,
+   "Intermedio": 56,
+   "Junior": 32,
+   "Mánager": 19,
+   "C-level": 10,
+   "Director/a": 4
+  },
+  "area": {
+   "Cultura, medios y diseño": 29,
+   "Tecnología": 24,
+   "Industria y energía": 23,
+   "Finanzas y seguros": 20,
+   "Salud": 17,
+   "Hostelería, turismo y ocio": 17,
+   "Construcción e inmobiliaria": 13,
+   "Marketing y RR. HH.": 11,
+   "Derecho y consultoría": 10,
+   "Sector público y tercer sector": 10,
+   "Retail y moda": 7,
+   "Agroalimentación": 7,
+   "Ciencia e investigación": 6,
+   "Educación": 4,
+   "Logística": 2
+  },
+  "ciudad_top8": {
+   "Madrid": 48,
+   "Barcelona": 28,
+   "Valencia": 22,
+   "Sevilla": 16,
+   "Bilbao": 12,
+   "Málaga": 9,
+   "Granada": 8,
+   "Zaragoza": 7
+  },
+  "madrid_barcelona": 76,
+  "tipo_empresa": {
+   "Gran empresa (250+)": 46,
+   "Autónomo/freelance": 44,
+   "Pyme (50-250)": 42,
+   "Pequeña empresa o startup (<50)": 36,
+   "Sector público": 15,
+   "ONG / tercer sector": 7,
+   "Universidad / centro de investigación": 6,
+   "Sin empresa actualmente": 4
+  },
+  "edad": {
+   "25-34": 71,
+   "35-44": 62,
+   "45-54": 44,
+   "55+": 14,
+   "18-24": 9
+  },
+  "genero": {
+   "Mujer": 101,
+   "Hombre": 98,
+   "Prefiero no decirlo": 1
+  },
+  "idioma": {
+   "es": 193,
+   "en": 5,
+   "ca": 2
+  },
+  "anos_experiencia_media": 14.0,
+  "anos_experiencia_mediana": 12.0,
+  "cambios_recientes_por_palabras_clave": {
+   "Mudanza de ciudad/región/país (incl. vuelta a España)": 50,
+   "Cambio de sector / reconversión": 9,
+   "Despidos / ERE / cierre / paro": 29,
+   "Maternidad / paternidad / cuidados / familia": 18,
+   "Ascenso / promoción": 28,
+   "Cambio de empresa": 16,
+   "Se hizo autónomo / emprendió / montó negocio": 32,
+   "Formación nueva (máster, curso)": 29,
+   "Dudas / ganas de cambiar o 'abierto a trabajar'": 29,
+   "Ninguno relevante": 16
+  },
+  "cambios_nota": "Etiquetado por palabras clave sobre texto libre; una persona puede tener varias etiquetas."
+ },
+ "cerradas": {
+  "p05_canales": {
+   "LinkedIn": 169,
+   "Antiguos compañeros de trabajo": 125,
+   "Amigos y familia": 72,
+   "Eventos presenciales del sector": 57,
+   "Grupos de WhatsApp o Telegram": 55,
+   "Ferias y congresos": 51,
+   "Colegio o asociación profesional": 50,
+   "Instagram": 44,
+   "Red de antiguos alumnos": 35,
+   "Comunidades online (Slack, Discord)": 35,
+   "Meetups y quedadas": 29,
+   "X (Twitter)": 8,
+   "Coworking": 6
+  },
+  "p06_canal_mas_util": {
+   "Antiguos compañeros de trabajo": 63,
+   "Amigos y familia": 22,
+   "Ferias y congresos": 22,
+   "LinkedIn": 20,
+   "Eventos presenciales del sector": 16,
+   "Grupos de WhatsApp o Telegram": 15,
+   "Instagram": 11,
+   "Colegio o asociación profesional": 9,
+   "Meetups y quedadas": 8,
+   "Red de antiguos alumnos": 8,
+   "Comunidades online (Slack, Discord)": 4,
+   "X (Twitter)": 1,
+   "Coworking": 1
+  },
+  "p10_objetivos": {
+   "Cambiar de trabajo": 80,
+   "Aprender de gente de mi sector": 62,
+   "Encontrar mentor/a": 62,
+   "Conseguir clientes": 55,
+   "Conocer gente en mi ciudad": 53,
+   "Preparar entrevistas con alguien de dentro": 41,
+   "Ganar visibilidad": 41,
+   "Cambiar de sector": 39,
+   "Encontrar proveedores o partners": 29,
+   "Encontrar cofundador/a o socios": 21,
+   "Contratar talento": 17,
+   "Levantar inversión": 12,
+   "Mudarme de ciudad o país": 3,
+   "Volver al mercado laboral": 3
+  },
+  "p14": {
+   "2": 88,
+   "3": 87,
+   "4": 13,
+   "1": 12
+  },
+  "p14_media": 2.5,
+  "p15": {
+   "3": 80,
+   "2": 54,
+   "4": 50,
+   "1": 9,
+   "5": 7
+  },
+  "p15_media": 2.96,
+  "p16_media_horas": 5.1,
+  "p16_mediana": 4.0,
+  "p03_media_conexiones_3m": 3.1,
+  "horas_por_conexion_util": 5.0,
+  "p18": {
+   "No": 100,
+   "Sí, hasta 10 €/mes": 40,
+   "Sí, entre 10 y 30 €/mes": 35,
+   "Solo si lo paga mi empresa": 19,
+   "Sí, más de 30 €/mes": 6
+  },
+  "p18_si_algun_importe": 81,
+  "p18_ingreso_mensual_hipotetico_techo_eur": 1240,
+  "p20": {
+   "Sí, de vez en cuando": 76,
+   "Lo he probado alguna vez": 53,
+   "Sí, casi siempre": 36,
+   "No": 35
+  },
+  "p21": {
+   "Alguna vez": 80,
+   "A menudo": 74,
+   "No que yo sepa": 29,
+   "Casi todos los que recibo": 17
+  },
+  "p22": {
+   "Mentoría en mi campo": 200,
+   "Presentar a gente de mi red": 109,
+   "Revisar CV, portfolio o perfil": 60,
+   "Preparar entrevistas": 53,
+   "Dar trabajo o encargos": 35,
+   "Invertir o asesorar a startups": 13
+  },
+  "p23": {
+   "No": 130,
+   "No decido yo, pero influyo": 38,
+   "Sí, ahora mismo": 20,
+   "Sí, en los próximos 6 meses": 12
+  },
+  "p24": {
+   "1-5": 94,
+   "6-20": 59,
+   "21-50": 25,
+   "Ninguno": 13,
+   "Más de 50": 9
+  },
+  "p19_acepta_entrevista": {
+   "No": 120,
+   "Sí": 80
+  },
+  "canal_usa_vs_mas_util": {
+   "LinkedIn": {
+    "usan": 169,
+    "lo_eligen": 20
+   },
+   "Antiguos compañeros de trabajo": {
+    "usan": 125,
+    "lo_eligen": 63
+   },
+   "Amigos y familia": {
+    "usan": 72,
+    "lo_eligen": 22
+   },
+   "Ferias y congresos": {
+    "usan": 51,
+    "lo_eligen": 22
+   },
+   "Eventos presenciales del sector": {
+    "usan": 57,
+    "lo_eligen": 16
+   }
+  },
+  "p20_y_recibe_ia_a_menudo": 62,
+  "recibe_ia_a_menudo_o_casi_todos": 91
+ },
+ "abiertas_temas": {
+  "p12_mayor_frustracion": {
+   "Eventos superficiales, de venta o que no encajan conmigo": 60,
+   "Sector cerrado: todo va por contactos / quién te presenta": 45,
+   "Red homogénea o sin red local (nueva ciudad, país o sector)": 38,
+   "Falta de tiempo / agenda": 34,
+   "Apuro / vergüenza al pedir o escribir en frío": 34,
+   "Sin respuesta / ghosting / 'ya hablamos' que no llega": 28,
+   "Edad / me siento invisible": 21,
+   "Sin saber a quién escribir ni cómo seguir el contacto": 8,
+   "Discreción / conflicto de intereses (no poder decir que busca cambio)": 6,
+   "Saturación, spam y mensajes genéricos / de IA": 5,
+   "Relaciones utilitarias / pedir trabajo con otras palabras": 4
+  },
+  "p09_reto_profesional": {
+   "Cambiar de sector / reinventarse / salir de donde estoy": 53,
+   "Conseguir clientes / ingresos estables (autónomos, estacionalidad, licitaciones)": 52,
+   "Decidir camino / quedarme en mi ciudad sin perder nivel (quedarme o irme, técnico o gestión)": 40,
+   "Sin red o contactos útiles (ciudad nueva, vuelta, sector cerrado)": 29,
+   "Primer empleo / experiencia que no se valora (me ven como otra cosa)": 25,
+   "Edad (45+) y vigencia profesional": 22,
+   "Presión de IA, plataformas e intermediarios sobre el oficio": 20,
+   "Encontrar socio / cofundador / equipo / talento": 17,
+   "Financiación / inversión": 13,
+   "Pasar procesos de selección / que las empresas valoren mi perfil": 10
+  },
+  "p17_herramienta_ideal": {
+   "Intro cálida / conectarme con alguien que ya hizo el mismo salto": 85,
+   "Avisos de oportunidades antes de que sean públicas (puestos, contratos, convocatorias, proyectos)": 57,
+   "Decirme quién está dentro de las empresas/proyectos que me interesan y a quién escribir": 50,
+   "Ayuda para escribir el primer mensaje / romper el hielo sin parecer spam": 37,
+   "Encontrar socios, pares o colaboradores complementarios (match)": 20,
+   "Formato pequeño, presencial o que respete mi tiempo (móvil, 15 min, comida de 4-5)": 10,
+   "Traducir mi perfil/CV al lenguaje del sector destino": 9,
+   "Discreción (que no se entere mi empresa)": 6,
+   "Seguimiento de contactos y recordatorios": 5,
+   "Discreción (que no se entere mi empresa) [regex ampliada]": 13
+  },
+  "p11_conexiones_que_buscas": {
+   "Gente que ya hizo el mismo salto y cuenta cómo (mentores-par)": 103,
+   "Quien decide o contrata en las empresas/proyectos objetivo (jefes, directores, responsables)": 100,
+   "Socios / cofundadores / perfil complementario": 71,
+   "Pares de mi ciudad o mi sector con quien intercambiar": 70,
+   "Clientes / compradores directos": 36,
+   "Inversores / financiación": 21
+  },
+  "p25_que_te_hace_contestar": {
+   "Mensaje concreto, corto y al grano": 66,
+   "Mismo oficio, sector, lugar o comunidad": 40,
+   "Que me lo presente o recomiende alguien que conozco": 33,
+   "Que no intente venderme algo (cursos, comisión, franquicias, demos)": 29,
+   "Contesto a casi todo / por educación": 22,
+   "Que me interese o aporte algo (tema, ayuda mutua, oportunidad)": 18,
+   "Momento y canal (hora, móvil, tiempo)": 17,
+   "Personalizado: que se note que me ha leído (no copia y pega)": 11,
+   "Discreción / confianza / sin conflicto de intereses": 10,
+   "Casi no recibo mensajes de desconocidos": 4
+  },
+  "p08_problemas_comunidades": {
+   "Mucha queja, ruido o contenido irrelevante; poca utilidad real": 59,
+   "No encajan conmigo (edad, perfil, nivel, género, idioma, ubicación)": 50,
+   "Hay ventas, cursos, recruiters y spam (comunidad como escaparate)": 44,
+   "Cerradas o de siempre los mismos: acceso difícil para quien llega": 41,
+   "No participo en ninguna": 11,
+   "Competencia o desconfianza entre miembros": 10,
+   "Dispersión o abandono de la comunidad (grupos rotos, desaparecidos)": 6
+  },
+  "p13_que_has_probado": {
+   "Mensajes en frío por LinkedIn: tasa de respuesta baja (se menciona cuántos contestan)": 87,
+   "Eventos / meetups presenciales (lo que mejor o peor funcionó)": 72,
+   "Publicar contenido / visibilidad (posts, charlas, portfolio, web)": 50,
+   "Antiguos compañeros / contactos conocidos (lo que mejor funciona)": 47,
+   "Formación, cursos, bootcamps, mentoría de pago": 45,
+   "Candidaturas masivas / portales / headhunters": 41,
+   "Nada o poco: no he probado casi nada": 33,
+   "Aceleradoras / subvenciones / publicidad de pago": 8
+  },
+  "p21_detalle": {
+   "Proveedores, agencias y vendedores con la misma plantilla ('impresionante trayectoria', 'espero que estés bien')": 98,
+   "Se nota por la estructura, tono o frases huecas (halagos, párrafos largos, sin datos)": 80,
+   "Los ignoro o borro sin leer": 49,
+   "No noto o no recibo mensajes de IA": 45,
+   "Recruiters/headhunters con mensajes calcados que ofrecen puestos que no encajan": 41,
+   "Miro el fondo: si el contenido encaja, contesto igual": 8,
+   "Comentarios genéricos en mis posts ('gran aporte, gracias por compartir')": 8
+  },
+  "p20_detalle": {
+   "Escribir o pulir mensajes/correos (incl. en otro idioma o para corregir español)": 96,
+   "Adaptar CV y cartas a cada oferta": 50,
+   "Sin respuesta o sin uso (campo vacío)": 37,
+   "No la uso o desconfío (suena a plantilla, privacidad, no me fío, se nota)": 37,
+   "Investigar y resumir (empresas, sectores, papers, informes, CVs)": 20,
+   "Preparar entrevistas / practicar": 13,
+   "La rechazo porque inventa o suena impersonal": 12
+  },
+  "_nota": "Multi-etiqueta; las categorías amplias (intro cálida en P17, eventos en P12, LinkedIn en P13) son techos.",
+  "p13_respuesta_a_mensajes_frios_8_casos": {
+   "fríos": {
+    "R151": "4/60",
+    "R051": "2/15",
+    "R081": "2/15",
+    "R038": "2/10",
+    "R058": "4/20",
+    "R026": "4/15",
+    "R054": "2/(4 o 5)"
+   },
+   "contactos que ya la conocían": {
+    "R196": "9/15"
+   }
+  }
+ },
+ "segmentos": {
+  "Búsqueda activa de empleo (P1 'Buscando empleo' o 'Empleado/a y buscando cambio')": {
+   "n": 76,
+   "pagaria": {
+    "No": 43,
+    "Sí, entre 10 y 30 €/mes": 13,
+    "Sí, hasta 10 €/mes": 16,
+    "Solo si lo paga mi empresa": 3,
+    "Sí, más de 30 €/mes": 1
+   },
+   "paga_algo": 30,
+   "obj": [
+    [
+     "Cambiar de trabajo",
+     54
+    ],
+    [
+     "Encontrar mentor/a",
+     35
+    ],
+    [
+     "Preparar entrevistas con alguien de dentro",
+     33
+    ],
+    [
+     "Cambiar de sector",
+     28
+    ],
+    [
+     "Conocer gente en mi ciudad",
+     19
+    ]
+   ],
+   "p14": 2.29,
+   "p15": 2.71
+  },
+  "  de ellos: Buscando empleo (parados)": {
+   "n": 7,
+   "pagaria": {
+    "No": 7
+   },
+   "paga_algo": 0,
+   "obj": [
+    [
+     "Cambiar de sector",
+     5
+    ],
+    [
+     "Encontrar mentor/a",
+     4
+    ],
+    [
+     "Preparar entrevistas con alguien de dentro",
+     3
+    ],
+    [
+     "Cambiar de trabajo",
+     3
+    ],
+    [
+     "Conocer gente en mi ciudad",
+     2
+    ]
+   ],
+   "p14": 2.14,
+   "p15": 3
+  },
+  "Quieren cambiar de sector (P10)": {
+   "n": 39,
+   "pagaria": {
+    "Sí, hasta 10 €/mes": 9,
+    "No": 25,
+    "Sí, entre 10 y 30 €/mes": 3,
+    "Solo si lo paga mi empresa": 2
+   },
+   "paga_algo": 12,
+   "obj": [
+    [
+     "Cambiar de sector",
+     39
+    ],
+    [
+     "Encontrar mentor/a",
+     16
+    ],
+    [
+     "Preparar entrevistas con alguien de dentro",
+     15
+    ],
+    [
+     "Cambiar de trabajo",
+     10
+    ],
+    [
+     "Aprender de gente de mi sector",
+     7
+    ]
+   ],
+   "p14": 2.21,
+   "p15": 2.62
+  },
+  "Recién mudados (cambios_recientes menciona mudanza/vuelta/traslado)": {
+   "n": 50,
+   "pagaria": {
+    "No": 25,
+    "Sí, entre 10 y 30 €/mes": 9,
+    "Solo si lo paga mi empresa": 5,
+    "Sí, más de 30 €/mes": 1,
+    "Sí, hasta 10 €/mes": 10
+   },
+   "paga_algo": 20,
+   "obj": [
+    [
+     "Conocer gente en mi ciudad",
+     30
+    ],
+    [
+     "Cambiar de trabajo",
+     22
+    ],
+    [
+     "Aprender de gente de mi sector",
+     17
+    ],
+    [
+     "Encontrar mentor/a",
+     17
+    ],
+    [
+     "Ganar visibilidad",
+     12
+    ]
+   ],
+   "p14": 2.32,
+   "p15": 3.02
+  },
+  "Freelance (P1)": {
+   "n": 41,
+   "pagaria": {
+    "No": 20,
+    "Sí, entre 10 y 30 €/mes": 10,
+    "Sí, hasta 10 €/mes": 9,
+    "Sí, más de 30 €/mes": 2
+   },
+   "paga_algo": 21,
+   "obj": [
+    [
+     "Conseguir clientes",
+     40
+    ],
+    [
+     "Ganar visibilidad",
+     15
+    ],
+    [
+     "Encontrar proveedores o partners",
+     13
+    ],
+    [
+     "Encontrar cofundador/a o socios",
+     9
+    ],
+    [
+     "Conocer gente en mi ciudad",
+     6
+    ]
+   ],
+   "p14": 2.49,
+   "p15": 3.07
+  },
+  "Fundadores/socios (P1)": {
+   "n": 14,
+   "pagaria": {
+    "Sí, más de 30 €/mes": 3,
+    "Sí, entre 10 y 30 €/mes": 6,
+    "No": 2,
+    "Sí, hasta 10 €/mes": 3
+   },
+   "paga_algo": 12,
+   "obj": [
+    [
+     "Levantar inversión",
+     10
+    ],
+    [
+     "Encontrar cofundador/a o socios",
+     7
+    ],
+    [
+     "Encontrar proveedores o partners",
+     6
+    ],
+    [
+     "Conseguir clientes",
+     5
+    ],
+    [
+     "Contratar talento",
+     4
+    ]
+   ],
+   "p14": 2.86,
+   "p15": 3.86
+  },
+  "Reciben >20 mensajes/mes (P24)": {
+   "n": 34,
+   "pagaria": {
+    "Sí, entre 10 y 30 €/mes": 11,
+    "Sí, más de 30 €/mes": 4,
+    "Solo si lo paga mi empresa": 8,
+    "No": 7,
+    "Sí, hasta 10 €/mes": 4
+   },
+   "paga_algo": 19,
+   "obj": [
+    [
+     "Contratar talento",
+     15
+    ],
+    [
+     "Aprender de gente de mi sector",
+     14
+    ],
+    [
+     "Conseguir clientes",
+     8
+    ],
+    [
+     "Conocer gente en mi ciudad",
+     7
+    ],
+    [
+     "Encontrar mentor/a",
+     7
+    ]
+   ],
+   "p14": 2.94,
+   "p15": 3.5
+  },
+  "  de ellos: Senior o superior": {
+   "n": 27,
+   "pagaria": {
+    "Sí, entre 10 y 30 €/mes": 10,
+    "Sí, más de 30 €/mes": 3,
+    "Solo si lo paga mi empresa": 8,
+    "No": 5,
+    "Sí, hasta 10 €/mes": 1
+   },
+   "paga_algo": 14,
+   "obj": [
+    [
+     "Contratar talento",
+     11
+    ],
+    [
+     "Aprender de gente de mi sector",
+     9
+    ],
+    [
+     "Levantar inversión",
+     6
+    ],
+    [
+     "Cambiar de trabajo",
+     6
+    ],
+    [
+     "Ganar visibilidad",
+     6
+    ]
+   ],
+   "p14": 3.07,
+   "p15": 3.56
+  },
+  "Recruiters (rol_actual)": {
+   "n": 8,
+   "pagaria": {
+    "No": 2,
+    "Sí, hasta 10 €/mes": 4,
+    "Solo si lo paga mi empresa": 1,
+    "Sí, entre 10 y 30 €/mes": 1
+   },
+   "paga_algo": 5,
+   "obj": [
+    [
+     "Contratar talento",
+     6
+    ],
+    [
+     "Aprender de gente de mi sector",
+     5
+    ],
+    [
+     "Encontrar mentor/a",
+     3
+    ],
+    [
+     "Conseguir clientes",
+     3
+    ],
+    [
+     "Conocer gente en mi ciudad",
+     2
+    ]
+   ],
+   "p14": 2.5,
+   "p15": 3.25
+  },
+  "Despidos/ERE/cierre/paro en cambios_recientes": {
+   "n": 29,
+   "pagaria": {
+    "No": 17,
+    "Sí, más de 30 €/mes": 2,
+    "Sí, hasta 10 €/mes": 3,
+    "Sí, entre 10 y 30 €/mes": 7
+   },
+   "paga_algo": 12,
+   "obj": [
+    [
+     "Cambiar de trabajo",
+     10
+    ],
+    [
+     "Encontrar mentor/a",
+     9
+    ],
+    [
+     "Encontrar cofundador/a o socios",
+     8
+    ],
+    [
+     "Cambiar de sector",
+     7
+    ],
+    [
+     "Preparar entrevistas con alguien de dentro",
+     7
+    ]
+   ],
+   "p14": 2.45,
+   "p15": 3.03
+  },
+  "Contratando ahora o en 6 meses (P23)": {
+   "n": 32,
+   "pagaria": {
+    "Sí, más de 30 €/mes": 3,
+    "Sí, entre 10 y 30 €/mes": 9,
+    "Solo si lo paga mi empresa": 6,
+    "No": 8,
+    "Sí, hasta 10 €/mes": 6
+   },
+   "paga_algo": 18,
+   "obj": [
+    [
+     "Contratar talento",
+     17
+    ],
+    [
+     "Aprender de gente de mi sector",
+     11
+    ],
+    [
+     "Conseguir clientes",
+     10
+    ],
+    [
+     "Encontrar proveedores o partners",
+     8
+    ],
+    [
+     "Encontrar cofundador/a o socios",
+     8
+    ]
+   ],
+   "p14": 2.97,
+   "p15": 3.72
+  },
+  "Todos": {
+   "n": 200,
+   "pagaria": {
+    "No": 100,
+    "Sí, entre 10 y 30 €/mes": 35,
+    "Solo si lo paga mi empresa": 19,
+    "Sí, hasta 10 €/mes": 40,
+    "Sí, más de 30 €/mes": 6
+   },
+   "paga_algo": 81,
+   "obj": [
+    [
+     "Cambiar de trabajo",
+     80
+    ],
+    [
+     "Aprender de gente de mi sector",
+     62
+    ],
+    [
+     "Encontrar mentor/a",
+     62
+    ],
+    [
+     "Conseguir clientes",
+     55
+    ],
+    [
+     "Conocer gente en mi ciudad",
+     53
+    ]
+   ],
+   "p14": 2.5,
+   "p15": 2.96
+  }
+ },
+ "grafo": {
+  "nodos": 200,
+  "aristas": 415,
+  "componentes": 17,
+  "mayor_componente": 183,
+  "grado_medio": 4.15,
+  "grado_mediana": 3.0,
+  "grado_max": 25,
+  "aislados": 15,
+  "puntos_articulacion": 41,
+  "aristas_puente": 49,
+  "distribucion_cercania": {
+   "Débil": 291,
+   "Media": 123,
+   "Fuerte": 1
+  },
+  "confianza_ayuda": {
+   "No": 196,
+   "Quizá": 155,
+   "Sí": 64
+  },
+  "personas_con_algun_contacto_Si": 75,
+  "personas_con_Si_o_Quiza": 152,
+  "lazos_dormidos_media_fuerte_>=1_año": 16,
+  "lazos_media_fuerte_>=6_meses": 42,
+  "lazos_dormidos_con_confianza_Si": 0,
+  "aristas_con_recruiter": 90,
+  "betweenness_recruiters_pct": 22.8,
+  "incoherencias_desde_vs_ultimo_contacto": "16 de 40 aristas con 'Hace más de 3 años' tienen desde>=2024",
+  "aislados_ids": [
+   "R049",
+   "R058",
+   "R064",
+   "R065",
+   "R068",
+   "R069",
+   "R103",
+   "R123",
+   "R125",
+   "R147",
+   "R158",
+   "R184",
+   "R192",
+   "R195",
+   "R200"
+  ],
+  "distancia_media_componente_gigante": 3.88,
+  "puentes_no_recruiter_top": [
+   "R021",
+   "R082",
+   "R173",
+   "R176",
+   "R175",
+   "R187"
+  ],
+  "recruiters_ids": [
+   "R062",
+   "R151",
+   "R156",
+   "R157",
+   "R167",
+   "R170",
+   "R186",
+   "R198"
+  ]
+ },
+ "alcance_empresas_objetivo": {
+  "pares_objetivo": 443,
+  "pares_alcanzables": 100,
+  "pares_1c": 13,
+  "pares_1p": 33,
+  "pares_2c": 13,
+  "pares_2p": 41,
+  "pares_con_alguien_dentro_ahora": 32,
+  "personas_con_objetivos": 191,
+  "personas_con_camino": 79,
+  "personas_con_camino_actual": 26,
+  "personas_sin_camino": 112,
+  "empresas_objetivo_distintas": 253,
+  "empresas_objetivo_con_actual": 53,
+  "empresas_objetivo_con_actual_o_pasado": 127,
+  "pares_calientes": 47,
+  "personas_calientes": 42,
+  "pares_todo_si": 8,
+  "personas_todo_si": 8,
+  "lazos_ocultos_por_historial": {
+   "pares_solape": 86,
+   "ya_en_rel": 29,
+   "ocultos": 57,
+   "personas_ocultos": 59,
+   "aug_pares_alcanzables": 113,
+   "aug_personas": 86,
+   "aug_pares_dentro_ahora": 36,
+   "trabajan_juntos_ahora": 15
+  },
+  "sin_camino_desglose": {
+   "total_personas_sin_camino_1o_2o_grado": 112,
+   "aislados_0_contactos": 15,
+   "todas_sus_empresas_objetivo_sin_nadie_en_las_200": 35,
+   "solapan_ambas": 3,
+   "alguien_dentro_a_3_saltos": 33,
+   "a_4_o_mas_saltos_o_desconectado": 32
+  },
+  "pares_persona_empresa_total": 443,
+  "pares_con_alguien_en_las_200_ahora_o_antes": 250,
+  "pares_con_alguien_dentro_ahora_en_las_200": 86,
+  "pares_sin_nadie_en_las_200": 193,
+  "empresas_objetivo_sin_nadie_en_las_200": "126 de 253",
+  "personas_con_camino_por_situacion_(con_objetivos, con_camino)": {
+   "Empleado/a por cuenta ajena": [
+    51,
+    24
+   ],
+   "Autónomo/a o freelance": [
+    41,
+    12
+   ],
+   "Empleado/a y buscando cambio": [
+    69,
+    30
+   ],
+   "Fundador/a o socio/a": [
+    14,
+    8
+   ],
+   "Buscando empleo": [
+    7,
+    4
+   ],
+   "Funcionario/a": [
+    7,
+    1
+   ],
+   "Estudiando": [
+    2,
+    0
+   ]
+  },
+  "_fix": "Se corrigió la métrica de 'sin camino por falta de cobertura' (35, no 0) con ex2.py",
+  "porcentajes": {
+   "pares_alcanzables_1o_2o": "100 de 443 (22,6 %)",
+   "personas_con_camino": "79 de 191 (41,4 %)",
+   "personas_con_camino_a_alguien_dentro_ahora": "26 de 191 (13,6 %)"
+  },
+  "caminos_todo_Si": [
+   "R026>R029>Enercia(E022)",
+   "R050>R129>R048>Nellulia Abogados(E159)",
+   "R066>R198>R051>Centro de salud Madrid(E170)",
+   "R076>R081>Panbarel Producciones(E252)",
+   "R079>R080>Ninsamar Producciones(E250)",
+   "R092>R080>Agencia Brorfata(E248)",
+   "R097>R076>Estudio Linmovia(E235)",
+   "R168>R016>R169>Kubbo(E005)"
+  ]
+ },
+ "mercado": {
+  "mentor_busca": 62,
+  "mentor_area": 58,
+  "mentor_ciudad": 36,
+  "mentor_graph": 38,
+  "entrev": 41,
+  "entrev_dentro_actual": 23,
+  "entrev_dentro_any": 39,
+  "entrev_dentro_ayuda": 39,
+  "pt": 443,
+  "ptc": 86,
+  "pta": 250,
+  "seek": 80,
+  "seek_hire_area": 71,
+  "seek_hire_area_ciudad": 18,
+  "seek_hire_g2": 69,
+  "cand_rec": 40,
+  "cand_rec_seek": 20,
+  "oferta": {
+   "mentoria_P22": 200,
+   "presentar_a_gente": 109,
+   "revisar_cv": 60,
+   "preparar_entrevistas": 53,
+   "dar_trabajo": 35,
+   "invertir": 13,
+   "contratan_ahora_o_6m": 32,
+   "influyen_en_contratar": 38,
+   "recruiters": 8
+  },
+  "demanda": {
+   "cambiar_trabajo": 80,
+   "cambiar_sector": 39,
+   "mentor": 62,
+   "entrevista_con_alguien_de_dentro": 41,
+   "clientes": 55,
+   "conocer_gente_ciudad": 53,
+   "aprender": 62
+  },
+  "recruiters_en_area_Marketing_RRHH": 7,
+  "seekers_que_comparten_area_con_recruiter": 9,
+  "seekers_sin_recruiter_conectado": 60,
+  "wtp_por_objetivo_P10": {
+   "Preparar entrevistas con alguien de dentro": "22/41",
+   "Conseguir clientes": "29/55",
+   "Cambiar de trabajo": "30/80",
+   "Encontrar mentor/a": "16/62 (+7 si paga empresa)",
+   "Levantar inversión": "10/12",
+   "Encontrar cofundador/a o socios": "13/21"
+  }
+ },
+ "entrevistas_top10": [
+  {
+   "id": "R196",
+   "segmento": "Buscando empleo",
+   "por_que": "Parada, 45-54, despedida, hipoteca; borró un post con IA porque sonaba a otra persona; 9 de 15 contactos conocidos contestaron."
+  },
+  {
+   "id": "R047",
+   "segmento": "Cambio de sector",
+   "por_que": "Compliance sanitario a tecnológico/IA a los 50, recién llegada a Madrid sin red; solo pagaría si lo paga la empresa."
+  },
+  {
+   "id": "R058",
+   "segmento": "Cambio de sector (academia a empresa)",
+   "por_que": "Postdoc con 0 lazos en la red; 20 mensajes en frío, 4 respuestas, 1 llamada; pide 'alguien con mi mismo camino'."
+  },
+  {
+   "id": "R184",
+   "segmento": "Recién mudada / retorno",
+   "por_que": "Tras 10 años fuera su red está en Londres; no pagaría (NO) y fue aislada en el grafo: caso límite del producto."
+  },
+  {
+   "id": "R026",
+   "segmento": "Recién mudada + cambio de sector",
+   "por_que": "Respuesta más rica del segmento; red 'congelada' tras 3 años fuera; describe exactamente el caso de uso de intro por 2.º grado; pagaría 10-30 €."
+  },
+  {
+   "id": "R173",
+   "segmento": "Freelance senior con >20 mensajes",
+   "por_que": "Consultor SAP, 14 lazos, 21-50 mensajes al mes; sus clientes se jubilan; los intermediarios se quedan el margen."
+  },
+  {
+   "id": "R118",
+   "segmento": "Freelance con >30 €/mes",
+   "por_que": "Wedding planner; de las 6 personas que pagarían >30 €, dolor claro: clientes corporativos que no contestan."
+  },
+  {
+   "id": "R016",
+   "segmento": "Fundador (cierre de startup)",
+   "por_que": "Responde en inglés; ha agotado sus intros cálidas y pagaría >30 €; prueba el caso inversores."
+  },
+  {
+   "id": "R151",
+   "segmento": "Recruiter",
+   "por_que": "Probó plantilla IA a 60 AEs y contestaron 4; la IA le bajó la tasa; ve el problema desde el otro lado."
+  },
+  {
+   "id": "R198",
+   "segmento": "Recruiter (hub)",
+   "por_que": "Mayor grado del grafo (25) y mayor intermediación; pide 'quién de mi red conoce a gerentes de pymes industriales'."
+  }
+ ],
+ "hipotesis_resumen": [
+  {
+   "id": "H1",
+   "nombre": "Intros cálidas a empresas objetivo (mapa + petición guiada)",
+   "respaldo": "alto"
+  },
+  {
+   "id": "H2",
+   "nombre": "Primer mensaje con contexto verificable, no plantilla",
+   "respaldo": "medio (dolor alto, disposición a pagar baja en incómodos)"
+  },
+  {
+   "id": "H3",
+   "nombre": "Radar de movimientos y oportunidades no publicadas",
+   "respaldo": "medio"
+  },
+  {
+   "id": "H4",
+   "nombre": "Red de encargos y derivación para autónomos y pymes",
+   "respaldo": "alto"
+  },
+  {
+   "id": "H5",
+   "nombre": "Bandeja con filtro para quien recibe >20 mensajes y contrata",
+   "respaldo": "alto en disposición a pagar, n pequeño"
+  },
+  {
+   "id": "H6",
+   "nombre": "Reclutamiento por referencia (recruiters + lazos de confianza)",
+   "respaldo": "medio (n=8)"
+  },
+  {
+   "id": "H7",
+   "nombre": "Mentoría de transición 'ya hizo el salto' en sesiones de 20 min",
+   "respaldo": "medio-bajo en pago"
+  },
+  {
+   "id": "H8",
+   "nombre": "Grafo desde el CV: excompañeros ocultos y lazos dormidos",
+   "respaldo": "medio (demo muy buena)"
+  },
+  {
+   "id": "H9",
+   "nombre": "Búsqueda discreta para empleados que buscan cambio",
+   "respaldo": "medio-bajo (15 de 200 la mencionan)"
+  },
+  {
+   "id": "H10",
+   "nombre": "Fundadores: intros a inversores y socios",
+   "respaldo": "alto en pago, n=14"
+  }
+ ]
+}
