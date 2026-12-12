@@ -550,27 +550,96 @@
   function viewFirst(pid) {
     const f = feedOf(pid);
     if (!f) return redirect("#/entrar");
-    const o = onb(pid), pick = pickFirst(pid);
-    if (!pick) return redirect(`#/feed/${pid}`);
+    const o = onb(pid), cards = firstCards(pid);
+    if (!cards.length) return redirect(`#/feed/${pid}`);
     const x = (GOALS.find((g) => g[0] === o.busca) || GOALS[3])[3];
-    const act = actionFor(pid, pick.deck, pick.card, true);
+    state.firstAt = state.firstAt || {};
     mount(`
       <section class="view first">
         <div class="top flush"><span class="wordmark sm">ReiNet</span></div>
-        <h1 class="title first-h">¡Tenemos tu primer paso hacia tu siguiente ${esc(x)}!</h1>
-        <div class="stack first-stack"><article class="card in" id="card">${cardHtml(pid, pick.deck, pick.card, 0, pick.n)}</article></div>
-        <div class="actions first-act">
-          <button class="key primary block" type="button" id="primary">${esc(act.label)}</button>
+        <h1 class="title first-h">¡Tenemos tus primeros pasos hacia tu siguiente ${esc(x)}!</h1>
+        <div class="stack first-stack" id="stack"></div>
+        <div class="first-act">
+          <div class="actions first-btns" id="acts"></div>
           <button class="linkish first-more" type="button" data-go="#/inicio/${esc(pid)}">Ver más</button>
         </div>
       </section>`, "done");
-    const more = $(".more");
-    if (more) more.addEventListener("click", () => { const e = $(".extra"); e.hidden = !e.hidden; more.setAttribute("aria-expanded", String(!e.hidden)); });
-    // once it's sent, the next cards of the same deck, stacked, to swipe
-    $("#primary").addEventListener("click", () => runAction(pid, pick.deck, pick.card, act, () => {
-      state.idx[`${pid}/${pick.deck}`] = 1;
-      go(`#/feed/${pid}/${pick.deck}`);
-    }));
+    renderFirst(pid, cards);
+  }
+  function renderFirst(pid, cards) {
+    const i = state.firstAt[pid] || 0, stack = $("#stack"), acts = $("#acts");
+    if (!stack) return;
+    if (i >= cards.length) {
+      stack.innerHTML = `<div class="empty first-done card in"><h2 class="title">Has visto tus ${cards.length} primeros pasos</h2>
+        <p class="body">En Inicio tienes más, cada uno con su motivo para escribir.</p></div>`;
+      acts.className = "actions first-btns one";
+      acts.innerHTML = `<button class="key primary block" type="button" data-go="#/inicio/${esc(pid)}">Ir a Inicio</button>`;
+      const more = $(".first-more"); if (more) more.hidden = true;
+      return;
+    }
+    const { deck, card, j } = cards[i];
+    const act = actionFor(pid, deck, card, true);
+    const behind = cards.slice(i + 1, i + 3).map((_, k) => `<div class="card behind b${k + 1}" aria-hidden="true"></div>`).reverse().join("");
+    stack.innerHTML = `${behind}<article class="card in" id="card">
+        <span class="stamp yes" aria-hidden="true">${esc(act.kind === "event" ? "Apuntarme" : act.kind === "cafe" ? "Café" : act.kind === "ask" ? "Pedir" : "Escribir")}</span>
+        <span class="stamp no" aria-hidden="true">Pasar</span>
+        ${cardHtml(pid, deck, card, i, cards.length)}</article>`;
+    acts.className = "actions first-btns";
+    acts.innerHTML = `<button class="key" type="button" id="pass">${lu("x", 18, 2)} Pasar</button>` +
+      `<button class="key primary" type="button" id="primary">${esc(act.label)}</button>`;
+    const el = $("#card");
+    const fit = () => $$(".card.behind", stack).forEach((b) => (b.style.height = `${el.offsetHeight}px`));
+    fit();
+    const more = $(".more", el);
+    if (more) more.addEventListener("click", () => {
+      const e = $(".extra", el); e.hidden = !e.hidden; more.setAttribute("aria-expanded", String(!e.hidden));
+      more.firstChild.textContent = e.hidden ? "Ver ficha " : "Ocultar ficha ";
+      fit();
+    });
+    const next = (dir) => {
+      el.classList.remove("in");
+      el.classList.add(dir === "right" ? "out-right" : "out-left");
+      vibrate(8);
+      // the feed and Home pick up after the cards seen here
+      const key = `${pid}/${deck}`;
+      state.idx[key] = Math.max(state.idx[key] || 0, j + 1);
+      state.firstAt[pid] = i + 1;
+      setTimeout(() => { if (app.contains(el)) renderFirst(pid, cards); }, 220);
+    };
+    const doPrimary = () => runAction(pid, deck, card, act, () => next("right"));
+    $("#pass").addEventListener("click", () => next("left"));
+    $("#primary").addEventListener("click", doPrimary);
+    // while dragging, the side it will go to shows as a stamp on the card
+    const yes = $(".stamp.yes", el), no = $(".stamp.no", el);
+    swipe(el, () => next("left"), doPrimary, (dx) => {
+      yes.style.opacity = String(Math.max(0, Math.min(1, dx / 90)));
+      no.style.opacity = String(Math.max(0, Math.min(1, -dx / 90)));
+    });
+    if (i === 0) swipeDemo(el);
+  }
+
+  // Mini onboarding for the swipe: once, the top card slides right and left by itself with a hand
+  // and a caption over it, for about 3.5 s, then it goes. A tap ends it sooner.
+  function swipeDemo(el) {
+    if (seenTip("swipe")) return;
+    markTip("swipe");
+    const ov = document.createElement("div");
+    ov.className = "swipe-demo";
+    ov.setAttribute("role", "status");
+    ov.innerHTML = `<span class="swipe-hand">${lu("hand", 30)}</span><p class="swipe-cap">Desliza a la derecha para dar el paso, a la izquierda para pasar</p>`;
+    el.parentNode.appendChild(ov);
+    let gone = false;
+    const end = () => {
+      if (gone) return; gone = true;
+      el.classList.remove("demo");
+      ov.classList.add("out");
+      setTimeout(() => ov.remove(), 300);
+    };
+    // the entry animation has to go first, or it would win over the demo one
+    setTimeout(() => { if (!gone && app.contains(el)) { el.classList.remove("in"); el.classList.add("demo"); ov.classList.add("on"); } }, 700);
+    setTimeout(end, 4300);
+    ov.addEventListener("pointerdown", end);
+    el.addEventListener("pointerdown", end);
   }
 
   // ---------- horizontal loader: one line under the bar, changing as it goes ----------
@@ -599,6 +668,17 @@
       if (i < steps.length) setTimeout(tick, step);
       // a soft fade-out before the next screen
       else setTimeout(() => {
+  // The first screen: five first steps, stacked like a deck (the best deck first, then the others).
+  // Right (swipe or the main button) does the step, left passes; each card slides out to its side.
+  const FIRST_N = 5;
+  function firstCards(pid) {
+    const B = feedOf(pid).barajas, pick = pickFirst(pid);
+    if (!pick) return [];
+    const out = [];
+    for (const d of [pick.deck].concat(Object.keys(B).filter((k) => k !== pick.deck)))
+      for (let j = 0; j < (B[d] || []).length && out.length < FIRST_N; j++) out.push({ deck: d, card: B[d][j], j });
+    return out;
+  }
         if (!app.contains(bar)) return;
         $(".view.gen", app).classList.add("leave");
         setTimeout(() => { if (app.contains(bar)) redirect(next); }, 480);
@@ -941,7 +1021,7 @@
     swipe(el, () => next("left"), doPrimary);
   }
 
-  function swipe(el, onLeft, onRight) {
+  function swipe(el, onLeft, onRight, onMove) {
     let x0 = null, y0 = 0, dx = 0, id = null, dragging = false;
     el.addEventListener("pointerdown", (e) => {
       if (e.target.closest("a, button, textarea")) return;
@@ -960,7 +1040,7 @@
       dx = mx;
       el.style.transform = `translateX(${dx}px) rotate(${dx / 28}deg)`;
     });
-    const reset = () => { x0 = null; dragging = false; el.classList.remove("dragging"); el.style.transform = ""; };
+    const reset = () => { x0 = null; dragging = false; el.classList.remove("dragging"); el.style.transform = ""; if (onMove) onMove(0); };
     el.addEventListener("pointerup", () => {
       if (x0 === null) return;
       const d = dragging ? dx : 0;
@@ -1011,6 +1091,7 @@
   function channelOf(p, step) {
     const to = step.para || p.email || {};
     if (to.valor) return { kind: "email", valor: to.valor, fuente: to.fuente || to.tipo, via: "tu correo" };
+      if (onMove) onMove(dx);
     let li = (p.social || {}).linkedin || TEAM_LI[first(p.nombre)];
     if (typeof li === "string") li = { valor: li.replace(/^https?:\/\/([a-z]+\.)?/i, "").replace(/\/$/, ""), fuente: "perfil público" };
     if (li && li.valor) return { kind: "li", valor: li.valor, fuente: li.fuente || "perfil público", via: "tu LinkedIn" };
