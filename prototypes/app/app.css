@@ -245,7 +245,7 @@ p { margin: 0; }
   background: #fff; border: 1px solid var(--hair); border-radius: 18px;
   color: var(--grey); transition: border-color 0.2s;
 }
-.search-box:focus-within { border-color: var(--orange-pale); box-shadow: 0 0 0 4px var(--orange-wash), 0 8px 24px -14px rgba(17, 17, 16, 0.22); }
+.search-box:focus-within { border-color: var(--orange-pale); }
 .search-box input { flex: 1; min-width: 0; height: 54px; border: 0; outline: 0; background: transparent; font: inherit; font-size: 16px; color: var(--ink); }
 .search-box input::placeholder { color: #7a7974; }
 .search-box.ok { border-color: var(--ink); }
