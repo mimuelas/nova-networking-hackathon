@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f1f0ec">
+  <title>ReiNet: privacidad</title>
+  <link rel="icon" href="../icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+  <style>
+    /* Privacy note of the prototype. Same tokens as app/app.css. */
+    :root { --alu: #f1f0ec; --ink: #111110; --ink-2: #3b3b38; --grey: #63625d; --hair: #d3d2cc; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--alu); color: var(--ink-2); font-family: Archivo, "Helvetica Neue", Helvetica, sans-serif; font-size: 17px; line-height: 1.5; }
+    main { max-width: 34rem; margin: 0 auto; padding: 28px 20px 56px; }
+    a { color: var(--ink); text-underline-offset: 3px; }
+    .back { font-size: 15px; font-weight: 500; }
+    h1 { margin: 26px 0 8px; color: var(--ink); font-size: 2rem; line-height: 1.08; letter-spacing: -0.02em; font-weight: 800; font-variation-settings: "wdth" 118; }
+    h2 { margin: 30px 0 6px; padding-top: 18px; border-top: 1px solid var(--hair); color: var(--ink); font-size: 1.1rem; font-weight: 700; }
+    p, ul { margin: 0 0 10px; }
+    ul { padding-left: 1.1em; }
+    .date { color: var(--grey); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="../app/">Volver a ReiNet</a>
+    <h1>Qué hace ReiNet con tus datos</h1>
+    <p class="date">Prototipo de hackathon. Última revisión: 12 de diciembre de 2026.</p>
+
+    <h2>Qué leemos de tu cuenta de Google</h2>
+    <p>Cuando entras con Google, Google nos da tres datos: tu nombre, tu correo y tu foto de perfil. No pedimos acceso a tu Gmail, a tus contactos, a tu calendario ni a nada más.</p>
+
+    <h2>Dónde se guardan</h2>
+    <p>En tu navegador y solo ahí. Este prototipo no tiene servidor ni base de datos: ni tu correo ni tu nombre salen de tu dispositivo, y no los vemos nosotros.</p>
+    <ul>
+      <li>No te mandamos correos.</li>
+      <li>No compartimos ni vendemos nada.</li>
+      <li>No usamos cookies de publicidad ni de seguimiento.</li>
+    </ul>
+
+    <h2>Cómo borrarlos</h2>
+    <p>Pulsa el botón de reiniciar de la app (arriba a la derecha) o borra los datos del sitio en tu navegador. También puedes quitarle el acceso a ReiNet desde tu cuenta de Google, en «Seguridad», «Conexiones con aplicaciones y servicios de terceros».</p>
+
+    <h2>Las personas que aparecen en la app</h2>
+    <p>Los perfiles de ejemplo vienen del conjunto de datos del reto y sus respuestas son simuladas. Del jurado y del equipo solo se muestra información profesional que ya es pública.</p>
+
+    <h2>Contacto</h2>
+    <p>ReiNet es un proyecto del hackathon Claude Community × Nova (Madrid, diciembre de 2026). Para cualquier duda sobre tus datos, escribe a <a href="mailto:muelastenoriomiguel@gmail.com">muelastenoriomiguel@gmail.com</a>.</p>
+  </main>
+</body>
+</html>
