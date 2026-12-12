@@ -1,6 +1,6 @@
 # Estado actual
 
-Actualizado el 12/12/2026 a las 21:22.
+Actualizado el 12/12/2026 a las 21:51.
 
 ## Dónde estamos
 
@@ -64,6 +64,7 @@ Actualizado el 12/12/2026 a las 21:22.
 - 12/12, 21:40: el primer paso (`#/primero/…`) pasa a ser un mazo de 5 tarjetas para deslizar (la primera de la baraja que encaja con cómo te gusta conectar, luego las demás): derecha o el botón principal hace el paso, izquierda pasa; al arrastrar sale un sello con lo que hace cada lado. La primera vez, una demo de 3,6 s mueve la tarjeta a los dos lados con una mano y un texto. Al acabar las 5, «Ir a Inicio»; la Home y las barajas siguen desde la última vista.
 - 12/12, noche: el onboarding («¿A qué perfil aspiras?», «¿Qué buscas?», «¿Cómo te gusta conectar?») tiene una ilustración muy suave en el hueco del medio: el logo, una mini tarjeta blanca sobre un resplandor melocotón, una frase de lo que vas a recibir y los iconos de tus opciones, que se encienden al elegir. Solo ocupa el espacio que sobra y se oculta si no cabe. Quien no tiene eventos que encajen (Alex y Miguel) ve los tres próximos eventos reales de Luma en Madrid, sin decir que encajan.
 - 12/12, 22:00: «Ver ficha» abre la ficha completa (`#/ficha/…`): foto, por qué ahora, el camino o las etapas, todo lo que sabemos con su fuente, más datos y el mismo paso que la tarjeta («Volver» regresa a donde estabas). Las personas simuladas del dataset llevan una foto ilustrativa de Unsplash elegida por nombre (mujer u hombre) y veteranía (Senior, Mánager y C-level, con cara de más edad); la ficha lo dice. Las personas reales (jurado, equipo) solo llevan su foto o iniciales. El menú se queda quieto entre Home y módulos (la píldora se desliza) y los botones dicen «Enviar mensaje», «Proponer café virtual» o «Asistir al evento». Corrige el commit anterior, donde una línea del deslizamiento cayó dentro de `channelOf`.
+- 12/12, 21:51: los casos de uso de `docs/arquitectura.html` vuelven al dibujo de tres carriles (persona, su agente, la red) con cajas y flechas, que es el que le gusta a Miguel; los flujos en columnas de la versión anterior no le gustaron (siguen en el historial, commit 914bb34). Mismo contenido: siete diagramas de ocho pasos, cada paso con su hora, para el primer día y para un día cualquiera después (día 10 o un mes) de quien busca trabajo, quien contrata, quien busca inversores y quien no busca nada.
 
 ## Pendiente
 
