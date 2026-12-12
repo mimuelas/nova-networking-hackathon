@@ -1039,3 +1039,39 @@ h1[tabindex="-1"]:focus, .sheet:focus { outline: none; }
 .ficha-sec .path, .ficha-sec .stages { margin-top: var(--sp-4); }
 .ficha .source { margin-top: var(--sp-4); text-align: center; }
 .ficha-acts { margin-top: var(--sp-5); display: flex; flex-direction: column; gap: var(--sp-1); }
+
+/* ---------- first-time menu intro: a "what's new" sheet with the menu drawn small ---------- */
+.sheet.intro-sheet { padding-top: var(--sp-2); overflow: visible; background: var(--surface); }
+.intro-sheet .grab { display: none; }
+.intro { position: relative; text-align: center; }
+.intro-mark { position: absolute; left: 50%; top: -70px; width: 46px; transform: translateX(-50%); }
+.intro-mark .mark { display: block; width: 100%; height: auto; }
+.intro-x {
+  position: absolute; top: var(--sp-2); left: 0; z-index: 2; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--hair); background: var(--surface); color: var(--ink); display: grid; place-items: center; cursor: pointer;
+}
+.intro-art {
+  margin: 0 calc(-1 * var(--pad)); padding: var(--sp-6) var(--sp-6) 0; overflow: hidden;
+  border-radius: var(--r-card) var(--r-card) 0 0;
+  background: linear-gradient(180deg, var(--surface) 0%, #fff1e8 45%, #ffe2d1 100%);
+}
+.mini {
+  margin: 0 auto; max-width: 300px; padding: var(--sp-4) var(--sp-4) var(--sp-5);
+  background: var(--alu-3); border-radius: 26px 26px 0 0; text-align: left;
+  box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.9), 0 18px 40px -22px rgba(194, 61, 11, 0.35);
+}
+.mini-top { display: flex; align-items: center; justify-content: space-between; }
+.mini-h { width: 92px; height: 12px; border-radius: 6px; background: var(--ink); opacity: 0.85; }
+.mini-gear { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; color: var(--ink); background: var(--surface); box-shadow: 0 0 0 2px var(--orange); }
+.mini-line { display: block; margin-top: var(--sp-3); height: 34px; border-radius: 14px; background: var(--surface); }
+.mini-line.short { height: 20px; width: 70%; margin-top: var(--sp-2); }
+.mini-bar {
+  margin-top: var(--sp-4); display: flex; align-items: center; justify-content: space-between; gap: 2px;
+  padding: 5px; border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--soft); color: var(--grey);
+}
+.mini-bar span { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 30px; height: 30px; border-radius: var(--r-pill); }
+.mini-bar span.on { padding: 0 10px; background: var(--ink); color: var(--alu-3); }
+.mini-bar em { font-style: normal; font-size: 11px; font-weight: 600; }
+.intro .title { margin: var(--sp-5) 0 0; }
+.intro-p { margin: var(--sp-2) auto 0; max-width: 320px; color: var(--ink-2); font-size: var(--fs-base); line-height: 1.45; }
+.intro .key { margin-top: var(--sp-6); }

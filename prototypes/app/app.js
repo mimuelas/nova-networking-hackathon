@@ -1117,7 +1117,7 @@
         ${navHtml(pid, deck, decks, label)}
       </section>`, mood);
     renderCard(pid, deck, true);
-    setTimeout(() => coach(navTips(pid, decks, label).concat(SWIPE_TIP)), 650);
+    setTimeout(() => navIntro(pid, decks, label, () => coach([SWIPE_TIP])), 650);
   }
 
   function renderCard(pid, deck, first_) {
@@ -1641,7 +1641,7 @@
     $$("[data-deck]", app).forEach((b) => b.addEventListener("click", () => { state.idx[`${pid}/${b.dataset.deck}`] = +b.dataset.i; go(`#/feed/${pid}/${b.dataset.deck}`); }));
     const ha = $("#homeAct");
     if (ha) ha.addEventListener("click", () => runAction(pid, nx.d, nx.c, act, () => { state.idx[`${pid}/${nx.d}`] = nx.i + 1; if (app.contains(ha)) viewHome(pid); }));
-    setTimeout(() => coach(navTips(pid, decks, label)), 650);
+    setTimeout(() => navIntro(pid, decks, label), 650);
   }
 
   // ---------- settings ----------
@@ -1699,10 +1699,36 @@
   const TIPS = "reinet:tips";
   const seenTip = (k) => !!readJson(TIPS, {})[k];
   const markTip = (k) => { const t = readJson(TIPS, {}); t[k] = 1; localStorage.setItem(TIPS, JSON.stringify(t)); };
-  const navTips = (pid, decks, label) => [
-    { k: "nav", sel: ".tabbar", title: "Tu menú", text: `${pid === "EMPRESA" ? "Tus búsquedas" : "Inicio y tus módulos"}: ${decks.map(label).join(", ")}. Toca uno para cambiar.`, radius: 999 },
-    { k: "ajustes", sel: ".app-top .icon-btn", title: "Configuración", text: "Tus herramientas, lo que buscas, los avisos y tu cuenta.", radius: 999 },
-  ];
+  // The first time inside ReiNet: one sheet with the menu drawn small, a title, a line and one key
+  // (like an app's "what's new"), instead of a spotlight tour. Then the swipe tip, if it is the feed.
+  function navIntro(pid, decks, label, then) {
+    const go = () => then && setTimeout(then, 480);
+    if (seenTip("nav") || $(".sheet") || $(".coach") || !app.contains($(".tabbar", app))) return then && then();
+    markTip("nav"); markTip("ajustes");
+    const isCompany = pid === "EMPRESA";
+    const items = (isCompany ? [] : [["home", "Inicio", "house"]]).concat(decks.map((k) => [k, label(k), DECK_ICON[k] || "users"]));
+    const names = decks.map(label);
+    const list = names.length > 1 ? `${names.slice(0, -1).join(", ")} y ${names[names.length - 1]}` : names[0] || "";
+    const sh = sheet(`
+      <div class="intro">
+        <span class="intro-mark">${MARK}</span>
+        <button class="intro-x" type="button" id="introX" aria-label="Cerrar">${lu("x", 20, 2)}</button>
+        <div class="intro-art" aria-hidden="true">
+          <div class="mini">
+            <div class="mini-top"><span class="mini-h"></span><span class="mini-gear">${lu("settings", 16)}</span></div>
+            <span class="mini-line"></span><span class="mini-line short"></span>
+            <div class="mini-bar">${items.map(([k, t, ic], i) => `<span class="${i === 0 ? "on" : ""}">${lu(ic, 16, 1.8)}${i === 0 ? `<em>${esc(t)}</em>` : ""}</span>`).join("")}</div>
+          </div>
+        </div>
+        <h2 class="title">Tu menú, siempre abajo</h2>
+        <p class="intro-p">${isCompany ? `Tus búsquedas (${esc(list)})` : `Inicio y tus módulos (${esc(list)})`} están a un toque. Arriba a la derecha, la configuración.</p>
+        <button class="key primary block" type="button" id="introOk">Entendido</button>
+      </div>`);
+    sh.classList.add("intro-sheet");
+    const close = () => { closeSheet(); go(); };
+    $("#introOk", sh).addEventListener("click", close);
+    $("#introX", sh).addEventListener("click", close);
+  }
   const SWIPE_TIP = { k: "swipe", sel: "#card", hand: true, title: "Desliza las tarjetas", text: "A la derecha para escribir, a la izquierda para pasar. O usa los botones de abajo.", radius: 28 };
   function coach(steps) {
     steps = steps.filter((t) => !seenTip(t.k) && $(t.sel, app));
