@@ -191,6 +191,12 @@ def _de_sala(sala, sid):
                       "sectores": f["sectores"], "busca": f["busca"], "ofrece": f["ofrece"]}}
 
 
+def _feed_al_dia(r):
+    """True when the kept answer carries a feed built with today's rules."""
+    import vivo
+    return (r.get("feed") or {}).get("v") == vivo.VERSION
+
+
 def _con_feed(motor, sala, r, fuentes, pid=None, fetch=None):
     """Adds the app feed to an answer (vivo.py) and its steps to the sources. One search for people outside the room."""
     import vivo
@@ -218,7 +224,7 @@ def persona(sala, nombre, pista=None, linkedin=None, guardar=None, fetch=None, l
                 return {"modo": "nothing found", "pid": pid, "nota": "Nobody kept under that id. Look them up by name."}
             r = dict(antes[0], modo=f"stored (read live on {antes[1][:16].replace('T', ' ')} UTC)", leido=antes[1],
                      fuentes=[{"fuente": "ReiNet database", "proveedor": "supabase", "ok": True, "ms": 0, "nota": f"read live on {antes[1][:10]}"}])
-            if motor and not r.get("feed"):  # kept before the app feed existed
+            if motor and not _feed_al_dia(r):  # kept before the app feed existed
                 _con_feed(motor, sala, r, r["fuentes"], pid=pid, fetch=fetch)
                 try:
                     _guardar_lectura(antes[2], r)
@@ -242,7 +248,7 @@ def persona(sala, nombre, pista=None, linkedin=None, guardar=None, fetch=None, l
                  fuentes=[{"fuente": "room data", "proveedor": "none", "ok": True, "ms": round((time.perf_counter() - t0) * 1000), "nota": "stored profile"}])
         if motor:  # the app feed: kept from last time, or built now (one search for people outside the room)
             antes = _guardado(None, None, ref=sid) if guardar and not refrescar else None
-            if antes and antes[0].get("feed"):
+            if antes and _feed_al_dia(antes[0]):
                 r.update(feed=antes[0]["feed"], pid=sid)
                 r["fuentes"].append({"fuente": "ReiNet database", "proveedor": "supabase", "ok": True, "ms": round((time.perf_counter() - t0) * 1000), "nota": f"cards built on {antes[1][:10]}"})
             else:
@@ -262,7 +268,7 @@ def persona(sala, nombre, pista=None, linkedin=None, guardar=None, fetch=None, l
     if antes:
         r = dict(antes[0], modo=f"stored (read live on {antes[1][:16].replace('T', ' ')} UTC)", leido=antes[1],
                  fuentes=[{"fuente": "ReiNet database", "proveedor": "supabase", "ok": True, "ms": round((time.perf_counter() - t0) * 1000), "nota": f"read live on {antes[1][:10]}"}])
-        if motor and not r.get("feed"):  # kept before the app feed existed: build it once and keep it
+        if motor and not _feed_al_dia(r):  # kept before the app feed existed: build it once and keep it
             _con_feed(motor, sala, r, r["fuentes"], fetch=fetch_in)
             try:
                 _guardar_lectura(antes[2], r)

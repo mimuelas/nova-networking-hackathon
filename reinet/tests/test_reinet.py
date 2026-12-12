@@ -429,6 +429,9 @@ _rv = _ab.persona(S, None, pid=_rk, fetch=_fetch2, guardar=False, motor=M)
 check("feed en vivo: alguien de la sala también lo tiene, con su id de sala y sin salir él en sus tarjetas",
       _rv["modo"].startswith("room") and _rv["pid"] == _rk and _rv["feed"]["quien"]["id"] == _rk and not any(c.get("persona", {}).get("id") == _rk for cards in _rv["feed"]["barajas"].values() for c in cards))
 check("feed en vivo: sin pedirlo, la respuesta no lleva feed ni gasta una búsqueda", "feed" not in _p)
+_fetch3 = lambda q, n: [] if "-site:" in q else _filas[True] if f'"{_nom}"' in q else _filas[True] + _fuera_res  # noqa: E731  (the search returns the person too)
+_v3 = _ab.persona(S, _nom, fetch=_fetch3, leer=_leer2, guardar=False, motor=M)["feed"]
+check("feed en vivo: la propia persona no sale entre sus tarjetas", not any(_ab._es(_nom, c["persona"]["nombre"]) for c in _v3["barajas"]["conocer"]) and _v3["v"] == 2)
 
 print(f"\n{ok} ok · {fail} fallos")
 sys.exit(1 if fail else 0)

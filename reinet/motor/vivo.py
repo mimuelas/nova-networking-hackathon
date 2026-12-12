@@ -24,6 +24,7 @@ from sala import SECTOR, _norm
 
 _LOCK = threading.Lock()  # the engine's prepared profiles are a shared dict: one live person at a time
 MAX_FUERA, MAX_SALA, MAX_CONOCER = 5, 4, 12
+VERSION = 2  # of the feed's rules: a feed kept with another number is built again (abierto.py)
 SIN_EMAIL = {"valor": None, "tipo": "no_publicado", "fuente": "No consta un email publicado por la persona: contacto por su perfil público"}
 CLAUDE = {"activo": False, "nota": "Plantilla del motor. En el chat, tu agente lo reescribe con tu tono; no cambia a quién ni por qué."}
 TEMA_ES = {"AI agents": "Agentes de IA", "hackathons": "Hackathons", "startups and founding": "Startups", "product": "Producto",
@@ -124,6 +125,9 @@ def cartas_fuera(sala, pid, yo, ficha, sectores, fetch=None):
     cards = []
     for g in r.get("gente") or []:
         # a search result that is not a person's name and headline (a page called "Data", a profile with no headline) is not shown
+        suyo = re.sub(r"^https?://[^/]+/in/", "", g["url"]).strip("/")
+        if "V-" + _slug(urllib.parse.unquote(suyo)) == pid or _norm(g["nombre"]) == _norm(yo):
+            continue  # the search also finds the person themselves
         if len(cards) >= MAX_FUERA or len(g["titular"] or "") < 10 or not all(re.fullmatch(r"[^\W\d_]{2,}|[^\W\d_]\.?", w) for w in g["nombre"].replace("-", " ").split()):
             continue
         slug = re.sub(r"^https?://[^/]+/in/", "", g["url"]).strip("/")
@@ -179,6 +183,8 @@ def feed(M, sala, r, pid=None, fetch=None):
     actual = next((e for e in pf.get("experiencia") or [] if e.get("empresa") and not e.get("hasta")), None)
     temas = [TEMA_ES.get(t["tema"], t["tema"]) for t in r.get("temas") or []]
     temas += [SECTOR_ES[s].capitalize() if SECTOR_ES[s] != "IA" else "IA" for s in sect if s in SECTOR_ES and SECTOR_ES[s].lower() not in " ".join(temas).lower()]
+    if "Seguridad" in temas:
+        temas = [t for t in temas if t != "Ciberseguridad"]
     cargo = (actual or {}).get("puesto") or _rol_corto(pf.get("titular")) or ""
     quien = {"id": pid, "grupo": "vivo", "nombre": nombre, "cargo": cargo, "empresa": (actual or {}).get("empresa") or ficha.get("empresa") or "",
              "ciudad": (pf.get("ciudad") or "").split(",")[0].strip(), "vacio": False, "temas": temas[:4], "titular": pf.get("titular"),
@@ -229,7 +235,7 @@ def feed(M, sala, r, pid=None, fetch=None):
     barajas = {k: v for k, v in (("conocer", conocer), ("rutas", B.get("rutas") or []), ("eventos", eventos)) if v}
     q = {k: v for k, v in quien.items() if k != "busca_en_dataset"}
     q["fuente"] = "perfil público"
-    return ({"quien": q,
+    return ({"v": VERSION, "quien": q,
              "importado": {"experiencias": len(pf.get("experiencia") or []) or None, "contactos": None, "publicaciones": r.get("publicaciones_leidas") or 0,
                            "fuente": "perfil público", "en_vivo": True, "reales": len(reales)},
              "barajas": barajas}, pasos)
