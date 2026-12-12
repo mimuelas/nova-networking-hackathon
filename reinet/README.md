@@ -24,10 +24,31 @@ Rama `reinet-prototipo`. Abre `reinet/web/index.html` con doble clic en Chrome o
 Necesitas Python 3.10 o superior, sin dependencias. Desde esta carpeta:
 
 ```powershell
-python -I scripts\serve.py
+python -I scripts\doctor.py
 ```
 
-Genera los datos, saca la IP de la red local y sirve en el puerto 8766. Abre la URL que imprime: a la izquierda sale el QR y a la derecha el móvil. Con `--local` solo escucha en tu ordenador.
+```powershell
+python -I scripts\serve.py --local
+```
+
+El primero crea `reinet/.env` si no existe y dice qué está conectado, sin enseñar ninguna clave. El segundo sirve la web en http://127.0.0.1:8766. La demo que llama al motor es `/live.html`.
+
+**Sin ninguna clave funciona todo lo de la sala** (elegir persona, recomendaciones con motivo y fuente, vigía, MCP). Las claves solo abren lo de fuera de la sala:
+
+| Clave en `reinet/.env` | Abre | Sin ella |
+|---|---|---|
+| `FIRECRAWL_API_KEY` | Buscar gente fuera de la sala | «not connected» |
+| `ANTHROPIC_API_KEY` y `pip install -r requirements.txt` | Claude redacta el primer mensaje | «not connected» |
+| `UNIPILE_API_KEY` | Experiencia y publicaciones de LinkedIn | Usa solo lo que enseña el buscador |
+| `APIFY_TOKEN` | Anuncios activos de una marca | «not connected» |
+
+- Cada uno pone sus claves en su `.env`. Git lo ignora: no se sube, no se pega en el chat y no sale en capturas ni en el vídeo.
+- La de Claude es personal: cada uno usa la de sus créditos del hackathon.
+- La de Unipile no se comparte. Va unida al LinkedIn de quien la creó y cada perfil leído es una visita desde esa cuenta.
+- Si una clave se escapa, se revoca en el panel del proveedor y se crea otra.
+
+Sin `--local` el servidor escucha en la red y saca un QR para abrirlo desde el móvil.
+
 
 - Tests: `python -I tests\test_reinet.py`
 - Atajo de demo: `http://<url>/?p=R004` (persona) y `?p=EMPRESA` (modo empresa).

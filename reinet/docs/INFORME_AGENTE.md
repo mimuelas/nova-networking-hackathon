@@ -245,4 +245,6 @@ Evaluación (`eval_motor.py`), mismo conjunto contra el código anterior y el ac
 
 Los casos los escribió quien escribió las reglas: sirve para no empeorar, no como cifra de calidad.
 
-Pendiente: probar el MCP dentro de Claude Code o Claude Desktop, y enchufar el front de Angie a `/api/tool`.
+Hecho después: `web/live.html` tiene el bloque «Beyond this room», que llama a `buscar_fuera` y a `redactar_mensaje` por `/api/tool`. Probado en el navegador: 5 personas en 1,3 s y borrador en 4,7 s. `doctor.py` crea `.env` si falta y `reinet/CLAUDE.md` dice a los agentes cómo arrancar y qué no tocar. Un clon limpio sin claves pasa los 115 tests y arranca.
+
+Pendiente: probar el MCP dentro de Claude Code o Claude Desktop, y enchufar el prototipo de Angie (`prototypes/app`), que sigue leyendo datos estáticos.
