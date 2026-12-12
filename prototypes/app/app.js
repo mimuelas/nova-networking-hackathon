@@ -1271,10 +1271,10 @@
     // order: who and how first, then the message, then what happens if there's no answer (and, for a café, when)
     const sh = sheet(`
       <h2 class="title">${isCafe ? "Café con" : "Borrador para"} ${esc(first(p.nombre))}</h2>
-      <div class="route">
-        <div class="route-row"><span class="k">Para</span>${face(p.id, p.nombre, "rt-av")}<span class="rt-t"><b>${esc(p.nombre)}</b><span>${esc([p.rol, p.empresa].filter(Boolean).join(" · "))}</span></span></div>
-        <div class="route-row"><span class="k">Cómo</span><span class="rt-ic">${lu(ch.kind === "email" ? "mail" : "linkedin", 18)}</span><span class="rt-t"><b>${ch.kind === "email" ? "Un correo desde tu cuenta" : "Un mensaje de LinkedIn desde tu perfil"}</b><span>${esc(ch.valor)}${ch.fuente === "Simulado" ? " · simulado" : ""}</span></span></div>
-        ${isCafe ? `<div class="route-row"><span class="k"></span><span class="rt-ic">${lu("calendar-days", 18)}</span><span class="rt-t"><b>Y una invitación en tu calendario</b><span id="slotSays">${esc(slots[st.slot].says)}</span></span></div>` : ""}
+      <div class="route text">
+        <p class="rt-line"><span class="k">Para</span><span><b>${esc(p.nombre)}</b>${p.rol ? ` · ${esc(p.rol)}` : ""}</span></p>
+        <p class="rt-line"><span class="k">Cómo</span><span>${ch.kind === "email" ? "Correo desde tu cuenta" : "LinkedIn, desde tu perfil"}${ch.fuente === "Simulado" ? " (simulado)" : ""}</span></p>
+        ${isCafe ? `<p class="rt-line"><span class="k">Cuándo</span><span><span id="slotSays">${esc(slots[st.slot].chip)}</span>, con invitación en tu calendario</span></p>` : ""}
       </div>
       <div class="section">
         <span class="label">Escrito como escribes tú. Cámbialo lo que quieras.</span>
@@ -1284,10 +1284,10 @@
       <div class="rem-box">
         <div class="rem-row">
           <span class="rem-ic">${lu("bell", 16)}</span>
-          <label class="rem-t" for="remOn"><b>Recordarle si no contesta</b><span id="remSays">${esc(remSays())}</span></label>
+          <div class="rem-t"><label for="remOn"><b>Recordarle si no contesta</b></label>
+            <span class="rem-sub"><span id="remSays">${esc(remSays())}</span><button class="linkish rem-edit" type="button" id="remEdit" aria-expanded="false" aria-controls="remOpts">Cambiar</button></span></div>
           <input class="switch" type="checkbox" role="switch" id="remOn" ${st.remOn ? "checked" : ""}>
         </div>
-        <button class="linkish rem-edit" type="button" id="remEdit" aria-expanded="false" aria-controls="remOpts">Cambiar</button>
         <div class="rem" id="remOpts" hidden>
           <div class="seg sm" id="remN" role="group" aria-label="Cuántos recordatorios">${[1, 2, 3].map((n) => `<button class="seg-b" type="button" data-n="${n}" aria-pressed="${n === st.rem}">${n}</button>`).join("")}</div>
           <div class="chips sm" id="remF" role="group" aria-label="Cada cuánto">${FREQ.map(([k, t]) => `<button class="chip" type="button" data-f="${k}" aria-pressed="${k === st.freq}">${t}</button>`).join("")}</div>
@@ -1306,7 +1306,7 @@
       $$("[data-slot]", sh).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
       // keep the person's edits: swap only the slot phrase if it is still there
       ta.value = st.edited && ta.value.includes(prev) ? ta.value.replace(prev, slots[st.slot].says) : st.edited ? ta.value : text();
-      $("#slotSays", sh).textContent = slots[st.slot].says;
+      $("#slotSays", sh).textContent = slots[st.slot].chip;
     });
     {
       const pickRem = (attr, key, conv) => (e) => {
