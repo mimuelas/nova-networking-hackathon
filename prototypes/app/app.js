@@ -89,21 +89,31 @@
     return D.selector.map((p) => ({ id: p.id, nombre: p.nombre, sub: `${p.rol} · ${p.ciudad}`, grupo: "Persona del reto" }))
       .concat(D.prep.map((p) => ({ id: p.id, nombre: p.nombre, sub: p.grupo === "jurado" ? `${p.cargo} · ${p.empresa}` : p.cargo, grupo: p.grupo === "jurado" ? "Jurado" : "Equipo" })));
   }
+  // Headline options for the start screen; preview with ?claim=1..5 (0 = brand book claim)
+  const CLAIMS = [
+    ["Sabes a quién.<br>Te decimos<br>por quién.", "Lee tu red y te dice a quién escribir hoy, por quién llegas y qué ofrecer a cambio."],
+    ["Sabes dónde<br>quieres llegar.<br>Te decimos<br>por quién.", "Elige la empresa. ReiNet busca quién de tu red está dentro, quién te lo presenta y qué puedes ofrecerle a cambio."],
+    ["Tu próxima<br>puerta ya está<br>en tu red.", "Gente que conoces y con la que hace tiempo que no hablas. Te decimos a quién escribir hoy y con qué motivo."],
+    ["Te presentan<br>porque tú<br>también ayudas.", "Quien te abre una puerta recibe algo a cambio: un repaso a su CV, un contacto, un café. Así pedir no da apuro."],
+    ["Menos mensajes<br>en frío.<br>Más puertas<br>abiertas.", "Una presentación de alguien que os conoce a los dos vale más que cien mensajes. La escribe una persona, no un bot."],
+    ["A quién<br>escribir hoy,<br>y por qué ahora.", "Cada día, unas pocas personas de tu red con un motivo real para escribirles. Si no hay motivo, no sale nadie."],
+  ];
+  const claimN = Math.min(CLAIMS.length - 1, Math.max(0, parseInt(new URLSearchParams(location.search).get("claim") || "0", 10) || 0));
+
   function viewStart() {
     const all = people();
-    const sugg = all.filter((p) => ["R006", "R097", "R004"].includes(p.id));
+    const [claimH, claimL] = CLAIMS[claimN];
     mount(`
       <section class="view start">
         <div class="top flush"><span class="wordmark sm">ReiNet</span></div>
-        <h1 class="display">Sabes a quién.<br>Te decimos<br>por quién.</h1>
-        <p class="lede">Lee tu red y te dice a quién escribir hoy, por quién llegas y qué ofrecer a cambio.</p>
+        <h1 class="display">${claimH}</h1>
+        <p class="lede">${esc(claimL)}</p>
         <div class="search">
           <label class="label" for="q">Entra como alguien del reto</label>
           <div class="search-box">
             <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg>
             <input id="q" type="search" autocomplete="off" placeholder="Busca tu nombre, rol o empresa">
           </div>
-          <div class="suggest" id="sugg"><span class="label">Prueba con</span>${sugg.map((p) => `<button class="chip" type="button" data-go="#/conectar/${esc(p.id)}">${esc(p.nombre)}</button>`).join("")}</div>
           <div class="rows results" id="res" hidden></div>
           <p class="none" id="none" hidden>Nadie con ese nombre en el reto.</p>
         </div>
@@ -114,7 +124,6 @@
     q.addEventListener("input", () => {
       const t = norm(q.value.trim());
       const hits = t ? all.filter((p) => norm(`${p.nombre} ${p.sub} ${p.grupo}`).includes(t)).slice(0, 6) : [];
-      $("#sugg").hidden = !!t;
       res.hidden = !hits.length;
       $("#none").hidden = !t || hits.length > 0;
       res.innerHTML = hits.map((p) => `
