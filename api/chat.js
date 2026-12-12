@@ -10,6 +10,7 @@
 //
 // Events: {t:"text",d} text as it is written · {t:"tool",id,name,label} / {t:"tool_done",id,ok,ms} a tool call ·
 //         {t:"draft",draft} a draft card · {t:"agent",persona,pregunta,respuesta,simulado} another person's agent answered ·
+//         {t:"round",id,pregunta,personas} / {t:"round_answer",id,persona,encaja,motivo,…} / {t:"round_done",id,ms} a round of agents ·
 //         {t:"done",transcript,usage} · {t:"error",message}
 import Anthropic from "@anthropic-ai/sdk";
 import { caller } from "./_auth.js";
