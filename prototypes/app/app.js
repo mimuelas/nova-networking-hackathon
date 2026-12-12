@@ -77,10 +77,10 @@
       if (done || !document.body.contains(s)) return;
       done = true;
       s.classList.add("out");
-      setTimeout(() => go("#/entrar"), 420);
+      setTimeout(() => go("#/entrar"), 220);
     };
     s.addEventListener("click", leave);
-    setTimeout(leave, 2200);
+    setTimeout(leave, 1100);
   }
 
   // ---------- 01 · start: search yourself among the challenge people ----------
@@ -165,7 +165,7 @@
         el.setAttribute("aria-pressed", "true");
         $(".sl", el) && ($(".sl", el).textContent = label);
         ready.add(el.dataset.k || "url"); gen.disabled = false; vibrate(8);
-      }, 700);
+      }, 320);
     };
     $$(".opt").forEach((b) => b.addEventListener("click", () => {
       if (b.classList.contains("ok") || b.classList.contains("wait")) return;
@@ -207,10 +207,10 @@
       const pct = Math.round((i / li.length) * 100);
       bar.style.width = `${pct}%`; pb.setAttribute("aria-valuenow", String(pct));
       i++;
-      if (i <= li.length) setTimeout(tick, 650);
-      else setTimeout(() => go(`#/feed/${pid}/${Object.keys(f.barajas)[0]}`), 600);
+      if (i <= li.length) setTimeout(tick, 260);
+      else setTimeout(() => go(`#/feed/${pid}/${Object.keys(f.barajas)[0]}`), 200);
     };
-    setTimeout(tick, 350);
+    setTimeout(tick, 120);
   }
 
   // ---------- 04 · feed ----------
@@ -393,7 +393,7 @@
     const next = (dir) => {
       el.classList.add(dir === "right" ? "out-right" : "out-left");
       vibrate(8);
-      setTimeout(() => { state.idx[key] = i + 1; renderCard(pid, deck); }, 260);
+      setTimeout(() => { state.idx[key] = i + 1; renderCard(pid, deck); }, 200);
     };
     const doPrimary = () => {
       if (pr.kind === "draft") openDraft(pid, card, () => next("right"));

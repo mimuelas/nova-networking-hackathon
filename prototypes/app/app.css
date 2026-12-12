@@ -67,8 +67,8 @@ a { color: inherit; }
     radial-gradient(var(--gs) 48% at var(--gx) var(--gy), rgba(255, 90, 31, var(--ga)), rgba(255, 90, 31, 0) 72%),
     radial-gradient(80% 46% at var(--wx) var(--wy), rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 70%),
     var(--alu-2);
-  transition: --gx 1.4s var(--ease), --gy 1.4s var(--ease), --gs 1.4s var(--ease), --ga 1.4s var(--ease),
-    --wx 1.6s var(--ease), --wy 1.6s var(--ease);
+  transition: --gx 0.8s var(--ease), --gy 0.8s var(--ease), --gs 0.8s var(--ease), --ga 0.8s var(--ease),
+    --wx 0.9s var(--ease), --wy 0.9s var(--ease);
 }
 .phone[data-mood="start"]     { --gx: 82%; --gy: 4%;  --gs: 78%; --ga: 0.16; --wx: 6%;  --wy: 98%; }
 .phone[data-mood="connect"]   { --gx: 50%; --gy: 0%;  --gs: 95%; --ga: 0.10; --wx: 50%; --wy: 100%; }
@@ -90,8 +90,8 @@ a { color: inherit; }
 /* ---------- Screen transitions ---------- */
 main#app { flex: 1; display: flex; flex-direction: column; }
 .view { flex: 1; display: flex; flex-direction: column; padding: 0 var(--pad) 24px; }
-.view.enter { animation: viewIn 0.5s var(--ease) both; }
-@keyframes viewIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.view.enter { animation: viewIn 0.26s var(--ease) both; }
+@keyframes viewIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 /* ---------- Type ---------- */
 .wide { font-variation-settings: "wdth" 118; }
@@ -226,8 +226,8 @@ p { margin: 0; }
 
 /* ---------- Splash ---------- */
 .wordmark { font-weight: 800; letter-spacing: -0.03em; font-variation-settings: "wdth" 125; line-height: 1; }
-.splash { padding: 0; align-items: center; justify-content: center; cursor: pointer; transition: opacity 0.42s var(--ease); }
-.splash .wordmark { font-size: 54px; animation: wordIn 1.5s var(--ease) both; }
+.splash { padding: 0; align-items: center; justify-content: center; cursor: pointer; transition: opacity 0.22s var(--ease); }
+.splash .wordmark { font-size: 54px; animation: wordIn 0.8s var(--ease) both; }
 .splash.out { opacity: 0; }
 @keyframes wordIn { from { opacity: 0; letter-spacing: 0.02em; } to { opacity: 1; letter-spacing: -0.03em; } }
 .wordmark.sm { font-size: 21px; }
@@ -284,9 +284,9 @@ p { margin: 0; }
 .gen { justify-content: center; }
 .gen-in { padding-bottom: 12vh; }
 .loader { height: 4px; border-radius: 4px; background: var(--alu-0); overflow: hidden; margin-top: 26px; }
-.loader i { display: block; height: 100%; width: 0; background: var(--ink); border-radius: 4px; transition: width 0.6s var(--ease); }
+.loader i { display: block; height: 100%; width: 0; background: var(--ink); border-radius: 4px; transition: width 0.26s linear; }
 .gen-steps { list-style: none; margin: 22px 0 0; padding: 0; }
-.gen-steps li { display: flex; align-items: center; gap: 12px; padding: 7px 0; color: var(--grey); opacity: 0; transform: translateY(6px); transition: opacity 0.4s var(--ease), transform 0.4s var(--ease), color 0.3s; }
+.gen-steps li { display: flex; align-items: center; gap: 12px; padding: 7px 0; color: var(--grey); opacity: 0; transform: translateY(6px); transition: opacity 0.2s var(--ease), transform 0.2s var(--ease), color 0.2s; }
 .gen-steps li.on { opacity: 1; transform: none; }
 .gen-steps li.ok { color: var(--ink); }
 .gen-steps .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line); flex: none; }
@@ -351,12 +351,12 @@ p { margin: 0; }
   padding: 22px 22px 18px;
   touch-action: pan-y;
   will-change: transform;
-  transition: transform 0.45s var(--ease), opacity 0.35s;
+  transition: transform 0.24s var(--ease), opacity 0.2s;
 }
 .card.dragging { transition: none; }
 .card.out-right { transform: translateX(120%) rotate(6deg); opacity: 0; }
 .card.out-left { transform: translateX(-120%) rotate(-6deg); opacity: 0; }
-.card.in { animation: cardIn 0.5s var(--ease) both; }
+.card.in { animation: cardIn 0.3s var(--ease) both; }
 @keyframes cardIn { from { opacity: 0; transform: translateY(16px) scale(0.98); } to { opacity: 1; transform: none; } }
 .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .card-top .num { white-space: nowrap; }
