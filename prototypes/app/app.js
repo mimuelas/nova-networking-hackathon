@@ -540,27 +540,32 @@
       </section>`, "connect");
     const next = $("#next");
     const sync = () => { next.textContent = o.tools.length ? "Seguir" : "Seguir sin conectar"; };
-    const wire = (root) => $$(".tool-row button", root).forEach((b) => b.addEventListener("click", () => {
-      const r = b.closest(".tool-row"), k = r.dataset.k;
+    // one delegated listener: rows added by "Ver más" work without being wired twice
+    $("#tools").addEventListener("click", (e) => {
+      const b = e.target.closest(".tool-row button");
+      if (!b || b.disabled) return;
+      const r = b.closest(".tool-row"), k = r.dataset.k, name = $(".tool-t b", r).textContent;
       if (o.tools.includes(k)) {
         o.tools = o.tools.filter((x) => x !== k);
-        r.classList.remove("ok"); b.classList.add("dark"); b.textContent = "Conectar"; b.setAttribute("aria-pressed", "false");
+        r.classList.remove("ok"); b.classList.add("dark"); b.textContent = "Conectar";
+        b.setAttribute("aria-pressed", "false"); b.setAttribute("aria-label", `Conectar ${name}`);
         return sync();
       }
       b.disabled = true; b.textContent = "Conectando…";
       setTimeout(() => {
-        o.tools.push(k); vibrate(6);
+        if (!o.tools.includes(k)) o.tools.push(k);
+        vibrate(6);
         r.classList.add("ok"); b.disabled = false; b.classList.remove("dark");
-        b.innerHTML = '<span class="led-dot"></span>Conectado'; b.setAttribute("aria-pressed", "true");
+        b.innerHTML = '<span class="led-dot"></span>Conectado';
+        b.setAttribute("aria-pressed", "true"); b.setAttribute("aria-label", `Desconectar ${name}`);
         sync();
       }, 600);
-    }));
-    wire(document);
+    });
     const more = $("#more");
     if (more) more.addEventListener("click", () => {
       const list = $("#tools");
       list.insertAdjacentHTML("beforeend", EXTRA_TOOLS.map(row).join(""));
-      wire(list); more.remove();
+      more.remove();
       $$(".tool-row", list).slice(-EXTRA_TOOLS.length).forEach((r) => r.classList.add("in"));
     });
     sync();
@@ -589,11 +594,11 @@
   function pathSvgSafe(kind) {
     const dash = { dashed: 'stroke-dasharray="6 6"', dotted: 'stroke-dasharray="1.5 6" stroke-linecap="round"', solid: "" }[kind.line];
     return `<svg viewBox="0 0 300 22" preserveAspectRatio="none" aria-hidden="true">
-      <line x1="7" y1="11" x2="293" y2="11" stroke="#111110" stroke-width="1.5" vector-effect="non-scaling-stroke" ${dash}/></svg>
-      <div style="position:relative;height:0">
-        <span style="position:absolute;left:0;top:-17px;width:12px;height:12px;border-radius:50%;background:#faf9f6;border:1.5px solid #111110"></span>
-        ${kind.via ? '<span style="position:absolute;left:calc(50% - 6px);top:-17px;width:12px;height:12px;border-radius:50%;background:#faf9f6;border:1.5px solid #111110"></span>' : ""}
-        <span style="position:absolute;right:0;top:-18px;width:14px;height:14px;border-radius:50%;background:#111110"></span>
+      <line x1="7" y1="11" x2="293" y2="11" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" ${dash}/></svg>
+      <div class="path-dots">
+        <span class="pd"></span>
+        ${kind.via ? '<span class="pd mid"></span>' : ""}
+        <span class="pd end"></span>
       </div>`;
   }
 
@@ -659,7 +664,7 @@
         <div class="card-top"><span class="label">${esc(card.por_que)}</span>${counter}</div>
         <h2 class="title">${esc(e.nombre)}</h2>
         <div class="when"><div class="cal"><div class="m">${esc(mon)}</div><div class="d num">${esc(day)}</div></div>
-          <div><div class="h3" style="text-transform:capitalize">${esc(when)}</div><div class="muted small">${esc(e.lugar)}</div></div></div>
+          <div><div class="h3 cap">${esc(when)}</div><div class="muted small">${esc(e.lugar)}</div></div></div>
         <div class="facts">
           ${factHtml({ v: `${e.inscritos} inscritos · ${e.gratis ? "gratis" : "de pago"}${e.aprobacion ? " · con aprobación" : ""}`, s: "Luma" })}
           ${e.anfitriones && e.anfitriones.length ? factHtml({ v: `Organiza ${e.anfitriones.join(", ")}`, s: "Luma" }) : ""}
@@ -723,10 +728,10 @@
       return renderCard(pid, deck, true);
     }
     mount(`
-      <section class="view feed" data-pid="${esc(pid)}" style="padding:0">
+      <section class="view feed" data-pid="${esc(pid)}">
         <div class="top">
           <button class="back" type="button" data-go="#/entrar" aria-label="Volver">${icon.back}</button>
-          <div class="who grow">${face(pid, q.nombre, "avatar")}<span style="min-width:0"><div class="name">${esc(q.nombre)}</div><div class="role">${esc(q.rol || q.cargo || "")}</div></span></div>
+          <div class="who grow">${face(pid, q.nombre, "avatar")}<span class="who-t"><div class="name">${esc(q.nombre)}</div><div class="role">${esc(q.rol || q.cargo || "")}</div></span></div>
         </div>
         <div class="deck-head"><h1 class="title deck-title">${esc(label(deck))}</h1><p class="deck-hint">${esc(hint)}</p></div>
         <div class="stack" id="stack"></div>
@@ -982,24 +987,27 @@
     const steps = [
       ["Enlace enviado", fl.sentAt],
       [`${via} lo abre`, st !== "sent" ? fl.openAt : ""],
-      [`${via} responde`, ["yes", "double", "later", "no"].includes(st) ? fl.answerAt : ""],
-      ["Presentación enviada", ["yes", "double"].includes(st) ? fl.answerAt : ""],
-      [`Doble sí con ${target}`, st === "double" ? fl.doubleAt : ""],
+      [`${via} responde`, ["yes", "double", "later", "no", "declined"].includes(st) ? fl.answerAt : ""],
+      ["Presentación enviada", ["yes", "double", "declined"].includes(st) ? fl.answerAt : ""],
+      [st === "declined" ? `${target} no puede ahora` : `Doble sí con ${target}`, st === "double" ? fl.doubleAt : st === "declined" ? fl.declinedAt : ""],
     ];
-    const doneN = { sent: 1, yes: 4, double: 5, later: 3, no: 3 }[st] || 1;
-    const li = steps.map(([t, time], i) => `<li class="${i < doneN ? (i === 4 ? "done yes" : "done") : i === doneN ? "now" : ""}"><span class="dot"></span><span>${esc(t)}</span><span class="t">${esc(time || "—")}</span></li>`).join("");
+    // declined: the target said no after the introduction was sent (the bridge's own "no" is a different end)
+    const doneN = { sent: 1, yes: 4, double: 5, later: 3, no: 3, declined: 5 }[st] || 1;
+    const waiting = st === "sent" || st === "yes"; // only a live wait has a step in progress
+    const li = steps.map(([t, time], i) => `<li class="${i < doneN ? (i === 4 && st === "double" ? "done yes" : "done") : i === doneN && waiting ? "now" : ""}"><span class="dot"></span><span>${esc(t)}</span><span class="t">${esc(time || "—")}</span></li>`).join("");
     let title = `Esperando a ${via}`, msg = "", cta = `<button class="key dark block" type="button" data-go="#/puente/${pid}/${cardId}">Ver lo que ve ${esc(via)}</button>`;
-    if (st === "double") { title = "Doble sí"; msg = `<p class="body" style="margin-top:16px"><span class="led-dot"></span>${esc(target)} ha dicho que sí. Tienes su contacto y escribes tú.</p>`; cta = `<button class="key primary block" type="button" data-go="#/feed/${pid}/conocer">Volver a tu feed</button>`; }
-    if (st === "later") { title = `${via} puede ${fl.when === "1 mes" ? "en un mes" : "en dos semanas"}`; msg = `<p class="body" style="margin-top:16px">Te lo recuerdo entonces. Mientras, hay más caminos.</p>`; cta = `<button class="key primary block" type="button" data-go="#/feed/${pid}/conocer">Buscar otro camino</button>`; }
-    if (st === "no") { title = "Este camino no está disponible ahora"; msg = `<p class="body" style="margin-top:16px">No pasa nada. Busco otro por el que llegar a ${esc(card.persona.empresa)}.</p>`; cta = `<button class="key primary block" type="button" data-go="#/feed/${pid}/conocer">Buscar otro camino</button>`; }
+    if (st === "double") { title = "Doble sí"; msg = `<p class="body gap-m"><span class="led-dot"></span>${esc(target)} ha dicho que sí. Tienes su contacto y escribes tú.</p>`; cta = `<button class="key primary block" type="button" data-go="#/feed/${pid}/conocer">Volver a tu feed</button>`; }
+    if (st === "later") { title = `${via} puede ${fl.when === "1 mes" ? "en un mes" : "en dos semanas"}`; msg = `<p class="body gap-m">Te lo recuerdo entonces. Mientras, hay más caminos.</p>`; cta = `<button class="key primary block" type="button" data-go="#/feed/${pid}/conocer">Buscar otro camino</button>`; }
+    if (st === "declined") { title = `${target} no puede ahora`; msg = `<p class="body gap-m">${esc(via)} te presentó y ${esc(target)} ha dicho que no. Nadie queda mal. Hay más caminos a ${esc(card.persona.empresa)}.</p>`; cta = `<button class="key primary block" type="button" data-go="#/feed/${pid}/conocer">Buscar otro camino</button>`; }
+    if (st === "no") { title = "Este camino no está disponible ahora"; msg = `<p class="body gap-m">No pasa nada. Busco otro por el que llegar a ${esc(card.persona.empresa)}.</p>`; cta = `<button class="key primary block" type="button" data-go="#/feed/${pid}/conocer">Buscar otro camino</button>`; }
     mount(`
       <section class="view">
         <div class="top flush"><button class="back" type="button" data-go="#/feed/${pid}/conocer" aria-label="Volver">${icon.back}</button><span class="grow"></span><span class="logo"><i></i><b>ReiNet</b></span></div>
-        <span class="label" style="margin-top:20px">Camino a ${esc(card.persona.empresa)} · por ${esc(k.via.nombre)}</span>
-        <h1 class="title" style="margin-top:6px">${esc(title)}</h1>
+        <span class="label kicker">Camino a ${esc(card.persona.empresa)} · por ${esc(k.via.nombre)}</span>
+        <h1 class="title">${esc(title)}</h1>
         ${msg}
         <ol class="steps">${li}</ol>
-        <div class="actions one" style="margin:auto calc(var(--pad) * -1) -24px">${cta}</div>
+        <div class="actions one end">${cta}</div>
       </section>`, st === "double" ? "done" : "bridge");
   }
 
@@ -1019,8 +1027,8 @@
       mount(`
         <section class="view">
           ${head("Enlace · sin cuenta")}
-          <span class="label" style="margin-top:22px">Te piden una presentación</span>
-          <h1 class="title" style="margin-top:6px">${esc(first(me.nombre))} quiere llegar a ${esc(p.empresa)}</h1>
+          <span class="label kicker">Te piden una presentación</span>
+          <h1 class="title">${esc(first(me.nombre))} quiere llegar a ${esc(p.empresa)}</h1>
           <div class="facts">
             ${factHtml({ v: `Os conocéis de ${k.me}`, s: "" })}
             ${factHtml({ v: `<b>Pide</b> que le presentes a ${esc(p.nombre)}`, s: "", raw: true })}
@@ -1047,11 +1055,11 @@
       mount(`
         <section class="view">
           ${head("Enlace · sin cuenta")}
-          <span class="label" style="margin-top:22px">Tu presentación</span>
-          <h1 class="title" style="margin-top:6px">Escrita como escribes tú</h1>
+          <span class="label kicker">Tu presentación</span>
+          <h1 class="title">Escrita como escribes tú</h1>
           <textarea class="field" id="intro">${esc(intro)}</textarea>
           <p class="note">Le llega de tu parte, no de ReiNet. ${esc(first(me.nombre))} no ve el correo de ${esc(first(p.nombre))} hasta que diga que sí.</p>
-          <div class="actions" style="margin:auto calc(var(--pad) * -1) -24px;grid-template-columns:1fr 1.6fr">
+          <div class="actions end pair">
             <button class="key" type="button" data-go="#/puente/${pid}/${cardId}">Atrás</button>
             <button class="key primary" type="button" id="sendIntro">Enviar presentación</button>
           </div>
@@ -1064,12 +1072,12 @@
         <section class="view">
           ${head("Enlace · sin cuenta")}
           <p class="big-yes">Has abierto una puerta.</p>
-          <p class="body" style="margin-top:16px">${esc(first(me.nombre))} se ofreció a cambio a ${esc(lowerFirst(fl.offer))}. Te escribirá para hacerlo.</p>
-          <div class="facts" style="margin-top:22px">
+          <p class="body gap-m">${esc(first(me.nombre))} se ofreció a cambio a ${esc(lowerFirst(fl.offer))}. Te escribirá para hacerlo.</p>
+          <div class="facts gap-l">
             ${factHtml({ v: "Guardamos lo que has dado en este enlace", s: "" })}
             ${factHtml({ v: "Si un día entras en ReiNet, cuenta para ti", s: "" })}
           </div>
-          <div class="actions one" style="margin:auto calc(var(--pad) * -1) -24px">
+          <div class="actions one end">
             <button class="key dark block" type="button" data-go="#/puente/${pid}/${cardId}/destino">Ver lo que le llega a ${esc(first(p.nombre))}</button>
           </div>
         </section>`, "done");
@@ -1079,32 +1087,32 @@
       mount(`
         <section class="view">
           ${head("Presentación recibida")}
-          <span class="label" style="margin-top:22px">De parte de ${esc(k.via.nombre)}</span>
-          <h1 class="title" style="margin-top:6px">${esc(first(k.via.nombre))} te presenta a ${esc(me.nombre)}</h1>
+          <span class="label kicker">De parte de ${esc(k.via.nombre)}</span>
+          <h1 class="title">${esc(first(k.via.nombre))} te presenta a ${esc(me.nombre)}</h1>
           <p class="quote">${esc(fl.intro || "")}</p>
-          <div class="facts" style="margin-top:16px">
+          <div class="facts">
             ${factHtml({ v: `${me.nombre} · ${me.rol || ""}`, s: "" })}
             ${factHtml({ v: `Responde ${esc(k.via.nombre)}, que os conoce a los dos`, s: "", raw: true })}
           </div>
           <p class="note">Si dices que no, nadie sabrá por qué. Tu correo solo se comparte si dices que sí.</p>
-          <div class="actions" style="margin:auto calc(var(--pad) * -1) -24px;grid-template-columns:1fr 1.6fr">
+          <div class="actions end pair">
             <button class="key" type="button" id="dno">No, gracias</button>
             <button class="key primary" type="button" id="dyes">Acepto</button>
           </div>
         </section>`, "bridge");
       $("#dyes").addEventListener("click", () => { fl.status = "double"; fl.doubleAt = now(); vibrate([10, 60, 10]); go(`#/espera/${pid}/${cardId}`); });
-      $("#dno").addEventListener("click", () => { fl.status = "no"; go(`#/espera/${pid}/${cardId}`); });
+      $("#dno").addEventListener("click", () => { fl.status = "declined"; fl.declinedAt = now(); go(`#/espera/${pid}/${cardId}`); });
       return;
     }
     if (stage === "later") {
       mount(`
         <section class="view">
           ${head("Enlace · sin cuenta")}
-          <span class="label" style="margin-top:22px">Ahora no</span>
-          <h1 class="title" style="margin-top:6px">¿Cuándo te viene bien?</h1>
-          <div class="chips" style="margin-top:18px"><button class="chip" type="button" aria-pressed="true" data-w="2 semanas">En dos semanas</button><button class="chip" type="button" aria-pressed="false" data-w="1 mes">En un mes</button></div>
-          <p class="body" style="margin-top:18px">A ${esc(first(me.nombre))} le diremos cuándo. Nada más.</p>
-          <div class="actions one" style="margin:auto calc(var(--pad) * -1) -24px"><button class="key dark block" type="button" id="ok">Confirmar</button></div>
+          <span class="label kicker">Ahora no</span>
+          <h1 class="title">¿Cuándo te viene bien?</h1>
+          <div class="chips gap-m"><button class="chip" type="button" aria-pressed="true" data-w="2 semanas">En dos semanas</button><button class="chip" type="button" aria-pressed="false" data-w="1 mes">En un mes</button></div>
+          <p class="body gap-m">A ${esc(first(me.nombre))} le diremos cuándo. Nada más.</p>
+          <div class="actions one end"><button class="key dark block" type="button" id="ok">Confirmar</button></div>
         </section>`, "bridge");
       let w = "2 semanas";
       $$("[data-w]").forEach((b) => b.addEventListener("click", () => { w = b.dataset.w; $$("[data-w]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); }));
@@ -1116,9 +1124,9 @@
       mount(`
         <section class="view">
           ${head("Enlace · sin cuenta")}
-          <h1 class="title" style="margin-top:40px">Gracias por decirlo.</h1>
-          <p class="body" style="margin-top:12px">Presentar a alguien que no conoces bien te compromete. A ${esc(first(me.nombre))} solo le diremos que este camino no está disponible ahora.</p>
-          <div class="actions one" style="margin:auto calc(var(--pad) * -1) -24px"><button class="key block" type="button" data-go="#/espera/${pid}/${cardId}">Ver la vista de ${esc(first(me.nombre))}</button></div>
+          <h1 class="title gap-xl">Gracias por decirlo.</h1>
+          <p class="body gap-s">Presentar a alguien que no conoces bien te compromete. A ${esc(first(me.nombre))} solo le diremos que este camino no está disponible ahora.</p>
+          <div class="actions one end"><button class="key block" type="button" data-go="#/espera/${pid}/${cardId}">Ver la vista de ${esc(first(me.nombre))}</button></div>
         </section>`, "bridge");
     }
   }
