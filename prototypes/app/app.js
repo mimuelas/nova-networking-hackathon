@@ -294,9 +294,9 @@
         ${onbTop(`#/conectar/${esc(pid)}`, 1)}
         <h1 class="title">¿A qué perfil aspiras?</h1>
         <p class="sub">Lo que te gustaría ser en uno o dos años. Buscamos gente que ya hizo ese camino.</p>
+        <label class="sr" for="aim">Escribe el perfil al que aspiras</label>
+        <div class="search-box aim-box"><input id="aim" type="text" autocomplete="off" placeholder="Escríbelo a tu manera" value="${esc(sugg.includes(o.aspira) ? "" : o.aspira)}"></div>
         ${sugg.length ? `<div class="chips aim-pills" id="aims">${sugg.map((s) => `<button class="chip" type="button" data-v="${esc(s)}" aria-pressed="${s === o.aspira}">${esc(s)}</button>`).join("")}</div>` : ""}
-        <label class="label onb-l" for="aim">O escríbelo a tu manera</label>
-        <div class="search-box"><input id="aim" type="text" autocomplete="off" placeholder="Por ejemplo, Engineering manager" value="${esc(sugg.includes(o.aspira) ? "" : o.aspira)}"></div>
         <div class="actions one onb-act"><button class="key primary block" type="button" id="next">Seguir</button></div>
       </section>`, "connect");
     const input = $("#aim"), next = $("#next");

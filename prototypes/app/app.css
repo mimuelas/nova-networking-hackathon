@@ -617,7 +617,8 @@ textarea.field { min-height: 150px; margin-top: 14px; }
 
 .onb-chips { margin-top: 22px; flex-direction: column; align-items: stretch; }
 /* aim suggestions: about five pills that wrap; white on aluminium, no resting border, ink when picked */
-.aim-pills { margin-top: 22px; gap: 8px; }
+.aim-box { margin-top: 22px; }
+.aim-pills { margin-top: 14px; gap: 8px; }
 .aim-pills .chip { min-height: 44px; padding: 10px 17px; font-size: 15px; border-color: transparent; }
 .aim-pills .chip[aria-pressed="true"] { border-color: var(--ink); }
 .onb-chips .chip { display: flex; justify-content: space-between; align-items: center; min-height: 52px; padding: 0 16px; border-radius: 16px; font-size: 15.5px; text-align: left; }
