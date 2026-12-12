@@ -268,9 +268,9 @@
         <div class="social">
           <span class="or">o conéctate con</span>
           <div class="social-row">
-            <div class="soc-slot" id="gsi"><button class="soc" type="button" id="gsiFallback" aria-label="Continuar con Google">${GOOGLE_G}</button></div>
-            <button class="soc" type="button" data-soc="Apple" aria-label="Continuar con Apple">${APPLE}</button>
-            <button class="soc" type="button" data-soc="LinkedIn" aria-label="Continuar con LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" fill="${TOOL_LOGO.linkedin[0]}" aria-hidden="true"><path d="${TOOL_LOGO.linkedin[1]}"/></svg></button>
+            <div class="soc-slot"><button class="key soc" type="button" id="gsiFallback" aria-label="Continuar con Google">${GOOGLE_G}<span>Google</span></button><div class="gsi-over" id="gsi"></div></div>
+            <button class="key soc" type="button" data-soc="Apple" aria-label="Continuar con Apple">${APPLE}<span>Apple</span></button>
+            <button class="key soc" type="button" data-soc="LinkedIn" aria-label="Continuar con LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" fill="${TOOL_LOGO.linkedin[0]}" aria-hidden="true"><path d="${TOOL_LOGO.linkedin[1]}"/></svg><span>LinkedIn</span></button>
           </div>
         </div>` : ""}
         <p class="foot"><button class="linkish" type="button" id="company">Buscar perfiles como empresa</button></p>
@@ -313,7 +313,8 @@
       const slot = $("#gsi");
       let gsi = "loading";
       $("#gsiFallback").addEventListener("click", () => toast(gsi === "error" ? "No se ha podido cargar Google. Comprueba la conexión." : "Cargando el acceso con Google…"));
-      // Google draws its own round button (its brand rules); until it loads, our G stands in
+      // Google's own button (it handles the sign-in) sits invisibly over our Google key, same size,
+      // so the key keeps the project's look and the click still goes to Google; until it loads, our key toasts
       loadGoogle().then(() => {
         if (!app.contains(slot)) return;
         google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: onGoogle, auto_select: false, ux_mode: "popup" });
