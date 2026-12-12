@@ -465,7 +465,7 @@
 
   // ---------- 02a · connecting your tools, before the summary ----------
   // A short history that scrolls: each tool spins, turns into a check, and the next one rises.
-  const TOOLS = [["Claude", "Claude conectado"], ["LinkedIn", "LinkedIn leído"], ["Nova", "Nova conectado"], ["Shakers", "Shakers conectado"], ["Luma", "Eventos de Luma cruzados"]];
+  const TOOLS = [["Claude", "Claude conectado"], ["LinkedIn", "LinkedIn leído"], ["Nova", "Nova conectado"], ["Shakers", "Shakers conectado"]];
   function viewReading(pid) {
     const f = feedOf(pid);
     if (!f) return go("#/entrar");
@@ -473,7 +473,7 @@
     mount(`
       <section class="view gen">
         <div class="gen-in">
-          <h1 class="title">Conectando tus herramientas</h1>
+          <h1 class="title">Creando tu perfil</h1>
           <div class="tl" id="tlw" role="progressbar" aria-label="Progreso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="--fill:${STEP - SPIN}ms">
             <ol class="tl-list" id="tl">${TOOLS.map(([t]) => `
               <li class="tl-row"><span class="tl-ic"><i class="spin"></i>${CHECK}</span><span class="tl-t" data-done="">Conectando con ${esc(t)}…</span></li>`).join("")}
