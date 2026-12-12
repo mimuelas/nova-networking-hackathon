@@ -1,11 +1,11 @@
 # Estado actual
 
-Actualizado el 12/12/2026 a las 11:26.
+Actualizado el 12/12/2026 a las 11:45.
 
 ## Dónde estamos
 
 - Hackathon en curso (viernes 11/12 19:45 → domingo 13/12 15:30). **Equipo creado en BuilderBase: «ReiNet»**, 2 de 4 plazas (Angels, líder, y Miguel), con dos huecos libres (BuilderBase › My team, 11/12 a las 21:57). Entregas hechas: 0 de 4.
-- Fase: elegir idea. Hay tres finalistas tras el brainstorming del 12/12 (`docs/investigacion/ideas.md`, sección 6); la recomendada es «El salto acompañado» (rutas reales de Nova Recruiter + quién de tu red ya recorrió ese tramo y te ofrece ayuda). **El equipo aún no ha elegido.** No hay código del reto.
+- Fase: elegir idea. Hay tres finalistas tras el brainstorming del 12/12 (informe para decidir en `docs/informe-ideas.md`; detalle en `docs/investigacion/ideas.md`); la recomendada es «El salto acompañado» (rutas reales de Nova Recruiter + quién de tu red ya recorrió ese tramo y te ofrece ayuda). **El equipo aún no ha elegido.** No hay código del reto.
 - Créditos de la API de Claude: 100 $ por persona, solicitados; Anthropic confirmó por correo el primer tramo.
 - **Nova Recruiter**: cuenta creada en el entorno de pruebas con el Google de muelastenoriomiguel (empresa «Claude Code Community», la única forma de pasar el alta), plan Growth activo con la tarjeta de prueba de Stripe (sin cobro) y MCP conectado y probado. Para usarlo desde Claude Code en este repo está `.mcp.json`: al abrir una sesión nueva pide aprobar el servidor `nova-recruiter` y después se entra con esa cuenta desde `/mcp` (la aprobación se ha visto con `claude mcp list`; el inicio de sesión desde `/mcp` está sin probar).
 

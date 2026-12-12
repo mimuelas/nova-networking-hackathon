@@ -115,7 +115,7 @@ Críticas que se repiten:
 
 Cuatro de las seis mezclas usan E como motor y le ponen encima una forma de conectar; las otras dos amplían D.
 
-Casos del dataset que citan (comprobados por el ideador networker en `relaciones.csv` e `historial_laboral.csv`): R126, R127 y R128 (Vigo) piden los tres eólica marina en P11; R128 conoce a los otros dos (eventos de «Industria y energía en Vigo», 1-3 años sin hablar, confianza «No»); R126 y R127 trabajan hoy en la misma empresa (E024) y no figuran como relación. Otros casos citados sin comprobar aquí: R136 (Pamplona, pasó de automoción a renovables), R148-R149-R150-R165 (ingenieras en Bilbao), R057 con R051 y R056 (salto a medical affairs), R173-R174-R175 (freelances SAP en Barcelona).
+Casos del dataset que citan (comprobados por el ideador networker en `relaciones.csv` e `historial_laboral.csv`): R126, R127 y R128 (Vigo) piden los tres eólica marina en P11; R128 conoce a los otros dos (eventos de «Industria y energía en Vigo», 1-3 años sin hablar, confianza «No»); R126 y R127 trabajan hoy en la misma empresa (E024) y no figuran como relación. **Corrección (12/12, 11:40, `historial_laboral.csv`)**: R136, que un ideador citó como «la única que pasó de automoción a renovables», estuvo un año de delineante en una empresa de renovables (2021-2022) y volvió a automoción; hoy trabaja en Motoria. De las 200 personas, solo R129 tiene su puesto actual en renovables (fotovoltaica en Zaragoza, viene de una eléctrica). Es decir, en el dataset casi nadie ha dado ya ese salto: las rutas tienen que salir de Nova Recruiter. Otros casos citados sin comprobar aquí: R148-R149-R150-R165 (ingenieras en Bilbao), R057 con R051 y R056 (salto a medical affairs), R173-R174-R175 (freelances SAP en Barcelona).
 
 ## 4. Jurado simulado
 
