@@ -234,8 +234,14 @@ p { margin: 0; }
 
 /* ---------- Start: search ---------- */
 .start .display { margin-top: 44px; }
-.start .lede { margin-top: 14px; font-size: 17px; color: var(--ink-2); max-width: 30ch; }
+.typer { margin: 18px 0 0; font-size: 21px; line-height: 1.3; color: var(--ink-2); letter-spacing: -0.01em; }
+.typer { min-height: 3.9em; max-width: 19em; }
+.typer .tw { color: var(--ink); font-weight: 700; }
+.typer .caret { display: inline-block; width: 2px; height: 1.05em; margin-left: 2px; vertical-align: -0.15em; background: var(--orange); animation: caret 1s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .search { margin-top: 30px; }
+.start .foot.note { margin-top: auto; padding-top: 22px; font-size: 11px; text-align: center; }
 .search > .label { display: block; margin-bottom: 10px; }
 .search-box {
   display: flex; align-items: center; gap: 10px;
@@ -247,8 +253,6 @@ p { margin: 0; }
 .search-box input { flex: 1; min-width: 0; height: 54px; border: 0; outline: 0; background: transparent; font: inherit; font-size: 16px; color: var(--ink); }
 .search-box input::placeholder { color: #7a7974; }
 .search-box.ok { border-color: var(--ink); }
-.suggest { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
-.suggest .label { margin-right: 2px; }
 .results { margin-top: 12px; }
 .none { margin: 14px 2px 0; color: var(--grey); }
 .key.sm { min-height: 40px; padding: 0 14px; font-size: 14.5px; border-radius: 12px; }

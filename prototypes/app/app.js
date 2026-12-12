@@ -89,25 +89,33 @@
     return D.selector.map((p) => ({ id: p.id, nombre: p.nombre, sub: `${p.rol} · ${p.ciudad}`, grupo: "Persona del reto" }))
       .concat(D.prep.map((p) => ({ id: p.id, nombre: p.nombre, sub: p.grupo === "jurado" ? `${p.cargo} · ${p.empresa}` : p.cargo, grupo: p.grupo === "jurado" ? "Jurado" : "Equipo" })));
   }
-  // Headline options for the start screen; preview with ?claim=1..5 (0 = brand book claim)
-  const CLAIMS = [
-    ["Sabes a quién.<br>Te decimos<br>por quién.", "Lee tu red y te dice a quién escribir hoy, por quién llegas y qué ofrecer a cambio."],
-    ["Sabes dónde<br>quieres llegar.<br>Te decimos<br>por quién.", "Elige la empresa. ReiNet busca quién de tu red está dentro, quién te lo presenta y qué puedes ofrecerle a cambio."],
-    ["Tu próxima<br>puerta ya está<br>en tu red.", "Gente que conoces y con la que hace tiempo que no hablas. Te decimos a quién escribir hoy y con qué motivo."],
-    ["Te presentan<br>porque tú<br>también ayudas.", "Quien te abre una puerta recibe algo a cambio: un repaso a su CV, un contacto, un café. Así pedir no da apuro."],
-    ["Menos mensajes<br>en frío.<br>Más puertas<br>abiertas.", "Una presentación de alguien que os conoce a los dos vale más que cien mensajes. La escribe una persona, no un bot."],
-    ["A quién<br>escribir hoy,<br>y por qué ahora.", "Cada día, unas pocas personas de tu red con un motivo real para escribirles. Si no hay motivo, no sale nadie."],
-  ];
-  const claimN = Math.min(CLAIMS.length - 1, Math.max(0, parseInt(new URLSearchParams(location.search).get("claim") || "0", 10) || 0));
+  // Start headline: the end of the sentence types itself, erases and changes
+  const NEXT = ["tu próximo cofounder", "tu próxima compañera de trabajo", "tu próximo empleado", "tu próxima mentora", "tu próximo cliente", "tu próxima socia", "tu próximo compañero de trabajo"];
+  function typewriter(el) {
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let w = 0, n = NEXT[0].length, dir = 0;
+    const step = () => {
+      if (!document.body.contains(el)) return;
+      const word = NEXT[w];
+      if (still) { w = (w + 1) % NEXT.length; el.textContent = NEXT[w]; return setTimeout(step, 2000); }
+      if (dir === 0) { dir = -1; return setTimeout(step, 1500); }          // hold the full phrase
+      n += dir;
+      el.textContent = word.slice(0, n);
+      if (dir < 0 && n <= 0) { w = (w + 1) % NEXT.length; dir = 1; return setTimeout(step, 260); }
+      if (dir > 0 && n >= NEXT[w].length) { dir = 0; return setTimeout(step, 10); }
+      setTimeout(step, dir < 0 ? 28 : 55);
+    };
+    el.textContent = NEXT[0];
+    setTimeout(step, 900);
+  }
 
   function viewStart() {
     const all = people();
-    const [claimH, claimL] = CLAIMS[claimN];
     mount(`
       <section class="view start">
         <div class="top flush"><span class="wordmark sm">ReiNet</span></div>
-        <h1 class="display">${claimH}</h1>
-        <p class="lede">${esc(claimL)}</p>
+        <h1 class="display">Haz crecer<br>tu red.</h1>
+        <p class="typer">En cuestión de segundos, te encontramos a <span class="tw"><span id="tw" aria-hidden="true"></span><i class="caret"></i></span><span class="sr">tu próximo cofounder, compañero de trabajo o empleado.</span></p>
         <div class="search">
           <label class="label" for="q">Entra como alguien del reto</label>
           <div class="search-box">
@@ -117,9 +125,10 @@
           <div class="rows results" id="res" hidden></div>
           <p class="none" id="none" hidden>Nadie con ese nombre en el reto.</p>
         </div>
-        <p class="foot">Datos del reto con respuestas simuladas. Eventos de Luma reales, consultados el 12/12.
-          <br><br><button class="linkish" type="button" data-go="#/generando/EMPRESA">Buscar perfiles como empresa</button></p>
+        <p class="foot"><button class="linkish" type="button" data-go="#/generando/EMPRESA">Buscar perfiles como empresa</button></p>
+        <p class="foot note">Datos del reto con respuestas simuladas. Eventos de Luma reales, consultados el 12/12.</p>
       </section>`, "start");
+    typewriter($("#tw"));
     const q = $("#q"), res = $("#res");
     q.addEventListener("input", () => {
       const t = norm(q.value.trim());
