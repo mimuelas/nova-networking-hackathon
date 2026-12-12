@@ -22,7 +22,7 @@ import fuera
 from social import analizar_textos
 
 fuera.PROVEEDORES.update({
-    "unipile": ("UNIPILE_API_KEY+UNIPILE_DSN", "LinkedIn experience and posts, through your own connected account"),
+    "unipile": ("UNIPILE_API_KEY", "LinkedIn experience and posts, through your own connected account"),
 })
 MAX_POSTS = 8
 
@@ -34,11 +34,13 @@ def _slug(url):
     return urllib.parse.unquote(m.group(1))
 
 
-# ---------- 1. Unipile ----------
+# ---------- 1. Unipile (API v2: dirección fija, la cuenta va en la ruta) ----------
+UNIPILE = "https://api.unipile.com/v2"
+
+
 def _unipile(path):
-    dsn = os.environ["UNIPILE_DSN"].strip().rstrip("/")
-    base = dsn if dsn.startswith("http") else "https://" + dsn
-    req = urllib.request.Request(base + path, headers={"X-API-KEY": os.environ["UNIPILE_API_KEY"], "accept": "application/json"})
+    req = urllib.request.Request(UNIPILE + path, headers={"X-API-KEY": os.environ["UNIPILE_API_KEY"], "accept": "application/json",
+                                                          "User-Agent": "reinet/0.1"})
     try:
         with urllib.request.urlopen(req, timeout=45) as r:
             return json.loads(r.read().decode("utf-8"))
@@ -51,27 +53,34 @@ def _unipile(path):
 def _cuenta():
     if os.environ.get("UNIPILE_ACCOUNT_ID"):
         return os.environ["UNIPILE_ACCOUNT_ID"]
-    li = next((a for a in _unipile("/api/v1/accounts").get("items") or [] if (a.get("type") or "").upper() == "LINKEDIN"), None)
+    cuentas = _unipile("/accounts").get("data") or []
+    li = next((c for c in cuentas if "linkedin" in json.dumps(c).lower()), None)
     if not li:
-        raise ValueError("No LinkedIn account is connected in Unipile")
+        raise ValueError("no LinkedIn account is connected in Unipile yet (dashboard → Accounts → connect LinkedIn)")
     return li["id"]
 
 
+def _f(d, *claves):
+    return next((d[c] for c in claves if d.get(c)), None)
+
+
 def por_unipile(url):
-    """Experiencia, estudios y posts. Escrito contra la documentación de Unipile; sin probar en real (falta UNIPILE_DSN)."""
+    """Experiencia, estudios y posts con la cuenta de LinkedIn del usuario. Rutas de la documentación v2; los nombres de
+    los campos de la respuesta se leen con tolerancia porque no se ha visto una respuesta real (no hay cuenta conectada)."""
     cuenta = urllib.parse.quote(_cuenta())
-    p = _unipile(f"/api/v1/users/{urllib.parse.quote(_slug(url))}?account_id={cuenta}"
-                 "&linkedin_sections=experience_preview&linkedin_sections=education_preview")
-    nombre = " ".join(x for x in (p.get("first_name"), p.get("last_name")) if x)
-    exp = [{"puesto": e.get("position"), "empresa": e.get("company"), "desde": e.get("start"), "hasta": e.get("end")}
-           for e in (p.get("work_experience") or [])[:4]]
-    est = [{"centro": e.get("school"), "titulo": e.get("degree")} for e in (p.get("education") or [])[:3]]
-    posts = []
-    if p.get("provider_id"):
-        rows = _unipile(f"/api/v1/users/{urllib.parse.quote(p['provider_id'])}/posts?account_id={cuenta}&limit={MAX_POSTS}").get("items") or []
-        posts = [{"texto": x.get("text") or "", "dias": None, "cuando": x.get("date") or x.get("parsed_datetime"),
-                  "fuente": "LinkedIn post", "url": x.get("share_url")} for x in rows]
-    return {"nombre": nombre or None, "titular": p.get("headline"), "ciudad": p.get("location"), "experiencia": exp, "estudios": est, "posts": posts}
+    p = _unipile(f"/{cuenta}/users/{urllib.parse.quote(_slug(url))}?with_sections=linkedin_*_preview")
+    nombre = _f(p, "name", "full_name") or " ".join(x for x in (p.get("first_name"), p.get("last_name")) if x)
+    exp = [{"puesto": _f(e, "position", "title"), "empresa": _f(e, "company", "company_name"), "desde": _f(e, "start", "start_date"),
+            "hasta": _f(e, "end", "end_date")} for e in (_f(p, "work_experience", "experience") or [])[:4] if isinstance(e, dict)]
+    est = [{"centro": _f(e, "school", "school_name"), "titulo": _f(e, "degree", "field_of_study")}
+           for e in (p.get("education") or [])[:3] if isinstance(e, dict)]
+    posts, uid = [], _f(p, "id", "provider_id", "user_id")
+    if uid:
+        r = _unipile(f"/{cuenta}/users/{urllib.parse.quote(str(uid))}/posts?limit={MAX_POSTS}")
+        posts = [{"texto": _f(x, "text", "content") or "", "dias": None, "cuando": _f(x, "date", "created_at", "parsed_datetime"),
+                  "fuente": "LinkedIn post", "url": _f(x, "share_url", "url")} for x in (_f(r, "data", "items") or []) if isinstance(x, dict)]
+    return {"nombre": nombre or None, "titular": p.get("headline"), "ciudad": p.get("location") if isinstance(p.get("location"), str) else None,
+            "experiencia": exp, "estudios": est, "posts": posts}
 
 
 # ---------- 2. Apify (posts) ----------
@@ -96,7 +105,7 @@ def por_buscador(url):
     return {"nombre": p["nombre"], "titular": p["titular"], "ciudad": None, "experiencia": [], "estudios": [], "posts": [], "extracto": p["extracto"]}
 
 
-CASCADA = [("unipile", ("UNIPILE_API_KEY", "UNIPILE_DSN"), por_unipile),
+CASCADA = [("unipile", ("UNIPILE_API_KEY",), por_unipile),
            ("apify", ("APIFY_TOKEN", "APIFY_LINKEDIN_ACTOR"), por_apify),
            ("firecrawl", ("FIRECRAWL_API_KEY",), por_buscador)]
 

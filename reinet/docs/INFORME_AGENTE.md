@@ -175,7 +175,7 @@ El patrón es el de los buscadores de contactos, en pequeño: **buscar → filtr
 | Paso | Código | Proveedor | Estado el 12/12 |
 |---|---|---|---|
 | Buscar gente de fuera | `motor/fuera.py` · tool `buscar_fuera` | Firecrawl (Apify de reserva) | **Probado en real**: 5 personas con motivo y enlace para una persona de la sala |
-| Enriquecer un perfil | `motor/enriquecer.py` · tool `enriquecer_perfil` | Cascada: Unipile → actor de posts de Apify → buscador | **Probado en real solo el último escalón** (titular y extracto). Unipile escrito contra su documentación, **sin probar**: falta `UNIPILE_DSN` |
+| Enriquecer un perfil | `motor/enriquecer.py` · tool `enriquecer_perfil` | Cascada: Unipile → actor de posts de Apify → buscador | **Probado en real solo el último escalón** (titular y extracto). Unipile (API v2) escrito contra su documentación; la clave contesta, pero **no hay cuenta de LinkedIn conectada**, así que perfil y posts siguen sin probar |
 | Anuncios de una marca | `motor/enriquecer.py` · tool `anuncios_marca` | Apify, biblioteca de anuncios de Meta | **Probado en real**: unos 25 s por consulta |
 
 - La cascada prueba los proveedores por orden, salta al que no tiene clave, sigue si uno falla y para en el primero que contesta. La respuesta lleva `probados`: quién se intentó y quién contestó.
