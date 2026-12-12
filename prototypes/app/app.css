@@ -624,7 +624,7 @@ textarea.field { min-height: 150px; margin-top: 14px; }
 .aim-pills .chip[aria-pressed="true"] { border-color: var(--ink); }
 .onb-chips .chip { display: flex; justify-content: space-between; align-items: center; min-height: 52px; padding: 0 16px; border-radius: 16px; font-size: 15.5px; text-align: left; }
 .sug { margin-left: 8px; font-size: 11.5px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: var(--orange-pale); color: var(--ink); white-space: nowrap; }
-.onb-chips .chip[aria-pressed="true"] { background: #fff; color: var(--ink); border-color: var(--orange-pale); box-shadow: 0 0 0 3px var(--orange-wash); font-weight: 600; }
+.onb-chips .chip[aria-pressed="true"] { background: #fff; color: var(--ink); border-color: var(--orange); font-weight: 600; }
 .onb-l { display: block; margin: 22px 2px 8px; }
 
 .picks { display: grid; gap: 8px; margin-top: 22px; }
@@ -642,7 +642,7 @@ textarea.field { min-height: 150px; margin-top: 14px; }
   width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--line);
   display: grid; place-items: center; color: transparent; transition: all 0.18s;
 }
-.pick[aria-pressed="true"] { background: #fff; border-color: var(--orange-pale); box-shadow: 0 0 0 3px var(--orange-wash); }
+.pick[aria-pressed="true"] { background: #fff; border-color: var(--orange); }
 .pick[aria-pressed="true"] .pick-c { background: var(--orange); border-color: var(--orange); color: #fff; }
 .pick:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 .search-box.other { margin-top: 10px; }
