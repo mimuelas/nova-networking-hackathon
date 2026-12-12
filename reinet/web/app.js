@@ -28,6 +28,8 @@
   // ---------- fuentes ----------
   const SRC = { dataset: ['ds', 'dataset'], luma: ['lu', 'Luma · real'], 'perfil público': ['pub', 'perfil público'], preparado: ['prep', 'preparado'], ejemplo: ['prep', 'ejemplo'], ficticio: ['prep', 'ficticio'] };
   const tag = (f) => { const [c, l] = SRC[f] || ['prep', f]; return `<span class="tag ${c}">${esc(l)}</span>`; };
+  const HF = { 'bio BuilderBase': 'BuilderBase', 'web propia': 'su web', GitHub: 'GitHub', prensa: 'prensa', 'web de la empresa': 'empresa', 'otra web': 'web' };
+  const srcTag = (h) => { const l = HF[h.fuente] || h.fuente || 'fuente'; return h.url ? `<a class="tag pub" href="${esc(h.url)}" target="_blank" rel="noopener">${esc(l)}</a>` : `<span class="tag pub">${esc(l)}</span>`; };
 
   // ---------- líneas (barajas) ----------
   const DECKS = {
@@ -35,6 +37,9 @@
     conocer: { label: 'Conocer', k: 'C', c: '#1D4ED8', desc: 'Quién está dentro de tu empresa objetivo y quién te lo puede presentar.' },
     rutas: { label: 'Rutas', k: 'T', c: '#0A8754', desc: 'Gente que ya hizo el camino que quieres, parada a parada.' },
     eventos: { label: 'Eventos', k: 'E', c: '#B5179E', desc: `Eventos reales de Luma en Madrid, consultados el ${D.luma.consultado}.` },
+    ficha: { label: 'Tu ficha', k: 'Tú', c: '#0B1F3A', desc: 'Lo que hay público de ti, cada dato con su fuente. Es lo que ReiNet usa para recomendarte.' },
+    sala: { label: 'En la sala', k: 'S', c: '#E8590C', desc: 'Gente que está hoy en el hackathon y con la que te conviene hablar, con el motivo.' },
+    jurado: { label: 'Jurado', k: 'J', c: '#6D28D9', desc: 'Qué le importa a cada miembro del jurado y qué tienes en común con él.' },
   };
   const B = (D.feeds.EMPRESA || {}).busquedas || {};
   const BC = { recruiter: ['#0B1F3A', 'R'], freelance: ['#00838F', 'F'], ponentes: ['#6D28D9', 'P'] };
@@ -73,18 +78,18 @@
         <h1>A quién escribir hoy, y por qué.</h1>
         <p>Un MCP que se conecta a lo que ya usas, recoge lo tuyo y te da resultados nuevos. No sustituye a tus plataformas: las complementa.</p>
       </header>
+      <section class="sec sala"><h2>¿Estás en el hackathon? Busca tu nombre</h2>
+        <p class="hint">${D.sala.length} personas de la sala, enriquecidas con lo que publican. Cada dato lleva su fuente.</p>
+        <label class="search">${ic('search')}<input id="qs" placeholder="Tu nombre o tu equipo" autocomplete="off"></label>
+        <div id="slist"></div>
+      </section>
       <div class="sign">${LEMA}</div>
       <div class="net" aria-label="Cómo encaja ReiNet con lo que ya usas">
         <div class="nrow">${roundel('S', '#475569')}<span><b>Shakers</b> te da proyectos dentro de su marketplace</span></div>
         <div class="nrow">${roundel('N', '#475569')}<span><b>Nova</b> da candidatos a los recruiters</span></div>
         <div class="nrow hub">${roundel('Rn', '#E8590C', 'big')}<span><b>ReiNet</b> lee de los dos y suma personas, eventos y contactos que reactivar, en todas partes</span></div>
       </div>
-      <section class="sec"><h2>Entra como</h2>
-        <p class="hint">Importas tu perfil en un paso y se abre tu feed, con un % de encaje en cada tarjeta.</p>
-        ${jur.map((p) => who(p, p.cargo + ' · ' + p.empresa)).join('')}
-        ${eq.map((p) => who(p, p.cargo + ' · equipo')).join('')}
-      </section>
-      <section class="sec"><h2>O una persona del dataset</h2>
+      <section class="sec"><h2>O prueba con una persona simulada del dataset</h2>
         <label class="search">${ic('search')}<input id="q" placeholder="Nombre, rol, ciudad o R0xx" autocomplete="off"></label>
         <div id="list"></div>
         <p class="hint">${D.selector.length} personas que buscan trabajo, simuladas por la organización del hackathon.</p>
@@ -102,16 +107,31 @@
       bind(list);
     };
     const bind = (root) => root.querySelectorAll('.who').forEach((b) => (b.onclick = () => connect(b.dataset.id)));
-    bind(app); render('');
+    const slist = app.querySelector('#slist');
+    const srender = (q) => {
+      const items = D.sala.filter((p) => !q || n(`${p.nombre} ${p.equipo || ''} ${p.rol}`).includes(n(q))).slice(0, q ? 47 : 6);
+      slist.innerHTML = items.length ? items.map((p) => who(p, p.jurado ? `Jurado · ${p.rol}` : `${p.equipo ? 'Equipo ' + p.equipo + ' · ' : ''}${p.rol}`)).join('') : '<p class="hint">Nadie de la sala con ese nombre.</p>';
+      bind(slist);
+    };
+    bind(app); render(''); srender('');
     app.querySelector('#q').oninput = (e) => render(e.target.value);
+    app.querySelector('#qs').oninput = (e) => srender(e.target.value);
   }
 
   // ---------- conexión: un mapa de línea que se enciende parada a parada ----------
   async function connect(id) {
     const f = D.feeds[id];
     const emp = id === 'EMPRESA';
+    const sal = !!(f.importado && f.importado.sala);
     // [insignia, nombre, cómo, real|sim, grupo]: «ya» = lo que ya usa y paga; «suma» = lo que añade ReiNet
-    const srcs = emp ? [
+    const srcs = sal ? [
+      ['N', 'Nova', 'tu perfil en su red de talento, por su MCP', 'sim', 'ya'],
+      ['S', 'Shakers', 'tus proyectos y tu perfil, por su MCP', 'sim', 'ya'],
+      ['in', 'LinkedIn', 'solo el enlace que publicas; no se scrapea', 'real', 'ya'],
+      ['BB', 'BuilderBase', 'tu bio del hackathon, la que tú escribiste', 'real', 'suma'],
+      ['W', 'Tu web y tus proyectos', 'Firecrawl lee lo que enlazas y lo que se publica de tu trabajo', 'real', 'suma'],
+      ['%', 'Encaje con la sala', `${D.sala.length} personas, motor determinista, cada punto con su fuente`, 'real', 'suma'],
+      ['L', 'Luma', `eventos en Madrid, consultados el ${D.luma.consultado}`, 'real', 'suma']] : emp ? [
       ['N', 'Nova Recruiter', 'tus búsquedas y candidatos, por su MCP', 'sim', 'ya'],
       ['in', 'LinkedIn y correo', 'tu sesión vía Unipile, el motor que usa Nova', 'sim', 'ya'],
       ['L', 'Luma', 'tus eventos y asistentes', 'sim', 'ya'],
@@ -145,7 +165,9 @@
     }
     const im = f.importado;
     const end = app.querySelector('#send'); end.classList.add('on', 'done');
-    app.querySelector('#imp').innerHTML = emp
+    app.querySelector('#imp').innerHTML = sal
+      ? `${im.hechos} datos sobre ti con su fuente${im.fuera_bio ? `, ${im.fuera_bio} fuera de tu bio` : ''} ${tag('perfil público')}`
+      : emp
       ? `${Object.keys(f.barajas).length} búsquedas de ejemplo listas`
       : im.experiencias != null
         ? `${im.experiencias} experiencias, ${im.contactos} contactos y ${im.empresas_objetivo} empresas objetivo importados ${tag('dataset')}`
@@ -158,11 +180,11 @@
   let state;
   function feed(id, f) {
     const q = f.quien;
-    const ks = Object.keys(DECKS).filter((k) => k in f.barajas);
-    const first = ks.find((k) => f.barajas[k].length) || ks[ks.length - 1];
+    const ks = Object.keys(f.barajas).filter((k) => k in DECKS);
+    const first = 'ficha' in f.barajas ? 'ficha' : ks.find((k) => f.barajas[k].length) || ks[ks.length - 1];
     state = { id, f, ks, deck: first, idx: {} };
     ks.forEach((k) => (state.idx[k] = 0));
-    const src = q.fuente === 'dataset' ? 'dataset' : q.grupo === 'jurado' ? 'perfil público' : 'preparado';
+    const src = q.fuente === 'dataset' ? 'dataset' : q.grupo === 'jurado' || q.fuente === 'sala' ? 'perfil público' : 'preparado';
     app.innerHTML = `<div class="screen feed">
       <div class="topbar"><button class="iconbtn" id="back" aria-label="Volver al inicio">${ic('back')}</button>
         <span class="av sm" style="--c:${id === 'EMPRESA' ? '#0B1F3A' : hue(id)}">${esc(id === 'EMPRESA' ? 'Rn' : initials(q.nombre))}</span>
@@ -178,7 +200,7 @@
   }
   function renderDecks() {
     const el = app.querySelector('#decks');
-    el.innerHTML = state.ks.map((k) => { const d = DECKS[k]; return `<button data-k="${k}" class="${k === state.deck ? 'on' : ''}" style="--c:${d.c}" aria-pressed="${k === state.deck}"><span class="rd">${d.k}</span>${d.label}<em>${state.f.barajas[k].length}</em></button>`; }).join('');
+    el.innerHTML = state.ks.map((k) => { const d = DECKS[k]; return `<button data-k="${k}" class="${k === state.deck ? 'on' : ''}" style="--c:${d.c}" aria-pressed="${k === state.deck}"><span class="rd">${d.k}</span>${d.label}${k === 'ficha' ? '' : `<em>${state.f.barajas[k].length}</em>`}</button>`; }).join('');
     el.querySelectorAll('button').forEach((b) => (b.onclick = () => { state.deck = b.dataset.k; renderDecks(); renderPile(); }));
     app.querySelector('#desc').textContent = state.deck === 'reactivar' && /^[JT]-/.test(state.id) ? 'Gente con la que coincides el 13-dic en el hackathon, y por qué escribirle antes.' : DECKS[state.deck].desc;
     const on = el.querySelector('.on'); if (on) el.scrollTo({ left: on.offsetLeft - 12, behavior: 'smooth' });
@@ -192,6 +214,8 @@
     const seg = (cls, label) => `<span class="tseg ${cls}">${label ? `<small>${esc(label)}</small>` : ''}</span>`;
     const first = (s) => (s || '').split(' ')[0];
     if (c.baraja === 'rutas') return '';
+    if (c.baraja === 'sala') return `<div class="tr">${st('Tú')}${seg('solid', p.empresa && p.empresa.startsWith('equipo') ? 'en la sala · ' + p.empresa : 'en la sala')}${st(first(p.nombre), 'end')}</div>`;
+    if (c.baraja === 'jurado') return `<div class="tr">${st('Tú')}${seg('dashed', 'tu presentación del domingo')}${st(first(p.nombre), 'end')}</div>`;
     if (c.baraja === 'eventos') return `<div class="tr">${st('Tú')}${seg('solid', c.evento.inicio.slice(5, 10).split('-').reverse().join('/'))}${st(c.evento.lugar || 'Madrid', 'end sq')}</div>`;
     if (c.baraja === 'conocer') {
       const cx = (c.contexto || [])[0] || {};
@@ -228,6 +252,7 @@
   }
   // Ficha. Persona real: solo lo que publica ella, con su fuente al lado; si no lo publica, se dice.
   function socialHTML(p) {
+    if (p.sala) return salaHTML(p.sala, 'Lo que publica');
     const s = p.social;
     if (!s) return '';
     const real = !(p.id || '').startsWith('R');
@@ -255,14 +280,48 @@
     }
     return `<section class="social"><h3>${real ? 'Lo que publica' : 'Ficha · persona simulada'}</h3>${h}</section>`;
   }
+  // Ficha de una persona de la sala: hechos con su fuente, lo que ofrece y busca, y sus enlaces.
+  function salaHTML(x, title) {
+    const row = (i, label, v, extra) => `<div class="srow">${i ? ic(i) : '<span class="i"></span>'}<span class="sl">${label}</span><span class="sv">${v}</span>${extra || ''}</div>`;
+    const ICL = { linkedin: 'in', web: 'web', github: 'link', proyecto: 'link', agenda: 'link' };
+    let h = '';
+    if ((x.hechos || []).length) h += `<ul class="proofs facts">${x.hechos.map((t) => `<li><span>${esc(t.texto)}</span>${srcTag(t)}</li>`).join('')}</ul>`;
+    const lst = (t, xs) => (xs || []).length ? `<h4>${t}</h4><ul class="plain">${xs.map((v) => `<li>${esc(v.replace(/^Probable:\s*/i, ''))}${/^Probable/i.test(v) ? ' <span class="tag prep">deducido</span>' : ''}</li>`).join('')}</ul>` : '';
+    h += lst('Ofrece', x.ofrece) + lst('Busca', x.busca);
+    if ((x.enlaces || []).length) h += `<h4>Enlaces que publica</h4>` + x.enlaces.map((e) => row(ICL[e.tipo] || 'link', esc(e.tipo.charAt(0).toUpperCase() + e.tipo.slice(1)), `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a>`)).join('');
+    if (!h) h = '<p class="none">No publica nada más que su nombre. Mejor nada que inventar.</p>';
+    return `<section class="social"><h3>${esc(title)}</h3>${h}</section>`;
+  }
+  function fichaHTML() {
+    const f = state.f.ficha, q = state.f.quien, im = state.f.importado;
+    const chips = [...(f.sala.roles || []), ...(f.sala.sectores || [])].map((t) => `<span class="chip">${esc(t)}</span>`).join('');
+    return `<article class="card top ficha" style="--c:${DECKS.ficha.c}">
+      <div class="head"><h2>${esc(q.nombre)}</h2><p class="sub">${esc(q.rol)}${q.empresa ? ' · ' + esc(q.empresa) : ''}${f.ciudad ? ' · ' + esc(f.ciudad) : ''}</p>
+        <p class="kpis"><b>${im.hechos}</b> datos con fuente<b>${im.fuera_bio}</b> fuera de tu bio<b>${(state.f.barajas.sala || []).length}</b> personas para ti</p>
+        ${chips ? `<div class="chips">${chips}</div>` : ''}</div>
+      <div class="body">${salaHTML(f.sala, 'Lo que hay público de ti')}
+        <p class="fine">Solo datos profesionales que publicas tú o tu trabajo. Sin email, teléfono ni dirección. Si algo está mal, se corrige o se borra.</p></div></article>`;
+  }
   function renderPile() {
     const pile = app.querySelector('#pile');
+    const acts = app.querySelector('.actions');
+    if (state.deck === 'ficha') {
+      pile.innerHTML = fichaHTML();
+      acts.innerHTML = `<button class="go" id="tosala">A quién hablar en la sala${ic('send')}</button>`;
+      acts.querySelector('#tosala').onclick = () => { state.deck = 'sala'; renderDecks(); renderPile(); };
+      return;
+    }
+    if (!acts.querySelector('#no')) {
+      acts.innerHTML = `<button class="pass" id="no">${ic('x')}Pasar</button><button class="go" id="yes">Preparar mensaje${ic('send')}</button>`;
+      acts.querySelector('#no').onclick = () => swipe(-1);
+      acts.querySelector('#yes').onclick = () => swipe(1);
+    }
     const cards = state.f.barajas[state.deck];
     const i = state.idx[state.deck];
     const rest = cards.slice(i, i + 3);
     app.querySelectorAll('.actions button').forEach((b) => (b.disabled = !rest.length));
     if (!rest.length) {
-      pile.innerHTML = `<div class="empty"><b>${cards.length ? 'Has visto toda la línea' : 'Sin paradas en esta línea'}</b><span>${cards.length ? 'Prueba otra línea arriba.' : 'El motor no encontró un motivo comprobable. Mejor nada que relleno.'}</span></div>`;
+      pile.innerHTML = `<div class="empty"><b>${cards.length ? 'Has visto toda la línea' : 'Sin paradas en esta línea'}</b><span>${cards.length ? 'Prueba otra línea arriba.' : state.deck === 'sala' ? 'No publicas qué buscas ni qué ofreces. Escríbelo en tu bio de BuilderBase y ReiNet te recomienda gente.' : 'El motor no encontró un motivo comprobable. Mejor nada que relleno.'}</span></div>`;
       return;
     }
     pile.innerHTML = rest.map((c, k) => cardHTML(c, k === 0 ? 'top' : 'back' + k)).reverse().join('');

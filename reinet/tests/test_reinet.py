@@ -95,5 +95,23 @@ check("persona inválida -> error controlado", out[5]["result"].get("isError") i
 check("buscar_perfiles por MCP = motor", [x["id"] for x in json.loads(out[6]["result"]["content"][0]["text"])] == [x["id"] for x in bus])
 check("initialize explica la visión (complementa, humano con humano)", "humano con humano" in out[1]["result"].get("instructions", ""))
 
+print("Sala (personas reales del hackathon)")
+sys.path.insert(0, str(ROOT / "motor"))
+import re as _re
+import sala as _sala
+S = _sala.Sala()
+check("sala cargada (47 personas)", len(S.P) == 47, len(S.P))
+txt = json.dumps(S.P, ensure_ascii=False)
+check("sala sin emails", not _re.search(r"[\w.+-]+@[\w-]+\.[a-z]{2,}", txt))
+check("cada hecho lleva fuente", all(h.get("fuente") for p in S.P for h in p.get("hechos") or []))
+k0 = next(iter(S.by))
+c1, c2 = S.en_sala(k0), S.en_sala(k0)
+check("sala determinista", [c["id"] for c in c1] == [c["id"] for c in c2])
+a0 = S.by[k0]
+check("no recomienda a su propio equipo ni al jurado", all(S.by[c["persona"]["id"]].get("equipo") != a0.get("equipo") or not a0.get("equipo") for c in c1)
+      and not any(S.es_jurado(S.by[c["persona"]["id"]]) for c in c1))
+check("cada tarjeta de sala tiene motivo y encaje", all(c["por_que"] and 0 < c["encaje"]["pct"] <= 99 for k in S.by for c in S.en_sala(k)))
+check("el mensaje de sala no lleva email", all("@" not in S.mensaje(k, c) for k in list(S.by)[:10] for c in S.en_sala(k)))
+
 print(f"\n{ok} ok · {fail} fallos")
 sys.exit(1 if fail else 0)
