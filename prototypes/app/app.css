@@ -227,7 +227,17 @@ p { margin: 0; }
 /* ---------- Splash ---------- */
 .wordmark { font-weight: 800; letter-spacing: -0.03em; font-variation-settings: "wdth" 125; line-height: 1; }
 .splash { padding: 0; align-items: center; justify-content: center; cursor: pointer; transition: opacity 0.22s var(--ease); }
+.splash { gap: 26px; }
 .splash .wordmark { font-size: 54px; animation: wordIn 0.8s var(--ease) both; }
+/* logo: two rings slide in from each side, meet, then the orange dot appears where they overlap */
+.splash .mark { width: 184px; height: auto; overflow: visible; }
+.splash .ring { fill: none; stroke: var(--ink); stroke-width: 7; animation: 0.9s var(--ease) both; }
+.splash .ring.l { animation-name: ringL; }
+.splash .ring.r { animation-name: ringR; }
+.splash .spark { fill: var(--orange); transform-box: fill-box; transform-origin: center; animation: spark 0.42s cubic-bezier(0.3, 1.5, 0.5, 1) 0.95s both; }
+@keyframes ringL { from { opacity: 0; transform: translateX(-58px); } 40% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes ringR { from { opacity: 0; transform: translateX(58px); } 40% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes spark { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: none; } }
 .splash.out { opacity: 0; }
 @keyframes wordIn { from { opacity: 0; letter-spacing: 0.02em; } to { opacity: 1; letter-spacing: -0.03em; } }
 .wordmark.sm { font-size: 21px; }

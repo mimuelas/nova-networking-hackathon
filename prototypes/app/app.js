@@ -70,7 +70,15 @@
 
   // ---------- 00 · splash: the wordmark fades in, then the app opens ----------
   function viewSplash() {
-    mount(`<section class="view splash" id="splash"><span class="wordmark">ReiNet</span></section>`, "start");
+    mount(`
+      <section class="view splash" id="splash" aria-label="ReiNet">
+        <svg class="mark" viewBox="0 0 220 140" aria-hidden="true">
+          <circle class="ring l" cx="72.5" cy="70" r="60"/>
+          <circle class="ring r" cx="147.5" cy="70" r="60"/>
+          <circle class="spark" cx="110" cy="70" r="14.5"/>
+        </svg>
+        <span class="wordmark">ReiNet</span>
+      </section>`, "start");
     const s = $("#splash");
     let done = false;
     const leave = () => {
@@ -80,7 +88,7 @@
       setTimeout(() => go("#/entrar"), 220);
     };
     s.addEventListener("click", leave);
-    setTimeout(leave, 1100);
+    setTimeout(leave, 2000);
   }
 
   // ---------- 01 · start: search yourself among the challenge people ----------
