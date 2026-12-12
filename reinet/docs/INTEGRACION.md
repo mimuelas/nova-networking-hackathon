@@ -1,6 +1,6 @@
 # Cómo enchufar el motor de datos
 
-Para Miguel, Angie y sus agentes. Si solo lees una cosa de `reinet/`, que sea esta.
+Para Miguel, Angie y sus agentes. Si solo lees una cosa de `reinet/`, que sea esta. Los encargos paso a paso para cada agente están en `docs/integracion/ENCARGO_MIGUEL.md` y `ENCARGO_ANGIE.md`.
 
 ## Qué es
 

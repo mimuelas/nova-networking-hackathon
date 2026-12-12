@@ -4,7 +4,7 @@
 
 ReiNet es un MCP que se conecta a lo que ya usas (Nova, Shakers, LinkedIn, Luma, tu Claude o ChatGPT) y te dice a quién escribir hoy y por qué. Te lo enseña como un feed de tarjetas: deslizas, el agente prepara el primer mensaje y lo envías tú.
 
-**Miguel y Angie: para enchufar vuestra parte al motor, empezad por [`docs/INTEGRACION.md`](docs/INTEGRACION.md).**
+**Miguel y Angie: para enchufar vuestra parte al motor, empezad por [`docs/INTEGRACION.md`](docs/INTEGRACION.md).** El encargo listo para pegar a vuestro agente: [`ENCARGO_MIGUEL.md`](docs/integracion/ENCARGO_MIGUEL.md) y [`ENCARGO_ANGIE.md`](docs/integracion/ENCARGO_ANGIE.md).
 
 Prototipo para el hackathon Claude Community × Nova «Reinventing Networking» (Madrid, 13-dic-2026). Equipo: Alex, Miguel y Angie.
 
