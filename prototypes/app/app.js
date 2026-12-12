@@ -271,7 +271,7 @@
       // a verification card, not a CV: the five most telling facts, in this order
       .sort((x, y) => SUM_ORDER.indexOf(x[0]) - SUM_ORDER.indexOf(y[0])).slice(0, 5);
     const missingCv = !isPrepId(pid) && pid !== "EMPRESA" && (imp.experiencias || 0) < 3;
-    const srcLine = isPrepId(pid) ? "Perfil público y lo que nos contaste" : "Nova · LinkedIn · Datos del reto (simulado)";
+    const srcLine = isPrepId(pid) ? "Perfil público y lo que conectaste" : "Nova · LinkedIn · Datos del reto (simulado)";
     mount(`
       <section class="view onb">
         ${onbTop("#/entrar", 0)}
@@ -283,7 +283,7 @@
                  <div><b>${o.cv ? "CV añadido" : "Nos falta tu CV"}</b><span>${o.cv ? "Con él afinamos a quién escribir." : "Solo vemos 2 de tus puestos. Con el CV afinamos a quién escribir."}</span></div>
                  <button class="key sm" type="button" id="cv">${o.cv ? CHECK + " Listo" : "Subir CV"}</button>
                </div>`
-            : `<div class="sum-ok"><span class="led-dot"></span>Tenemos tu información completa</div>`}
+            : `<div class="sum-ok">Tenemos tu información completa</div>`}
           <p class="sum-src">${esc(srcLine)}</p>
         </div>
         <div class="actions one onb-act">

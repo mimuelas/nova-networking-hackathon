@@ -630,7 +630,8 @@ textarea.field { min-height: 150px; margin-top: 14px; }
 .sum-miss span { font-size: 13.5px; color: var(--ink-2); margin-top: 2px; }
 .sum-miss.ok { background: var(--alu-2); }
 .sum-miss .key svg { margin-right: -2px; }
-.sum-ok { display: inline-flex; align-items: center; gap: 10px; margin-top: 8px; padding: 9px 16px; border-radius: 999px; background: var(--alu-2); font-size: 14px; font-weight: 500; }
+/* status badge: green fill, dark green text (contrast about 6.5:1), no dot */
+.sum-ok { display: inline-flex; align-items: center; margin-top: 8px; padding: 9px 16px; border-radius: 999px; background: #e1f4e8; color: #17603a; font-size: 14px; font-weight: 600; }
 .led-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--led); }
 
 .onb-chips { margin-top: 22px; flex-direction: column; align-items: stretch; }
