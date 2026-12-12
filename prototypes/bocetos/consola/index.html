@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>ReiNet consola</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap">
+<style>
+/* Direction A, "consola": the phone screen is a piece of hardware.
+   Everything the user reads is on the LCD; everything the user does is a physical control. */
+:root {
+  --stage: #000;
+  --alu-0: #d9d8d3;
+  --alu-1: #e6e5e0;
+  --alu-2: #f1f0ec;
+  --alu-3: #faf9f6;
+  --ink: #111110;
+  --silk: #5f5e59;
+  --orange: #ff5a1f;
+  --orange-press: #d9430c;
+  --led: #26c06b;
+  --lcd: #141413;
+  --amber: #ffb04f;
+  --amber-hi: #ffdcaa;
+  --amber-dim: #b07238;
+  --amber-off: rgba(255, 150, 70, 0.075);
+  --red: #ff3d1f;
+  --red-off: rgba(255, 61, 31, 0.1);
+  --font: "Archivo", "Helvetica Neue", Helvetica, sans-serif;
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --gap: 14px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--stage);
+  color: var(--ink);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
+}
+button { font: inherit; color: inherit; }
+
+/* ---------- Stage ---------- */
+.stage {
+  position: relative;
+  height: 100dvh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 6px;
+  background:
+    radial-gradient(60% 45% at 50% 0%, rgba(255, 255, 255, 0.07), transparent 70%),
+    radial-gradient(50% 30% at 50% 100%, rgba(255, 90, 31, 0.05), transparent 70%),
+    var(--stage);
+}
+.stage-tag {
+  position: absolute; left: 28px; bottom: 22px;
+  color: #8a8984; font-size: 12px; font-stretch: 90%; letter-spacing: 0.02em;
+  display: none;
+}
+@media (min-width: 560px) {
+  .stage { padding: 24px; }
+  .stage-tag { display: block; }
+}
+
+/* ---------- Device faceplate ---------- */
+.device {
+  position: relative;
+  width: 100%; max-width: 430px;
+  height: 100%; max-height: 900px; min-height: 0;
+  display: flex; flex-direction: column;
+  padding: 12px 14px 14px;
+  border-radius: 30px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 18%),
+    linear-gradient(180deg, var(--alu-1) 0%, #dcdbd5 55%, #d2d1cb 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.08),
+    0 0 0 1px #8f8e88,
+    0 30px 60px -20px rgba(0, 0, 0, 0.9),
+    0 60px 120px -40px rgba(255, 255, 255, 0.08);
+  animation: deviceIn 0.7s var(--ease) both;
+}
+@keyframes deviceIn { from { opacity: 0; transform: translateY(14px) scale(0.985); } to { opacity: 1; transform: none; } }
+.screw {
+  position: absolute; width: 9px; height: 9px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f4f3ef, #a9a8a2 70%);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18);
+}
+.screw::after { content: ""; position: absolute; left: 1.5px; right: 1.5px; top: 4px; height: 1px; background: rgba(0, 0, 0, 0.35); transform: rotate(35deg); }
+.screw.tl { top: 10px; left: 10px; } .screw.tr { top: 10px; right: 10px; }
+.screw.bl { bottom: 10px; left: 10px; } .screw.br { bottom: 10px; right: 10px; }
+
+.silk { font-size: 11px; font-weight: 500; font-stretch: 88%; color: var(--silk); letter-spacing: 0.01em; line-height: 1.15; }
+
+/* top strip: wordmark, four mode LEDs, reset */
+.strip-top { display: flex; align-items: center; gap: 8px; padding: 0 8px 0 12px; height: 48px; }
+.mark { font-weight: 800; font-size: 17px; font-stretch: 125%; letter-spacing: -0.03em; color: var(--ink); display: inline-flex; align-items: center; gap: 6px; }
+.mark i { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
+.modes { display: flex; margin-left: auto; }
+.mode {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  min-width: 46px; height: 44px; padding: 0 4px;
+  border: 0; background: none; cursor: pointer; border-radius: 10px;
+}
+.mode .ld { width: 7px; height: 7px; border-radius: 50%; background: #9d9c96; box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.35); transition: background 0.25s, box-shadow 0.25s; }
+.mode[aria-current="step"] .ld { background: var(--orange); box-shadow: 0 0 6px 1px rgba(255, 90, 31, 0.7); }
+.mode[aria-current="step"] .silk { color: var(--ink); }
+.reset {
+  width: 44px; height: 44px; border: 0; padding: 0; background: none; cursor: pointer; border-radius: 50%;
+  display: grid; place-items: center;
+}
+.reset span {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #3a3a38, #111110 75%);
+  box-shadow: 0 0 0 3px #c4c3bd, 0 0 0 4px rgba(0, 0, 0, 0.18), 0 2px 0 3px #a6a59f;
+  transition: transform 0.08s;
+}
+.reset:active span { transform: translateY(1.5px); box-shadow: 0 0 0 3px #c4c3bd, 0 0 0 4px rgba(0, 0, 0, 0.18), 0 0.5px 0 3px #a6a59f; }
+
+/* ---------- LCD ---------- */
+.bezel {
+  flex: 1; min-height: 0;
+  padding: 7px;
+  border-radius: 20px;
+  background: #0a0a09;
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.85), 0 -1px 0 rgba(0, 0, 0, 0.15);
+}
+.lcd {
+  position: relative; height: 100%;
+  display: flex; flex-direction: column;
+  border-radius: 14px; overflow: hidden;
+  background:
+    radial-gradient(120% 70% at 50% 115%, rgba(255, 120, 40, 0.16), transparent 65%),
+    radial-gradient(90% 60% at 50% -10%, rgba(255, 190, 120, 0.06), transparent 70%),
+    var(--lcd);
+  color: var(--amber);
+  font-stretch: 84%;
+  text-shadow: 0 0 7px rgba(255, 140, 40, 0.32);
+}
+/* pixel grid and glass sheen */
+.lcd::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.12) 0 1px, transparent 1px 3px);
+  mix-blend-mode: multiply;
+}
+.lcd::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 4;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 32%);
+}
+.lcd.boot { animation: boot 0.9s steps(1) both; }
+@keyframes boot { 0% { opacity: 0; } 12% { opacity: 0.6; } 18% { opacity: 0.1; } 30% { opacity: 0.9; } 36% { opacity: 0.4; } 48%, 100% { opacity: 1; } }
+
+.lcd-status {
+  flex: none; display: flex; align-items: center; gap: 10px;
+  height: 34px; padding: 0 14px;
+  border-bottom: 1px solid rgba(255, 150, 70, 0.16);
+  font-size: 13px; color: var(--amber-dim); font-stretch: 80%;
+}
+.lcd-status .t { color: var(--amber); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lcd-status .r { margin-left: auto; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.tag { display: inline-block; padding: 1px 6px 2px; border: 1px solid var(--amber-dim); border-radius: 4px; font-size: 11px; color: var(--amber-dim); line-height: 1.2; }
+
+.lcd-body {
+  position: relative; flex: 1; min-height: 0;
+  padding: 14px 16px 10px;
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+}
+.lcd-body::-webkit-scrollbar { display: none; }
+.lcd-body.in > * { animation: lcdIn 0.32s var(--ease) backwards; }
+@keyframes lcdIn { from { opacity: 0; filter: blur(2px); } to { opacity: 1; filter: none; } }
+
+/* softkey labels: sit on the LCD's bottom edge, one above each keycap */
+.softkeys {
+  flex: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap);
+  padding: 8px 8px 9px;
+  border-top: 1px solid rgba(255, 150, 70, 0.16);
+}
+.sk { position: relative; text-align: center; font-size: 13px; font-weight: 600; line-height: 1.15; min-height: 30px; display: flex; align-items: center; justify-content: center; padding: 0 2px; }
+.sk::after { content: ""; position: absolute; bottom: -9px; left: 50%; width: 14px; height: 2px; margin-left: -7px; background: currentColor; opacity: 0.55; }
+.sk.main { color: var(--amber-hi); }
+.sk.off { color: rgba(255, 150, 70, 0.22); text-shadow: none; }
+.sk.off::after { opacity: 0.2; }
+
+/* LCD type */
+.l-word { margin: 6px 0 0; font-weight: 800; font-size: clamp(50px, 15vw, 64px); line-height: 0.9; font-stretch: 125%; letter-spacing: -0.04em; color: var(--amber-hi); }
+.l-lede { margin: 18px 0 0; font-size: 19px; line-height: 1.3; font-stretch: 90%; color: var(--amber); max-width: 24ch; }
+.l-note { margin: 14px 0 0; font-size: 15px; line-height: 1.35; color: var(--amber-dim); max-width: 30ch; }
+.l-foot { position: absolute; left: 16px; right: 16px; bottom: 10px; font-size: 12px; color: var(--amber-dim); line-height: 1.3; }
+.l-h { margin: 0; font-weight: 700; font-size: 22px; line-height: 1.1; font-stretch: 105%; letter-spacing: -0.01em; color: var(--amber-hi); }
+.l-small { font-size: 12.5px; color: var(--amber-dim); }
+
+/* key/value rows */
+.kv { margin: 12px 0 0; }
+.kv div { display: grid; grid-template-columns: 74px 1fr; gap: 10px; padding: 7px 0; border-top: 1px dashed rgba(255, 150, 70, 0.18); font-size: 15.5px; }
+.kv dt { color: var(--amber-dim); }
+.kv dd { margin: 0; color: var(--amber-hi); }
+.counts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+.count { display: flex; flex-direction: column; gap: 8px; }
+.count .silk-l { font-size: 12.5px; line-height: 1.2; color: var(--amber); }
+
+/* ---------- 7-segment digits (CSS only) ---------- */
+.seg { display: inline-flex; align-items: flex-end; gap: calc(var(--h) * 0.13); filter: drop-shadow(0 0 4px rgba(255, 140, 40, 0.55)); --on: var(--amber); --off: var(--amber-off); }
+.seg.red { --on: var(--red); --off: var(--red-off); filter: drop-shadow(0 0 4px rgba(255, 50, 20, 0.7)); }
+.seg.green { --on: var(--led); --off: rgba(38, 192, 107, 0.09); filter: drop-shadow(0 0 4px rgba(38, 192, 107, 0.55)); }
+.d { --t: calc(var(--h) * 0.13); position: relative; width: calc(var(--h) * 0.54); height: var(--h); transform: skewX(-7deg); }
+.d i { position: absolute; background: var(--off); }
+.d i.on { background: var(--on); }
+.d .a, .d .g, .d .dd { left: calc(var(--t) * 0.55); right: calc(var(--t) * 0.55); height: var(--t);
+  clip-path: polygon(0 50%, calc(var(--t) / 2) 0, calc(100% - var(--t) / 2) 0, 100% 50%, calc(100% - var(--t) / 2) 100%, calc(var(--t) / 2) 100%); }
+.d .a { top: 0; } .d .g { top: calc(50% - var(--t) / 2); } .d .dd { bottom: 0; }
+.d .f, .d .b, .d .e, .d .c { width: var(--t); height: calc(50% - var(--t) * 0.6);
+  clip-path: polygon(50% 0, 100% calc(var(--t) / 2), 100% calc(100% - var(--t) / 2), 50% 100%, 0 calc(100% - var(--t) / 2), 0 calc(var(--t) / 2)); }
+.d .f, .d .b { top: calc(var(--t) * 0.55); } .d .e, .d .c { bottom: calc(var(--t) * 0.55); }
+.d .f, .d .e { left: 0; } .d .b, .d .c { right: 0; }
+.colon { position: relative; width: calc(var(--h) * 0.14); height: var(--h); }
+.colon::before, .colon::after { content: ""; position: absolute; left: 0; width: calc(var(--h) * 0.12); height: calc(var(--h) * 0.12); background: var(--on); }
+.colon::before { top: 28%; } .colon::after { top: 64%; }
+.unit { font-size: calc(var(--h) * 0.42); font-weight: 700; color: var(--on); margin-left: 2px; line-height: 1; text-shadow: none; }
+
+/* ---------- Moment 3: agents talking ---------- */
+.m3-head { position: sticky; top: -14px; z-index: 1; margin: -14px -16px 0; padding: 12px 16px 0; background: var(--lcd); }
+.m3-head::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 26px; background: linear-gradient(var(--lcd) 30%, rgba(20, 20, 19, 0)); pointer-events: none; }
+.link { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; }
+.node { font-size: 13px; line-height: 1.15; padding: 6px 8px; border: 1px solid rgba(255, 150, 70, 0.35); border-radius: 8px; color: var(--amber-hi); max-width: 128px; }
+.node.them { text-align: right; }
+.node small { display: block; font-size: 11px; color: var(--amber-dim); }
+.wire { position: relative; height: 14px; }
+.wire::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px dotted rgba(255, 150, 70, 0.35); }
+.pkt { position: absolute; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 2px; background: var(--amber-hi); box-shadow: 0 0 8px rgba(255, 170, 80, 0.9); opacity: 0; }
+.wire.ask .pkt { animation: ask 0.62s linear both; }
+.wire.yes .pkt { background: var(--led); box-shadow: 0 0 8px rgba(38, 192, 107, 0.9); animation: reply 0.5s linear both; }
+.wire.no .pkt { background: var(--amber-dim); box-shadow: none; animation: reply 0.5s linear both; }
+@keyframes ask { 0% { left: 0; opacity: 1; } 100% { left: calc(100% - 9px); opacity: 1; } }
+@keyframes reply { 0% { left: calc(100% - 9px); opacity: 1; } 100% { left: 0; opacity: 1; } }
+.q { margin: 8px 0 0; font-size: 14px; color: var(--amber); }
+.tally { display: flex; gap: 18px; align-items: flex-end; margin-top: 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(255, 150, 70, 0.16); }
+.tally .grp { display: flex; flex-direction: column; gap: 5px; }
+.log { list-style: none; margin: 14px 0 0; padding: 0; }
+.log li { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 8px 0; border-bottom: 1px dashed rgba(255, 150, 70, 0.14); animation: lcdIn 0.3s var(--ease) backwards; }
+.log .n { font-weight: 600; color: var(--amber-hi); font-size: 15px; }
+.log .a { font-size: 13px; font-weight: 700; white-space: nowrap; align-self: center; }
+.log .a.yes { color: var(--led); text-shadow: 0 0 6px rgba(38, 192, 107, 0.5); }
+.log .a.no { color: var(--amber-dim); }
+.log .a.wait { color: var(--amber-dim); animation: blink 0.7s steps(1) infinite; }
+.log .w { grid-column: 1 / -1; font-size: 13.5px; color: var(--amber); line-height: 1.3; }
+.log li.no .w, .log li.no .n { color: var(--amber-dim); }
+.log li.ev .n { color: var(--amber); }
+.done-line { margin: 12px 0 4px; font-size: 15px; color: var(--amber-hi); }
+@keyframes blink { 50% { opacity: 0.2; } }
+
+/* ---------- Moment 4: today ---------- */
+.p-top { display: flex; align-items: center; gap: 8px; }
+.p-name { margin: 10px 0 0; font-weight: 700; font-size: 29px; line-height: 1.02; font-stretch: 112%; letter-spacing: -0.02em; color: var(--amber-hi); }
+.p-meta { margin: 6px 0 0; font-size: 15px; line-height: 1.3; color: var(--amber); }
+.p-fit { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 10px 0; border-top: 1px solid rgba(255, 150, 70, 0.16); border-bottom: 1px solid rgba(255, 150, 70, 0.16); }
+.p-fit .x { font-size: 12.5px; line-height: 1.25; color: var(--amber-dim); }
+.p-fit .x b { display: block; color: var(--amber); font-weight: 600; font-size: 13.5px; }
+.p-why { margin: 12px 0 0; font-size: 16px; line-height: 1.32; color: var(--amber-hi); }
+.mot { list-style: none; margin: 10px 0 0; padding: 0; }
+.mot li { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; padding: 6px 0; font-size: 13.5px; line-height: 1.3; color: var(--amber); }
+.pips { display: inline-flex; gap: 2px; }
+.pips i { width: 5px; height: 10px; background: var(--amber-off); }
+.pips i.on { background: var(--amber); box-shadow: 0 0 4px rgba(255, 140, 40, 0.6); }
+.draft { margin: 12px 0 0; padding: 12px 0 0; border-top: 1px dashed rgba(255, 150, 70, 0.3); font-size: 16.5px; line-height: 1.42; color: var(--amber-hi); font-stretch: 92%; }
+.draft-note { margin: 10px 0 0; font-size: 12.5px; color: var(--amber-dim); }
+.prep { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--led); text-shadow: 0 0 6px rgba(38, 192, 107, 0.5); }
+.prep::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--led); }
+.flash {
+  position: absolute; left: 12px; right: 12px; bottom: 60px; z-index: 2;
+  padding: 10px 12px; border-radius: 10px;
+  background: #1f1a14; border: 1px solid rgba(255, 170, 90, 0.4);
+  font-size: 14px; line-height: 1.3; color: var(--amber-hi);
+  animation: lcdIn 0.25s var(--ease) both;
+}
+
+/* ---------- Keycaps ---------- */
+.keys { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); padding: 14px 7px 0; }
+.well { border-radius: 16px; padding: 4px; background: #bebdb7; box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.28), 0 1px 0 rgba(255, 255, 255, 0.8); }
+.cap {
+  --top: #e9e8e3; --side: #c4c3bd; --edge: #9f9e98;
+  position: relative; display: block; width: 100%;
+  height: clamp(52px, 7.2dvh, 62px);
+  border: 0; border-radius: 12px; cursor: pointer;
+  background: linear-gradient(180deg, var(--top) 0%, var(--side) 100%);
+  box-shadow: 0 6px 0 var(--edge), 0 8px 10px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  transform: translateY(-6px);
+  transition: transform 0.07s ease, box-shadow 0.07s ease, filter 0.2s;
+  touch-action: manipulation;
+}
+/* dished top face */
+.cap::before { content: ""; position: absolute; inset: 6px 8px 9px; border-radius: 8px; background: radial-gradient(120% 90% at 50% 20%, rgba(255, 255, 255, 0.35), rgba(0, 0, 0, 0.05) 80%); }
+.cap::after { content: ""; position: absolute; left: 50%; bottom: 14px; width: 12px; height: 2px; margin-left: -6px; border-radius: 1px; background: rgba(0, 0, 0, 0.22); }
+.cap.orange { --top: #ff7340; --side: #ff5a1f; --edge: #b8380a; }
+.cap.orange::after { background: rgba(0, 0, 0, 0.25); }
+.cap:active:not(:disabled), .cap.pressed { transform: translateY(-1px); box-shadow: 0 1px 0 var(--edge), 0 2px 3px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.5); }
+.cap:disabled { cursor: default; filter: saturate(0.6) brightness(0.96); }
+.cap:focus-visible, .mode:focus-visible, .reset:focus-visible, .knob:focus-visible { outline: 2.5px solid var(--orange); outline-offset: 4px; }
+.cap.orange:focus-visible { outline-color: var(--ink); }
+.cap.ready { animation: ready 1.6s ease-in-out infinite; }
+@keyframes ready { 50% { filter: brightness(1.12) drop-shadow(0 0 10px rgba(255, 90, 31, 0.55)); } }
+
+/* ---------- LED strip: tx/rx and the 9:00 routine ---------- */
+.strip-mid { flex: none; display: flex; align-items: center; gap: 14px; padding: 12px 12px 0; }
+.lamp { display: flex; align-items: center; gap: 6px; }
+.lamp i { width: 8px; height: 8px; border-radius: 50%; background: #9d9c96; box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.35); transition: background 0.12s, box-shadow 0.12s; }
+.lamp.tx.on i { background: var(--orange); box-shadow: 0 0 7px 1px rgba(255, 90, 31, 0.8); }
+.lamp.rx.on i { background: var(--led); box-shadow: 0 0 7px 1px rgba(38, 192, 107, 0.8); }
+.clock { margin-left: auto; display: flex; align-items: center; gap: 9px; }
+.clock .win { padding: 6px 8px; border-radius: 6px; background: #120d0c; box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.8); }
+.clock .silk { text-align: right; max-width: 92px; }
+
+/* ---------- Knob ---------- */
+.deck { flex: none; position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 6px 4px 4px; }
+.deck .side { display: flex; flex-direction: column; gap: 3px; }
+.deck .side.r { align-items: flex-end; text-align: right; }
+.deck .side { cursor: pointer; transition: opacity 0.25s; }
+.deck.off .side { opacity: 0.35; cursor: default; }
+.deck .side .silk b { display: block; font-size: 15px; color: var(--ink); font-weight: 600; }
+.dial { --k: clamp(112px, 17dvh, 146px); position: relative; width: calc(var(--k) + 46px); height: calc(var(--k) + 46px); display: grid; place-items: center; }
+.tick { position: absolute; left: 50%; top: 50%; width: 2px; height: 8px; margin: -4px 0 0 -1px; background: #8c8b85; border-radius: 1px; transition: background 0.15s, height 0.15s; }
+.tick.on { background: var(--orange); height: 11px; box-shadow: 0 0 5px rgba(255, 90, 31, 0.6); }
+.dial.idle .tick { background: #b3b2ac; }
+.knob {
+  position: relative; width: var(--k); height: var(--k); border-radius: 50%;
+  border: 0; padding: 0; cursor: grab; touch-action: none; background: none;
+  box-shadow: 0 14px 22px -6px rgba(0, 0, 0, 0.55), 0 4px 0 #0c0c0b, 0 0 0 5px #c9c8c2, 0 0 0 6px rgba(0, 0, 0, 0.15);
+}
+.knob:active { cursor: grabbing; }
+.knob .rot {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: repeating-conic-gradient(#2e2e2c 0deg 4deg, #151514 4deg 8deg);
+  transition: transform 0.22s var(--ease);
+}
+.knob.dragging .rot { transition: none; }
+.knob .rot::before { /* the cap */
+  content: ""; position: absolute; inset: 12%; border-radius: 50%;
+  background: #1d1d1c;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6);
+}
+.knob .rot::after { /* indicator line */
+  content: ""; position: absolute; left: 50%; top: 16%; width: 4px; height: 20%; margin-left: -2px; border-radius: 2px;
+  background: var(--orange); box-shadow: 0 0 6px rgba(255, 90, 31, 0.7);
+}
+.knob .light { /* fixed lighting that does not rotate */
+  position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background:
+    radial-gradient(70% 70% at 35% 25%, rgba(255, 255, 255, 0.22), transparent 55%),
+    radial-gradient(90% 90% at 60% 80%, rgba(0, 0, 0, 0.35), transparent 60%);
+  box-shadow: inset 0 2px 1px rgba(255, 255, 255, 0.18);
+}
+.knob[aria-disabled="true"] { cursor: default; }
+.dial-label { position: absolute; left: 0; right: 0; bottom: -2px; text-align: center; }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* more content below: fade the bottom edge so the LCD reads as scrollable */
+.lcd-body.more { -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+.lcd-body.more.end { -webkit-mask-image: none; mask-image: none; }
+@media (max-height: 720px) {
+  .strip-top { height: 42px; }
+  .dial { --k: clamp(88px, 14dvh, 120px); }
+  .cap { height: 48px; }
+  .strip-mid { padding-top: 8px; }
+  .p-fit { margin-top: 10px; padding: 6px 0; }
+  .l-lede { font-size: 17px; }
+  .p-name { font-size: 25px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="device" id="device">
+    <span class="screw tl" aria-hidden="true"></span><span class="screw tr" aria-hidden="true"></span>
+    <span class="screw bl" aria-hidden="true"></span><span class="screw br" aria-hidden="true"></span>
+
+    <div class="strip-top">
+      <span class="mark" aria-label="ReiNet"><i></i>ReiNet</span>
+      <nav class="modes" aria-label="Momentos">
+        <button class="mode" data-m="1"><span class="ld"></span><span class="silk">entrar</span></button>
+        <button class="mode" data-m="2"><span class="ld"></span><span class="silk">tú</span></button>
+        <button class="mode" data-m="3"><span class="ld"></span><span class="silk">agentes</span></button>
+        <button class="mode" data-m="4"><span class="ld"></span><span class="silk">hoy</span></button>
+      </nav>
+      <button class="reset" id="reset" aria-label="Reiniciar"><span></span></button>
+    </div>
+
+    <div class="bezel">
+      <div class="lcd boot" id="lcd">
+        <div class="lcd-status" id="status"></div>
+        <div class="lcd-body" id="body" aria-live="polite"></div>
+        <div class="softkeys" id="softkeys" aria-hidden="true">
+          <div class="sk off"></div><div class="sk off"></div><div class="sk off"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="keys">
+      <div class="well"><button class="cap" id="k0"></button></div>
+      <div class="well"><button class="cap" id="k1"></button></div>
+      <div class="well"><button class="cap orange" id="k2"></button></div>
+    </div>
+
+    <div class="strip-mid">
+      <span class="lamp tx" id="tx"><i></i><span class="silk">pregunta</span></span>
+      <span class="lamp rx" id="rx"><i></i><span class="silk">responde</span></span>
+      <div class="clock" title="Tu agente vuelve a mirar cada mañana a las 9:00">
+        <span class="silk">vuelve a mirar cada mañana</span>
+        <span class="win" id="clock"></span>
+      </div>
+    </div>
+
+    <div class="deck">
+      <div class="side" aria-hidden="true"><span class="silk">gira o toca<b>anterior</b></span></div>
+      <div class="dial idle" id="dial">
+        <button class="knob" id="knob" role="slider" aria-label="A quién escribir" aria-disabled="true">
+          <span class="rot" id="rot"></span><span class="light"></span>
+        </button>
+      </div>
+      <div class="side r" aria-hidden="true"><span class="silk">gira o toca<b>siguiente</b></span></div>
+    </div>
+  </div>
+  <span class="stage-tag">reinet rn-1, consola</span>
+</div>
+
+<script src="../../app/data.js"></script>
+<script src="../../app/fotos.js"></script>
+<script>
+(() => {
+  "use strict";
+  const R = window.REINET;
+  const feed = R.feeds[R.demo];
+  const me = feed.quien;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const first = (n) => String(n).split(" ")[0];
+  const cap1 = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+  /* ---------- Data: who the agent asks, who says yes ---------- */
+  const DECK_ORDER = ["reactivar", "conocer", "rutas", "eventos"];
+  const DECK_NAME = { reactivar: "reactivar", conocer: "conocer", rutas: "ruta", eventos: "evento" };
+  const ACTION = { reactivar: "Proponer un café", conocer: "Escribirle", rutas: "Escribirle", eventos: "Apuntarme" };
+
+  // The reason the other agent gives: por_que, or the strongest checked motive when por_que
+  // only repeats it in lower case ("Motivo para escribir hoy: ...").
+  function reason(card) {
+    const p = card.por_que || "";
+    if (/^Motivo para escribir hoy:/i.test(p) && card.motivos && card.motivos.length) {
+      const m = card.motivos.slice().sort((a, b) => b.peso - a.peso)[0];
+      return m.texto;
+    }
+    return cap1(p);
+  }
+
+  // On the today card the headline must add something: when the reason is already one of the
+  // motives listed below it, show the card's own headline instead (e.g. "Hace 1-3 años que no habláis").
+  function why(card) {
+    const r = reason(card);
+    return card.motivos.some((m) => m.texto === r) && card.titular ? card.titular : r;
+  }
+
+  const people = [];
+  const seen = new Set();
+  for (const d of ["reactivar", "conocer", "rutas"]) {
+    for (const c of feed.barajas[d] || []) {
+      if (seen.has(c.persona.id)) continue; // same person in two decks: the agent asks once
+      seen.add(c.persona.id);
+      people.push(c);
+    }
+  }
+  // The lowest-fit agents answer "ahora no" (two or three of them).
+  const lows = people.slice().sort((a, b) => a.encaje.pct - b.encaje.pct).slice(0, 3).map((c) => c.persona.id);
+  const lowSet = new Set(lows);
+  const events = feed.barajas.eventos || [];
+  // Today: the yes answers, in deck order (not sorted by fit), then this week's events.
+  const today = people.filter((c) => !lowSet.has(c.persona.id)).concat(events);
+
+  /* ---------- 7-segment ---------- */
+  const SEGS = { 0: "abcdef", 1: "bc", 2: "abged", 3: "abgcd", 4: "fgbc", 5: "afgcd", 6: "afgedc", 7: "abc", 8: "abcdefg", 9: "abcdfg", "-": "g", " ": "" };
+  function seg(str, h, cls, unit) {
+    let out = `<span class="seg ${cls || ""}" style="--h:${h}px" aria-hidden="true">`;
+    for (const ch of String(str)) {
+      if (ch === ":") { out += `<span class="colon"></span>`; continue; }
+      const on = SEGS[ch] || "";
+      out += `<span class="d">${["a", "b", "c", "dd", "e", "f", "g"].map((s) => `<i class="${s}${on.includes(s === "dd" ? "d" : s) ? " on" : ""}"></i>`).join("")}</span>`;
+    }
+    if (unit) out += `<span class="unit">${unit}</span>`;
+    return out + `</span>`;
+  }
+  const pad2 = (n) => String(n).padStart(2, "0");
+
+  /* ---------- State ---------- */
+  const S = { m: 1, idx: 0, page: "why", scan: null, scanDone: false, log: [], yes: 0, no: 0, prepared: new Set() };
+  const lcd = $("#lcd"), body = $("#body"), status = $("#status"), softkeys = $("#softkeys");
+  const keys = [$("#k0"), $("#k1"), $("#k2")];
+  const knob = $("#knob"), rot = $("#rot"), dial = $("#dial");
+  let keyFns = [null, null, null];
+  let flashTimer = 0;
+
+  function setStatus(title, right) {
+    status.innerHTML = `<span class="t">${title}</span><span class="r">${right || ""}</span>`;
+  }
+  function setBody(html) {
+    body.innerHTML = html;
+    body.scrollTop = 0;
+    body.classList.remove("in"); void body.offsetWidth; body.classList.add("in");
+    edge();
+  }
+  function edge() {
+    body.classList.toggle("more", body.scrollHeight > body.clientHeight + 4);
+    body.classList.toggle("end", body.scrollTop + body.clientHeight >= body.scrollHeight - 4);
+  }
+  body.addEventListener("scroll", edge, { passive: true });
+  addEventListener("resize", edge);
+  // Softkeys: label on the LCD edge, function on the keycap right below.
+  function setKeys(defs) {
+    defs.forEach((d, i) => {
+      const sk = softkeys.children[i];
+      sk.className = "sk" + (i === 2 ? " main" : "") + (!d || d.off ? " off" : "");
+      sk.textContent = d ? d.label : "";
+      keys[i].disabled = !d || !!d.off;
+      keys[i].setAttribute("aria-label", d ? d.label : "Sin función");
+      keys[i].classList.toggle("ready", !!(d && d.ready));
+      keyFns[i] = d && !d.off ? d.fn : null;
+    });
+  }
+  keys.forEach((k, i) => k.addEventListener("click", () => { if (keyFns[i]) keyFns[i](); }));
+
+  function setMode(m) {
+    document.querySelectorAll(".mode").forEach((b) => {
+      if (+b.dataset.m === m) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
+    });
+  }
+
+  /* ---------- Knob ---------- */
+  const SWEEP = 135;
+  const K = { n: 0, val: 0, enabled: false, onChange: null };
+  const angleFor = (i) => (K.n <= 1 ? 0 : -SWEEP + (i * 2 * SWEEP) / (K.n - 1));
+  function setKnob(n, idx, enabled, onChange) {
+    K.n = n; K.enabled = enabled; K.onChange = onChange;
+    dial.querySelectorAll(".tick").forEach((t) => t.remove());
+    for (let i = 0; i < n; i++) {
+      const a = angleFor(i), t = document.createElement("i");
+      t.className = "tick";
+      t.style.transform = `rotate(${a}deg) translateY(calc(var(--k) / -2 - 15px))`;
+      dial.appendChild(t);
+    }
+    dial.classList.toggle("idle", !enabled && n === 0);
+    dial.parentElement.classList.toggle("off", !enabled);
+    knob.setAttribute("aria-disabled", enabled ? "false" : "true");
+    knob.tabIndex = enabled ? 0 : -1;
+    turnTo(idx);
+  }
+  function turnTo(i) {
+    K.val = Math.max(0, Math.min(K.n - 1, i));
+    rot.style.transform = `rotate(${K.n ? angleFor(K.val) : -SWEEP}deg)`;
+    dial.querySelectorAll(".tick").forEach((t, j) => t.classList.toggle("on", j === K.val));
+    knob.setAttribute("aria-valuemin", "1");
+    knob.setAttribute("aria-valuemax", String(Math.max(1, K.n)));
+    knob.setAttribute("aria-valuenow", String(K.val + 1));
+  }
+  function step(i, byUser) {
+    if (!K.enabled || K.n < 2) return;
+    const next = Math.max(0, Math.min(K.n - 1, i));
+    if (next === K.val) return;
+    turnTo(next);
+    if (byUser && navigator.vibrate) { try { navigator.vibrate(8); } catch (e) {} }
+    if (K.onChange) K.onChange(next);
+  }
+  // Drag to rotate: the angle around the centre, with detents every 2*SWEEP/(n-1) degrees.
+  let drag = null;
+  const angleAt = (e, c) => (Math.atan2(e.clientX - c.x, -(e.clientY - c.y)) * 180) / Math.PI;
+  knob.addEventListener("pointerdown", (e) => {
+    if (!K.enabled) return;
+    const r = knob.getBoundingClientRect();
+    const c = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    drag = { c, last: angleAt(e, c), acc: 0, start: angleFor(K.val), moved: false, x: e.clientX };
+    knob.setPointerCapture(e.pointerId);
+    knob.classList.add("dragging");
+  });
+  knob.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const a = angleAt(e, drag.c);
+    let d = a - drag.last;
+    if (d > 180) d -= 360; if (d < -180) d += 360;
+    drag.acc += d; drag.last = a;
+    if (Math.abs(drag.acc) > 5) drag.moved = true;
+    if (!drag.moved) return;
+    const raw = Math.max(-SWEEP, Math.min(SWEEP, drag.start + drag.acc));
+    rot.style.transform = `rotate(${raw}deg)`;
+    const stepDeg = (2 * SWEEP) / (K.n - 1);
+    const i = Math.round((raw + SWEEP) / stepDeg);
+    if (i !== K.val) {
+      K.val = i;
+      dial.querySelectorAll(".tick").forEach((t, j) => t.classList.toggle("on", j === i));
+      knob.setAttribute("aria-valuenow", String(i + 1));
+      if (navigator.vibrate) { try { navigator.vibrate(8); } catch (err) {} }
+      if (K.onChange) K.onChange(i);
+    }
+  });
+  function endDrag(e) {
+    if (!drag) return;
+    knob.classList.remove("dragging");
+    const tap = !drag.moved;
+    const c = drag.c;
+    drag = null;
+    if (tap && e.type === "pointerup") step(K.val + (e.clientX < c.x ? -1 : 1), true);
+    else turnTo(K.val); // snap to the detent
+  }
+  knob.addEventListener("pointerup", endDrag);
+  knob.addEventListener("pointercancel", endDrag);
+  knob.addEventListener("keydown", (e) => {
+    if (["ArrowRight", "ArrowUp"].includes(e.key)) { e.preventDefault(); step(K.val + 1, true); }
+    if (["ArrowLeft", "ArrowDown"].includes(e.key)) { e.preventDefault(); step(K.val - 1, true); }
+    if (e.key === "Home") { e.preventDefault(); step(0, true); }
+    if (e.key === "End") { e.preventDefault(); step(K.n - 1, true); }
+  });
+  let wheelLock = 0;
+  knob.addEventListener("wheel", (e) => {
+    if (!K.enabled) return;
+    e.preventDefault();
+    if (Date.now() < wheelLock) return;
+    wheelLock = Date.now() + 120;
+    step(K.val + (e.deltaY > 0 ? 1 : -1), true);
+  }, { passive: false });
+  // The side labels are part of the control too: tap them to step.
+  // (only while the knob is live; aria-hidden because the knob itself is the accessible control)
+  document.querySelector(".deck .side:not(.r)").addEventListener("click", () => step(K.val - 1, true));
+  document.querySelector(".deck .side.r").addEventListener("click", () => step(K.val + 1, true));
+
+  /* ---------- Lamps and clock ---------- */
+  const tx = $("#tx"), rx = $("#rx");
+  const lamp = (el, on) => el.classList.toggle("on", on);
+  function clock(lit) { $("#clock").innerHTML = seg(lit ? "09:00" : "--:--", 20, "red"); }
+  function nextRound() {
+    const now = new Date(), next = new Date(now);
+    next.setHours(9, 0, 0, 0);
+    if (next <= now) next.setDate(next.getDate() + 1);
+    const mins = Math.round((next - now) / 60000);
+    const day = next.getDate() === now.getDate() ? "hoy" : "mañana";
+    return `Nueva ronda ${day} a las 9:00, en ${Math.floor(mins / 60)} h ${pad2(mins % 60)} min`;
+  }
+
+  /* ---------- Moments ---------- */
+  function go(m) {
+    stopScan();
+    S.m = m;
+    setMode(m);
+    clearTimeout(flashTimer);
+    if (m === 1) entrada();
+    if (m === 2) perfil();
+    if (m === 3) agentes();
+    if (m === 4) hoy();
+  }
+  document.querySelectorAll(".mode").forEach((b) => b.addEventListener("click", () => go(+b.dataset.m)));
+
+  // 1. Entrada
+  function entrada() {
+    setStatus("ReiNet", `<span>rn-1</span>`);
+    setBody(`
+      <h1 class="l-word">ReiNet</h1>
+      <p class="l-lede">Tu agente sabe lo que buscas. Habla con los agentes de otras personas y vuelve con a quién escribir hoy, y por qué.</p>
+      <p class="l-note">El mensaje lo escribes y lo envías tú.</p>
+      <p class="l-foot">Las personas del reto y sus respuestas son simuladas. Los eventos son reales, de Luma.</p>`);
+    setKeys([null, null, { label: `Entrar como ${me.nombre}`, fn: () => go(2), ready: true }]);
+    setKnob(0, 0, false);
+    clock(false);
+    lamp(tx, false); lamp(rx, false);
+  }
+
+  // 2. Lo que ya sé de ti
+  function perfil() {
+    const imp = feed.importado;
+    setStatus("Lo que ya sé de ti", `<span>importado</span>`);
+    setBody(`
+      <h2 class="l-h">Hola, ${esc(first(me.nombre))}.</h2>
+      <dl class="kv">
+        <div><dt>nombre</dt><dd>${esc(me.nombre)}</dd></div>
+        <div><dt>rol</dt><dd>${esc(me.rol)}</dd></div>
+        <div><dt>empresa</dt><dd>${esc(me.empresa)}</dd></div>
+        <div><dt>ciudad</dt><dd>${esc(me.ciudad)}</dd></div>
+      </dl>
+      <div class="counts">
+        <div class="count"><span data-count="${imp.experiencias}"></span><span class="silk-l">experiencias</span></div>
+        <div class="count"><span data-count="${imp.contactos}"></span><span class="silk-l">contactos</span></div>
+        <div class="count"><span data-count="${imp.empresas_objetivo}"></span><span class="silk-l">empresas objetivo</span></div>
+      </div>
+      <p class="l-small" style="margin-top:14px">Lo saco de tu perfil. Puedes corregirlo cuando quieras.</p>`);
+    // count up, one frame per unit
+    body.querySelectorAll("[data-count]").forEach((el) => {
+      const target = +el.dataset.count;
+      if (reduce) { el.innerHTML = seg(pad2(target), 40); return; }
+      let n = 0;
+      el.innerHTML = seg("00", 40);
+      const t = setInterval(() => { n++; el.innerHTML = seg(pad2(Math.min(n, target)), 40); if (n >= target) clearInterval(t); }, 90);
+    });
+    setKeys([{ label: "Atrás", fn: () => go(1) }, null, { label: "Buscar a quién escribir", fn: () => go(3), ready: true }]);
+    setKnob(0, 0, false);
+    clock(false);
+  }
+
+  // 3. Tu agente está hablando con otros agentes (scripted: marked "simulado")
+  function agentes() {
+    setStatus("Tu agente habla con otros agentes", `<span class="tag">simulado</span>`);
+    setBody(`
+      <div class="m3-head">
+      <div class="link">
+        <div class="node">tu agente<small>de ${esc(me.nombre)}</small></div>
+        <div class="wire" id="wire"><span class="pkt"></span></div>
+        <div class="node them" id="them">agente de<small>…</small></div>
+      </div>
+      <p class="q">¿Tiene sentido que ${esc(first(me.nombre))} te escriba esta semana?</p>
+      <div class="tally">
+        <div class="grp"><span id="tyes"></span><span class="l-small">dicen que sí</span></div>
+        <div class="grp"><span id="tno"></span><span class="l-small">ahora no</span></div>
+        <div class="grp" style="margin-left:auto;text-align:right"><span id="tall"></span><span class="l-small">preguntados</span></div>
+      </div>
+      </div>
+      <ul class="log" id="log"></ul>
+      <p class="done-line" id="doneLine" hidden></p>`);
+    setKnob(people.length, 0, false);
+    clock(false);
+    if (S.scanDone) { renderTally(people.length); S.log.forEach(addLogRow); finishScan(false); return; }
+    S.log = []; S.yes = 0; S.no = 0;
+    renderTally(0);
+    setKeys([{ label: "Atrás", fn: () => go(2) }, { label: "Saltar", fn: skipScan }, { label: "Ver hoy", off: true }]);
+    runScan();
+  }
+  function renderTally(asked) {
+    $("#tyes").innerHTML = seg(pad2(S.yes), 30, "green");
+    $("#tno").innerHTML = seg(pad2(S.no), 30);
+    $("#tall").innerHTML = seg(pad2(asked), 30);
+  }
+  function entryFor(c) {
+    const no = lowSet.has(c.persona.id);
+    return { name: c.persona.nombre, where: c.persona.empresa, no, pct: c.encaje.pct, why: no ? `Encaje ${c.encaje.pct} %. Mejor en otro momento.` : reason(c) };
+  }
+  function addLogRow(e) {
+    const log = $("#log"); if (!log) return null;
+    const li = document.createElement("li");
+    if (e.ev) {
+      li.className = "ev";
+      li.innerHTML = `<span class="n">${esc(e.name)}</span><span class="a yes">${e.count} eventos</span><span class="w">${esc(e.why)}</span>`;
+    } else {
+      li.className = e.no ? "no" : "yes";
+      li.innerHTML = `<span class="n">${esc(e.name)}, ${esc(e.where)}</span><span class="a ${e.no ? "no" : "yes"}">${e.no ? "ahora no" : `sí, encaje ${e.pct} %`}</span><span class="w">${esc(e.why)}</span>`;
+    }
+    log.appendChild(li);
+    return li;
+  }
+  const sleep = (ms, tok) => new Promise((res, rej) => { const t = setTimeout(() => (tok.dead ? rej(0) : res()), ms); tok.timers.push(t); });
+  async function runScan() {
+    const tok = { dead: false, timers: [], fast: false };
+    S.scan = tok;
+    const log = $("#log"), wire = $("#wire"), them = $("#them");
+    try {
+      await sleep(reduce ? 0 : 500, tok);
+      for (let i = 0; i < people.length; i++) {
+        const c = people[i], e = entryFor(c);
+        const quick = tok.fast || reduce;
+        // ask: the knob turns one detent by itself, tx lights, a packet crosses the wire
+        turnTo(i);
+        them.innerHTML = `agente de<small>${esc(c.persona.nombre)}</small>`;
+        lamp(tx, true);
+        if (!quick) { wire.className = "wire"; void wire.offsetWidth; wire.className = "wire ask"; }
+        const li = document.createElement("li");
+        li.innerHTML = `<span class="n">${esc(e.name)}, ${esc(e.where)}</span><span class="a wait">preguntando</span>`;
+        log.appendChild(li);
+        body.scrollTo({ top: body.scrollHeight, behavior: quick ? "auto" : "smooth" });
+        await sleep(quick ? 0 : 700, tok);
+        lamp(tx, false);
+        // reply
+        li.remove();
+        if (e.no) S.no++; else S.yes++;
+        S.log.push(e);
+        addLogRow(e);
+        lamp(rx, !e.no);
+        if (!quick) { wire.className = "wire"; void wire.offsetWidth; wire.className = "wire " + (e.no ? "no" : "yes"); }
+        renderTally(i + 1);
+        body.scrollTo({ top: body.scrollHeight, behavior: quick ? "auto" : "smooth" });
+        await sleep(quick ? 0 : 520, tok);
+        lamp(rx, false);
+      }
+      if (events.length) {
+        const ev = { ev: true, count: events.length, name: "Luma, eventos de esta semana", why: events.map((x) => x.evento.nombre).join(" y ") };
+        S.log.push(ev); addLogRow(ev);
+      }
+      finishScan(true);
+    } catch (err) { /* stopped: the user left the moment */ }
+  }
+  function skipScan() { if (S.scan) { S.scan.fast = true; S.scan.timers.forEach(clearTimeout); const tok = S.scan; tok.dead = true; finishAll(); } }
+  // Skip: complete the log instantly from the data.
+  function finishAll() {
+    S.scan = null;
+    S.yes = 0; S.no = 0; S.log = [];
+    people.forEach((c) => { const e = entryFor(c); if (e.no) S.no++; else S.yes++; S.log.push(e); });
+    if (events.length) S.log.push({ ev: true, count: events.length, name: "Luma, eventos de esta semana", why: events.map((x) => x.evento.nombre).join(" y ") });
+    $("#log").innerHTML = "";
+    S.log.forEach(addLogRow);
+    renderTally(people.length);
+    finishScan(true);
+  }
+  function finishScan(scroll) {
+    S.scan = null; S.scanDone = true;
+    lamp(tx, false); lamp(rx, false);
+    turnTo(people.length - 1);
+    const wire = $("#wire"); if (wire) wire.className = "wire";
+    const them = $("#them"); if (them) them.innerHTML = `otros agentes<small>ronda terminada</small>`;
+    const dl = $("#doneLine");
+    if (dl) { dl.hidden = false; dl.textContent = `${S.yes} dicen que sí. ${S.no}, ahora no. Te los traigo con el porqué.`; }
+    if (scroll) body.scrollTo({ top: body.scrollHeight, behavior: reduce ? "auto" : "smooth" });
+    setKeys([{ label: "Atrás", fn: () => go(2) }, null, { label: "Ver hoy", fn: () => go(4), ready: true }]);
+  }
+  function stopScan() {
+    if (S.scan) { S.scan.dead = true; S.scan.timers.forEach(clearTimeout); S.scan = null; }
+    lamp(tx, false); lamp(rx, false);
+  }
+
+  // 4. Hoy
+  function hoy() {
+    if (!S.scanDone) { S.scanDone = true; S.yes = people.length - lowSet.size; S.no = lowSet.size; S.log = []; people.forEach((c) => S.log.push(entryFor(c))); if (events.length) S.log.push({ ev: true, count: events.length, name: "Luma, eventos de esta semana", why: events.map((x) => x.evento.nombre).join(" y ") }); }
+    S.page = "why";
+    clock(true);
+    setKnob(today.length, S.idx, true, (i) => { S.idx = i; S.page = "why"; showCard(); });
+    showCard();
+  }
+  function fmtDate(iso) {
+    const d = new Date(iso);
+    return d.toLocaleString("es-ES", { timeZone: "Europe/Madrid", weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+  }
+  function showCard() {
+    const c = today[S.idx];
+    const isEv = !!c.evento;
+    const name = isEv ? c.evento.nombre : c.persona.nombre;
+    const meta = isEv
+      ? `${cap1(fmtDate(c.evento.inicio))}. ${c.evento.lugar}, ${c.evento.inscritos} inscritos.`
+      : `${c.persona.rol}, ${c.persona.empresa}. ${c.persona.ciudad}.`;
+    const done = S.prepared.has(c.id);
+    setStatus("Hoy", seg(pad2(S.idx + 1), 15) + `<span>de ${today.length}</span>`);
+    knob.setAttribute("aria-valuetext", `${name}, ${S.idx + 1} de ${today.length}`);
+    const top = `<div class="p-top"><span class="tag">${DECK_NAME[c.baraja]}</span>${done ? `<span class="prep">${isEv ? "guardado" : "borrador listo"}</span>` : ""}</div>`;
+    if (S.page === "why") {
+      const maxPeso = Math.max(...c.motivos.map((m) => m.peso), 4);
+      setBody(`${top}
+        <h2 class="p-name">${esc(name)}</h2>
+        <p class="p-meta">${esc(meta)}</p>
+        <div class="p-fit">${seg(String(c.encaje.pct), 34, "", "%")}<span class="x"><b>encaje</b>lo calcula el código con los motivos comprobados, no la IA</span></div>
+        <p class="p-why">${esc(why(c))}</p>
+        <ul class="mot">${c.motivos.map((m) => `<li><span>${esc(m.texto)}</span><span class="pips" aria-label="peso ${m.peso}">${Array.from({ length: maxPeso }, (_, j) => `<i class="${j < m.peso ? "on" : ""}"></i>`).join("")}</span></li>`).join("")}</ul>
+        <p class="l-small" style="margin-top:10px">${esc(nextRound())}.</p>`);
+    } else {
+      setBody(`${top}
+        <h2 class="p-name" style="font-size:22px">${isEv ? "Tu nota para apuntarte" : `Borrador para ${esc(first(name))}`}</h2>
+        <p class="draft">${esc(c.primer_paso.mensaje)}</p>
+        <p class="draft-note">${isEv ? "Te apuntas tú, en Luma." : "Lo ha preparado tu agente. Lo cambias si quieres y lo envías tú."}</p>`);
+    }
+    const action = ACTION[c.baraja];
+    setKeys([
+      { label: "Atrás", fn: () => go(3) },
+      { label: S.page === "why" ? "Ver borrador" : "Ver por qué", fn: () => { S.page = S.page === "why" ? "draft" : "why"; showCard(); } },
+      { label: action, fn: () => act(c, isEv, name) },
+    ]);
+  }
+  async function act(c, isEv, name) {
+    let copied = false;
+    try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(c.primer_paso.mensaje); copied = true; } } catch (e) {}
+    S.prepared.add(c.id);
+    showCard();
+    const msg = isEv
+      ? `Guardado. Te apuntas tú en Luma; el enlace va en la nota.`
+      : `${copied ? "Borrador copiado" : "Borrador listo"} para ${first(name)}. Lo envías tú, desde tu correo. Nada sale sin ti.`;
+    const f = document.createElement("div");
+    f.className = "flash"; f.setAttribute("role", "status"); f.textContent = msg;
+    lcd.appendChild(f);
+    clearTimeout(flashTimer);
+    flashTimer = setTimeout(() => f.remove(), 3200);
+  }
+
+  /* ---------- Restart ---------- */
+  $("#reset").addEventListener("click", () => {
+    stopScan();
+    lcd.querySelectorAll(".flash").forEach((f) => f.remove());
+    Object.assign(S, { idx: 0, page: "why", scanDone: false, log: [], yes: 0, no: 0, prepared: new Set() });
+    lcd.classList.remove("boot"); void lcd.offsetWidth; lcd.classList.add("boot");
+    go(1);
+  });
+
+  go(1);
+})();
+</script>
+</body>
+</html>

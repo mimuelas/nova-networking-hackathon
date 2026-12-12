@@ -96,7 +96,7 @@ Se simula y se dice: la respuesta de la persona al aprobar la presentación, y e
 
 ## 9. Por decidir entre los tres
 
-- Nombre del producto.
+- ~~Nombre del producto~~: ReiNet (12/12).
 - Precio por presentación aceptada.
-- Quién del equipo es el protagonista del ejemplo de la sala.
-- Con qué se programa la página y quién hace cada pieza de la sección 6.
+- ~~Protagonista~~: la historia se cuenta con Alex, que es fundador (12/12). Falta saber qué busca ahora.
+- ~~Con qué se programa~~: Next.js en Vercel, en `web/` (12/12). Quién hace cada pieza de la sección 6 sigue abierto.

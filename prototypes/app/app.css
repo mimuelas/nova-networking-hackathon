@@ -732,3 +732,14 @@ textarea.field { min-height: 150px; margin-top: var(--sp-3_5); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- login: Sign in with Google (viewLogin in app.js) ---------- */
+.login .login-lede { margin: 12px auto 0; max-width: 21em; font-size: 17px; line-height: 1.35; color: var(--ink-2); }
+/* Google renders its own button inside; this only reserves the space and centres it. */
+.gsi { margin-top: calc(18px + 9vh); min-height: 44px; display: grid; justify-items: center; align-content: start; gap: 14px; }
+.gsi-wait { font-size: 14px; color: var(--grey); line-height: 44px; }
+.gsi-err { margin: 0; font-size: 15px; color: var(--ink); }
+.start .foot.note .linkish { font-weight: 500; color: inherit; }
+.start .foot.acct { margin-top: 10px; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.start .foot.acct b { color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+.acct-pic { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }

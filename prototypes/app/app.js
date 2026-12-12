@@ -96,6 +96,37 @@
 
   function go(hash) { location.hash = hash; }
 
+  // ---------- account (prototype) ----------
+  // You sign in with Google; the Google email is the account. There is no server: what Google returns
+  // (email, name, photo) stays in this browser's localStorage and is never sent anywhere.
+  // "reinet:cuentas" maps email -> profile id, "reinet:sesion" is who is signed in now.
+  const ACC = "reinet:cuentas", SES = "reinet:sesion";
+  // Page someone asked for before signing in; opened once they are in (this tab only).
+  const WANTED = "reinet:destino";
+  const readJson = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+  const accounts = () => readJson(ACC, {});
+  const session = () => readJson(SES, null);
+  // Returns the profile already linked to that email, or null when the account is new.
+  function signIn(who) {
+    const pid = accounts()[who.email] || null;
+    localStorage.setItem(SES, JSON.stringify({ email: who.email, name: who.name || "", picture: who.picture || "", pid }));
+    return pid;
+  }
+  // Called when the signed-in person picks who they are: from then on the email opens that profile.
+  function bindProfile(pid) {
+    const s = session();
+    if (!s || pid === "EMPRESA" || s.pid === pid) return;
+    const a = accounts();
+    a[s.email] = pid;
+    localStorage.setItem(ACC, JSON.stringify(a));
+    localStorage.setItem(SES, JSON.stringify({ ...s, pid }));
+  }
+  function signOut() {
+    localStorage.removeItem(SES);
+    // Otherwise Google would sign the same account back in without asking.
+    if (window.google && google.accounts) google.accounts.id.disableAutoSelect();
+  }
+
   function feedOf(pid) { return D.feeds[pid]; }
   function cardOf(pid, cardId) {
     const f = feedOf(pid);
@@ -122,10 +153,76 @@
       if (done || !document.body.contains(s)) return;
       done = true;
       s.classList.add("out");
-      setTimeout(() => go("#/entrar"), 220);
+      const me = session();
+      setTimeout(() => go(me && me.pid && feedOf(me.pid) ? `#/primero/${me.pid}` : me ? "#/entrar" : "#/acceso"), 220);
     };
     s.addEventListener("click", leave);
     setTimeout(leave, 2000);
+  }
+
+  // ---------- 00b · login: Sign in with Google; a new Google account creates the ReiNet account ----------
+  // OAuth client "ReiNet web" (Google Cloud project "reinet"). A client ID is public by design.
+  const GOOGLE_CLIENT_ID = "433788673642-9mmhn19m58cjoirq88cj1g0cevrmq8vu.apps.googleusercontent.com";
+  const GSI_SRC = "https://accounts.google.com/gsi/client";
+  let gsiLoading = null;
+  function loadGoogle() {
+    if (window.google && google.accounts && google.accounts.id) return Promise.resolve();
+    return (gsiLoading ||= new Promise((resolve, reject) => {
+      const el = document.createElement("script");
+      el.src = GSI_SRC; el.async = true;
+      el.onload = resolve;
+      el.onerror = () => { gsiLoading = null; el.remove(); reject(new Error("gsi")); };
+      document.head.appendChild(el);
+    }));
+  }
+  // Payload of the ID token Google hands to the page (base64url, UTF-8).
+  function readIdToken(jwt) {
+    const b64 = jwt.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+    const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+  function onGoogle(response) {
+    let who;
+    try { who = readIdToken(response.credential); } catch { who = null; }
+    if (!who || !who.email) return toast("Google no ha devuelto tu cuenta. Prueba otra vez.");
+    const pid = signIn({ email: String(who.email).toLowerCase(), name: who.name || who.given_name, picture: who.picture });
+    vibrate(8);
+    const wanted = sessionStorage.getItem(WANTED);
+    sessionStorage.removeItem(WANTED);
+    if (pid && feedOf(pid)) {
+      toast(`Hola de nuevo, ${first(feedOf(pid).quien.nombre)}`);
+      return go(wanted || `#/primero/${pid}`);
+    }
+    go("#/entrar");
+  }
+  function viewLogin() {
+    mount(`
+      <section class="view start login">
+        <div class="start-c">
+        ${MARK}
+        <span class="wordmark">ReiNet</span>
+        <h1 class="display">Entra en ReiNet.</h1>
+        <p class="login-lede">Con tu cuenta de Google. Si es la primera vez, creamos la tuya ahora.</p>
+        <div class="gsi" id="gsi" aria-live="polite"><span class="gsi-wait">Cargando el acceso con Google…</span></div>
+        </div>
+        <p class="foot note">De Google solo leemos tu nombre, tu correo y tu foto, y se quedan en este dispositivo. <a class="linkish" href="../privacidad/">Privacidad</a></p>
+      </section>`, "start");
+    const box = $("#gsi");
+    loadGoogle().then(() => {
+      if (!document.body.contains(box)) return;
+      google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: onGoogle, auto_select: false, ux_mode: "popup" });
+      box.textContent = "";
+      // Google draws its own button (logo, colours and text follow its brand rules); we only place it.
+      google.accounts.id.renderButton(box, {
+        type: "standard", theme: "outline", size: "large", shape: "pill", text: "continue_with",
+        logo_alignment: "left", locale: "es", width: Math.min(400, Math.max(240, box.clientWidth)),
+      });
+    }).catch(() => {
+      if (!document.body.contains(box)) return;
+      box.innerHTML = `<p class="gsi-err">No se ha podido cargar el acceso con Google. Comprueba la conexión.</p>
+        <button class="key block" type="button" id="gsi-retry">Reintentar</button>`;
+      $("#gsi-retry").addEventListener("click", viewLogin);
+    });
   }
 
   // ---------- 01 · start: search yourself among the challenge people ----------
@@ -155,6 +252,7 @@
   }
 
   function viewStart() {
+    const acct = session();
     const all = people();
     mount(`
       <section class="view start">
@@ -174,6 +272,7 @@
         </div>
         </div>
         <p class="foot"><button class="linkish" type="button" data-go="#/generando/EMPRESA">Buscar perfiles como empresa</button></p>
+        <p class="foot acct">${acct.picture ? `<img class="acct-pic" src="${esc(acct.picture)}" alt="" referrerpolicy="no-referrer">` : ""}<b>${esc(acct.email)}</b> <button class="linkish" type="button" data-go="#/salir">Cambiar</button></p>
         <p class="foot note">Datos del reto con respuestas simuladas. Eventos de Luma reales, consultados el 12/12.</p>
       </section>`, "start");
     typewriter($("#tw"));
@@ -202,6 +301,8 @@
       if (res.hidden) { res.hidden = false; res.classList.remove("in"); void res.offsetWidth; res.classList.add("in"); }
     };
     q.addEventListener("input", render);
+    // Fresh account: look the person up by the first name Google gave us, so they only have to tap themselves.
+    if (!acct.pid && acct.name && find(norm(first(acct.name))).length) { q.value = first(acct.name); render(); }
     clear.addEventListener("click", () => { q.value = ""; render(); q.focus(); });
     q.addEventListener("keydown", (e) => {
       const first_ = $(".dd-item", res);
@@ -1181,8 +1282,15 @@
   function route() {
     closeSheet(true);
     const [, view, a, b, c] = location.hash.split("/");
+    // Nothing in the app opens without a signed-in account. Only the splash and the sign-in screen are public.
+    if (view && view !== "acceso" && view !== "salir" && !session()) {
+      sessionStorage.setItem(WANTED, location.hash);
+      return go("#/acceso");
+    }
+    if (view === "acceso") return session() ? go(session().pid && feedOf(session().pid) ? `#/primero/${session().pid}` : "#/entrar") : viewLogin();
+    if (view === "salir") { signOut(); return go("#/acceso"); }
     if (view === "entrar") return viewStart();
-    if (view === "leyendo") return viewReading(a);
+    if (view === "leyendo") { bindProfile(a); return viewReading(a); }
     if (view === "herramientas") return viewTools(a);
     if (view === "conectar") return viewSummary(a);
     if (view === "aspira") return viewAim(a);
