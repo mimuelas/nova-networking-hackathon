@@ -12,7 +12,7 @@ Documento interno del equipo. Los precios son propuesta, no un dato validado.
 
 | Pieza | Dónde | Estado |
 |---|---|---|
-| MCP con 16 herramientas y un prompt | `motor/mcp_server.py` | Funciona por stdio y por HTTP. 84 tests ok |
+| MCP con 16 herramientas y un prompt | `motor/mcp_server.py` | Funciona por stdio y por HTTP. 85 tests ok en todo el proyecto |
 | Sala del hackathon por MCP | `sala_buscar`, `sala_ficha`, `sala_recomendaciones` | Real: las 47 personas |
 | Lectura de publicaciones | `leer_publicaciones`, `motor/social.py` | Sala: real, con los posts ya leídos. Instagram/LinkedIn externos: solo con `APIFY_TOKEN`, sin probar en vivo |
 | Vigía | `vigia_activar`, `vigia_novedades`, `vigia_desactivar`, `scripts/vigia.py` | Funciona. Deja el correo como borrador; envía solo con `--enviar` y SMTP |
