@@ -11,6 +11,7 @@ Y para una marca: sus anuncios activos en la biblioteca de anuncios de Meta (Api
 
 Todo bajo demanda y sin guardar. La respuesta dice qué proveedores se probaron y cuál contestó. Sin email ni teléfono.
 """
+import datetime
 import json
 import os
 import re
@@ -64,23 +65,35 @@ def _f(d, *claves):
     return next((d[c] for c in claves if d.get(c)), None)
 
 
+def _dias(iso):
+    try:
+        t = datetime.datetime.fromisoformat(str(iso).replace("Z", "+00:00"))
+        return max(0, (datetime.datetime.now(datetime.timezone.utc) - t).days)
+    except ValueError:
+        return None
+
+
+def _nom(x):
+    return x.get("name") if isinstance(x, dict) else x
+
+
 def por_unipile(url):
-    """Experiencia, estudios y posts con la cuenta de LinkedIn del usuario. Rutas de la documentación v2; los nombres de
-    los campos de la respuesta se leen con tolerancia porque no se ha visto una respuesta real (no hay cuenta conectada)."""
+    """Experiencia, estudios y posts con la cuenta de LinkedIn del usuario (API v2). Campos comprobados contra una respuesta
+    real el 12/12/2026. No se leen teléfonos ni webs personales aunque la API los devuelva."""
     cuenta = urllib.parse.quote(_cuenta())
-    p = _unipile(f"/{cuenta}/users/{urllib.parse.quote(_slug(url))}?with_sections=linkedin_*_preview")
-    nombre = _f(p, "name", "full_name") or " ".join(x for x in (p.get("first_name"), p.get("last_name")) if x)
-    exp = [{"puesto": _f(e, "position", "title"), "empresa": _f(e, "company", "company_name"), "desde": _f(e, "start", "start_date"),
-            "hasta": _f(e, "end", "end_date")} for e in (_f(p, "work_experience", "experience") or [])[:4] if isinstance(e, dict)]
-    est = [{"centro": _f(e, "school", "school_name"), "titulo": _f(e, "degree", "field_of_study")}
-           for e in (p.get("education") or [])[:3] if isinstance(e, dict)]
-    posts, uid = [], _f(p, "id", "provider_id", "user_id")
-    if uid:
-        r = _unipile(f"/{cuenta}/users/{urllib.parse.quote(str(uid))}/posts?limit={MAX_POSTS}")
-        posts = [{"texto": _f(x, "text", "content") or "", "dias": None, "cuando": _f(x, "date", "created_at", "parsed_datetime"),
-                  "fuente": "LinkedIn post", "url": _f(x, "share_url", "url")} for x in (_f(r, "data", "items") or []) if isinstance(x, dict)]
-    return {"nombre": nombre or None, "titular": p.get("headline"), "ciudad": p.get("location") if isinstance(p.get("location"), str) else None,
-            "experiencia": exp, "estudios": est, "posts": posts}
+    p = _unipile(f"/{cuenta}/users/{urllib.parse.quote(_slug(url))}?with_sections=linkedin_experience_preview&with_sections=linkedin_education_preview")
+    sp = p.get("specifics") or {}
+    exp = [{"puesto": e.get("job_title"), "empresa": _nom(e.get("company")), "desde": e.get("started_on"), "hasta": e.get("ended_on")}
+           for e in (sp.get("experience") or [])[:4] if isinstance(e, dict)]
+    est = [{"centro": _nom(e.get("school")), "titulo": e.get("degree")} for e in (sp.get("education") or [])[:3] if isinstance(e, dict)]
+    posts = []
+    if p.get("id"):
+        r = _unipile(f"/{cuenta}/users/{urllib.parse.quote(p['id'])}/posts?limit={MAX_POSTS}")
+        posts = [{"texto": x.get("text") or "", "dias": _dias(x.get("created_at")), "cuando": (x.get("created_at") or "")[:10],
+                  "fuente": "LinkedIn post", "url": (x.get("share_url") or "").split("?")[0] or None}  # sin el rastro de quién lo abrió
+                 for x in r.get("data") or [] if isinstance(x, dict) and not x.get("is_repost")]
+    return {"nombre": p.get("display_name"), "titular": p.get("description"), "ciudad": p.get("location"), "experiencia": exp, "estudios": est,
+            "seguidores": p.get("followers_count"), "posts": posts}
 
 
 # ---------- 2. Apify (posts) ----------
