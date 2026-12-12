@@ -19,9 +19,9 @@ Sin conectores, se puede pegar un prompt en cualquier chat.
 
 | Bloque | Fuentes | Por dónde |
 |---|---|---|
-| Tu gente | Gmail, Calendar u Outlook, contactos de LinkedIn, CRM o Notion, contactos del móvil | Composio; LinkedIn con la sesión del propio usuario vía Unipile, que es lo que usa Nova |
+| Tu gente | Gmail, Calendar u Outlook, contactos de LinkedIn, CRM o Notion, contactos del móvil | Conectores propios de ReiNet (OAuth directo); LinkedIn con la sesión del propio usuario vía Unipile, que es lo que usa Nova |
 | Tu trabajo | Perfil de LinkedIn (enlace), BuilderBase, GitHub, web y prensa, Nova, Shakers | público o su MCP |
-| Tus eventos | Entradas en tu correo (Luma, Eventbrite, Meetup, Tito), Luma, Eventbrite y Meetup | Gmail, público o Composio |
+| Tus eventos | Entradas en tu correo (Luma, Eventbrite, Meetup, Tito), Luma, Eventbrite y Meetup | Gmail, público o conector propio |
 | Tu voz | X, YouTube, pódcast, Instagram (solo cuentas de empresa) | público |
 
 Lo que en la demo es dato real lleva la etiqueta `real`: LinkedIn, BuilderBase, GitHub, la investigación web, Nova (en 15 personas) y Luma. El resto lleva `simulated`.
@@ -62,7 +62,7 @@ Sin datos no se rellena. Si nadie en la sala publica que invierte, la línea lo 
 |---|---|---|
 | Listas | Botón Guardar; «Write message» también te añade a la lista | real, guardado en el navegador |
 | Secuencias | Recordatorio de seguimiento a los 5 días; lo envías tú | real en la lista; el aviso, simulado |
-| Exportar o mandar al CRM | CSV real; CRM vía Composio | CSV real; CRM simulado |
+| Exportar o mandar al CRM | CSV real; CRM vía conector propio | CSV real; CRM simulado |
 | Enriquecer tu lista | Subes un CSV de nombres o enlaces de LinkedIn y cruza con la sala | real contra la sala |
 | Alertas | Señales de posts reales («we're looking for…», «I'm launching…») y reglas de alerta | señales reales; alertas simuladas |
 | Email del contacto | Cascada: lo publica la persona → dominio de su empresa → verificación con un proveedor (ContactOut, el que usa Nova) | bloqueado en la demo |

@@ -254,10 +254,10 @@
     const deep = ['ahora', 'trayectoria', 'estudios', 'skills', 'proyectos', 'hackathons', 'premios', 'charlas', 'prensa', 'publicaciones', 'posts'].reduce((n, k) => n + (d[k] || []).length, 0);
     const nova = (s.hechos || []).some((h) => h.fuente === 'Nova');
     return [
-      ['people', 'G', 'Gmail', 'who you write to and how often, plus event tickets. Never the message bodies', 'Composio', true, false, 'contacts and tickets'],
-      ['people', 'Ca', 'Google Calendar · Outlook', 'who you met and when', 'Composio', true, false, 'meetings'],
+      ['people', 'G', 'Gmail', 'who you write to and how often, plus event tickets. Never the message bodies', 'ReiNet connector', true, false, 'contacts and tickets'],
+      ['people', 'Ca', 'Google Calendar · Outlook', 'who you met and when', 'ReiNet connector', true, false, 'meetings'],
       ['people', 'in', 'LinkedIn connections', 'who you know and where they work, with your own session, at human pace', 'Unipile, the engine Nova uses', false, false, 'connections'],
-      ['people', 'Cr', 'CRM or Notion', 'the contacts you already track: HubSpot, Pipedrive, Attio, Notion', 'Composio', false, false, 'contacts'],
+      ['people', 'Cr', 'CRM or Notion', 'the contacts you already track: HubSpot, Pipedrive, Attio, Notion', 'ReiNet connector', false, false, 'contacts'],
       ['people', 'Ph', 'Phone contacts', 'a vCard you export: names and companies only', 'file upload', false, false, 'contacts'],
       ['work', 'in', 'LinkedIn profile', li ? li.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') : 'paste your profile link', 'public link', true, !!li, `${f.importado.linkedin || 0} facts`],
       ['work', 'BB', 'BuilderBase', 'your hackathon bio, written by you', 'public profile', true, true, `${(s.ofrece || []).length} offers · ${(s.busca || []).length} looking for`],
@@ -267,7 +267,7 @@
       ['work', 'S', 'Shakers', 'your freelance profile and projects', 'its MCP', false, false, 'profile'],
       ['events', 'Tk', 'Tickets in your inbox', 'Luma, Eventbrite, Meetup and Tito confirmations', 'from Gmail', true, false, 'events you go to'],
       ['events', 'L', 'Luma', `events in Madrid, checked on ${D.luma.consultado}`, 'public', true, true, `${(f.barajas.eventos || []).length} events for you`],
-      ['events', 'Mu', 'Eventbrite · Meetup', 'groups and events you follow', 'Composio', false, false, 'groups'],
+      ['events', 'Mu', 'Eventbrite · Meetup', 'groups and events you follow', 'ReiNet connector', false, false, 'groups'],
       ['voice', 'X', 'X · YouTube · podcasts', 'what you publish and who you talk to', 'public', false, false, 'posts'],
       ['voice', 'IG', 'Instagram', 'business accounts only, and only what is public', 'public', false, false, 'profile'],
     ];
@@ -291,7 +291,7 @@
       </section>
       <section class="obsec"><h2>Choose what it can read</h2>
         ${Object.entries(GR).map(([g, [t, s]]) => `<h3>${t}<small>${s}</small></h3><ul class="srcs">${SRCS.map((x, i) => x[0] === g ? `<li id="src${i}"><label><input type="checkbox" data-i="${i}"${x[5] ? ' checked' : ''}><span class="badge">${lg(x[1])}</span><span class="sx"><b>${esc(x[2])}</b><small>${esc(x[3])}</small><em>via ${esc(x[4])} ${k(x[6])}</em></span><span class="sw" aria-hidden="true"></span></label></li>` : '').join('')}</ul>`).join('')}
-        <p class="fine">Composio connects Gmail, Calendar, Notion or your CRM with one sign-in, and the same connection serves every agent you use. You can switch anything off later.</p>
+        <p class="fine">ReiNet's own connectors sign in to Gmail, Calendar, Notion or your CRM directly, read-only, with no third party in between. The same connection serves every agent you use. You can switch anything off later.</p>
       </section>
       <div class="obbar"><span id="cnt"></span><button class="go" id="read">Read my sources${ic('send')}</button></div>
     </div>`;
@@ -591,7 +591,7 @@
       setTimeout(() => URL.revokeObjectURL(a.href), 2000);
       toast('CSV downloaded');
     };
-    el.querySelector('#crm').onclick = () => toast('Simulated: it goes to HubSpot, Pipedrive or Attio via Composio');
+    el.querySelector('#crm').onclick = () => toast('Simulated: it goes to HubSpot, Pipedrive or Attio through the ReiNet connector');
     const enr = el.querySelector('#enr');
     el.querySelector('#file').onchange = async (e) => { const fl = e.target.files[0]; if (fl) enrich(enr, await fl.text()); };
     el.querySelector('#sample').onclick = () => {

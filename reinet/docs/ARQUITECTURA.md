@@ -39,14 +39,14 @@ Sobre si puede hablar con nuestro agente: sí, como Alma en Shakers. Más adelan
    (lo tuyo)    │     │     │     (lo público)             (nuestro)
    Shakers MCP ─┘     │     └──── Firecrawl + Alexandria ── motor determinista (encaje, tests)
    Nova MCP           │           (cascada de proveedores)  Claude solo redacta
-   Composio: Gmail,   │
+   Conector propio: Gmail │
    Calendar, Notion ──┘
    Luma · CSV LinkedIn
 ```
 
 - **Entradas, lo que ya es tuyo, con tu permiso:**
   - Shakers y Nova por su MCP;
-  - Gmail, Calendar o Notion a través de Composio, que da el OAuth de cientos de apps con una sola integración;
+  - Gmail, Calendar o Notion con conectores propios: OAuth directo con cada app y solo lectura, el mismo patrón que Composio pero sin depender de él;
   - el CSV de contactos que LinkedIn te deja descargar. Son tus datos, así que no hay que scrapear.
 - **Enriquecimiento, lo público:** una sola puerta, Firecrawl. Lee webs y además da acceso al catálogo Alexandria: más de 60 proveedores de personas con la misma clave (People Data Labs, Crustdata, Aviato, FullEnrich, Dropcontact…). El detalle está en FUENTES_ENRIQUECIMIENTO.md.
 - **Decisión:** nuestro motor, el de `motor/sala.py`. Es determinista, tiene tests y no gasta tokens. Claude solo escribe el mensaje.
@@ -61,7 +61,7 @@ El MCP ya existe (`motor/mcp_server.py`, con `feed`, `eventos`, `preparar_mensaj
 | Identidad | **People Data Labs** o **Crustdata** (vía Alexandria) | confirman que esa persona es quien creemos | — |
 | Señales de «por qué ahora» | **Aviato** (rondas e inversores), **PredictLeads** y **TheirStack** (quién contrata) | dan el motivo para escribir hoy | — |
 | Contacto | **FullEnrich** o **Dropcontact**, o los créditos de Nova | solo cuando el usuario decide escribir | — |
-| Apps del usuario | **Composio** | un solo OAuth para Gmail, Calendar, Notion y más | **Windsor.ai**: conecta datos de marketing y anuncios; no es lo nuestro |
+| Apps del usuario | **Conectores propios** | OAuth directo con Gmail, Calendar y Notion, solo lectura; se clona el patrón de Composio, no se usa | **Windsor.ai**: conecta datos de marketing y anuncios; no es lo nuestro |
 | Scraping a escala | ninguno por ahora | **Bright Data** y **Apify** solo si una fuente pública no tiene API | scrapear LinkedIn: Proxycurl cerró en julio de 2025 tras la demanda de LinkedIn |
 
 La regla: **una clave (Firecrawl) y una cascada.** Cuantos menos contratos con proveedores, antes llegamos.
