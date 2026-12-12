@@ -200,7 +200,6 @@ window.ReiNetVivo = (() => {
     // Step 2: your cards (the app's feed), built on the server from what was just read. With it you follow the same
     // flow as everyone else: the feed goes next to the ones of data.js and the account is tied to that person.
     FEED_ROWS.forEach((k) => { const row = $(`[data-src="${k}"]`, root); row.classList.remove("next"); row.classList.add("now"); });
-    goBox.innerHTML = `<p class="label vivo-wait"><i class="vivo-spin"></i>Calculando tus tarjetas…</p>`;
     const li = r.perfil && r.perfil.linkedin, saved = kept || (r.guardado && r.guardado.guardado);
     const args = room ? { pid: r.persona, feed: true } : saved && li ? { linkedin: li, feed: true } : { nombre: name, feed: true, ...(li ? { linkedin: li } : {}) };
     let b;
