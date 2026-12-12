@@ -90,8 +90,51 @@ window.ReiNetChat = (() => {
   }
   const secs = (ms) => (ms < 950 ? "" : ` · ${(ms / 1000).toLocaleString("es-ES", { maximumFractionDigits: 1 })} s`);
 
+  // ---------- a round of agents: one row per person, resolving live ----------
+  const FIT = { si: "Sí", quiza: "Quizá", no: "No", error: "Sin respuesta" };
+  const RANK = { si: 0, quiza: 1, no: 2, error: 3 };
+  const fitOf = (it, p) => { const a = it.answers[p.id]; return a ? (FIT[a.encaja] ? a.encaja : "error") : "wait"; };
+  // once the round is over: yes first, then maybe, then no; ties keep the order they were asked in
+  const roundOrder = (it) => (it.done ? it.personas.slice().sort((a, b) => RANK[fitOf(it, a)] - RANK[fitOf(it, b)]) : it.personas);
+  function avatar(p) {
+    const photo = /^(https?:\/\/|fotos\/[\w.-]+$)/.test(p.foto || "") ? p.foto : "";
+    const ini = H.esc(String(p.nombre || "").split(/\s+/).slice(0, 2).map((w) => w[0] || "").join("").toUpperCase());
+    return photo ? `<span class="rt-av"><img src="${H.esc(photo)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='${ini}'"></span>` : `<span class="rt-av">${ini}</span>`;
+  }
+  function roundHead(it) {
+    const n = it.personas.length, got = Object.keys(it.answers).length, yes = it.personas.filter((p) => fitOf(it, p) === "si").length;
+    const title = it.done ? `${n} agentes consultados · ${yes === 1 ? "1 dice que sí" : yes ? `${yes} dicen que sí` : "ninguno dice que sí"}` : `Tu agente está hablando con ${n} agentes`;
+    const sub = it.done ? `A la vez${secs(it.ms || 0)} · toca una fila para ver más` : got ? `${got} de ${n} ya han contestado` : "Cada conversación se resuelve aquí";
+    return `<header><span class="rt-ic">${H.lu("users", 16)}</span><span class="cc-t"><b>${H.esc(title)}</b><span>${H.esc(sub)}</span></span></header>`;
+  }
+  function roundRow(it, p, open) {
+    const { esc, lu } = H, a = it.answers[p.id], fit = fitOf(it, p), more = !!(a && (a.le_interesaria || a.como_acercarse));
+    return `<li class="rd-row ${fit}${open ? " open" : ""}" data-p="${esc(p.id)}">
+        <button class="rd-head" type="button" ${more ? `aria-expanded="${open ? "true" : "false"}"` : "disabled"}>
+          ${avatar(p)}
+          <span class="rd-who"><b>${esc(p.nombre)}</b><span>${esc(p.rol || (p.fuera ? "Fuera de la sala" : ""))}</span></span>
+          ${a ? `<span class="rd-fit">${FIT[fit]}</span>${more ? lu("chevron-down", 16) : ""}` : `<span class="spin" role="img" aria-label="Esperando a su agente"></span>`}
+        </button>
+        <p class="rd-why">${a ? esc(a.motivo) : "Su agente está contestando…"}</p>
+        ${more ? `<div class="rd-more">
+          ${a.le_interesaria ? `<p><span>Le interesaría</span>${esc(a.le_interesaria)}</p>` : ""}
+          ${a.como_acercarse ? `<p><span>Cómo acercarse</span>${esc(a.como_acercarse)}</p>` : ""}
+        </div>` : ""}
+        ${fit === "si" || fit === "quiza" ? `<div class="rd-act"><button class="key sm" type="button" data-act="msg" data-name="${esc(p.nombre)}">Preparar mensaje</button></div>` : ""}
+      </li>`;
+  }
+  function roundHtml(it) {
+    return `<article class="chat-card round${it.done ? " done" : ""}" data-round="${H.esc(it.id)}">
+      ${roundHead(it)}
+      <div class="cc-q"><span>Les pregunta</span><p class="rd-qt">${H.esc(it.pregunta)}</p></div>
+      <p class="rd-sim">Simulado · representantes construidos con datos públicos; nadie ha intervenido</p>
+      <ul class="rd-list">${roundOrder(it).map((p) => roundRow(it, p, false)).join("")}</ul>
+    </article>`;
+  }
+
   function itemHtml(it) {
     const { esc, lu } = H;
+    if (it.k === "round") return roundHtml(it);
     if (it.k === "user") return `<div class="cm user"><div class="bubble">${esc(it.text).replace(/\n/g, "<br>")}</div></div>`;
     if (it.k === "text") return `<div class="cm agent"><div class="bubble">${md(it.text)}</div></div>`;
     if (it.k === "error") return `<div class="cm agent"><div class="bubble err">${esc(it.text)}</div></div>`;
@@ -202,7 +245,10 @@ window.ReiNetChat = (() => {
     list.addEventListener("click", async (e) => {
       const idea = e.target.closest(".chat-ideas .chip");
       if (idea) return send(idea.textContent);
+      const head = e.target.closest(".rd-head");
+      if (head) { head.setAttribute("aria-expanded", head.parentNode.classList.toggle("open") ? "true" : "false"); return; }
       const b = e.target.closest("[data-act]"); if (!b) return;
+      if (b.dataset.act === "msg") { if (busy) H.toast("Tu agente sigue trabajando", "Espera a que termine y vuelve a pulsar"); return send(`Prepárame un mensaje para ${b.dataset.name}`); }
       const card = b.closest(".chat-card"), it = st.items.find((x) => x.k === "draft" && x.draft.id === card.dataset.id);
       if (!it) return;
       const d = it.draft, text = $(".cc-text", card).value;
@@ -258,8 +304,29 @@ window.ReiNetChat = (() => {
           if (owner) { Object.assign(owner.steps.find((s) => s.id === ev.id), { ok: ev.ok, ms: ev.ms }); redrawSteps(owner); }
         } else if (ev.t === "agent") { cur = { k: "peer", persona: ev.persona, pregunta: ev.pregunta, respuesta: ev.respuesta }; curEl = push(cur); waiting(true); }
         else if (ev.t === "draft") { cur = { k: "draft", draft: ev.draft }; curEl = push(cur); waiting(true); }
+        else if (ev.t === "round") { cur = { k: "round", id: ev.id, pregunta: ev.pregunta, personas: ev.personas || [], answers: {}, done: false }; curEl = push(cur); waiting(false); }
+        else if (ev.t === "round_answer") {
+          const it = st.items.find((x) => x.k === "round" && x.id === ev.id), p = it && it.personas.find((x) => x.id === ev.persona);
+          if (!p) return;
+          it.answers[p.id] = { encaja: ev.encaja, motivo: ev.motivo || "", le_interesaria: ev.le_interesaria || "", como_acercarse: ev.como_acercarse || "" };
+          const card = roundCard(it), row = card && $$(".rd-row", card).find((r) => r.dataset.p === p.id);
+          if (row) { row.outerHTML = roundRow(it, p, false); $("header", card).outerHTML = roundHead(it); }
+        } else if (ev.t === "round_done") { const it = st.items.find((x) => x.k === "round" && x.id === ev.id); if (it) { it.ms = ev.ms; closeRound(it); waiting(true); } }
         else if (ev.t === "done") { st.transcript = ev.transcript; }
         else if (ev.t === "error") { cur = { k: "error", text: ev.message || "Algo falló. Vuelve a intentarlo." }; curEl = push(cur); }
+      };
+      const roundCard = (it) => (list.isConnected ? $$(".chat-card.round", list).find((c) => c.dataset.round === it.id) : null);
+      // the round is over: whoever did not answer is marked, and the rows slide to their final order (yes, maybe, no)
+      const closeRound = (it) => {
+        it.personas.forEach((p) => { if (!it.answers[p.id]) it.answers[p.id] = { encaja: "error", motivo: "Su agente no contestó.", le_interesaria: "", como_acercarse: "" }; });
+        it.done = true;
+        const card = roundCard(it); if (!card) return;
+        const rows = $$(".rd-row", card), was = new Map(rows.map((r) => [r.dataset.p, r.getBoundingClientRect().top]));
+        card.outerHTML = roundHtml(it);
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const now = $$(".rd-row", roundCard(it));
+        now.forEach((r) => { const d = was.get(r.dataset.p) - r.getBoundingClientRect().top; if (d) { r.style.transition = "none"; r.style.transform = `translateY(${d}px)`; } });
+        requestAnimationFrame(() => requestAnimationFrame(() => now.forEach((r) => { r.style.transition = ""; r.style.transform = ""; })));
       };
       // steps lists are redrawn in place, matched by their position among the steps lists
       const redrawSteps = (owner) => {
@@ -292,6 +359,7 @@ window.ReiNetChat = (() => {
       } catch { handle({ t: "error", message: "Se cortó la conexión con tu agente. Vuelve a intentarlo." }); }
       // a tool left spinning (the stream broke) is closed as failed
       st.items.forEach((x) => { if (x.k === "steps" && x.steps.some((s) => s.ok === undefined)) { x.steps.forEach((s) => { if (s.ok === undefined) s.ok = false; }); redrawSteps(x); } });
+      st.items.forEach((x) => { if (x.k === "round" && !x.done) closeRound(x); }); // a round the stream left open
       const w = $("#chatWait"); if (w) w.remove();
       save(ck, st);
       busy = false;

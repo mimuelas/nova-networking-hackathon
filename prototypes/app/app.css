@@ -1085,7 +1085,7 @@ h1[tabindex="-1"]:focus, .sheet:focus { outline: none; }
 .chat-steps li { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-xs); color: var(--grey); }
 .chat-steps li.ok .lu { color: var(--ok-ink); }
 .chat-steps li.fail .lu { color: var(--edge-orange); }
-.chat-steps .spin { flex: none; width: 11px; height: 11px; margin: 0 1px; border-radius: 50%; border: 1.6px solid var(--line); border-top-color: var(--orange); animation: chatSpin 0.7s linear infinite; }
+.chat-steps .spin, .rd-head .spin { flex: none; width: 11px; height: 11px; margin: 0 1px; border-radius: 50%; border: 1.6px solid var(--line); border-top-color: var(--orange); animation: chatSpin 0.7s linear infinite; }
 @keyframes chatSpin { to { transform: rotate(360deg); } }
 /* cards inside the conversation: a draft to send yourself, and another person's agent answering */
 .chat-card { padding: var(--sp-4); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--soft); }
@@ -1100,6 +1100,38 @@ h1[tabindex="-1"]:focus, .sheet:focus { outline: none; }
 .cc-a ul, .cc-a ol { margin: var(--sp-2) 0 0; padding-left: var(--sp-5); }
 .chat-card.peer { background: var(--orange-wash); box-shadow: none; }
 .chat-card.peer .rt-av { background: var(--surface); }
+/* a round of agents: one row per person; each turns into yes, maybe or no as its agent answers */
+.chat-card.round { padding-bottom: var(--sp-2); }
+.rd-qt { margin: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.rd-sim { margin: var(--sp-3) 0 0; padding: var(--sp-2) var(--sp-3); border-radius: var(--sp-3); background: var(--alu-2); font-size: var(--fs-2xs); line-height: 1.35; color: var(--ink-2); }
+.rd-list { list-style: none; margin: var(--sp-1) 0 0; padding: 0; }
+.rd-row { transition: transform 0.5s var(--ease), opacity 0.3s; }
+.rd-row + .rd-row { border-top: 1px solid var(--hair); }
+.rd-head { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 44px; padding: var(--sp-3) 0 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.rd-head:disabled { cursor: default; }
+.rd-head > .lu { flex: none; margin-left: calc(-1 * var(--sp-2)); color: var(--grey-2); transition: transform 0.2s; }
+.rd-row.open .rd-head > .lu { transform: rotate(180deg); }
+.rd-head .spin { width: 14px; height: 14px; margin: 0 var(--sp-1); }
+.rd-who { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.rd-who b { font-size: var(--fs-sm); font-weight: 650; }
+.rd-who span { margin-top: 1px; font-size: var(--fs-2xs); color: var(--grey); }
+.rd-who b, .rd-who span, .rd-why { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rd-fit { flex: none; padding: 3px var(--sp-2_5); border-radius: var(--r-pill); background: var(--alu-2); color: var(--ink-2); font-size: var(--fs-2xs); font-weight: 650; animation: rdIn 0.35s var(--ease) both; }
+.rd-row.si .rd-fit { background: var(--ok-wash); color: var(--ok-ink); }
+.rd-row.no .rd-fit, .rd-row.error .rd-fit { padding-inline: 0; background: none; color: var(--grey); font-weight: 550; }
+.rd-row.no .rt-av, .rd-row.no .rd-who, .rd-row.error .rt-av, .rd-row.error .rd-who { opacity: 0.55; }
+@keyframes rdIn { from { opacity: 0; transform: scale(0.8); } }
+.rd-why { margin: var(--sp-1) 0 var(--sp-3) calc(32px + var(--sp-3)); font-size: var(--fs-xs); line-height: 1.4; color: var(--ink-2); }
+.rd-row.wait .rd-why, .rd-row.no .rd-why, .rd-row.error .rd-why { color: var(--grey); }
+.rd-row.open .rd-why { white-space: normal; }
+.rd-more { display: none; margin: 0 0 var(--sp-1) calc(32px + var(--sp-3)); }
+.rd-row.open .rd-more { display: block; }
+/* the next step: always on the rows that say yes, on a maybe once it is open; never while the round is running */
+.rd-act { display: none; margin: 0 0 var(--sp-3_5) calc(32px + var(--sp-3)); }
+.round.done .rd-row.si .rd-act, .round.done .rd-row.open .rd-act { display: block; }
+.rd-act .key.sm { min-height: 38px; --ledge: 2px; font-size: var(--fs-xs); }
+.rd-more p { margin: 0 0 var(--sp-2_5); font-size: var(--fs-xs); line-height: 1.4; }
+.rd-more p span { display: block; font-size: var(--fs-2xs); color: var(--grey); }
 .chat-card textarea.cc-text { min-height: 96px; margin-top: var(--sp-3); font-size: var(--fs-md); background: var(--alu-3); }
 .chat-card textarea.cc-text[readonly] { color: var(--ink-2); }
 .cc-facts { margin-top: var(--sp-2_5); }
@@ -1134,7 +1166,7 @@ h1[tabindex="-1"]:focus, .sheet:focus { outline: none; }
 .set-real .set-row + .set-row, .set-real + .set-row { border-top: 1px solid var(--hair); }
 .set-real .key.sm { min-height: 36px; --ledge: 0px; border-color: var(--line); gap: var(--sp-1); }
 .set-real .key.sm.on { background: var(--ok-wash); color: var(--ok-ink); border-color: transparent; }
-@media (prefers-reduced-motion: reduce) { .bubble.wait span, .chat-steps .spin { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .bubble.wait span, .chat-steps .spin, .rd-head .spin, .rd-fit { animation: none; } .rd-row, .rd-head > .lu { transition: none; } }
 
 /* ---------- Live lookup of anyone (vivo.js) ---------- */
 .dd-item.live .live-av { display: grid; place-items: center; background: var(--orange); color: var(--ink); }

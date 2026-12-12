@@ -56,10 +56,22 @@ async function handle(req, updateId, chatId, msg, text) {
   const saved = await getState(owner.user_id, "chat:telegram");
   const messages = [...((saved && Array.isArray(saved.transcript) && saved.transcript) || []), { role: "user", content: text.slice(0, 4000) }];
   const parts = []; // what goes back, in the order the agent produced it
+  const rounds = {}; // rounds of agents in progress: id -> { pregunta, personas, answers }
   const emit = (e) => {
     if (e.t === "text") { if (typeof parts[parts.length - 1] === "string") parts[parts.length - 1] += e.d; else parts.push(e.d); }
     else if (e.t === "tool") telegram("sendChatAction", { chat_id: chatId, action: "typing" }).catch(() => {});
     else if (e.t === "agent") parts.push({ block: `Agente de ${e.persona.nombre} (simulado, solo con sus datos públicos; ${e.persona.nombre.split(" ")[0]} no ha intervenido):\n${e.respuesta}` });
+    else if (e.t === "round") rounds[e.id] = { pregunta: e.pregunta, personas: e.personas || [], answers: {} };
+    else if (e.t === "round_answer") { if (rounds[e.id]) rounds[e.id].answers[e.persona] = e; }
+    else if (e.t === "round_done" && rounds[e.id]) {
+      const r = rounds[e.id];
+      const who = (fit) => r.personas.filter((p) => (r.answers[p.id] || { encaja: "error" }).encaja === fit);
+      const why = (fit) => who(fit).map((p) => `
+- ${p.nombre}: ${r.answers[p.id].motivo}`).join(""); // yes and maybe carry their reason
+      const names = (fit) => who(fit).map((p) => p.nombre).join(" · ");
+      const lines = [["Sí", why("si")], ["Quizá", why("quiza")], ["No", names("no") && ` ${names("no")}`], ["Sin respuesta", names("error") && ` ${names("error")}`]].filter(([, v]) => v).map(([k, v]) => `${k}:${v}`);
+      parts.push({ block: `He preguntado a la vez a los agentes de ${r.personas.length} personas: ${r.pregunta}\n\n${lines.join("\n\n")}\n\n(Simulado: representantes construidos con datos públicos; nadie ha intervenido.)` });
+    }
     else if (e.t === "draft") parts.push({ block: `Borrador para ${e.draft.para_nombre}${e.draft.para_email ? ` (${e.draft.para_email})` : ""}${e.draft.asunto ? `\nAsunto: ${e.draft.asunto}` : ""}\n\n${e.draft.texto}\n\n(Lo envías tú.)` });
   };
   const proto = req.headers["x-forwarded-proto"] || "http";
