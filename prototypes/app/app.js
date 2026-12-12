@@ -1261,8 +1261,8 @@
     const slots = isCafe ? freeSlots() : [];
     // a message or a café proposal can nudge again if there is no answer: 1 to 3 reminders, and how often
     const FREQ = [["3d", "Cada 3 días"], ["1s", "Cada semana"], ["2s", "Cada 2 semanas"]];
-    const st = { slot: 0, edited: false, rem: 2, freq: "1s" };
-    const remSays = () => `${st.rem} recordatorio${st.rem > 1 ? "s" : ""}, ${FREQ.find((x) => x[0] === st.freq)[1].toLowerCase()}`;
+    const st = { slot: 0, edited: false, remOn: true, rem: 2, freq: "1s" };
+    const remSays = () => (st.remOn ? `${st.rem} recordatorio${st.rem > 1 ? "s" : ""}, ${FREQ.find((x) => x[0] === st.freq)[1].toLowerCase()}` : "sin recordatorios");
     const text = () => {
       if (!isCafe) return base;
       const m = /café/i.test(base) ? base : base.replace(/\s*$/, " ¿Te apetece un café de 20 minutos?");
@@ -1280,12 +1280,20 @@
         <span class="label">Escrito como escribes tú. Cámbialo lo que quieras.</span>
         <textarea class="field" id="draft" aria-label="Mensaje">${esc(text())}</textarea>
       </div>
-      <div class="section"><span class="label">Recordatorios si no contesta</span>
-        <div class="rem">
-          <div class="seg" id="remN" role="group" aria-label="Cuántos recordatorios">${[1, 2, 3].map((n) => `<button class="seg-b" type="button" data-n="${n}" aria-pressed="${n === st.rem}">${n}</button>`).join("")}</div>
-          <div class="chips" id="remF" role="group" aria-label="Cada cuánto">${FREQ.map(([k, t]) => `<button class="chip" type="button" data-f="${k}" aria-pressed="${k === st.freq}">${t}</button>`).join("")}</div>
-          <p class="rem-says">${lu("bell", 16)}<span><b id="remSays">${esc(remSays())}</b> · solo si no contesta, y paran en cuanto responda.</span></p>
-        </div></div>
+      <!-- reminders are optional: one quiet row with a switch; how many and how often stay folded under "Cambiar" -->
+      <div class="rem-box">
+        <div class="rem-row">
+          <span class="rem-ic">${lu("bell", 16)}</span>
+          <label class="rem-t" for="remOn"><b>Recordarle si no contesta</b><span id="remSays">${esc(remSays())}</span></label>
+          <input class="switch" type="checkbox" role="switch" id="remOn" ${st.remOn ? "checked" : ""}>
+        </div>
+        <button class="linkish rem-edit" type="button" id="remEdit" aria-expanded="false" aria-controls="remOpts">Cambiar</button>
+        <div class="rem" id="remOpts" hidden>
+          <div class="seg sm" id="remN" role="group" aria-label="Cuántos recordatorios">${[1, 2, 3].map((n) => `<button class="seg-b" type="button" data-n="${n}" aria-pressed="${n === st.rem}">${n}</button>`).join("")}</div>
+          <div class="chips sm" id="remF" role="group" aria-label="Cada cuánto">${FREQ.map(([k, t]) => `<button class="chip" type="button" data-f="${k}" aria-pressed="${k === st.freq}">${t}</button>`).join("")}</div>
+          <p class="rem-note">Paran en cuanto responda.</p>
+        </div>
+      </div>
       ${isCafe ? `<div class="section"><span class="label">Huecos libres en tu calendario</span>
         <div class="chips" id="slots">${slots.map((x, k) => `<button class="chip" type="button" data-slot="${k}" aria-pressed="${k === st.slot}">${esc(x.chip)}</button>`).join("")}</div></div>` : ""}
       <div class="actions-in col"><button class="key primary block" type="button" id="send">Enviar</button><button class="key quiet ghost block" type="button" id="keep">Seguir viendo</button></div>`);
@@ -1309,15 +1317,27 @@
       };
       $("#remN", sh).addEventListener("click", pickRem("n", "rem", Number));
       $("#remF", sh).addEventListener("click", pickRem("f", "freq", String));
+      const edit = $("#remEdit", sh), opts = $("#remOpts", sh);
+      edit.addEventListener("click", () => {
+        opts.hidden = !opts.hidden;
+        edit.setAttribute("aria-expanded", String(!opts.hidden));
+        edit.textContent = opts.hidden ? "Cambiar" : "Listo";
+      });
+      $("#remOn", sh).addEventListener("change", (e) => {
+        st.remOn = e.target.checked;
+        edit.hidden = !st.remOn;
+        if (!st.remOn) { opts.hidden = true; edit.setAttribute("aria-expanded", "false"); edit.textContent = "Cambiar"; }
+        $("#remSays", sh).textContent = remSays();
+      });
     }
     $("#keep", sh).addEventListener("click", () => closeSheet());
     $("#send", sh).addEventListener("click", () => {
       if (!ta.value.trim()) { ta.focus(); return; }
       vibrate(12);
       const how = ch.kind === "email" ? "por correo" : "por LinkedIn";
-      state.sent.push({ pid, kind: isCafe ? "cafe" : "mensaje", id: p.id, name: p.nombre, at: now(), sub: isCafe ? `${how}, para ${slots[st.slot].says}, con ${remSays()}` : `${how}, con ${remSays()}` });
+      state.sent.push({ pid, kind: isCafe ? "cafe" : "mensaje", id: p.id, name: p.nombre, at: now(), sub: isCafe ? `${how}, para ${slots[st.slot].says}, ${st.remOn ? `con ${remSays()}` : remSays()}` : `${how}, ${st.remOn ? `con ${remSays()}` : remSays()}` });
       toast(isCafe ? `Café propuesto a ${first(p.nombre)}` : `Mensaje enviado a ${first(p.nombre)}`,
-        isCafe ? `${how[0].toUpperCase()}${how.slice(1)}, para ${slots[st.slot].says}` : `${how[0].toUpperCase()}${how.slice(1)}, con ${remSays()} si no contesta`, "check");
+        isCafe ? `${how[0].toUpperCase()}${how.slice(1)}, para ${slots[st.slot].says}` : `${how[0].toUpperCase()}${how.slice(1)}, ${st.remOn ? `con ${remSays()} si no contesta` : "sin recordatorios"}`, "check");
       closeSheet();
       after && after();
     });

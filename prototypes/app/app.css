@@ -996,9 +996,20 @@ h1[tabindex="-1"]:focus, .sheet:focus { outline: none; }
 
 /* reminders: how many (a segmented 1-2-3) and how often */
 .rem { display: flex; flex-direction: column; gap: var(--sp-2_5); margin-top: var(--sp-2); }
-.rem-says { display: flex; align-items: flex-start; gap: var(--sp-2); margin: 0; font-size: var(--fs-xs); color: var(--grey); line-height: 1.4; }
-.rem-says svg { flex: none; margin-top: 1px; color: var(--ink-2); }
-.rem-says b { color: var(--ink); font-weight: 600; }
+/* reminders: one quiet row (bell, what it does, a switch); the options fold under "Cambiar" */
+.rem-box { margin-top: var(--sp-4); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); background: var(--surface); }
+.rem-row { display: flex; align-items: center; gap: var(--sp-3); }
+.rem-ic { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--alu-2); color: var(--ink-2); }
+.rem-t { flex: 1; min-width: 0; cursor: pointer; }
+.rem-t b, .rem-t span { display: block; }
+.rem-t b { font-size: var(--fs-sm); font-weight: 600; }
+.rem-t span { margin-top: 1px; font-size: var(--fs-xs); color: var(--grey); }
+.rem-edit { display: inline-block; margin: var(--sp-1) 0 0 44px; font-size: var(--fs-xs); }
+.rem-box .rem { margin-top: var(--sp-3); padding-top: var(--sp-3); border-top: 1px solid var(--hair); }
+.seg.sm .seg-b { min-width: 40px; height: 30px; font-size: var(--fs-sm); }
+.chips.sm { gap: var(--sp-1_5); }
+.chips.sm .chip { min-height: 38px; padding: var(--sp-1_5) var(--sp-3); font-size: var(--fs-xs); }
+.rem-note { margin: 0; font-size: var(--fs-2xs); color: var(--grey); }
 .sheet .section .field { margin-top: var(--sp-2); }
 .seg { align-self: flex-start; display: inline-flex; gap: 2px; padding: 4px; border-radius: var(--r-pill); background: var(--alu-1); }
 .seg-b { min-width: 48px; height: 36px; border: 0; border-radius: var(--r-pill); background: transparent; color: var(--ink-2); font: inherit; font-weight: 600; cursor: pointer; transition: background 0.25s var(--ease-glide), color 0.25s; }
