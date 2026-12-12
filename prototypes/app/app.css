@@ -601,7 +601,10 @@ textarea.field { min-height: 150px; margin-top: var(--sp-3_5); }
 .aim-pills .chip { padding: var(--sp-2_5) var(--sp-4); font-size: var(--fs-md); border-color: transparent; }
 .aim-pills .chip[aria-pressed="true"] { background: var(--ink); color: var(--alu-2); border-color: var(--ink); }
 .sug { margin-left: var(--sp-2); padding: 3px var(--sp-2); border-radius: var(--r-pill); background: var(--orange-pale); color: var(--ink); font-size: var(--fs-3xs); font-weight: 600; white-space: nowrap; }
-.search-box.other { margin-top: var(--sp-2_5); }
+/* "Otro": a quiet field under the tiles, no icon, no shadow, just a hairline */
+.search-box.other { margin-top: var(--sp-2); min-height: 52px; padding: 0 var(--sp-4); background: transparent; border-color: var(--line); box-shadow: none; border-radius: var(--r-md); }
+.search-box.other input { height: 50px; font-size: var(--fs-sm); }
+.search-box.other:focus-within { background: var(--surface); border-color: var(--orange); }
 
 /* goal and ways: multi-select cards with a round check */
 .picks { display: grid; gap: var(--sp-2); }

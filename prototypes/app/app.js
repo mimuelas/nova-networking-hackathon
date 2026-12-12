@@ -565,8 +565,8 @@
         ${onbTop(`#/aspira/${esc(pid)}`, 2)}
         <h1 class="title">¿Qué buscas?</h1>
         <p class="sub">Te marcamos lo que encaja con tu perfil. Puedes elegir más de una.</p>
-        <div class="picks tiles" id="picks">${GOALS.map(([k, t, d]) => choice(k, t, d, o.buscas.includes(k), k === sug, GOAL_ICON[k])).join("")}</div>
-        <div class="search-box other" id="otherBox" ${o.buscas.includes("otro") ? "" : "hidden"}><input id="other" type="text" autocomplete="off" aria-label="Qué buscas" placeholder="¿Qué buscas?" value="${esc(o.otro || "")}"></div>
+        <div class="picks tiles" id="picks">${GOALS.filter(([k]) => k !== "otro").map(([k, t, d]) => choice(k, t, d, o.buscas.includes(k), k === sug, GOAL_ICON[k])).join("")}</div>
+        <div class="search-box other" id="otherBox"><input id="other" type="text" autocomplete="off" aria-label="Otra cosa que buscas" placeholder="Otro: cuéntanos qué buscas" value="${esc(o.otro || "")}"></div>
         <div class="actions one onb-act"><button class="key primary block" type="button" id="goalNext" data-go="#/como/${esc(pid)}">Seguir</button></div>
       </section>`, "connect");
     const next = $("#goalNext");
@@ -578,10 +578,15 @@
       b.setAttribute("aria-pressed", String(on));
       next.disabled = !o.buscas.length;
       setArt(o.buscas, lineFor(o.buscas, "Elige qué buscas"));
-      $("#otherBox").hidden = !o.buscas.includes("otro");
-      if (on && k === "otro") $("#other").focus();
     }));
-    $("#other").addEventListener("input", (e) => (o.otro = e.target.value));
+    // "Otro" is a quiet field under the tiles: writing in it counts as picking it
+    $("#other").addEventListener("input", (e) => {
+      o.otro = e.target.value;
+      const has = !!o.otro.trim();
+      o.buscas = o.buscas.filter((x) => x !== "otro").concat(has ? ["otro"] : []);
+      syncGoals();
+      next.disabled = !o.buscas.length;
+    });
   }
 
   function viewWays(pid) {
