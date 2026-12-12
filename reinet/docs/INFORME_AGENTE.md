@@ -86,7 +86,7 @@ La coincidencia de texto es por raíces de palabra (`_stems`, `_cruce`). Es la p
 
 ### MCP
 
-- 16 herramientas: `personas, feed, reactivar, conocer, rutas, eventos, preparar_mensaje, buscar_perfiles, sala_buscar, sala_ficha, sala_recomendaciones, leer_publicaciones, vigia_activar, vigia_novedades, vigia_desactivar, cifras`. Un prompt: `reinet_hoy`.
+- 17 herramientas: `buscar_fuera, personas, feed, reactivar, conocer, rutas, eventos, preparar_mensaje, buscar_perfiles, sala_buscar, sala_ficha, sala_recomendaciones, leer_publicaciones, vigia_activar, vigia_novedades, vigia_desactivar, cifras`. Un prompt: `reinet_hoy`.
 - Protocolo: `initialize` con versiones 2025-11-25, 2025-06-18 y 2025-03-26. `server/discover` responde -32601 para que un cliente más nuevo vuelva a `initialize`.
 - HTTP: POST `/mcp`, Bearer con `REINET_MCP_TOKEN`. Sin token solo acepta 127.0.0.1. Un `Origin` ajeno recibe 403.
 - Anotaciones (`readOnlyHint`…) y `structuredContent`; las listas van como `{"items": [...]}`.
@@ -103,7 +103,7 @@ La coincidencia de texto es por raíces de palabra (`_stems`, `_cruce`). Es la p
 ```
 python -I reinet/scripts/build.py            # regenera web/data.js y web/stats.js
 python -I reinet/scripts/serve.py            # http://127.0.0.1:8766/  (live.html, how.html)
-python -I reinet/tests/test_reinet.py        # 92 ok · 0 fallos (comprobado hoy)
+python -I reinet/tests/test_reinet.py        # 98 ok · 0 fallos (comprobado hoy)
 python -I reinet/motor/mcp_server.py         # MCP por stdio
 python -I reinet/motor/mcp_server.py --http 8767
 python -I reinet/scripts/vigia.py --suscribir S-xxxxxxxx tu@correo --simular 2
@@ -165,3 +165,12 @@ python -I reinet/scripts/vigia.py --suscribir S-xxxxxxxx tu@correo --simular 2
 5. ¿Hay algún agujero en `scripts/serve.py` y en el modo HTTP del MCP (validación de entrada, tamaño de cuerpo, `Origin`, rutas de fichero)?
 6. ¿El vigía debería ser una tarea programada del propio Claude en vez de un cron nuestro?
 7. ¿Qué quitarías? Hay 16 herramientas; ocho son del dataset simulado.
+
+## 12. Cambio de plan del 12/12 por la noche: el motor de datos
+
+Reparto nuevo: Angels lleva el diseño (`prototypes/app`), Miguel lo sube a producción y esta rama se centra en el motor de datos: buscar gente de fuera de la sala relacionada con cada persona.
+
+- `motor/fuera.py`: para una persona de la sala y un objetivo, lanza consultas a un buscador (Firecrawl; Apify de reserva), se queda con los perfiles profesionales públicos del índice y los ordena por código. Cada persona sale con motivo, enlace y la consulta que la encontró. No entra en LinkedIn ni guarda nada. Herramienta MCP: `buscar_fuera`.
+- Claves en `reinet/.env` (plantilla `reinet/env.example`). `python -I scripts/doctor.py` dice qué está conectado; con `--probar S-xxxxxxxx vender` hace una búsqueda real.
+- Probado: la lógica, con resultados de buscador reales pegados en los tests. **Sin probar: una llamada real con clave** (no hay ninguna en esta máquina) y el actor de Apify.
+- Pendiente de decidir: enriquecer cada resultado (empresa, publicaciones) y por dónde, y si entra Unipile para LinkedIn con la sesión del propio usuario. Shodan y Censys no aportan a buscar personas: indexan servidores, no gente.

@@ -174,8 +174,8 @@ check("server/discover da -32601: los clientes 2026 vuelven a initialize", o2[0]
 check("initialize negocia la versión que pide el cliente", o2[1]["result"]["protocolVersion"] == "2025-11-25")
 nombres = {t["name"]: t for t in o2[2]["result"]["tools"]}
 check("el MCP trae sala, publicaciones y vigía", {"sala_buscar", "sala_ficha", "sala_recomendaciones", "leer_publicaciones", "vigia_activar", "vigia_novedades", "vigia_desactivar"} <= set(nombres))
-check("anotaciones honestas: solo el vigía escribe, solo leer_publicaciones sale fuera",
-      all(t["annotations"]["readOnlyHint"] == (n not in ("vigia_activar", "vigia_desactivar")) and t["annotations"]["openWorldHint"] == (n == "leer_publicaciones") for n, t in nombres.items()))
+check("anotaciones honestas: solo el vigía escribe, solo leer_publicaciones y buscar_fuera salen fuera",
+      all(t["annotations"]["readOnlyHint"] == (n not in ("vigia_activar", "vigia_desactivar")) and t["annotations"]["openWorldHint"] == (n in ("leer_publicaciones", "buscar_fuera")) for n, t in nombres.items()))
 check("sala_buscar encuentra al equipo", len(o2[3]["result"]["structuredContent"]["items"]) == 3)
 rec = o2[4]["result"]["structuredContent"]["items"]
 check("recomendaciones por objetivo con motivo, fuente y mensaje", rec and all(r["por_que"] and r["primer_mensaje"].startswith("Hi ") for r in rec))
@@ -215,6 +215,26 @@ _web = {f: (ROOT / "web" / f).read_text(encoding="utf-8") for f in ("live.html",
 check("web: live y how usan la marca de Angels (Archivo, aluminio, un naranja)", "Archivo" in _web["site.css"] and "#ff5a1f" in _web["site.css"] and not any(x in "".join(_web.values()) for x in ("Overpass", "#0B1F3A", "#FFC93C")))
 check("web: stats.js generado coincide con el motor", f'"personas": {st["personas"]}' in (ROOT / "web" / "stats.js").read_text(encoding="utf-8"))
 check("web: la página en vivo nunca dice que envía", "not sent" in _web["live.js"] and "Nothing is sent from here" in _web["live.js"])
+
+import fuera as _fuera
+_res = [{"titulo": "Laura Prieto Sanz - Founder at a course academy | LinkedIn", "extracto": "Founder. Online courses and mentorships for creators. Marketing.", "url": "https://es.linkedin.com/in/ejemplo-uno?trk=x"},
+        {"titulo": "Alex Aguirre - THEOVERCODE", "extracto": "marketing", "url": "https://es.linkedin.com/in/ejemplo-dos"},
+        {"titulo": "Top 10 growth agencies", "extracto": "marketing", "url": "https://example.com/list"},
+        {"titulo": "Pedro Ruiz Gil - Chef", "extracto": "Restaurante", "url": "https://es.linkedin.com/in/ejemplo-tres"}]
+_fu = _fuera.buscar(S, "S-84e428d3", "vender", fetch=lambda q, n: _res)
+check("fuera: solo perfiles con motivo; ni listas, ni gente de la sala, ni quien no encaja", [g["nombre"] for g in _fu["gente"]] == ["Laura Prieto Sanz"])
+check("fuera: cada persona con motivo, fuente, enlace limpio y la consulta que la encontró", all(g["motivos"] and g["url"].endswith("ejemplo-uno") and g["encontrado_con"] in _fu["consultas"] for g in _fu["gente"]))
+check("fuera: no devuelve emails y avisa del RGPD", "art. 14" in _fu["aviso"] and not _re.search(r"@[\w-]+\.[a-z]{2,}", json.dumps(_fu)))
+import os as _os
+_k = {v: _os.environ.pop(v, None) for v in ("FIRECRAWL_API_KEY", "APIFY_TOKEN")}
+_cargar, _fuera.cargar_env = _fuera.cargar_env, lambda path=None: []
+check("fuera: sin clave no inventa", _fuera.buscar(S, "S-84e428d3", "vender")["modo"] == "not connected")
+_fuera.cargar_env = _cargar
+_os.environ.update({k: v for k, v in _k.items() if v})
+with tempfile.TemporaryDirectory() as tmp:
+    _e = Path(tmp) / ".env"; _e.write_text("REINET_PRUEBA_X=abc\n# nota\nVACIA=\n", encoding="utf-8")
+    check("fuera: el .env se carga por nombre y los vacíos no cuentan", _fuera.cargar_env(_e) == ["REINET_PRUEBA_X"])
+check("fuera: el estado dice sí o no, nunca la clave", all(set(e) == {"proveedor", "variable", "para", "conectado"} for e in _fuera.estado()))
 
 print(f"\n{ok} ok · {fail} fallos")
 sys.exit(1 if fail else 0)

@@ -55,13 +55,14 @@ TOOLS = [
     {"name": "vigia_activar", "title": "Switch on the watcher", "description": "Switches on ReiNet's background watcher for a person: a scheduled job checks for new matches, events and posts and emails them only when there is something new. Stores the email locally, outside git.", "inputSchema": {"type": "object", "properties": {"persona": S_ID, "email": {"type": "string", "description": "Where to send the alerts"}, "objetivo": OBJ, "frecuencia": {"type": "string", "enum": ["daily", "hourly"]}}, "required": ["persona", "email"]}},
     {"name": "vigia_novedades", "title": "What's new since last time", "description": "What the watcher would send right now: new people who fit, upcoming Luma events, contacts who just posted (with a ready hook). Preview only: marks nothing as sent.", "inputSchema": {"type": "object", "properties": {"persona": S_ID}, "required": ["persona"]}},
     {"name": "vigia_desactivar", "title": "Switch off the watcher", "description": "Stops the watcher for a person and removes their email.", "inputSchema": {"type": "object", "properties": {"persona": S_ID}, "required": ["persona"]}},
+    {"name": "buscar_fuera", "title": "People outside the room", "description": "Searches the public web for people OUTSIDE the hackathon room who fit one room person and a goal (contratar, vender, socio, inversion). Returns public professional profiles with the reason, the query that found them and the link. Reads search results only, on demand; stores nothing; no emails or phones. Needs FIRECRAWL_API_KEY or APIFY_TOKEN in reinet/.env; without it returns modo 'not connected'.", "inputSchema": {"type": "object", "properties": {"persona": S_ID, "objetivo": OBJ, "consulta": {"type": "string", "description": "Optional: your own words for who to look for, instead of the person's sectors"}, "ciudad": {"type": "string", "description": "Optional city; default is the person's"}, "limite": {"type": "integer", "description": "Max people (default 8, max 20)"}}, "required": ["persona"]}},
     {"name": "cifras", "description": "Cifras del kit recalculadas (P1, P26, relaciones, P6, P15).", "inputSchema": {"type": "object", "properties": {}}},
 ]
 
 
 # Anotaciones honestas (spec MCP, ToolAnnotations): qué no cambia nada y qué habla con terceros.
 ESCRIBE = {"vigia_activar", "vigia_desactivar"}
-EXTERNO = {"leer_publicaciones"}
+EXTERNO = {"leer_publicaciones", "buscar_fuera"}
 for _t in TOOLS:
     _t["annotations"] = {"readOnlyHint": _t["name"] not in ESCRIBE, "destructiveHint": _t["name"] == "vigia_desactivar",
                          "idempotentHint": True, "openWorldHint": _t["name"] in EXTERNO}
@@ -141,6 +142,9 @@ def call_sala(name, a):
         hits = [b for b in S.P if q in " ".join([b.get("nombre") or "", b.get("equipo") or "", S.t(b, "titular") or ""]).lower()]
         return [{"id": sid, "nombre": b["nombre"], "equipo": b.get("equipo"), "rol": S.t(b, "titular"), "jurado": S.es_jurado(b)}
                 for b in hits[:15] for sid in [next(k for k, v in S.by.items() if v is b)]]
+    if name == "buscar_fuera":
+        import fuera
+        return fuera.buscar(S, a.get("persona", ""), a.get("objetivo"), a.get("consulta"), a.get("limite") or 8, a.get("ciudad"))
     if name == "leer_publicaciones":
         if a.get("persona"):
             return X.analizar(persona=a["persona"])

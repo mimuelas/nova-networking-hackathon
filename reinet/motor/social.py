@@ -172,8 +172,9 @@ def _red(url):
 
 
 def _apify(actor, payload, token):
-    u = f"https://api.apify.com/v2/acts/{actor}/run-sync-get-dataset-items?" + urllib.parse.urlencode({"token": token, "timeout": 60})
-    req = urllib.request.Request(u, data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"})
+    u = f"https://api.apify.com/v2/acts/{actor}/run-sync-get-dataset-items?timeout=60"  # la clave va en la cabecera, no en la URL
+    req = urllib.request.Request(u, data=json.dumps(payload).encode(),
+                                 headers={"Content-Type": "application/json", "Authorization": f"Bearer {token}"})
     with urllib.request.urlopen(req, timeout=90) as r:
         return json.loads(r.read().decode("utf-8"))
 
