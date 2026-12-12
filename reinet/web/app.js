@@ -166,7 +166,7 @@
     app.innerHTML = `<div class="screen feed">
       <div class="topbar"><button class="iconbtn" id="back" aria-label="Volver al inicio">${ic('back')}</button>
         <span class="av sm" style="--c:${id === 'EMPRESA' ? '#0B1F3A' : hue(id)}">${esc(id === 'EMPRESA' ? 'Rn' : initials(q.nombre))}</span>
-        <div class="me"><b>${esc(q.nombre)}</b><small>${esc(q.rol || q.cargo || '')}${q.empresa ? ' · ' + esc(q.empresa) : ''} ${tag(src)}</small></div></div>
+        <div class="me"><b>${esc(q.nombre)}</b><small>${esc(q.rol || q.cargo || '')}${q.empresa ? ' · ' + esc(q.empresa) : ''}</small></div>${tag(src)}</div>
       <nav class="decks" id="decks" aria-label="Barajas"></nav>
       <p class="deckdesc" id="desc"></p>
       <div class="pile" id="pile"></div>
@@ -180,7 +180,8 @@
     const el = app.querySelector('#decks');
     el.innerHTML = state.ks.map((k) => { const d = DECKS[k]; return `<button data-k="${k}" class="${k === state.deck ? 'on' : ''}" style="--c:${d.c}" aria-pressed="${k === state.deck}"><span class="rd">${d.k}</span>${d.label}<em>${state.f.barajas[k].length}</em></button>`; }).join('');
     el.querySelectorAll('button').forEach((b) => (b.onclick = () => { state.deck = b.dataset.k; renderDecks(); renderPile(); }));
-    app.querySelector('#desc').textContent = DECKS[state.deck].desc;
+    app.querySelector('#desc').textContent = state.deck === 'reactivar' && /^[JT]-/.test(state.id) ? 'Gente con la que coincides el 13-dic en el hackathon, y por qué escribirle antes.' : DECKS[state.deck].desc;
+    const on = el.querySelector('.on'); if (on) el.scrollTo({ left: on.offsetLeft - 12, behavior: 'smooth' });
     app.querySelector('.feed').style.setProperty('--c', DECKS[state.deck].c);
   }
 
@@ -210,14 +211,17 @@
     const head = c.baraja === 'eventos'
       ? `<h2>${esc(c.titular)}</h2><p class="sub">${esc(new Date(c.evento.inicio).toLocaleString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' }))} · ${esc(c.evento.lugar)}</p>`
       : `<h2>${esc(p.nombre)}</h2><p class="sub">${esc(p.rol || '')}${p.empresa ? ' · ' + esc(p.empresa) : ''}${p.ciudad ? ' · ' + esc(p.ciudad) : ''}</p>`;
+    const whyRaw = c.por_que.replace(/^Motivo para escribir hoy: /, '');
+    const why = whyRaw.charAt(0).toUpperCase() + whyRaw.slice(1);
+    const same = (t) => t.toLowerCase() === whyRaw.toLowerCase();
     const pr = (m, k) => `<li class="${k}"><span>${esc(m.texto)}</span>${tag(m.fuente)}</li>`;
-    const proofs = (c.motivos || []).map((m) => pr(m, 'm')).join('') + (c.contexto || []).filter((m) => m.tipo !== 'frio').map((m) => pr(m, 'cx')).join('');
+    const proofs = (c.motivos || []).map((m) => (same(m.texto) ? '' : pr(m, 'm'))).join('') + (c.contexto || []).filter((m) => m.tipo !== 'frio').map((m) => pr(m, 'cx')).join('');
     const route = c.etapas ? `<ol class="route">${c.etapas.map((e) => `<li><b>${esc(e.puesto)}</b><small>${esc(e.empresa)} · ${esc(e.desde.slice(0, 4))}–${esc(e.hasta ? e.hasta.slice(0, 4) : 'hoy')}</small></li>`).join('')}</ol>` : '';
     const ev = c.evento ? `<a class="extlink" href="${esc(c.evento.url)}" target="_blank" rel="noopener">${ic('ext')}Ver en Luma ${tag('luma')}</a>` : '';
     return `<article class="card ${cls}" style="--c:${d.c}" data-id="${esc(c.id)}">
       <div class="stamp yes">Conectar</div><div class="stamp no">Paso</div>
       <div class="head">${fit(c)}${head}${trayecto(c)}</div>
-      <div class="body"><p class="why">${esc(c.por_que.replace(/^Motivo para escribir hoy: /, ''))}</p>${route}<ul class="proofs">${proofs}</ul>${p ? socialHTML(p) : ''}${ev}</div></article>`;
+      <div class="body"><p class="why">${esc(why)} ${(() => { const m0 = (c.motivos || []).find((m) => same(m.texto)); return m0 ? tag(m0.fuente) : ''; })()}</p>${route}<ul class="proofs">${proofs}</ul>${p ? socialHTML(p) : ''}${ev}</div></article>`;
   }
   function fit(c) {
     return c.encaje ? `<div class="fit" title="${esc(c.encaje.como)}"><b>${c.encaje.pct}<i>%</i></b><span>encaje</span></div>` : '';
@@ -241,7 +245,7 @@
       (s.publica || []).forEach((x, i) => (h += row(i ? '' : 'pen', i ? '' : 'Publica', link(x.url, x.texto))));
       (s.en_comun || []).forEach((x, i) => (h += row(i ? '' : 'link', i ? '' : 'En común', link(x.url, x.texto))));
     } else {
-      h += row('mail', 'Email', `<code>${esc(s.email.valor)}</code>`, tag('ficticio'));
+      h += row('mail', 'Email', esc(s.email.valor), tag('ficticio'));
       h += row('at', 'Instagram', esc(s.instagram.valor), tag('ficticio'));
       h += row('in', 'LinkedIn', esc(s.linkedin.valor), tag('ficticio'));
       h += row('pin', 'Zona', esc(s.zona.valor), tag('dataset'));

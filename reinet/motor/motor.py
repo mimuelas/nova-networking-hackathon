@@ -326,7 +326,7 @@ class Motor:
                 hits = [t for t in toks if re.search(r"(?<![a-z0-9])" + re.escape(t), txt)]   # inicio de palabra
                 if hits:
                     pts += w * len(hits)
-                    motivos.append({"texto": f"{self.BUSCAR_LABEL[campo]}: {r[campo][:110]}", "fuente": "dataset", "campo": campo})
+                    motivos.append({"texto": f"{self.BUSCAR_LABEL[campo]}: {r[campo][:110] + ('…' if len(r[campo]) > 110 else '')}", "fuente": "dataset", "campo": campo})
             if not pts:
                 continue
             abierto = r["p01_situacion_laboral"] in ("Empleado/a y buscando cambio", "Buscando empleo")

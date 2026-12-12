@@ -1,6 +1,6 @@
 # ReiNet · en qué punto estamos (12-dic-2026)
 
-Resumen: **la lógica funciona y tiene tests. Las conexiones son simuladas y el diseño es provisional.** Sirve para enseñar la idea en la demo. Todavía no es un producto.
+Resumen: **la lógica funciona y tiene tests. Las conexiones son simuladas. El diseño ya tiene dirección propia (ver `docs/DISENO.md`).** Sirve para enseñar la idea en la demo. Todavía no es un producto.
 
 ## Lo que funciona (probado)
 
@@ -26,7 +26,7 @@ Resumen: **la lógica funciona y tiene tests. Las conexiones son simuladas y el 
 
 ## Lo que falta, por prioridad
 
-1. **Diseño.** Se ve genérico: degradados de plantilla, tipografía por defecto y tarjetas con demasiado texto. Hay que darle una dirección visual propia y quitar texto de las tarjetas. Es lo primero que ve el jurado.
+1. **Diseño: hecho a medias.** Ya tiene dirección propia: señalética de metro (cada baraja es una línea de color, cada tarjeta dibuja el trayecto de ti a la persona). Falta: probarlo en un móvil de verdad por el QR, quitar más texto de las tarjetas largas y animar el deslizado de tarjetas. Capturas nuevas en `capturas/`.
 2. **Un conector real de punta a punta.** El candidato natural es Nova o Shakers, que ya tienen MCP: leer el perfil real del usuario y meterlo en el motor. Con uno que funcione de verdad, la demo deja de ser una maqueta.
 3. **Perfil propio.** Hoy eliges a alguien de una lista. Falta que entres tú y se cree tu perfil.
 4. **La IA redactando.** Activar Claude en `preparar_mensaje` con la clave en el servidor, nunca en el navegador.

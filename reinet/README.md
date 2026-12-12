@@ -6,7 +6,7 @@ ReiNet es un MCP que se conecta a lo que ya usas (Nova, Shakers, LinkedIn, Luma,
 
 Prototipo para el hackathon Claude Community × Nova «Reinventing Networking» (Madrid, 13-dic-2026). Equipo: Alex, Miguel y Angie.
 
-**Estado:** la lógica funciona y tiene tests (34 ok). Las conexiones son simuladas y el diseño es provisional. Detalle en [`docs/ESTADO.md`](docs/ESTADO.md).
+**Estado:** la lógica funciona y tiene tests (34 ok). Las conexiones son simuladas. El diseño ya tiene dirección propia: señalética de metro. Detalle en [`docs/ESTADO.md`](docs/ESTADO.md).
 
 ## Arrancar
 
@@ -28,6 +28,7 @@ Genera los datos, saca la IP de la red local y sirve en el puerto 8766. Abre la 
 |---|---|
 | Entender la idea en 3 minutos | [`docs/IDEA.md`](docs/IDEA.md) |
 | Saber qué funciona, qué es simulado y qué falta | [`docs/ESTADO.md`](docs/ESTADO.md) |
+| Entender el diseño (líneas de color, trayecto, tipografía) | [`docs/DISENO.md`](docs/DISENO.md) |
 | Hacer la demo | [`docs/DEMO.md`](docs/DEMO.md) |
 | Ver cómo funciona por dentro | [`docs/TECNICO.md`](docs/TECNICO.md) |
 | La investigación de origen (reto, dataset, Nova, jurado, Luma) | [`docs/investigacion/`](docs/investigacion/) |
