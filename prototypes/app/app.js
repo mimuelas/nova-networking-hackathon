@@ -70,8 +70,24 @@
     state.toastT = setTimeout(() => t.classList.remove("on"), 2200);
   }
 
+  // Changing screens is a soft crossfade: the old view stays on top as a fading copy (no ids, inert)
+  // while the new one fades in underneath. The swap itself stays synchronous for the code after mount().
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   function mount(html, mood) {
     phone.dataset.mood = mood;
+    const old = app.firstElementChild;
+    if (old && !reduceMotion.matches) {
+      const r = old.getBoundingClientRect(), p = phone.getBoundingClientRect();
+      old.removeAttribute("id");
+      old.querySelectorAll("[id]").forEach((e) => e.removeAttribute("id"));
+      old.classList.remove("enter");
+      old.classList.add("ghost");
+      old.inert = true;
+      old.setAttribute("aria-hidden", "true");
+      Object.assign(old.style, { left: `${r.left - p.left}px`, top: `${r.top - p.top}px`, width: `${r.width}px`, height: `${r.height}px` });
+      phone.appendChild(old);
+      setTimeout(() => old.remove(), 320);
+    }
     app.innerHTML = html;
     const v = app.firstElementChild;
     if (v) v.classList.add("enter");
@@ -418,12 +434,11 @@
         <h1 class="title first-h">¡Tenemos tu primer paso hacia tu siguiente ${esc(x)}!</h1>
         <div class="stack first-stack"><article class="card in" id="card">${cardHtml(pid, pick.deck, pick.card, 0, pick.n)}</article></div>
         <div class="actions first-act">
-          <button class="key" type="button" data-go="#/feed/${esc(pid)}/${pick.deck}">Ver más</button>
           ${pr.kind === "link"
-            ? `<a class="key primary" href="${esc(pr.href)}" target="_blank" rel="noopener">${label} ${icon.out}</a>`
-            : `<button class="key primary" type="button" id="primary">${label}</button>`}
+            ? `<a class="key primary block" href="${esc(pr.href)}" target="_blank" rel="noopener">${label} ${icon.out}</a>`
+            : `<button class="key primary block" type="button" id="primary">${label}</button>`}
+          <button class="linkish first-more" type="button" data-go="#/feed/${esc(pid)}/${pick.deck}">Ver más</button>
         </div>
-        ${navHtml(pid, "home", Object.keys(f.barajas), (k) => DECKS[k].name)}
       </section>`, "done");
     const more = $(".more");
     if (more) more.addEventListener("click", () => { const e = $(".extra"); e.hidden = !e.hidden; more.setAttribute("aria-expanded", String(!e.hidden)); });
@@ -458,7 +473,12 @@
       setTimeout(() => { line.textContent = `${steps[cur]}…`; line.classList.remove("out"); }, cur ? FADE : 0);
       i++;
       if (i < steps.length) setTimeout(tick, step);
-      else setTimeout(() => { if (document.body.contains(bar)) go(next); }, step + 250);
+      // a soft fade-out before the next screen
+      else setTimeout(() => {
+        if (!document.body.contains(bar)) return;
+        $(".view.gen").classList.add("leave");
+        setTimeout(() => { if (document.body.contains(bar)) go(next); }, 480);
+      }, step + 250);
     };
     setTimeout(tick, 350);
   }
@@ -739,7 +759,12 @@
       $$(".tabbar button").forEach((b) => b.toggleAttribute("aria-current", b.dataset.k === deck));
       $$(".tabbar button[aria-current]").forEach((b) => b.setAttribute("aria-current", "page"));
       window.scrollTo(0, 0);
-      return renderCard(pid, deck, true);
+      // switching decks from the menu: the heading and the card fade in, like a screen change
+      const head = $(".deck-head");
+      head.classList.remove("swap"); void head.offsetWidth; head.classList.add("swap");
+      renderCard(pid, deck, true);
+      const c = $("#card"); if (c) c.classList.add("fade");
+      return;
     }
     mount(`
       <section class="view feed" data-pid="${esc(pid)}">
