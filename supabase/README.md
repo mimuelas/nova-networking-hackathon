@@ -11,6 +11,7 @@ Proyecto `reinet` (ref `aviyhhabuudbnuqrakjp`, Fráncfort, plan Free), en la cue
 | `facts` | Un dato por fila, con su `url`, su `evidence` (por qué es esa persona), `category` y `confidence` (`confirmed`, `inferred`, `doubtful`). | Igual |
 | `accounts` | Una fila por usuario de Auth (la crea un trigger al registrarse): correo, nombre y foto de Google, `app_pid` (el perfil con el que entra en la app), `person_id` (se resuelve solo desde `app_pid`), `onboarding`, `progress`, `tips`. | Solo su dueño |
 | `messages` | Lo que la persona envía desde la app (mensaje, café, evento, presentación). | Solo su dueño |
+| `agent_state` | Estado del agente por usuario y clave (`telegram`, `telegram_link`, `chat:web`…), del endpoint de chat y sus conectores. | Solo el servidor |
 
 Sin correos, teléfonos ni direcciones de personas reales (`reinet/CLAUDE.md`, regla 3): `people` no tiene columna para ello y la carga se salta los bloques de contacto.
 
