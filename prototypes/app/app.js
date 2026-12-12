@@ -151,7 +151,7 @@
           <label class="sr" for="q">Entra como alguien del reto: busca tu nombre</label>
           <div class="search-box">
             <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg>
-            <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Busca tu nombre, rol o empresa" aria-controls="res" aria-autocomplete="list">
+            <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Escribe tu nombre" aria-controls="res" aria-autocomplete="list">
             <button class="clear" type="button" id="clear" aria-label="Borrar" hidden><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg></button>
           </div>
           <div class="dd" id="res" role="listbox" aria-label="Personas del reto" hidden></div>
