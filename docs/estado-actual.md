@@ -1,6 +1,6 @@
 # Estado actual
 
-Actualizado el 12/12/2026 a las 19:30 (brand book en el repo y rama del front subida).
+Actualizado el 12/12/2026 (front antiguo retirado: solo queda `prototypes/app/`).
 
 ## Dónde estamos
 
@@ -39,6 +39,7 @@ Actualizado el 12/12/2026 a las 19:30 (brand book en el repo y rama del front su
 - 12/12, tarde (2): la entrada de `prototypes/app/` pasa a ser como una app: inicio con solo el logo y un fundido, buscador «entra como» en vez del listado, conexión del perfil simulada (enlace, CV, CV desde LinkedIn, Nova o Shakers, tu IA) y una carga «Estamos generando tus conexiones». Las barajas pasan de pestañas a menú inferior, y hay un botón para reiniciar la demo. Los wireframes del flujo están en un lienzo privado de Angels en claude.ai («ReiNet · wireframes del flujo»), para mover cosas antes de pasarlas a la app.
 - 12/12, tarde (3): tras elegirte en el buscador, el front sigue el flujo de Angels: carga «Conectando tus herramientas» como un historial que sube (cada herramienta gira, pasa a check y entra la siguiente; Claude, LinkedIn, Nova, Shakers, Luma; 2 s cada una), resumen de lo que sabemos (y aviso si falta el CV), perfil al que aspiras (sugerido por las rutas), qué buscas (trabajo, clientes, inversor, network u otro, con uno marcado por tu perfil), cómo te gusta conectar (eventos, café, mensajes), «Pensando…» y «¡Tenemos tu primer paso hacia tu siguiente X!» con una sola tarjeta. Sustituye a la pantalla de conectar herramientas. Las fotos del jurado y del equipo salen de los datos de la sala de Alex; el fondo pasa a color liso.
 - 12/12, 19:30: el brand book v1 entra en el repo (`docs/producto/brand-book-v1.pdf`) con el encargo que lo originó (`docs/producto/brief-marca.md`, sección 8 superada: solo Archivo). Los tokens de código son los de `prototypes/app/app.css`. Resumen de perfil como tarjeta centrada y cinco sugerencias de perfil al que aspiras. Rama `angelsgutierrezd/reinet-front` subida a GitHub para Alex y Miguel; no lleva aún lo último de `main`.
+- 12/12, noche: se quita el front antiguo (RUTA, PUENTE, RADAR, `shared/` y la portada `prototypes/index.html`); solo queda `prototypes/app/`, que se abre en `http://localhost:4173/app/`. Lo quitado sigue en el historial de git.
 
 ## Pendiente
 

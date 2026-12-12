@@ -101,10 +101,4 @@ Cada pantalla lleva un número; las mismas cifras aparecen en los prototipos.
 
 ## Prototipos
 
-En `prototypes/`, con portada en `prototypes/index.html`.
-
-| Variante | Usuario | Flujos | Control físico |
-|---|---|---|---|
-| RUTA | Quien busca | B | Dial con topes que recorre los caminos |
-| PUENTE | Quien presenta, y quien recibe | C y D | Tres teclas grandes numeradas |
-| RADAR | Quien busca, en su rutina | E | Botón REC y barrido del radar |
+En `prototypes/app/`. Las tres variantes de exploración (RUTA: quien busca, con dial; PUENTE: quien presenta y quien recibe, con teclas; RADAR: rutina, con REC y radar) se quitaron el 12/12 y siguen en el historial de git.
