@@ -678,6 +678,8 @@
   function renderFirst(pid, cards) {
     const i = state.firstAt[pid] || 0, stack = $("#stack"), acts = $("#acts");
     if (!stack) return;
+    // passed every one: ask why (a few quick reasons and a free line), so the next ones fit better
+    if (i >= cards.length && !(state.firstActed || {})[pid]) return askWhy(pid, cards.length);
     if (i >= cards.length) {
       stack.innerHTML = `<div class="empty first-done card in"><h2 class="title">Has visto tus ${cards.length} primeros pasos</h2>
         <p class="body">En Inicio tienes más, cada uno con su motivo para escribir.</p></div>`;
@@ -707,6 +709,7 @@
       const key = `${pid}/${deck}`;
       state.idx[key] = Math.max(state.idx[key] || 0, j + 1);
       state.firstAt[pid] = i + 1;
+      if (dir === "right") (state.firstActed ||= {})[pid] = true;
       setTimeout(() => { if (app.contains(el)) renderFirst(pid, cards); }, 220);
     };
     const doPrimary = () => runAction(pid, deck, card, act, () => next("right"));
@@ -719,6 +722,41 @@
       no.style.opacity = String(Math.max(0, Math.min(1, -dx / 90)));
     });
     if (i === 0) swipeDemo(el);
+  }
+
+  // All five passed: no blame, just "what was off?" with quick reasons (several allowed) and a free line.
+  const WHY = ["No son de mi sector", "Buscaba otro perfil", "Ya los conozco", "Están lejos de mí", "No es buen momento"];
+  function askWhy(pid, n) {
+    const stack = $("#stack"), acts = $("#acts"), picked = new Set();
+    stack.innerHTML = `<div class="first-done why-card card in">
+        <h2 class="title">Ninguno te ha encajado, ¿verdad?</h2>
+        <p class="body">Cuéntanos qué ha fallado y afinamos los siguientes.</p>
+        <div class="chips sm" id="why" role="group" aria-label="Qué ha fallado">${WHY.map((t) => `<button class="chip" type="button" aria-pressed="false">${esc(t)}</button>`).join("")}</div>
+        <label class="sr" for="whyText">Otra cosa</label>
+        <textarea class="field why-text" id="whyText" rows="2" placeholder="Otra cosa: cuéntanoslo a tu manera"></textarea>
+      </div>`;
+    acts.className = "actions first-btns one";
+    acts.innerHTML = `<button class="key primary block" type="button" id="whySend" disabled>Enviar y afinar</button>`;
+    const more = $(".first-more"), head = $(".first-h");
+    if (more) { more.textContent = "Ahora no"; more.hidden = false; }
+    // the headline promised steps; now it says we'll adjust them
+    if (head) head.textContent = "Afinemos tus próximos pasos";
+    const send = $("#whySend"), txt = $("#whyText");
+    const sync = () => { send.disabled = !picked.size && !txt.value.trim(); };
+    $("#why").addEventListener("click", (e) => {
+      const b = e.target.closest(".chip"); if (!b) return;
+      const on = b.getAttribute("aria-pressed") !== "true";
+      b.setAttribute("aria-pressed", String(on));
+      on ? picked.add(b.textContent) : picked.delete(b.textContent);
+      vibrate(6); sync();
+    });
+    txt.addEventListener("input", sync);
+    send.addEventListener("click", () => {
+      (state.feedback ||= []).push({ pid, at: now(), seen: n, reasons: [...picked], text: txt.value.trim() });
+      vibrate(12);
+      toast("Gracias, nos lo apuntamos", "Tus próximas propuestas irán por ahí", "check");
+      go(`#/inicio/${pid}`);
+    });
   }
 
   // Mini onboarding for the swipe: once, the top card slides right and left by itself with a hand

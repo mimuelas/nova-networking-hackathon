@@ -706,6 +706,12 @@ textarea.field { min-height: 150px; margin-top: var(--sp-3_5); }
 .first-btns { position: static; background: none; padding-bottom: var(--sp-2); }
 .first-btns .key svg { width: 18px; height: 18px; }
 .empty.first-done { text-align: center; padding: var(--sp-8) var(--sp-6); }
+/* all passed: a friendly "what was off?" with quick reasons and a free line */
+.why-card { padding: var(--sp-6) var(--sp-5) var(--sp-5); }
+.why-card .title { margin: 0; font-size: var(--fs-h2); }
+.why-card .body { margin: var(--sp-1_5) 0 0; color: var(--ink-2); }
+.why-card .chips { margin-top: var(--sp-4); }
+textarea.field.why-text { margin-top: var(--sp-3); min-height: 0; height: 84px; resize: none; }
 
 /* while dragging, a stamp says what that side does: the step on the right, pass on the left */
 .card .stamp {
@@ -998,8 +1004,8 @@ h1[tabindex="-1"]:focus, .sheet:focus { outline: none; }
 .rem { display: flex; flex-direction: column; gap: var(--sp-2_5); margin-top: var(--sp-2); }
 /* reminders: one quiet row (bell, what it does, a switch); the options fold under "Cambiar" */
 .rem-box { margin-top: var(--sp-4); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); background: var(--surface); }
-.rem-row { display: flex; align-items: center; gap: var(--sp-3); }
-.rem-ic { display: none; } /* text only, like the lines above: room for "Cambiar" next to the summary */
+.rem-row { display: flex; align-items: center; gap: var(--sp-2_5); }
+.rem-ic { flex: none; display: grid; place-items: center; color: var(--ink-2); } /* the bell alone, no disc: room for "Cambiar" */
 .rem-t { flex: 1; min-width: 0; cursor: pointer; }
 .rem-t label { display: block; cursor: pointer; }
 .rem-t b { display: block; font-size: var(--fs-sm); font-weight: 600; }
