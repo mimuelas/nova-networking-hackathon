@@ -131,7 +131,8 @@ check("las tarjetas de relleno se marcan como débiles", all(c.get("debil") or c
 fichas = [S.persona(S.by[k]) for k in S.by]
 check("fotos para casi toda la sala", sum(1 for f in fichas if f.get("foto")) >= 40, sum(1 for f in fichas if f.get("foto")))
 check("ficha con datos de LinkedIn y su enlace", sum(1 for f in fichas if any(h.get("fuente") == "LinkedIn" and h.get("url") for h in f["sala"]["hechos"])) >= 40)
-check("ficha sin emails ni teléfonos", not _re.search(r"[\w.+-]+@[\w-]+\.[a-z]{2,}|\+?\d[\d ]{8,}\d", _re.sub(r"https?://\S+?(?=[\"\s])", "", json.dumps(fichas, ensure_ascii=False))))
+_sin_contacto = [dict(f, profundo={x: v for x, v in f["profundo"].items() if x != "contacto"}) for f in fichas]
+check("ficha sin emails ni teléfonos (salvo el contacto que la persona publica)", not _re.search(r"[\w.+-]+@[\w-]+\.[a-z]{2,}|\+?\d[\d ]{8,}\d", _re.sub(r"https?://\S+?(?=[\"\s])", "", json.dumps(_sin_contacto, ensure_ascii=False))))
 
 print("Nova (fuente de la cascada, solo lectura)")
 NV = S.nova
@@ -148,7 +149,9 @@ check("cada hecho de Nova lleva su fuente", all(h.get("fuente") == "Nova" for k 
 print("GitHub y webs (12-dic, filtrado)")
 gw_txt = (ROOT / "data" / "sala" / "github_web.json").read_text(encoding="utf-8")
 gw = json.loads(gw_txt)["personas"]
-check("github_web sin emails", not _re.search(r"[\w.+-]+@[\w-]+\.[a-z]{2,}", gw_txt))
+check("github_web: emails solo en contacto y con la página donde la persona lo publica", not _re.search(r"[\w.+-]+@[\w-]+\.[a-z]{2,}", json.dumps({k: {c: x for c, x in v.items() if c != "contacto"} for k, v in gw.items()}, ensure_ascii=False))
+      and all(x.get("email") and x.get("url", "").startswith("http") for v in gw.values() for x in v.get("contacto") or []))
+check("el jurado tiene foto", all(S.persona(S.by[k]).get("foto") for k in S.by if S.es_jurado(S.by[k])))
 check("cada dato de github_web lleva enlace", all(isinstance(x, dict) and x.get("url") for v in gw.values() for c, xs in v.items() if isinstance(xs, list) for x in xs))
 check("github_web solo habla de gente de la sala", all(k in S.by for k in gw) and all(c in S.by for v in gw.values() for x in v.get("ahora") or [] for c in x.get("con") or []))
 check("el jurado ya no tiene la ficha vacía", all(S.persona(S.by[k])["profundo"].get("web") for k in S.by if S.es_jurado(S.by[k])))

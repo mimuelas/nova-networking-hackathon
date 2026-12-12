@@ -22,7 +22,7 @@ LINKEDIN = ROOT / "data" / "sala" / "linkedin.json"  # titular, empresa, estudio
 GITHUB_WEB = ROOT / "data" / "sala" / "github_web.json"
 PROFUNDO = next((f for f in (ROOT / "data" / "sala" / "profundo_en.json", ROOT / "data" / "sala" / "profundo.json") if f.exists()), None)
 COIN = {"school": ("You both studied at {}", "we both studied at {}", 2), "company": ("You both worked at {}", "we both worked at {}", 2),
-        "event": ("You were both at {}", "we were both at {}", 1)}
+        "event": ("You were both at {}", "we were both at {}", 1), "github": ("You already follow each other on {}", "we already follow each other on {}", 1)}
 
 SECTOR = {"ia-llm": "AI", "agentes": "agents", "salud": "health", "educacion": "education", "fintech": "fintech", "legal": "legal",
           "talento-rrhh": "talent", "marketing-growth": "marketing", "ecommerce": "e-commerce", "industria": "industry",
@@ -134,7 +134,8 @@ class Sala:
                 elif not d.get(campo):
                     d[campo] = v
         self.coin = {}
-        for c in prof.get("coincidencias") or []:
+        gw_c = json.loads(GITHUB_WEB.read_text(encoding="utf-8")).get("coincidencias") or [] if GITHUB_WEB.exists() else []
+        for c in (prof.get("coincidencias") or []) + gw_c:
             for x in c["ids"]:
                 for y in c["ids"]:
                     if x != y:
@@ -199,7 +200,7 @@ class Sala:
         for c in (self.coin.get((sid(a["id"]), sid(b["id"]))) or [])[:2]:
             txt, msg, peso = COIN.get(c["tipo"], COIN["event"])
             score += peso
-            mot.append({"texto": txt.format(c["nombre"]), "fuente": "LinkedIn", "peso": peso, "msg": msg.format(c["nombre"])})
+            mot.append({"texto": txt.format(c["nombre"]), "fuente": "GitHub" if c["tipo"] == "github" else "LinkedIn", "peso": peso, "msg": msg.format(c["nombre"])})
         mot.sort(key=lambda m: -m["peso"])
         return score, mot
 

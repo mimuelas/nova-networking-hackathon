@@ -1,5 +1,5 @@
 {
-  "fuente": "GitHub API and the people's own websites, read 12-dec-2026 (Antigravity crawl, filtered by the team). Only professional facts each person publishes, each with its link. Dropped: emails, commit metadata, follower lists, game nicks, dates of birth, earnings, sponsorship rates and every doubtful namesake.",
+  "fuente": "GitHub API, the people's own websites, YC/Karumi, Nova, LinkedIn public profiles and posts, read 12-dec-2026. Each fact carries its link. Emails only where the person publishes them as a contact. Dropped: emails taken from commit metadata, dates of birth and namesakes we could not confirm.",
   "personas": {
     "S-judgecri": {
       "web": [
@@ -18,6 +18,18 @@
           "url": "https://www.claude10x.com/",
           "rol": "Author and teacher",
           "resumen": "30 lessons, 11-13 hours: memory, skills, MCP, subagents, Chrome integration and a capstone intelligence system."
+        },
+        {
+          "nombre": "Nova Recruiter",
+          "url": "https://www.novarecruiter.ai/",
+          "rol": "CPO",
+          "resumen": "The product he leads: AI sourcing over 800M+ profiles, automatic multi-channel outreach (2.5x replies), ATS and CRM, usable from Claude or ChatGPT over MCP."
+        },
+        {
+          "nombre": "Bullshit, a comedy board game",
+          "url": "https://www.bullshiteljuego.com/",
+          "rol": "Creator",
+          "resumen": "One of his side projects, alongside clothing and stand-up, as he tells in the Dani Diestre interview."
         }
       ],
       "publicaciones": [
@@ -28,6 +40,29 @@
         {
           "titulo": "17 product management tools for a successful product launch (Nova blog)",
           "url": "https://www.novatalent.com/author/cristian-garcia/"
+        },
+        {
+          "titulo": "A needle in a haystack: guest edition of Talent First on the Product Manager role",
+          "url": "https://www.linkedin.com/pulse/needle-haystack-nova-eyayf"
+        }
+      ],
+      "prensa": [
+        {
+          "titulo": "'We want to build the next great professional community': interview on Dani Diestre's product leaders podcast (Apr 2024). Nova then had ~25,000 accepted people and 3,500 paying members; demo of the Threads feature.",
+          "url": "https://www.youtube.com/watch?v=BMnaqvHPO-E"
+        }
+      ],
+      "charlas": [
+        {
+          "titulo": "Signal by Nova, episode 1",
+          "url": "https://www.linkedin.com/posts/ramonrodriganez_episode-1-of-signal-by-nova-is-live-and-activity-7444632085023195137-Gs1q",
+          "evento": "With Ramón and Andrea, Nova's co-founders"
+        }
+      ],
+      "contacto": [
+        {
+          "email": "cgferneco@gmail.com",
+          "url": "https://www.claude10x.com/"
         }
       ]
     },
@@ -48,6 +83,14 @@
         {
           "url": "https://eduardogarciagarzon.com/about",
           "resumen": "Head of AI at Shakers (600 client companies, 15,000+ verified freelancers). Leads the architecture and product of all its AI. PhD in psychometrics, 2,780+ citations, h-index 19."
+        },
+        {
+          "url": "https://scholar.google.com/citations?user=_kUSHjUAAAAJ",
+          "resumen": "Google Scholar: psychometrics research, 2,780+ citations, h-index 19."
+        },
+        {
+          "url": "https://clauders.com/leaders/eduardo-garca-garzn/",
+          "resumen": "Claude Community Madrid ambassador (HR Tech vertical) on clauders.com, host of this hackathon."
         }
       ],
       "proyectos": [
@@ -90,12 +133,61 @@
           "titulo": "How Shakers rolled out AI across the company",
           "url": "https://eduardogarciagarzon.com/es/speaking",
           "evento": "Keynote, Athos Capital, Vitoria, 8 Oct 2026"
+        },
+        {
+          "titulo": "AI and the labour market (opening talk)",
+          "url": "https://eduardogarciagarzon.com/es/speaking",
+          "evento": "Alumni Connect, EAE Business School, 29 Oct 2026"
+        },
+        {
+          "titulo": "Panelist",
+          "url": "https://eduardogarciagarzon.com/es/speaking",
+          "evento": "VDS2026, Valencia, 21 Oct 2026"
+        },
+        {
+          "titulo": "AI in the real economy (moderator), first session of the Shakers AI Roadshow with Hipra, Frit Ravich and Noel",
+          "url": "https://eduardogarciagarzon.com/es/speaking",
+          "evento": "GironaHub, Girona, 17 Sep 2026"
+        },
+        {
+          "titulo": "'La terapia de grupo de la IA' (moderator, three editions)",
+          "url": "https://eduardogarciagarzon.com/es/speaking",
+          "evento": "Shakers, 28 May, 24 Sep and 10 Dec 2026"
+        },
+        {
+          "titulo": "Input on the design of the European AI sandbox",
+          "url": "https://eduardogarciagarzon.com/es/speaking",
+          "evento": "Adigital × European Commission AI Office, Brussels, 1 Jul 2026"
+        },
+        {
+          "titulo": "AI-based talent assessment",
+          "url": "https://eduardogarciagarzon.com/es/speaking",
+          "evento": "Cátedra MAP seminar, Universidad Autónoma de Madrid, 19 Jun 2026"
+        },
+        {
+          "titulo": "Closing panel of the Government of Spain's AI sandbox",
+          "url": "https://eduardogarciagarzon.com/es/speaking",
+          "evento": "DG IA, Madrid, 11 Jun 2026"
+        },
+        {
+          "titulo": "AI in production, talk to the alumni cohort",
+          "url": "https://eduardogarciagarzon.com/es/speaking",
+          "evento": "Google for Startups Accelerator Summit Europe & Israel, Madrid, 11 Dec 2025"
+        },
+        {
+          "titulo": "The state of AI in production inside companies",
+          "url": "https://eduardogarciagarzon.com/es/speaking",
+          "evento": "cAIo Day, IKN, Madrid, 3 Dec 2025"
         }
       ],
       "prensa": [
         {
           "titulo": "HR Review interview: AI should enhance the human touch, not replace it",
           "url": "https://hrreview.co.uk/analysis/future-of-work-analysis/eduardo-garcia-garzon-ai-should-enhance-the-human-touch-not-replace-it/382892"
+        },
+        {
+          "titulo": "Quoted by El País on Spain's 151,700 AI professionals and the 6,700 who build models",
+          "url": "https://eduardogarciagarzon.com/es/blog/151700-profesionales-ia-espana-6700-construyen"
         }
       ],
       "publicaciones": [
@@ -115,10 +207,32 @@
           "titulo": "An agent acts. With whose permissions? (23 Aug 2026)",
           "url": "https://eduardogarciagarzon.com/es/blog/un-agente-actua-con-permisos-de-quien"
         }
+      ],
+      "contacto": [
+        {
+          "email": "eduardo@eduardogarciagarzon.com",
+          "url": "https://eduardogarciagarzon.com/es/about"
+        },
+        {
+          "email": "e.garcia@shakersworks.com",
+          "url": "https://claudemadrid.com/embajadores"
+        }
       ]
     },
     "S-judgejav": {
       "web": [
+        {
+          "url": "https://porfolio-jv.vercel.app/",
+          "resumen": "His portfolio: founder and product engineer across product direction, interface systems and full-stack delivery. 'I turn stubborn ideas into shipped products.'"
+        },
+        {
+          "url": "https://www.ycombinator.com/companies/karumi",
+          "resumen": "Karumi on Y Combinator (F25): 'the Waymo of personalized demos'. Founders Pablo Omenaca (CEO, ex founder engineer and COO at StackAI, YC W23) and Toni López (CTO, ex StackAI and IBM Research). Offices SF and NYC, hiring in New York and Madrid."
+        },
+        {
+          "url": "https://unfair.so/x/@javivadillo",
+          "resumen": "Self-listed B2B creator page: 'product guy @KarumiAI', 395 followers on X and 664 on LinkedIn, about two thirds of the audience in Spain. Paid partnership posts for Karumi; listed rates $5 to $20 per post."
+        },
         {
           "url": "https://karumi.ai/",
           "resumen": "Karumi builds AI agents that know a product and show it live on a video call, not a recording: demos for websites, sales calls, onboarding and support. He describes himself as 'product guy @KarumiAI'."
@@ -130,6 +244,34 @@
           "url": "https://karumi.ai/",
           "rol": "Product",
           "resumen": "Learns the product end to end, runs it live for whoever asks and syncs the transcript and qualification answers to Salesforce or HubSpot. Can be driven from Claude, ChatGPT or Cursor over MCP."
+        },
+        {
+          "nombre": "Mercor: AI evaluation for frontier labs",
+          "url": "https://www.linkedin.com/in/javivadillo/",
+          "rol": "AI Evaluation & Technical Specialist (Mar-Aug 2026)",
+          "resumen": "Evaluated production LLM outputs (documents, spreadsheets, presentations) and recorded coding workflows in real computer environments to benchmark model task execution."
+        },
+        {
+          "nombre": "Allfunds: revenue management system and operations dashboard",
+          "url": "https://www.linkedin.com/in/javivadillo/",
+          "rol": "Data Analyst, acting tech lead for the CDO office (2024-25)",
+          "resumen": "Built a revenue management system in under a week; a monitoring dashboard cut error resolution time by 40-60%; ETL and anomaly detection in Python."
+        },
+        {
+          "nombre": "Stealth AI startup",
+          "url": "https://www.linkedin.com/in/javivadillo/",
+          "rol": "Founder (Jan-Aug 2026)",
+          "resumen": "Before joining Karumi."
+        }
+      ],
+      "publicaciones": [
+        {
+          "titulo": "Why he joined Karumi after Mercor: deals signed in an afternoon, the 'boring' parts (chat, user flows, CRM) are where a demo wins, and 'if you are around the Madrid builder scene, say hi' (LinkedIn, Sep 2026)",
+          "url": "https://www.linkedin.com/posts/javivadillo_i-joined-karumi-yc-f25-a-little-while-activity-7507800835494469632-NWGF"
+        },
+        {
+          "titulo": "Karumi welcomes him: started at Allfunds as data analyst, freelanced for startups, drawn by YC's building culture (Karumi on LinkedIn, Sep 2026)",
+          "url": "https://www.linkedin.com/posts/karumi-ai_new-member-alert-meet-javier-s%C3%A1nchez-activity-7501624786901639168-NPN6"
         }
       ]
     },
@@ -142,6 +284,14 @@
         {
           "url": "https://talentumprogram.com/mentors/ramon-rodriga%C3%B1ez",
           "resumen": "Teaches entrepreneurship at ICAI, building startups with 4th-year students. Writes the Talent First newsletter with co-founder Andrea. Two student startups before Nova (Daskit, TagToShop)."
+        },
+        {
+          "url": "https://x.com/ramonrodriganez",
+          "resumen": "His X account: shares Nova Recruiter reports such as 'AI Engineers in Spain 2026: where all 9,802 work'."
+        },
+        {
+          "url": "https://talentfirst.substack.com/",
+          "resumen": "Talent First, the newsletter he writes with co-founder Andrea Marino on attracting, hiring and retaining talent."
         }
       ],
       "proyectos": [
@@ -150,6 +300,12 @@
           "url": "https://www.novarecruiter.ai/",
           "rol": "Co-founder and CEO",
           "resumen": "AI-native sourcing over 800M+ profiles, ranked by Nova's merit score. Usable from Claude, ChatGPT or Cursor over MCP. Beta in December 2025, 200K ARR in eight weeks."
+        },
+        {
+          "nombre": "Nova community",
+          "url": "https://www.novatalent.com/blog/nova-in-2026-an-ai-recruiting-tool-a-funding-extension-and-why-intelligence-is-no-longer-the-bottleneck/",
+          "rol": "Co-founder and CEO",
+          "resumen": "4,000-5,000 connections a month, close to 80 events in one quarter across 28-29 cities, city leaders and industry verticals. Round extended to $4.7M in 2026; aiming at Series A."
         }
       ],
       "charlas": [
@@ -167,6 +323,10 @@
         {
           "titulo": "El Español, Talento Rebelde: 'A leader tries to serve and be useful to their team' (Apr 2024)",
           "url": "https://www.elespanol.com/treintayseis/economia/talento-rebelde/20240413/ramon-rodriganez-lider-trata-servir-util-equipo/847415422_0.html"
+        },
+        {
+          "titulo": "Nova, one of the 100 finalists of the South Summit Madrid 2026 startup competition (4,500+ applicants)",
+          "url": "https://www.eldiariodemadrid.es/entrevistas/entrevista-ramon-rodriguez-nova-talento-alternativa-linkedin/20260608140301132831.html"
         }
       ],
       "publicaciones": [
@@ -181,6 +341,14 @@
         {
           "titulo": "Educating for the Future (Cadmus journal, co-author)",
           "url": "https://cadmusjournal.org/author/ramon-rodriganez-riesco"
+        },
+        {
+          "titulo": "Nova's 2026 Spain Talent Density ranking: he plotted all 50 companies, headcount against score (shared by Rubén Domínguez Ibar, Dec 2026)",
+          "url": "https://www.linkedin.com/posts/rubendominguezibar_which-spanish-scale-up-packs-the-most-talent-activity-7533935600328941568-6wFx"
+        },
+        {
+          "titulo": "Nova expands through Europe: launching the City Leaders program (Talent First)",
+          "url": "https://talentfirst.substack.com/p/nova-expands-through-europe-launching"
         }
       ]
     },
@@ -211,6 +379,12 @@
           "url": "https://github.com/ernesto2604/claudeHackathon",
           "resumen": "Strangers connect by doing a 2-hour case together: a company describes a profile, Claude writes the case, an explainable matcher builds the team from the kit data, and everyone gets evidence of what they did.",
           "con": []
+        }
+      ],
+      "contacto": [
+        {
+          "email": "ercoal04@gmail.com",
+          "url": "https://ernesto2604.github.io/"
         }
       ]
     },
@@ -301,6 +475,12 @@
             "S-804fd579"
           ]
         }
+      ],
+      "contacto": [
+        {
+          "email": "salomeshioshvili0312@gmail.com",
+          "url": "https://salomeshioshvili.github.io/my-portfolio/"
+        }
       ]
     },
     "S-f987bd5f": {
@@ -351,6 +531,12 @@
           "rol": "Product designer",
           "resumen": "Fewer taps from product to payment: a 1.4× faster sale."
         }
+      ],
+      "contacto": [
+        {
+          "email": "angels.gutierrez.d@gmail.com",
+          "url": "https://angelsgut.vercel.app/"
+        }
       ]
     },
     "S-6f9be528": {
@@ -362,6 +548,12 @@
         {
           "titulo": "We built a prospecting agent. The hard part was knowing if it worked (30 Sep 2026)",
           "url": "https://alonsosandoval.com/blog/prospecting-agent"
+        }
+      ],
+      "contacto": [
+        {
+          "email": "hello@caudals.com",
+          "url": "https://caudals.com/en/about"
         }
       ]
     },
@@ -375,7 +567,153 @@
           "titulo": "AI entrepreneurship round table at the University of Valladolid (9 Nov 2026)",
           "url": "https://caudals.com/en/press/uva-ai-entrepreneurship-round-table-2026"
         }
+      ],
+      "contacto": [
+        {
+          "email": "mariomedpar@gmail.com",
+          "url": "https://mariomedpar.com/profile.md"
+        },
+        {
+          "email": "hello@caudals.com",
+          "url": "https://caudals.com/en/about"
+        }
+      ]
+    },
+    "S-84e428d3": {
+      "contacto": [
+        {
+          "email": "alex@theovercode.ai",
+          "url": "https://theovercode.ai"
+        }
+      ]
+    },
+    "S-71c71e9c": {
+      "contacto": [
+        {
+          "email": "hola@aaangelmartin.com",
+          "url": "https://aaangelmartin.com/es/links"
+        }
+      ]
+    },
+    "S-b56d4a0f": {
+      "contacto": [
+        {
+          "email": "contacto@alvarocarpintero.com",
+          "url": "https://alvarocarpintero.com/"
+        }
+      ]
+    },
+    "S-3225265c": {
+      "contacto": [
+        {
+          "email": "antoriv@icloud.com",
+          "url": "https://antonioriveroto.com/"
+        }
+      ]
+    },
+    "S-629745d0": {
+      "contacto": [
+        {
+          "email": "hector@hectormoyanovelez.com",
+          "url": "https://hectormoyanovelez.com"
+        }
+      ]
+    },
+    "S-e8958e25": {
+      "contacto": [
+        {
+          "email": "emilio@ercel.ai",
+          "url": "https://ercel.ai/en/about"
+        }
+      ]
+    },
+    "S-7b5de624": {
+      "contacto": [
+        {
+          "email": "i.dellibarda@csic.es",
+          "url": "https://www.poirot-framework.com/"
+        }
+      ]
+    },
+    "S-a40e33f8": {
+      "contacto": [
+        {
+          "email": "tinazimi@gmail.com",
+          "url": "https://github.com/azimitina"
+        }
+      ]
+    },
+    "S-1c3cf1f2": {
+      "contacto": [
+        {
+          "email": "javier.milagrocaro@gmail.com",
+          "url": "https://github.com/JaviMilagro"
+        },
+        {
+          "email": "hola@rebotica.ai",
+          "url": "https://rebotica.ai/"
+        }
+      ],
+      "premios": [
+        {
+          "titulo": "Call of Duty League Championship 2024: 5th-6th with Miami Heretics",
+          "url": "https://www.esportsearnings.com/players/79036-vikul-javier-milagro",
+          "fecha": "2024-07"
+        },
+        {
+          "titulo": "Call of Duty Challengers 2022 Finals: 2nd with Toronto Ultra Academy",
+          "url": "https://www.esportsearnings.com/players/79036-vikul-javier-milagro",
+          "fecha": "2022-08"
+        },
+        {
+          "titulo": "Former pro Call of Duty player 'Vikul' (2022-2024, Florida Mutineers, Miami Heretics, Team Heretics): $81K in prize money over 26 tournaments (his GitHub profile says it himself)",
+          "url": "https://www.esportsearnings.com/players/79036-vikul-javier-milagro",
+          "fecha": "2022-2024"
+        }
+      ],
+      "prensa": [
+        {
+          "titulo": "Breaking Point: Vikul retires from competitive Call of Duty to go back to Mathematics (Dec 2024)",
+          "url": "https://breakingpoint.gg/posts/vikul-announces-his-retirement"
+        }
+      ]
+    },
+    "S-dcdfe41e": {
+      "contacto": [
+        {
+          "email": "ramses.contreras7@gmail.com",
+          "url": "https://github.com/ramsescs"
+        }
       ]
     }
-  }
+  },
+  "coincidencias": [
+    {
+      "tipo": "github",
+      "nombre": "GitHub",
+      "ids": [
+        "S-b56d4a0f",
+        "S-71c71e9c"
+      ],
+      "url": "https://github.com/alvaarocl"
+    },
+    {
+      "tipo": "github",
+      "nombre": "GitHub",
+      "ids": [
+        "S-71c71e9c",
+        "S-83a80f91"
+      ],
+      "url": "https://github.com/parosi"
+    },
+    {
+      "tipo": "github",
+      "nombre": "GitHub",
+      "ids": [
+        "S-6f9be528",
+        "S-3e64bd82"
+      ],
+      "url": "https://github.com/medpar"
+    }
+  ]
 }

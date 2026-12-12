@@ -791,6 +791,7 @@
     let h = '';
     const who = (id) => ((D.feeds[id] || {}).quien || {}).nombre;
     if ((d.ahora || []).length) h += `<h4>Building this weekend ${src('GitHub', d.ahora[0].url)}</h4>` + li(d.ahora, (x) => `${a(x.url, x.proyecto)}${(x.con || []).filter(who).length ? ` · with ${esc(x.con.filter(who).map(who).join(', '))}` : ''}${x.resumen ? `<small>${esc(x.resumen)}</small>` : ''}`);
+    if ((d.contacto || []).length) h += `<h4>Contact they publish</h4>` + li(d.contacto, (x) => `<a href="mailto:${esc(x.email)}">${esc(x.email)}</a> ${src('where', x.url)}`);
     if ((d.trayectoria || []).length) h += `<h4>Career ${src('LinkedIn', d.linkedin)}</h4>` + li(d.trayectoria, (e) => `<b>${esc(e.titulo || '')}</b>${e.empresa ? ' · ' + esc(e.empresa) : ''}${e.fechas ? `<small>${esc(e.fechas)}</small>` : ''}`);
     if ((d.estudios || []).length) h += `<h4>Education</h4>` + li(d.estudios, (e) => `<b>${esc(e.centro)}</b>${e.titulo ? ' · ' + esc(e.titulo) : ''}`);
     if ((d.skills || []).length) h += `<h4>Skills</h4><div class="chips">${d.skills.map((t) => `<span class="chip">${esc(t)}</span>`).join('')}</div>`;
@@ -893,7 +894,7 @@
     const li = links.find((e) => e.tipo === 'linkedin'), igl = links.find((e) => /instagram\.com/.test(e.url));
     const FOOT = `\n\n— I found your profile on ${li ? 'LinkedIn and ' : ''}BuilderBase. If you'd rather not hear from me, just reply “no” and I won't write again.`;
     const reach = real ? `<div class="srow">${ic('in')}<span class="sl">LinkedIn</span><span class="sv">${li ? `<a href="${esc(li.url)}" target="_blank" rel="noopener">${esc(li.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a>` : '<span class="none">not published</span>'}</span>${li ? '<span class="tag pub">theirs</span>' : ''}</div>
-      <div class="srow">${ic('mail')}<span class="sl">Work email</span><span class="sv" id="em"><button class="mini" id="fe">Find it</button></span></div>
+      ${((pp.profundo || {}).contacto || []).length ? pp.profundo.contacto.map((x) => `<div class="srow">${ic('mail')}<span class="sl">Email</span><span class="sv"><a href="mailto:${esc(x.email)}">${esc(x.email)}</a></span><a class="tag pub" href="${esc(x.url)}" target="_blank" rel="noopener">they publish it</a></div>`).join('') : `<div class="srow">${ic('mail')}<span class="sl">Work email</span><span class="sv" id="em"><button class="mini" id="fe">Find it</button></span></div>`}
       <div class="srow">${ic('at')}<span class="sl">Instagram</span><span class="sv">${igl ? `<a href="${esc(igl.url)}" target="_blank" rel="noopener">their link</a>` : '<span class="none">only if they link it themselves: they don\'t</span>'}</span></div>` : '';
     const el = document.createElement('div');
     el.className = 'sheet';
