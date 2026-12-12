@@ -175,7 +175,7 @@ check("initialize negocia la versión que pide el cliente", o2[1]["result"]["pro
 nombres = {t["name"]: t for t in o2[2]["result"]["tools"]}
 check("el MCP trae sala, publicaciones y vigía", {"sala_buscar", "sala_ficha", "sala_recomendaciones", "leer_publicaciones", "vigia_activar", "vigia_novedades", "vigia_desactivar"} <= set(nombres))
 check("anotaciones honestas: solo el vigía escribe, solo leer_publicaciones y buscar_fuera salen fuera",
-      all(t["annotations"]["readOnlyHint"] == (n not in ("vigia_activar", "vigia_desactivar")) and t["annotations"]["openWorldHint"] == (n in ("leer_publicaciones", "buscar_fuera")) for n, t in nombres.items()))
+      all(t["annotations"]["readOnlyHint"] == (n not in ("vigia_activar", "vigia_desactivar")) and t["annotations"]["openWorldHint"] == (n in ("leer_publicaciones", "buscar_fuera", "enriquecer_perfil", "anuncios_marca")) for n, t in nombres.items()))
 check("sala_buscar encuentra al equipo", len(o2[3]["result"]["structuredContent"]["items"]) == 3)
 rec = o2[4]["result"]["structuredContent"]["items"]
 check("recomendaciones por objetivo con motivo, fuente y mensaje", rec and all(r["por_que"] and r["primer_mensaje"].startswith("Hi ") for r in rec))
@@ -235,6 +235,21 @@ with tempfile.TemporaryDirectory() as tmp:
     _e = Path(tmp) / ".env"; _e.write_text("REINET_PRUEBA_X=abc\n# nota\nVACIA=\n", encoding="utf-8")
     check("fuera: el .env se carga por nombre y los vacíos no cuentan", _fuera.cargar_env(_e) == ["REINET_PRUEBA_X"])
 check("fuera: el estado dice sí o no, nunca la clave", all(set(e) == {"proveedor", "variable", "para", "conectado"} for e in _fuera.estado()))
+
+import enriquecer as _enr
+_u = "https://www.linkedin.com/in/ejemplo-uno?trk=x"
+_dato = {"nombre": "Laura Prieto", "titular": "Founder", "ciudad": "Madrid", "experiencia": [{"puesto": "Founder", "empresa": "Academia"}], "estudios": [],
+         "posts": [{"texto": "Hoy lanzamos nuestro primer curso de marketing para creadores. Orgullosa del equipo.", "dias": 2, "cuando": "2 days", "fuente": "LinkedIn post", "url": "https://example.com/p"}]}
+def _cae(u):
+    raise ValueError("boom")
+_os.environ.update({"T_A": "1", "T_B": "1"})
+_r = _enr.perfil(_u, cascada=[("uno", ("T_FALTA",), _cae), ("dos", ("T_A",), _cae), ("tres", ("T_B",), lambda u: dict(_dato))])
+check("cascada: salta al que no tiene clave, sigue si uno falla y para en el primero que contesta", [(t["proveedor"], t["ok"]) for t in _r["probados"]] == [("uno", False), ("dos", False), ("tres", True)] and _r["modo"] == "live (tres)")
+check("cascada: devuelve experiencia y la lectura de sus posts, sin emails", _r["perfil"]["experiencia"] and "posts" not in _r["perfil"] and not _re.search(r"@[\w-]+\.[a-z]{2,}", json.dumps(_r)))
+check("cascada: sin ninguna clave dice not connected", _enr.perfil(_u, cascada=[("uno", ("T_FALTA",), _cae)])["modo"] == "not connected")
+_ads = _enr.anuncios("Acme", fetch=lambda u, n: [{"pageName": "Acme Academy", "adArchiveID": "1", "startDateFormatted": "2026-10-05T07:00:00.000Z", "publisherPlatform": ["INSTAGRAM"], "snapshot": {"body": {"text": "Aprende a vender"}, "displayFormat": "VIDEO"}},
+                                                 {"pageName": "Otra marca", "adArchiveID": "2", "startDateFormatted": "2026-11-01T07:00:00.000Z", "snapshot": {"body": {"text": "Como Acme pero mejor"}}}])
+check("anuncios: separa los de su página de los que solo la nombran, con fecha y enlace", _ads["de_su_pagina"] == 1 and _ads["anuncios"][0]["desde"] == "2026-10-05" and _ads["anuncios"][0]["url"].endswith("id=1") and "Acme Academy" in _ads["gancho"])
 
 print(f"\n{ok} ok · {fail} fallos")
 sys.exit(1 if fail else 0)

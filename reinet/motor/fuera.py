@@ -60,7 +60,7 @@ def cargar_env(path=None):
 def estado():
     """Qué proveedores tienen clave. Solo sí o no."""
     cargar_env()
-    return [{"proveedor": k, "variable": v, "para": para, "conectado": bool(os.environ.get(v))} for k, (v, para) in PROVEEDORES.items()]
+    return [{"proveedor": k, "variable": v, "para": para, "conectado": all(os.environ.get(x) for x in v.split("+"))} for k, (v, para) in PROVEEDORES.items()]
 
 
 def _post(url, payload, token, timeout=60):
@@ -127,7 +127,7 @@ def puntuar(a, p, objetivo=None):
     """Puntos y motivos de una persona de fuera para A. Misma idea que Sala.encaje: lo que A busca y sus sectores."""
     txt = " ".join(x for x in (p["titular"], p["extracto"]) if x)
     st, motivos, pts = _stems(txt) - GENERICO, [], 0
-    comun = [s for s in a.get("sectores") or [] if _stems(s) & st or _norm(s) in _norm(txt)]
+    comun = [s for s in a.get("sectores") or [] if re.search(rf"\b{re.escape(_norm(s))}\b", _norm(txt))]  # palabra entera: «agents» no es «real estate agent»
     if comun:
         pts += min(2, len(comun))
         motivos.append(f"Works in {' and '.join(comun[:2])}")
@@ -165,6 +165,8 @@ def buscar(sala, persona, objetivo=None, consulta=None, limite=8, ciudad=None, f
             p = _persona(r)
             if not p or p["url"] in vistos or _norm(p["nombre"]) in en_sala:
                 continue
+            if a["ciudad"] and _norm(p["nombre"]).split()[-1] == _norm(a["ciudad"]):
+                continue  # la ciudad coincidía con su apellido, no con dónde está
             vistos.add(p["url"])
             pts, motivos = puntuar(a, p, objetivo)
             if not motivos:

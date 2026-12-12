@@ -48,7 +48,7 @@ fuentes (leídas antes del evento, guardadas en data/)
     social.py  lee publicaciones y saca el gancho del mensaje
     vigia.py   suscripciones, novedades, correo (borrador o SMTP)
         │
-        ├── mcp_server.py   16 herramientas MCP · stdio y HTTP (--http 8767)
+        ├── mcp_server.py   19 herramientas MCP · stdio y HTTP (--http 8767)
         ├── api.py          envoltorio para la web: /api/health, /api/gente, /api/tool, /api/vigia/ronda
         └── scripts/vigia.py  la ronda que lanzaría el cron
         │
@@ -86,7 +86,7 @@ La coincidencia de texto es por raíces de palabra (`_stems`, `_cruce`). Es la p
 
 ### MCP
 
-- 17 herramientas: `buscar_fuera, personas, feed, reactivar, conocer, rutas, eventos, preparar_mensaje, buscar_perfiles, sala_buscar, sala_ficha, sala_recomendaciones, leer_publicaciones, vigia_activar, vigia_novedades, vigia_desactivar, cifras`. Un prompt: `reinet_hoy`.
+- 19 herramientas: `buscar_fuera, enriquecer_perfil, anuncios_marca, personas, feed, reactivar, conocer, rutas, eventos, preparar_mensaje, buscar_perfiles, sala_buscar, sala_ficha, sala_recomendaciones, leer_publicaciones, vigia_activar, vigia_novedades, vigia_desactivar, cifras`. Un prompt: `reinet_hoy`.
 - Protocolo: `initialize` con versiones 2025-11-25, 2025-06-18 y 2025-03-26. `server/discover` responde -32601 para que un cliente más nuevo vuelva a `initialize`.
 - HTTP: POST `/mcp`, Bearer con `REINET_MCP_TOKEN`. Sin token solo acepta 127.0.0.1. Un `Origin` ajeno recibe 403.
 - Anotaciones (`readOnlyHint`…) y `structuredContent`; las listas van como `{"items": [...]}`.
@@ -103,7 +103,7 @@ La coincidencia de texto es por raíces de palabra (`_stems`, `_cruce`). Es la p
 ```
 python -I reinet/scripts/build.py            # regenera web/data.js y web/stats.js
 python -I reinet/scripts/serve.py            # http://127.0.0.1:8766/  (live.html, how.html)
-python -I reinet/tests/test_reinet.py        # 98 ok · 0 fallos (comprobado hoy)
+python -I reinet/tests/test_reinet.py        # 102 ok · 0 fallos (comprobado hoy)
 python -I reinet/motor/mcp_server.py         # MCP por stdio
 python -I reinet/motor/mcp_server.py --http 8767
 python -I reinet/scripts/vigia.py --suscribir S-xxxxxxxx tu@correo --simular 2
@@ -164,13 +164,30 @@ python -I reinet/scripts/vigia.py --suscribir S-xxxxxxxx tu@correo --simular 2
 4. ¿Qué falta para que el MCP funcione como conector remoto en Claude (transporte, OAuth, descripciones de herramientas)? Revisa `mcp_server.py` contra la especificación vigente.
 5. ¿Hay algún agujero en `scripts/serve.py` y en el modo HTTP del MCP (validación de entrada, tamaño de cuerpo, `Origin`, rutas de fichero)?
 6. ¿El vigía debería ser una tarea programada del propio Claude en vez de un cron nuestro?
-7. ¿Qué quitarías? Hay 16 herramientas; ocho son del dataset simulado.
+7. ¿Qué quitarías? Hay 19 herramientas; ocho son del dataset simulado.
 
 ## 12. Cambio de plan del 12/12 por la noche: el motor de datos
 
-Reparto nuevo: Angels lleva el diseño (`prototypes/app`), Miguel lo sube a producción y esta rama se centra en el motor de datos: buscar gente de fuera de la sala relacionada con cada persona.
+Reparto nuevo: Angels lleva el diseño (`prototypes/app`), Miguel lo sube a producción y esta rama se centra en el motor de datos: gente de fuera de la sala relacionada con cada persona.
 
-- `motor/fuera.py`: para una persona de la sala y un objetivo, lanza consultas a un buscador (Firecrawl; Apify de reserva), se queda con los perfiles profesionales públicos del índice y los ordena por código. Cada persona sale con motivo, enlace y la consulta que la encontró. No entra en LinkedIn ni guarda nada. Herramienta MCP: `buscar_fuera`.
-- Claves en `reinet/.env` (plantilla `reinet/env.example`). `python -I scripts/doctor.py` dice qué está conectado; con `--probar S-xxxxxxxx vender` hace una búsqueda real.
-- Probado: la lógica, con resultados de buscador reales pegados en los tests. **Sin probar: una llamada real con clave** (no hay ninguna en esta máquina) y el actor de Apify.
-- Pendiente de decidir: enriquecer cada resultado (empresa, publicaciones) y por dónde, y si entra Unipile para LinkedIn con la sesión del propio usuario. Shodan y Censys no aportan a buscar personas: indexan servidores, no gente.
+El patrón es el de los buscadores de contactos, en pequeño: **buscar → filtrar por motivo → enriquecer en cascada → citar la fuente**. No hay base propia de contactos; todo se pide en el momento y no se guarda.
+
+| Paso | Código | Proveedor | Estado el 12/12 |
+|---|---|---|---|
+| Buscar gente de fuera | `motor/fuera.py` · tool `buscar_fuera` | Firecrawl (Apify de reserva) | **Probado en real**: 5 personas con motivo y enlace para una persona de la sala |
+| Enriquecer un perfil | `motor/enriquecer.py` · tool `enriquecer_perfil` | Cascada: Unipile → actor de posts de Apify → buscador | **Probado en real solo el último escalón** (titular y extracto). Unipile escrito contra su documentación, **sin probar**: falta `UNIPILE_DSN` |
+| Anuncios de una marca | `motor/enriquecer.py` · tool `anuncios_marca` | Apify, biblioteca de anuncios de Meta | **Probado en real**: unos 25 s por consulta |
+
+- La cascada prueba los proveedores por orden, salta al que no tiene clave, sigue si uno falla y para en el primero que contesta. La respuesta lleva `probados`: quién se intentó y quién contestó.
+- El orden y el filtro son código, no un modelo: sectores en común (palabra entera), titular que cruza con lo que la persona busca, rol que encaja con el objetivo. Sin motivo comprobable no sale.
+- Claves en `reinet/.env` (plantilla `reinet/env.example`). `python -I scripts/doctor.py` dice qué está conectado, sin imprimir ninguna clave; con `--probar S-xxxxxxxx vender` hace una búsqueda real.
+- No se entra en LinkedIn con proxies ni cuentas ajenas. Lo que sale de LinkedIn sale del índice del buscador o de Unipile con la cuenta del propio usuario.
+- De la gente de fuera: solo dato profesional público con enlace, sin email ni teléfono, con aviso del RGPD art. 14 en cada respuesta.
+
+**Lo que más nos ayudaría que revisaras**
+
+1. El filtro de `fuera.puntuar` es de palabras clave. ¿Qué harías para subir la precisión sin meter un modelo en el orden?
+2. Los resultados del buscador traen gente de otros países aunque se pida una ciudad. ¿Filtrar por subdominio del enlace, por texto, o enriquecer antes de filtrar?
+3. La cascada es secuencial. Con 8 personas son 8 llamadas seguidas. ¿Paralelo con tope, o caché corta en memoria?
+4. No hay capa de modelo todavía. Idea: Claude solo para redactar el primer mensaje a partir de los datos ya citados, nunca para decidir quién sale. ¿Lo ves?
+5. Coste por consulta sin medir. ¿Dónde pondrías el contador?

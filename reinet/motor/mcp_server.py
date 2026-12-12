@@ -56,13 +56,15 @@ TOOLS = [
     {"name": "vigia_novedades", "title": "What's new since last time", "description": "What the watcher would send right now: new people who fit, upcoming Luma events, contacts who just posted (with a ready hook). Preview only: marks nothing as sent.", "inputSchema": {"type": "object", "properties": {"persona": S_ID}, "required": ["persona"]}},
     {"name": "vigia_desactivar", "title": "Switch off the watcher", "description": "Stops the watcher for a person and removes their email.", "inputSchema": {"type": "object", "properties": {"persona": S_ID}, "required": ["persona"]}},
     {"name": "buscar_fuera", "title": "People outside the room", "description": "Searches the public web for people OUTSIDE the hackathon room who fit one room person and a goal (contratar, vender, socio, inversion). Returns public professional profiles with the reason, the query that found them and the link. Reads search results only, on demand; stores nothing; no emails or phones. Needs FIRECRAWL_API_KEY or APIFY_TOKEN in reinet/.env; without it returns modo 'not connected'.", "inputSchema": {"type": "object", "properties": {"persona": S_ID, "objetivo": OBJ, "consulta": {"type": "string", "description": "Optional: your own words for who to look for, instead of the person's sectors"}, "ciudad": {"type": "string", "description": "Optional city; default is the person's"}, "limite": {"type": "integer", "description": "Max people (default 8, max 20)"}}, "required": ["persona"]}},
+    {"name": "enriquecer_perfil", "title": "Enrich someone outside the room", "description": "For one LinkedIn profile link (usually from buscar_fuera): tries providers in order and stops at the first that answers. Unipile with the user's own LinkedIn account (experience, education, posts), then an Apify posts actor, then the public search result. Returns what was found, a hook for the first message when there are posts, and which providers were tried. On demand, nothing stored, no emails or phones.", "inputSchema": {"type": "object", "properties": {"url": {"type": "string", "description": "linkedin.com/in/… link"}}, "required": ["url"]}},
+    {"name": "anuncios_marca", "title": "Ads a brand is running", "description": "Active ads of a brand in the Meta Ad Library (Facebook and Instagram): text, start date, platforms and link. Company data, public by law in the EU. Use it as a reason to write: they are spending on ads right now. Needs APIFY_TOKEN; takes about 30 seconds.", "inputSchema": {"type": "object", "properties": {"marca": {"type": "string", "description": "Brand or page name"}, "pais": {"type": "string", "description": "Two-letter country, default ES"}, "limite": {"type": "integer", "description": "Max ads (default 5, max 10)"}}, "required": ["marca"]}},
     {"name": "cifras", "description": "Cifras del kit recalculadas (P1, P26, relaciones, P6, P15).", "inputSchema": {"type": "object", "properties": {}}},
 ]
 
 
 # Anotaciones honestas (spec MCP, ToolAnnotations): qué no cambia nada y qué habla con terceros.
 ESCRIBE = {"vigia_activar", "vigia_desactivar"}
-EXTERNO = {"leer_publicaciones", "buscar_fuera"}
+EXTERNO = {"leer_publicaciones", "buscar_fuera", "enriquecer_perfil", "anuncios_marca"}
 for _t in TOOLS:
     _t["annotations"] = {"readOnlyHint": _t["name"] not in ESCRIBE, "destructiveHint": _t["name"] == "vigia_desactivar",
                          "idempotentHint": True, "openWorldHint": _t["name"] in EXTERNO}
@@ -142,6 +144,12 @@ def call_sala(name, a):
         hits = [b for b in S.P if q in " ".join([b.get("nombre") or "", b.get("equipo") or "", S.t(b, "titular") or ""]).lower()]
         return [{"id": sid, "nombre": b["nombre"], "equipo": b.get("equipo"), "rol": S.t(b, "titular"), "jurado": S.es_jurado(b)}
                 for b in hits[:15] for sid in [next(k for k, v in S.by.items() if v is b)]]
+    if name == "enriquecer_perfil":
+        import enriquecer
+        return enriquecer.perfil(a.get("url") or "")
+    if name == "anuncios_marca":
+        import enriquecer
+        return enriquecer.anuncios(a.get("marca"), a.get("pais") or "ES", a.get("limite") or 5)
     if name == "buscar_fuera":
         import fuera
         return fuera.buscar(S, a.get("persona", ""), a.get("objetivo"), a.get("consulta"), a.get("limite") or 8, a.get("ciudad"))

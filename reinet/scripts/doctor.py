@@ -7,10 +7,11 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "motor"))
+import enriquecer  # noqa: E402,F401  (registra Unipile)
 import fuera  # noqa: E402
 
 for e in fuera.estado():
-    print(f"{'OK ' if e['conectado'] else '-- '} {e['proveedor']:<10} {e['variable']:<18} {e['para']}")
+    print(f"{'OK ' if e['conectado'] else '-- '} {e['proveedor']:<10} {e['variable']:<30} {e['para']}")
 if "--probar" in sys.argv:
     import sala
     a = sys.argv[sys.argv.index("--probar") + 1:]
