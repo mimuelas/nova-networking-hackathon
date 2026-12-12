@@ -864,6 +864,9 @@ h1[tabindex="-1"]:focus, .sheet:focus { outline: none; }
 .social-row { margin-top: var(--sp-3); display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-2_5); }
 .soc-slot { position: relative; min-width: 0; }
 .key.soc { width: 100%; min-height: 52px; padding: 0 var(--sp-3); gap: var(--sp-2); background: var(--surface); font-size: var(--fs-sm); }
+/* flat: no ledge under the sign-in keys, just a hairline so they hold on the light backdrop */
+.key.soc, .key.soc:active { --ledge: 0px; box-shadow: none; margin-bottom: 0; transform: none; border: 1px solid var(--line); }
+.key.soc:active { background: var(--alu-1); }
 .key.soc svg { flex: none; width: 18px; height: 18px; }
 .key.soc span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 /* Google's real button, invisible on top of our key (it must receive the click to sign in) */
