@@ -522,21 +522,28 @@ textarea.field { min-height: 150px; margin-top: var(--sp-3_5); }
 .tool-t b { display: block; }
 .tool-t b { font-weight: 600; font-size: var(--fs-md); }
 .tool-st { margin-top: auto; padding-top: var(--sp-2); min-height: 1.3em; font-size: var(--fs-xs); font-weight: 600; color: var(--ok-ink); }
+.tool-logo img { width: 28px; height: 28px; object-fit: contain; }
+/* plug: a pill-shaped button holding a side view of a plug and a socket */
 .plug {
-  position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%;
-  background: var(--alu-2); color: var(--ink); display: grid; place-items: center; cursor: pointer;
-  transition: background 0.25s, color 0.25s;
+  position: absolute; top: 12px; right: 12px; width: 64px; height: 40px; border: 0; border-radius: 999px;
+  background: var(--alu-2); display: grid; place-items: center; cursor: pointer; overflow: hidden;
+  transition: background 0.3s;
 }
+.plug svg { overflow: visible; }
 .plug:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.plug .plug-a, .plug .plug-b { transition: transform 0.35s var(--ease); }
-/* the socket is filled with the button colour, so the prongs vanish into it when the two meet */
-.plug .plug-b rect { fill: var(--alu-2); transition: fill 0.25s; }
-.plug .plug-a { transform: translateX(-1.5px); }
-.plug .plug-b { transform: translateX(1.5px); }
-.plug.busy .plug-a, .tool-card.ok .plug .plug-a { transform: translateX(1.5px); }
-.plug.busy .plug-b, .tool-card.ok .plug .plug-b { transform: translateX(-1.5px); }
-.tool-card.ok .plug { background: var(--ok-wash); color: var(--ok-ink); }
-.tool-card.ok .plug .plug-b rect { fill: var(--ok-wash); }
+.plug .cable { fill: none; stroke: var(--ink-2); stroke-width: 2.2; stroke-linecap: round; }
+.plug .body { fill: var(--ink); }
+.plug .grip { fill: var(--grey); }
+.plug .prong { fill: #a9a8a1; }
+.plug .face { fill: #fff; stroke: var(--line); stroke-width: 1; }
+.plug .led { fill: var(--alu-0); transition: fill 0.2s; }
+/* off: the plug waits a little away from the socket; connecting pushes it in, prongs behind the face */
+.plug .plug-a { transform: translateX(-3px); transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
+.plug.busy .plug-a { transform: translateX(9px); transition: transform 0.6s cubic-bezier(0.55, 0, 0.35, 1); }
+.tool-card.ok .plug .plug-a { transform: translateX(9px); }
+.plug.busy .led { fill: var(--orange); animation: blink 0.6s ease-in-out infinite; }
+.tool-card.ok .plug { background: var(--ok-wash); }
+.tool-card.ok .plug .led { fill: var(--led); }
 .tool-more { display: block; margin: var(--sp-4) auto 0; font-size: var(--fs-sm); }
 
 /* summary: one verification card, centred in the view (photo, greeting, data, status, source) */
