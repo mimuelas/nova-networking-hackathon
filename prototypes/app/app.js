@@ -471,7 +471,7 @@
     if (!f) return go("#/entrar");
     const STEP = 2000, SPIN = 1300, ROW = 56;
     mount(`
-      <section class="view gen">
+      <section class="view gen reading">
         <div class="gen-in">
           <h1 class="title">Creando tu perfil</h1>
           <div class="tl" id="tlw" role="progressbar" aria-label="Progreso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="--fill:${STEP - SPIN}ms">
