@@ -56,10 +56,12 @@ PORQUE = {"vender": "could buy what you offer", "contratar": "could join your te
 
 
 def cargar_env(path=None):
-    """Lee reinet/.env (CLAVE=valor) sin pisar lo que ya esté en el entorno. Devuelve qué nombres cargó, nunca valores."""
-    p = Path(path) if path else ROOT / ".env"
+    """Lee reinet/.env y después el .env de la raíz del repo (el de la app), CLAVE=valor, sin pisar lo que ya esté en el
+    entorno. Devuelve qué nombres cargó, nunca valores."""
     nuevos = []
-    if p.exists():
+    for p in [Path(path)] if path else [ROOT / ".env", ROOT.parent / ".env"]:
+        if not p.exists():
+            continue
         for line in p.read_text(encoding="utf-8").splitlines():
             m = re.match(r"\s*([A-Z][A-Z0-9_]*)\s*=\s*(.*?)\s*$", line)
             if m and m.group(2) and m.group(1) not in os.environ:

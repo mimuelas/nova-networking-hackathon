@@ -1,6 +1,6 @@
 # Estado actual
 
-Actualizado el 12/12/2026 a las 21:51.
+Actualizado el 12/12/2026 a las 23:05.
 
 ## Dónde estamos
 
@@ -65,6 +65,7 @@ Actualizado el 12/12/2026 a las 21:51.
 - 12/12, noche: el onboarding («¿A qué perfil aspiras?», «¿Qué buscas?», «¿Cómo te gusta conectar?») tiene una ilustración muy suave en el hueco del medio: el logo, una mini tarjeta blanca sobre un resplandor melocotón, una frase de lo que vas a recibir y los iconos de tus opciones, que se encienden al elegir. Solo ocupa el espacio que sobra y se oculta si no cabe. Quien no tiene eventos que encajen (Alex y Miguel) ve los tres próximos eventos reales de Luma en Madrid, sin decir que encajan.
 - 12/12, 22:00: «Ver ficha» abre la ficha completa (`#/ficha/…`): foto, por qué ahora, el camino o las etapas, todo lo que sabemos con su fuente, más datos y el mismo paso que la tarjeta («Volver» regresa a donde estabas). Las personas simuladas del dataset llevan una foto ilustrativa de Unsplash elegida por nombre (mujer u hombre) y veteranía (Senior, Mánager y C-level, con cara de más edad); la ficha lo dice. Las personas reales (jurado, equipo) solo llevan su foto o iniciales. El menú se queda quieto entre Home y módulos (la píldora se desliza) y los botones dicen «Enviar mensaje», «Proponer café virtual» o «Asistir al evento». Corrige el commit anterior, donde una línea del deslizamiento cayó dentro de `channelOf`.
 - 12/12, 21:51: los casos de uso de `docs/arquitectura.html` vuelven al dibujo de tres carriles (persona, su agente, la red) con cajas y flechas, que es el que le gusta a Miguel; los flujos en columnas de la versión anterior no le gustaron (siguen en el historial, commit 914bb34). Mismo contenido: siete diagramas de ocho pasos, cada paso con su hora, para el primer día y para un día cualquiera después (día 10 o un mes) de quien busca trabajo, quien contrata, quien busca inversores y quien no busca nada.
+- 12/12, 23:05: **servidor de la app**. La rama de Alex `reinet-prototipo` (093c881) entra en `main`. El servidor son funciones de Vercel en `api/`, publicadas junto al front (`vercel.json` en la raíz: sirve `prototypes/` y las funciones; ya no hace falta copiar `prototypes/` a otra carpeta). El motor de Alex no se reescribe: corre tal cual como función Python (`api/tool.py` ejecuta cualquier herramienta de su catálogo con `POST /api/tool`, `api/health.py` dice qué proveedores tienen clave). Motivo: el motor son 3.000 líneas de Python con 137 tests y sin dependencias, y Vercel ejecuta Python y Node en el mismo proyecto; las rutas en Node (chat con el SDK de Anthropic) son archivos `api/*.js` al lado. Las herramientas que gastan (búsqueda, LinkedIn, Claude) pedirán sesión de Supabase en cuanto estén `SUPABASE_URL` y `SUPABASE_ANON_KEY`. Las claves van en `.env` de la raíz (plantilla `.env.example`; el motor lee también `reinet/.env`) y en Vercel. En local: `npm run dev`. Sin publicar todavía y sin claves de proveedores.
 
 ## Pendiente
 
