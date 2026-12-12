@@ -156,5 +156,50 @@ check("cada dato de github_web lleva enlace", all(isinstance(x, dict) and x.get(
 check("github_web solo habla de gente de la sala", all(k in S.by for k in gw) and all(c in S.by for v in gw.values() for x in v.get("ahora") or [] for c in x.get("con") or []))
 check("el jurado ya no tiene la ficha vacía", all(S.persona(S.by[k])["profundo"].get("web") for k in S.by if S.es_jurado(S.by[k])))
 
+print("MCP v2: sala, publicaciones y vigía")
+import tempfile  # noqa: E402
+import social as _social  # noqa: E402
+import vigia as _vigia  # noqa: E402
+reqs2 = [{"jsonrpc": "2.0", "id": 0, "method": "server/discover"},
+         {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-11-25"}},
+         {"jsonrpc": "2.0", "id": 2, "method": "tools/list"},
+         {"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "sala_buscar", "arguments": {"texto": "ReiNet"}}},
+         {"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": "sala_recomendaciones", "arguments": {"persona": "S-84e428d3", "objetivo": "socio"}}},
+         {"jsonrpc": "2.0", "id": 5, "method": "tools/call", "params": {"name": "leer_publicaciones", "arguments": {"url": "https://www.instagram.com/someone"}}},
+         {"jsonrpc": "2.0", "id": 6, "method": "prompts/get", "params": {"name": "reinet_hoy", "arguments": {"persona": "Alex"}}}]
+p2 = subprocess.run([sys.executable, "-I", str(ROOT / "motor" / "mcp_server.py")], input="\n".join(json.dumps(r) for r in reqs2) + "\n",
+                    capture_output=True, text=True, encoding="utf-8", env={**__import__("os").environ, "APIFY_TOKEN": ""})
+o2 = {r["id"]: r for r in map(json.loads, p2.stdout.splitlines())}
+check("server/discover da -32601: los clientes 2026 vuelven a initialize", o2[0].get("error", {}).get("code") == -32601)
+check("initialize negocia la versión que pide el cliente", o2[1]["result"]["protocolVersion"] == "2025-11-25")
+nombres = {t["name"]: t for t in o2[2]["result"]["tools"]}
+check("el MCP trae sala, publicaciones y vigía", {"sala_buscar", "sala_ficha", "sala_recomendaciones", "leer_publicaciones", "vigia_activar", "vigia_novedades", "vigia_desactivar"} <= set(nombres))
+check("anotaciones honestas: solo el vigía escribe, solo leer_publicaciones sale fuera",
+      all(t["annotations"]["readOnlyHint"] == (n not in ("vigia_activar", "vigia_desactivar")) and t["annotations"]["openWorldHint"] == (n == "leer_publicaciones") for n, t in nombres.items()))
+check("sala_buscar encuentra al equipo", len(o2[3]["result"]["structuredContent"]["items"]) == 3)
+rec = o2[4]["result"]["structuredContent"]["items"]
+check("recomendaciones por objetivo con motivo, fuente y mensaje", rec and all(r["por_que"] and r["primer_mensaje"].startswith("Hi ") for r in rec))
+check("perfil externo sin token: no conectado, no inventa", o2[5]["result"]["structuredContent"]["modo"] == "not connected")
+check("el prompt reinet_hoy prohíbe enviar", "do not send anything" in o2[6]["result"]["messages"][0]["content"]["text"])
+
+X = _social.Social(S)
+ana = {k: X.analizar(k) for k in S.by}
+check("gancho para casi toda la sala, cada uno con fuente", sum(1 for r in ana.values() if r["gancho"]) >= 35 and all(r["gancho"]["fuente"] for r in ana.values() if r["gancho"]))
+check("ningún gancho sale de un post de hace más de 60 días", all((r["gancho"]["fuente"] != "LinkedIn post") or (_social._dias(r["gancho"]["cuando"]) or 999) <= 60 for r in ana.values() if r["gancho"]))
+check("la lectura no devuelve emails", not _re.search(r"[\w.+-]+@[\w-]+\.[a-z]{2,}", json.dumps(ana, ensure_ascii=False)))
+check("felicita solo lo que se felicita", all("Congrats" not in r["gancho"]["texto"] for r in ana.values() if r["gancho"] and r["gancho"]["fuente"] != "LinkedIn post"))
+
+with tempfile.TemporaryDirectory() as tmp:
+    V = _vigia.Vigia(M, S, X, out=tmp)
+    V.suscribir("S-84e428d3", "test@example.com")
+    r1, r2, r3 = V.ronda(), V.ronda(), V.ronda(simular=2)
+    check("vigía: la primera ronda manda un resumen corto", r1[0]["novedades"] == _vigia.TOPE and Path(r1[0]["eml"]).exists())
+    check("vigía: sin cambios no hay correo", r2[0]["novedades"] == 0 and "eml" not in r2[0])
+    check("vigía: lo nuevo sí sale", r3[0]["novedades"] == 2)
+    check("vigía: no envía sin --enviar", not any(x.get("enviado") for x in r1 + r3))
+    check("vigía: cada novedad con motivo y fuente", all(c["por_que"] and c["fuente"] for c in V.candidatas("S-84e428d3")))
+    check("vigía: el correo va en inglés y con baja", all(w in Path(r1[0]["html"]).read_text(encoding="utf-8") for w in ("while you were away", "STOP")))
+check("vigía: el estado con emails no va al repo", "out/" in (ROOT / ".gitignore").read_text(encoding="utf-8"))
+
 print(f"\n{ok} ok · {fail} fallos")
 sys.exit(1 if fail else 0)

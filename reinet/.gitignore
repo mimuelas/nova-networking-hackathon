@@ -16,3 +16,6 @@ __pycache__/
 .claude/
 .DS_Store
 Thumbs.db
+
+# vigía: suscripciones con email, estado y borradores de correo (nunca al repo)
+out/

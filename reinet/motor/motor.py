@@ -236,7 +236,7 @@ class Motor:
             return t
         cards = []
         for e in self.luma["eventos"]:
-            matched = [t for t in tags_of(e) if words & TAGS[t] or any(w.startswith(k) for w in words for k in TAGS[t] if len(k) > 4)]
+            matched = [t for t in sorted(tags_of(e)) if words & TAGS[t] or any(w.startswith(k) for w in words for k in TAGS[t] if len(k) > 4)]
             score = 3 * len(matched) + (1 if e.get("inscritos", 0) >= 15 else 0)
             if not matched:
                 continue
