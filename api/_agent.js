@@ -116,7 +116,7 @@ Cómo trabajas:
 }
 
 // ---------- tools ----------
-async function engine(ctx, name, args) {
+export async function engine(ctx, name, args) {
   const r = await fetch(new URL("/api/tool", ctx.origin), {
     method: "POST",
     headers: { "Content-Type": "application/json", ...(ctx.auth ? { Authorization: ctx.auth } : {}) },
@@ -129,7 +129,7 @@ async function engine(ctx, name, args) {
 }
 
 // A result too long for the model is cut by whole items, and the model is told how many it got.
-function fit(result) {
+export function fit(result) {
   let s = JSON.stringify(result);
   if (s.length <= MAX_RESULT) return s;
   if (Array.isArray(result)) {

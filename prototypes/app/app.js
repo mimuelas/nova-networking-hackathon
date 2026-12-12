@@ -1772,7 +1772,7 @@
   }
 
   // ---------- chat with your agent (chat.js draws it; these are the helpers it borrows) ----------
-  const chatKit = () => ({ $, $$, esc, lu, first, mount, redirect, toast, vibrate, session, feedOf, onb, DB, loadGoogle, GOOGLE_CLIENT_ID, GOALS, WAYS });
+  const chatKit = () => ({ $, $$, esc, lu, first, mount, redirect, toast, vibrate, sheet, closeSheet, session, feedOf, onb, DB, loadGoogle, GOOGLE_CLIENT_ID, GOALS, WAYS });
 
   // ---------- router ----------
   document.addEventListener("click", (e) => {
