@@ -38,7 +38,7 @@ Hackathon Claude Community × Nova «Reinventing Networking in the AI Era» (Mad
 | `analisis/builderbase/` | Listas de equipos y participantes en JSON y el script que genera `participantes.md`; en `panel/`, los datos en bruto del panel (evento, criterios, entrega, horario, jurado, recursos) |
 | `analisis/nova-mcp/` | Lista completa de herramientas del MCP de Nova Recruiter con sus parámetros (`tools.json`, `herramientas.md`), instrucciones del servidor y respuestas reales de ejemplo |
 | `analisis/scripts/nova-mcp/` | Script que genera `herramientas.md` a partir de `tools.json` |
-| `prototypes/` | Prototipos de front de ReiNet (HTML, CSS y JS sin dependencias, PWA): portada en `index.html` y variantes `ruta/`, `puente/` y `radar/`, que comparten `shared/`. Se sirven con `python3 -m http.server 4173 --directory prototypes` |
+| `prototypes/` | Prototipos de front de ReiNet (HTML, CSS y JS sin dependencias, PWA). **`app/`**: la UI actual, con el flujo de Alex (rama `reinet-prototipo`) y el brand book v1; `app/data.js` sale de su motor con `app/build_data.py`. `ruta/`, `puente/` y `radar/` (con `shared/`) son la exploración anterior. Se sirven con `python3 -m http.server 4173 --directory prototypes` |
 | `.impeccable/config.json` | Excepciones del revisor de diseño para los prototipos, cada una con su motivo |
 | `.mcp.json` | Conexión del MCP de Nova Recruiter para Claude Code en este repo; cada persona entra con su cuenta con `/mcp` |
 | `.gitattributes` | Marca los PDF como binarios para que git no les cambie los saltos de línea |

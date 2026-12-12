@@ -1,6 +1,6 @@
 # Estado actual
 
-Actualizado el 12/12/2026 por la tarde (prototipos de front).
+Actualizado el 12/12/2026 por la tarde (UI con el flujo de Alex y el brand book).
 
 ## Dónde estamos
 
@@ -28,6 +28,7 @@ Actualizado el 12/12/2026 por la tarde (prototipos de front).
 - 12/12, 14:02: charla de Karumi (sábado 12:00, Tony, cofundador) guardada y resumida. Angels la grabó y transcribió con Granola: la transcripción y el PDF del resumen están en `docs/charlas/2026-12-12-karumi-agent-to-agent/` y lo que nos sirve, en `docs/investigacion/charlas.md`. No hay audio. Añadido `.gitattributes` para que git trate los PDF como binarios.
 - 12/12, 14:14: leída y guardada la propuesta de valor que mandó Angels (`docs/investigacion/propuesta-equipo.md`). Según un correo de BuilderBase («Alex Aguirre joined ReiNet»), Alex ya está en el equipo: serían 3 de 4; sin comprobar en el panel.
 - 12/12, tarde: Angels cierra con Claude los usuarios y flujos de ReiNet y hay tres prototipos de front: RUTA (quien busca, con dial), PUENTE (quien presenta sin cuenta y doble sí, con teclas) y RADAR (2 conexiones, 2 eventos y 3 empleos al momento, red en anillos y REC). Caso de demo: Claudia G. (R097), con tres caminos a Estudio Linmovia y ninguno a Pléyade Games. Decisiones y flujos en `docs/producto/flujos.md`; código en `prototypes/`, en HTML sin servidor. Se ven con `python3 -m http.server 4173 --directory prototypes` en `http://localhost:4173`. Nova Recruiter queda fuera del front por decisión de Angels, aunque el criterio MVP lo pide.
+- 12/12, tarde: la UI pasa al flujo de Alex (rama `reinet-prototipo`: portada «entra como», importando tu perfil, feed con Reactivar, Conocer, Rutas y Eventos, y borrador que envías tú) con el brand book v1 de Angels (Archivo, aluminio, un solo naranja, versión suave y con degradados). Cuando el motor encuentra a alguien que te presenta, el botón es «Pedir a…» y sigue el flujo del puente sin cuenta hasta el doble sí. Está en `prototypes/app/`, con los datos del motor de Alex para 7 personas del reto, el jurado y el equipo (`app/build_data.py`). Siguiendo el vocabulario del brand book, el «% de encaje» de Alex no se enseña.
 
 ## Pendiente
 
