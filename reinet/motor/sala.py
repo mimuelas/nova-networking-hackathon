@@ -8,6 +8,11 @@ import re
 import unicodedata
 from pathlib import Path
 
+try:
+    from nova import Nova
+except ImportError:  # importado como motor.sala
+    from .nova import Nova
+
 ROOT = Path(__file__).resolve().parent.parent
 SALA = ROOT / "data" / "sala" / "enriquecida.json"
 EN = ROOT / "data" / "sala" / "en.json"            # la misma ficha traducida al inglés (la demo se enseña en inglés)
@@ -111,6 +116,7 @@ class Sala:
         if Path(path).exists():
             self.P = json.loads(Path(path).read_text(encoding="utf-8"))
         self.by = {sid(p["id"]): p for p in self.P}
+        self.nova = Nova()   # fuente Nova (solo lectura, datos consultados antes)
         self.en = json.loads(EN.read_text(encoding="utf-8")) if EN.exists() else {}
         self.li = json.loads(LINKEDIN.read_text(encoding="utf-8")) if LINKEDIN.exists() else {}
         prof = json.loads(PROFUNDO.read_text(encoding="utf-8")) if PROFUNDO else {}
@@ -205,6 +211,10 @@ class Sala:
                     xe = self.t(b, "busca", x)
                     return 3, {"texto": f"Potential client: looking for “{_limpio(xe)}”, which is what you do", "fuente": "public profile", "peso": 3,
                                "msg": f"you're looking for {_bajo(xe)} and that's exactly what I do"}
+            emp = self.nova.empresa(b.get("titular"))
+            if self.nova.con_presupuesto(emp):
+                return 2, {"texto": f"Potential client: {fb} works at {self.nova.resumen(emp)}", "fuente": "Nova", "peso": 2,
+                           "msg": f"I think what I do could be useful at {emp['nombre']}"}
             if {"fundador", "negocio"} & set(rb):
                 return 1, {"texto": f"Potential client: {fb} {ROL3['fundador' if 'fundador' in rb else 'negocio']}", "fuente": "public profile", "peso": 1,
                            "msg": "I think what I do could be useful for your company"}
@@ -266,6 +276,9 @@ class Sala:
             pieza = " · ".join(x for x in (li.get("headline"), li.get("org"), li.get("estudios")) if x)
             hechos = ([{"texto": li["about"], "fuente": "LinkedIn", "url": li["url"]}] if li.get("about") else []) + \
                      ([{"texto": pieza, "fuente": "LinkedIn", "url": li["url"]}] if pieza else []) + hechos
+        emp = self.nova.empresa(b.get("titular"))
+        if emp:
+            hechos = hechos + [self.nova.hecho(emp)]
         return {"id": k, "nombre": b["nombre"], "rol": self.t(b, "titular") or li.get("headline") or "",
                 "empresa": ("team " + b["equipo"].rstrip(".")) if b.get("equipo") else ("jury" if "jurado" in (b.get("roles") or []) else ""),
                 "ciudad": b.get("ciudad") or li.get("ciudad"), "foto": li.get("foto"),

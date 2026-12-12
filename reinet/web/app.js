@@ -28,7 +28,7 @@
   // ---------- fuentes ----------
   const SRC = { dataset: ['ds', 'dataset'], luma: ['lu', 'Luma · real'], 'perfil público': ['pub', 'public profile'], 'public profile': ['pub', 'public profile'], preparado: ['prep', 'prepared'], ejemplo: ['prep', 'example'], ficticio: ['prep', 'fictional'] };
   const tag = (f) => { const [c, l] = SRC[f] || ['prep', f]; return `<span class="tag ${c}">${esc(l)}</span>`; };
-  const HF = { 'bio BuilderBase': 'BuilderBase', 'web propia': 'own site', GitHub: 'GitHub', prensa: 'press', 'web de la empresa': 'company', 'otra web': 'web', LinkedIn: 'LinkedIn' };
+  const HF = { 'bio BuilderBase': 'BuilderBase', 'web propia': 'own site', GitHub: 'GitHub', prensa: 'press', 'web de la empresa': 'company', 'otra web': 'web', LinkedIn: 'LinkedIn', Nova: 'Nova' };
   const srcTag = (h) => { const l = HF[h.fuente] || h.fuente || 'source'; return h.url ? `<a class="tag pub" href="${esc(h.url)}" target="_blank" rel="noopener">${esc(l)}</a>` : `<span class="tag pub">${esc(l)}</span>`; };
 
   // ---------- líneas (barajas) ----------
@@ -260,6 +260,17 @@
       state.idx.sala = 0;
       renderDecks(); renderPile();
     }));
+    // Hire: fuera de la sala, la misma frase en Nova Recruiter (búsqueda real, solo lectura, sin créditos).
+    const nb = D.nova && D.nova.busqueda;
+    if (state.obj === 'contratar' && nb) {
+      const box = document.createElement('details');
+      box.className = 'novaout';
+      box.innerHTML = `<summary><span class="tag pub">Nova</span> Outside the room: <b>${nb.total}</b> matches on Nova from one sentence</summary>
+        <div class="nbody"><p class="q">“${esc(nb.frase)}”</p><p class="crit">${esc(nb.criterios)}</p>
+        <ul>${(nb.perfiles || []).map((x) => `<li><b>${esc(x.nombre)}</b> · ${esc(x.cargo)} @ ${esc(x.empresa)} · ${x.anos} yrs<em>${x.match}%</em></li>`).join('')}</ul>
+        <p class="fine">${esc(nb.nota)}</p></div>`;
+      el.appendChild(box);
+    }
   }
 
   // El trayecto de ti a esa persona: directo, por alguien, en frío o (en Rutas) parada a parada.

@@ -17,7 +17,7 @@ Ojo con el nombre: **FullEnrich** es una empresa real que hace justo «full enri
 | GitHub (perfil público) | repos, bio, empresa, ciudad | usado | sin emails: la política de GitHub prohíbe venderlos. Quitamos 2 GitHub dudosos |
 | Luma (Alexandria `luma-com`) | eventos de Madrid | usado | pestaña Eventos |
 | Shakers (MCP) | rol, nivel de IA, tarifa y proyectos con su % de match | analizado | solo lectura con la cuenta de Alex: 181 proyectos |
-| Nova (MCP y HAR de staging) | búsqueda en lenguaje natural, shortlists, campañas | analizado | el email y el teléfono se pagan con créditos; prohibido gastarlos en la demo |
+| Nova (MCP) | ficha de empresa (tamaño, ronda, año) de 15 personas de la sala y una búsqueda con una frase (500 perfiles) | usado | solo lectura, 300 créditos antes y después. Descartadas 3 empresas cuya identidad no cuadraba (Karumi, Nova Talent, Rebotica). Datos en `data/nova/` |
 | Unipile (dentro de Nova) | LinkedIn y correo con la sesión del propio usuario | analizado | lo usa Nova; nosotros no |
 | ContactOut (dentro de Nova) | email y teléfono | analizado | es el motor de contacto de Nova |
 | Apify, Bright Data, OSINT | scraping a escala | mencionado | en ENRIQUECIMIENTO.md como opción de producción; no probado |

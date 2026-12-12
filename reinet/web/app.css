@@ -260,3 +260,16 @@ a.tag:hover{text-decoration:underline}
 .plain.deep a{color:inherit;text-decoration:underline;text-decoration-color:#C3CCD8;text-underline-offset:2px}
 .plain.deep a:hover{text-decoration-color:currentColor}
 .plainp{margin:4px 0 6px;font-size:14px;color:var(--ink)}
+
+/* Hire: fuera de la sala, la búsqueda de Nova */
+.objs{flex-wrap:wrap;overflow:visible;flex-shrink:0;position:relative;z-index:6}
+.novaout{position:relative;flex-basis:100%;margin-top:8px;background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:10px 12px;font-size:13px}
+.novaout summary{cursor:pointer;list-style:none;line-height:1.35}
+.novaout summary::-webkit-details-marker{display:none}
+.novaout .q{margin:8px 0 2px;font-style:italic}
+.novaout .crit{margin:0 0 6px;color:var(--mut);font-size:12px}
+.novaout ul{margin:0;padding:0;list-style:none}
+.novaout li{display:flex;gap:6px;align-items:baseline;padding:5px 0;border-top:1px solid var(--rule)}
+.novaout li em{margin-left:auto;font-style:normal;font-weight:700}
+.novaout .fine{margin:6px 0 0;color:var(--mut);font-size:11.5px}
+.novaout[open] .nbody{position:absolute;left:-1px;right:-1px;top:100%;margin-top:4px;background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:4px 12px 10px;max-height:55vh;overflow:auto;box-shadow:var(--sh)}

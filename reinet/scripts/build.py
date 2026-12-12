@@ -84,7 +84,12 @@ selector = sorted(({"id": r["id"], "nombre": r["nombre_ficticio"], "rol": r["rol
 demo = selector[0]["id"]
 sala_cifras = {"personas": len(S.P), "datos": sum(len(feeds[k]["ficha"]["sala"]["hechos"]) + _n(feeds[k]["ficha"].get("profundo")) for k in S.by),
                "objetivos": sala.OBJETIVOS}
-data = {"feeds": feeds, "selector": selector, "sala": sala_sel, "sala_cifras": sala_cifras, "demo": demo, "cifras": M.cifras(),
+# Nova como fuente (solo lectura): empresas reconocidas en la sala y una búsqueda con una frase para contratar fuera de ella.
+_nb = S.nova.busqueda or {}
+nova = {"empresas": sum(1 for k in S.by if S.nova.empresa(S.by[k].get("titular"))),
+        "descartadas": S.nova.E.get("descartadas") or {}, "consultado": S.nova.E.get("consultado"), "creditos": S.nova.E.get("creditos"),
+        "busqueda": {x: _nb.get(x) for x in ("frase", "criterios", "total", "perfiles", "nota")} if _nb else None}
+data = {"feeds": feeds, "selector": selector, "sala": sala_sel, "sala_cifras": sala_cifras, "nova": nova, "demo": demo, "cifras": M.cifras(),
         "prep": [{"id": p["id"], "grupo": p["grupo"], "nombre": p["nombre"], "cargo": p["cargo"], "empresa": p["empresa"]} for p in M.prep.values()],
         "luma": {"fuente": M.luma["fuente"], "consultado": M.luma["consultado"]}}
 out = ROOT / "web" / "data.js"
