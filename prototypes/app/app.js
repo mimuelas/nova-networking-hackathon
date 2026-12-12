@@ -121,17 +121,19 @@
     const all = people();
     mount(`
       <section class="view start">
-        <div class="top flush"><span class="wordmark sm">ReiNet</span></div>
-        <h1 class="display">Haz crecer<br>tu red.</h1>
+        <div class="start-c">
+        <span class="wordmark">ReiNet</span>
+        <h1 class="display">Haz crecer tu red.</h1>
         <p class="typer">En cuestión de segundos, te encontramos a <span class="tw"><span id="tw" aria-hidden="true"></span><i class="caret"></i></span><span class="sr">tu próximo cofounder, compañero de trabajo o empleado.</span></p>
         <div class="search">
-          <label class="label" for="q">Entra como alguien del reto</label>
+          <label class="sr" for="q">Entra como alguien del reto: busca tu nombre</label>
           <div class="search-box">
             <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg>
             <input id="q" type="search" autocomplete="off" placeholder="Busca tu nombre, rol o empresa">
           </div>
           <div class="rows results" id="res" hidden></div>
           <p class="none" id="none" hidden>Nadie con ese nombre en el reto.</p>
+        </div>
         </div>
         <p class="foot"><button class="linkish" type="button" data-go="#/generando/EMPRESA">Buscar perfiles como empresa</button></p>
         <p class="foot note">Datos del reto con respuestas simuladas. Eventos de Luma reales, consultados el 12/12.</p>
