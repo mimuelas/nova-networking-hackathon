@@ -1,0 +1,2 @@
+# PDFs are binary: with core.autocrlf=true git may treat a PDF without NUL bytes as text and rewrite its line endings on checkout
+*.pdf binary

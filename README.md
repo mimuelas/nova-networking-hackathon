@@ -23,6 +23,7 @@ Hackathon Claude Community × Nova «Reinventing Networking in the AI Era» (Mad
 | `docs/investigacion/nova.md` | Nova y Nova Recruiter: negocio, precios, lo que publican de su MCP y su tesis sobre networking |
 | `docs/investigacion/nova-mcp.md` | El MCP de Nova Recruiter comprobado al conectarlo: cómo se entra, las 165 herramientas, qué devuelve una búsqueda y un perfil, tiempos, límites y qué no llamar |
 | `docs/investigacion/charlas.md` | Lo que se dice en las charlas y presentaciones del fin de semana, con quién lo cuenta y cuándo |
+| `docs/charlas/` | Material en bruto de cada charla, una carpeta por charla con su `LEEME.md`. Hay una: `2026-12-12-karumi-agent-to-agent/`, con la transcripción y el resumen que mandó Angels |
 | `docs/investigacion/builderbase.md` | Lo que dice el panel de BuilderBase campo a campo: plazos, check-ins, entrega, criterios, jurado, premios, recursos y ayuda |
 | `docs/investigacion/mercado.md` | Productos que ya existen por área, huecos y datos con fuente |
 | `docs/investigacion/participantes.md` | Equipos y participantes según BuilderBase el viernes por la noche (la hora está en el archivo) |
@@ -36,6 +37,7 @@ Hackathon Claude Community × Nova «Reinventing Networking in the AI Era» (Mad
 | `analisis/nova-mcp/` | Lista completa de herramientas del MCP de Nova Recruiter con sus parámetros (`tools.json`, `herramientas.md`), instrucciones del servidor y respuestas reales de ejemplo |
 | `analisis/scripts/nova-mcp/` | Script que genera `herramientas.md` a partir de `tools.json` |
 | `.mcp.json` | Conexión del MCP de Nova Recruiter para Claude Code en este repo; cada persona entra con su cuenta con `/mcp` |
+| `.gitattributes` | Marca los PDF como binarios para que git no les cambie los saltos de línea |
 | `local/` | Solo en el portátil, no se sube: PDF de créditos de Claude (enlace personal) y el zip original del kit |
 
 ## Cómo leer la investigación
@@ -46,4 +48,4 @@ Hackathon Claude Community × Nova «Reinventing Networking in the AI Era» (Mad
 
 ## Antes de hacerlo público
 
-Este repo es privado. `docs/investigacion/jurado.md`, `ideas.md`, `participantes.md`, `nova.md`, `nova-mcp.md`, `builderbase.md`, `analisis/builderbase/`, `analisis/nova-mcp/`, `docs/informe-ideas.md` y `docs/post-linkedin.md` son material interno y con datos de personas: no deben quedar a la vista del jurado ni en internet, y cambiar la visibilidad del repo publicaría también todo su historial. Para la entrega se publica el código desde un historial limpio (repo nuevo o historial reescrito sin esas rutas).
+Este repo es privado. `docs/investigacion/jurado.md`, `ideas.md`, `participantes.md`, `nova.md`, `nova-mcp.md`, `builderbase.md`, `analisis/builderbase/`, `analisis/nova-mcp/`, `docs/informe-ideas.md`, `docs/charlas/` y `docs/post-linkedin.md` son material interno y con datos de personas: no deben quedar a la vista del jurado ni en internet, y cambiar la visibilidad del repo publicaría también todo su historial. Para la entrega se publica el código desde un historial limpio (repo nuevo o historial reescrito sin esas rutas).

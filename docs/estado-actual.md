@@ -1,6 +1,6 @@
 # Estado actual
 
-Actualizado el 12/12/2026 a las 11:38.
+Actualizado el 12/12/2026 a las 14:02.
 
 ## Dónde estamos
 
@@ -25,11 +25,12 @@ Actualizado el 12/12/2026 a las 11:38.
 
 - 12/12, hasta las 11:24: brainstorming con seis ideadores, jurado simulado (un agente por juez) y búsqueda de precedentes. 30 ideas, 10 candidatas, 3 finalistas, con lo que ya existe para cada una y las preguntas que haría cada juez: `docs/investigacion/ideas.md`. El MCP de Nova Recruiter quedó conectado desde Claude Code con `/mcp` (el inicio de sesión que estaba sin probar funciona).
 - 12/12, 11:38: invitados al repo de GitHub, con permiso de escritura, `angelsgutierrezd` (Angels Gutierrez) y `alexaguirrebuild` (Alex Aguirre, la cuenta cuyo correo público es el que dio Miguel). Invitaciones pendientes de aceptar.
+- 12/12, 14:02: charla de Karumi (sábado 12:00, Tony, cofundador) guardada y resumida. Angels la grabó y transcribió con Granola: la transcripción y el PDF del resumen están en `docs/charlas/2026-12-12-karumi-agent-to-agent/` y lo que nos sirve, en `docs/investigacion/charlas.md`. No hay audio. Añadido `.gitattributes` para que git trate los PDF como binarios.
 
 ## Pendiente
 
 - Elegir la idea y escribir el guion de la demo (un usuario del dataset, tres acciones) antes de programar.
-- Charlas del sábado (Karumi 12:00, Cristian 15:30) y del domingo (Eduardo 12:00): apuntar lo que digan en `docs/investigacion/charlas.md`. La presentación del reto del viernes ya está apuntada: siguió el guion de las diapositivas.
+- Charlas de Cristian (sábado 15:30) y de Eduardo (domingo 12:00): apuntar lo que digan en `docs/investigacion/charlas.md`. La del reto del viernes y la de Karumi ya están apuntadas.
 - Check-in de sábado y domingo en BuilderBase (abre a las 07:00). El del viernes está hecho.
 - Sin fuente todavía: proyectos ganadores de la edición de octubre.
 - MCP de Nova sin probar: campañas, mensajes y contacto (envían o cobran), ATS y CRM, y las claves de Settings › API (`nova-mcp.md`, sección 11).
