@@ -1,6 +1,6 @@
 # Estado actual
 
-Actualizado el 12/12/2026 a las 11:45.
+Actualizado el 12/12/2026 a las 11:38.
 
 ## Dónde estamos
 
@@ -24,6 +24,7 @@ Actualizado el 12/12/2026 a las 11:45.
   - Correo profesional revisado: nada nuevo de los organizadores desde las 19:49.
 
 - 12/12, hasta las 11:24: brainstorming con seis ideadores, jurado simulado (un agente por juez) y búsqueda de precedentes. 30 ideas, 10 candidatas, 3 finalistas, con lo que ya existe para cada una y las preguntas que haría cada juez: `docs/investigacion/ideas.md`. El MCP de Nova Recruiter quedó conectado desde Claude Code con `/mcp` (el inicio de sesión que estaba sin probar funciona).
+- 12/12, 11:38: invitados al repo de GitHub, con permiso de escritura, `angelsgutierrezd` (Angels Gutierrez) y `alexaguirrebuild` (Alex Aguirre, la cuenta cuyo correo público es el que dio Miguel). Invitaciones pendientes de aceptar.
 
 ## Pendiente
 
