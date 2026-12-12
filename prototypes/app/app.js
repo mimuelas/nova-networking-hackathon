@@ -831,29 +831,74 @@
     setTimeout(() => { sh.remove(); sc.remove(); }, 450);
   }
 
+  // Team LinkedIn: real URLs from docs/investigacion/participantes.md and analisis/sala/extra.json.
+  // Anyone else without a channel gets a mock one, labelled as such.
+  const TEAM_LI = {
+    Alex: { valor: "linkedin.com/in/alexaguirrez", url: "https://www.linkedin.com/in/alexaguirrez/", fuente: "perfil público" },
+    Miguel: { valor: "linkedin.com/in/miguel-muelas-tenorio-51251a271", url: "https://www.linkedin.com/in/miguel-muelas-tenorio-51251a271/", fuente: "perfil público" },
+  };
+  // How the draft leaves: your email if we have theirs, else your LinkedIn session (Unipile), else a mock LinkedIn.
+  function channelOf(p, step) {
+    const to = step.para || p.email || {};
+    if (to.valor) return { kind: "email", valor: to.valor, fuente: to.fuente || to.tipo, via: "tu correo" };
+    let li = (p.social || {}).linkedin || TEAM_LI[first(p.nombre)];
+    if (typeof li === "string") li = { valor: li.replace(/^https?:\/\/([a-z]+\.)?/i, "").replace(/\/$/, ""), fuente: "perfil público" };
+    if (li && li.valor) return { kind: "li", valor: li.valor, fuente: li.fuente || "perfil público", via: "tu LinkedIn" };
+    const slug = norm(p.nombre).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    return { kind: "li", valor: `linkedin.com/in/${slug}`, fuente: "Simulado", via: "tu LinkedIn" };
+  }
+  // Free slots "read" from your calendar (mock): the next three weekdays, morning, lunch, evening.
+  function freeSlots() {
+    const hours = [["9:30", "a las 9:30"], ["13:30", "a las 13:30"], ["18:00", "a las 18:00"]];
+    const out = [];
+    const d = new Date(); d.setHours(12, 0, 0, 0);
+    while (out.length < 3) {
+      d.setDate(d.getDate() + 1);
+      if (d.getDay() === 0 || d.getDay() === 6) continue;
+      const [h, says] = hours[out.length];
+      const wd = d.toLocaleDateString("es-ES", { weekday: "long" });
+      out.push({ chip: `${d.toLocaleDateString("es-ES", { weekday: "short" }).replace(".", "")} ${d.getDate()} · ${h}`, says: `el ${wd} ${d.getDate()} ${says}` });
+    }
+    return out;
+  }
+
   function openDraft(pid, card, after, cafe) {
     const p = card.persona;
     const step = Object.assign({}, card.primer_paso || {});
-    if (cafe && step.mensaje && !/café/i.test(step.mensaje)) step.mensaje = step.mensaje.replace(/\s*$/, " ¿Te apetece un café de 20 minutos esta semana?");
-    const to = step.para || p.email || {};
+    const base = step.mensaje || "";
+    const isCafe = cafe || /café/i.test(base);
+    const ch = channelOf(p, step);
+    const slots = isCafe ? freeSlots() : [];
+    const st = { slot: 0, edited: false };
+    const text = () => {
+      if (!isCafe) return base;
+      const m = /café/i.test(base) ? base : base.replace(/\s*$/, " ¿Te apetece un café de 20 minutos?");
+      return `${m} Mirando mi calendario, ¿te va bien ${slots[st.slot].says}? Si no, dime otro hueco.`;
+    };
     const sh = sheet(`
-      <h2 class="title">Borrador para ${esc(first(p.nombre))}</h2>
+      <h2 class="title">${isCafe ? "Café con" : "Borrador para"} ${esc(first(p.nombre))}</h2>
       <p class="label">Escrito como escribes tú. Cámbialo lo que quieras.</p>
-      <textarea class="field" id="draft">${esc(step.mensaje || "")}</textarea>
-      <div class="to"><span>Para ${esc(to.valor || "—")}</span><span>${esc(src(to.tipo || to.fuente))}</span></div>
-      <div class="actions-in"><button class="key quiet" type="button" id="keep">Seguir viendo</button><button class="key primary" type="button" id="copy">Copiar</button></div>
-      <p class="note">Le llega de tu parte, no de ReiNet. Lo envías tú.</p>`);
+      <textarea class="field" id="draft">${esc(text())}</textarea>
+      ${isCafe ? `<div class="section"><span class="label">Huecos libres en tu calendario</span>
+        <div class="chips" id="slots">${slots.map((x, k) => `<button class="chip" type="button" data-slot="${k}" aria-pressed="${k === st.slot}">${esc(x.chip)}</button>`).join("")}</div></div>` : ""}
+      <div class="to"><span>Para ${esc(ch.valor)}</span><span>${esc(src(ch.fuente))}</span></div>
+      <div class="actions-in"><button class="key quiet" type="button" id="keep">Seguir viendo</button><button class="key primary" type="button" id="send">Enviar</button></div>
+      <p class="note">Sale de ${ch.via}${isCafe ? ", con la invitación en tu calendario" : ""}. Le llega de tu parte, no de ReiNet.</p>`);
+    const ta = $("#draft", sh);
+    ta.addEventListener("input", () => (st.edited = true));
+    if (isCafe) $("#slots", sh).addEventListener("click", (e) => {
+      const b = e.target.closest("[data-slot]"); if (!b) return;
+      const prev = slots[st.slot].says;
+      st.slot = +b.dataset.slot;
+      $$("[data-slot]", sh).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      // keep the person's edits: swap only the slot phrase if it is still there
+      ta.value = st.edited && ta.value.includes(prev) ? ta.value.replace(prev, slots[st.slot].says) : st.edited ? ta.value : text();
+    });
     $("#keep", sh).addEventListener("click", () => closeSheet());
-    $("#copy", sh).addEventListener("click", async () => {
-      const ta = $("#draft", sh);
-      let ok = false;
-      try { await navigator.clipboard.writeText(ta.value); ok = true; } catch (_) {
-        // no async clipboard outside a secure context (e.g. the demo opened by LAN IP): try the old way
-        ta.focus(); ta.select();
-        try { ok = document.execCommand("copy"); } catch (_) { ok = false; }
-      }
-      if (!ok) { ta.focus(); ta.select(); toast("No se ha podido copiar. Está seleccionado: cópialo tú."); return; }
-      toast("Copiado. Lo envías tú.");
+    $("#send", sh).addEventListener("click", () => {
+      if (!ta.value.trim()) { ta.focus(); return; }
+      vibrate(12);
+      toast(isCafe ? `Enviado por ${ch.via}, con la invitación para ${slots[st.slot].says}.` : `Enviado por ${ch.via}.`);
       closeSheet();
       after && after();
     });
