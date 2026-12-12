@@ -131,3 +131,21 @@ Opinión de Claude
 - Browse teams and people: 11 equipos y 42 personas, igual que el viernes. Las 24 primeras personas tienen la misma bio y el mismo enlace que en `analisis/builderbase/participants.json`; las otras 18 no se han vuelto a leer.
 - El panel solo da el correo de los miembros del propio equipo (My team). De los demás: nombre, bio, foto y enlace a LinkedIn (41 de 42) o GitHub. Para entrar en la demo vale el nombre o el enlace de LinkedIn; no hacen falta correos.
 - Reparto dicho por Miguel: un compañero reúne la información de cada persona (y si no llega, se simula); el resto del equipo hace la plataforma y la conversación entre agentes. Nova Recruiter entra como una fuente más.
+
+## Lo que dijo un mentor (12/12, hacia las 16:54)
+
+**Fuente**: Miguel, de palabra a Claude. El equipo le contó la idea a uno de los mentores; sin apuntar a cuál.
+
+- Según Miguel, la idea se transmitió mal y sonó a un cúmulo de cosas. El mentor la resumió como «waterfall enrichment»: reunir datos de muchas fuentes para que recruiters, fundadores y otros tengan el perfil completo delante y elijan mejor.
+- Lo que pidió cuidar: quién paga, a quién va dirigido exactamente, ejemplos reales (esta empresa, esta persona) y una historia bien contada.
+- Para la demo se mantiene lo del QR con la gente de la sala.
+
+Qué es «waterfall enrichment» (buscado el 12/12 a las 16:54)
+- Es el método que popularizó Clay: consultar varios proveedores de datos en orden hasta que uno devuelve el dato. Clay lo vende a equipos de ventas; levantó 115 M$ en septiembre de 2026 con una valoración de 7.100 M$. https://www.clay.com/guides/waterfall-enrichment · https://thenextweb.com/news/clay-raises-115m-series-d-7-1bn-valuation-wellington
+- Para selección de personal, perfiles enriquecidos es lo que ya vende Nova Recruiter.
+
+Opinión de Claude
+- La etiqueta describe el motor, no el producto, y como categoría ya tiene dueño. Presentarse como «enriquecimiento de datos para recruiters» ante dos jueces de Nova es presentarse como otro Nova Recruiter.
+- Lo que no tiene ninguna base de datos enriquecida es el presente: qué quiere la persona ahora y si está en su momento. Eso solo sale de que la persona hable con su agente. Frase propuesta: «todas las bases de datos saben dónde has estado; ninguna sabe qué quieres ahora».
+- La demo (cada persona ve su agente) y el pitch (recruiters que eligen perfiles) cuentan hoy dos historias distintas. Hay que elegir un comprador que encaje con la demo.
+- Comprador recomendado: quien organiza eventos y comunidades (Nova, Pitchless, congresos). Es el problema más citado del dataset (eventos y comunidades que no sirven, 94 de 200), es lo que la demo enseña en la sala y la métrica principal de Nova es el número y el valor de las conexiones entre miembros (`nova.md`). Segundo comprador, como ampliación: recruiters, como capa encima de Nova Recruiter.
