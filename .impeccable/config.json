@@ -65,6 +65,33 @@
         ],
         "createdAt": "2026-12-12T14:22:21.961Z",
         "reason": "Intentional: aluminium grey background (#d9d8d3) of the hardware direction from Angels' TE/knob references"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "prototypes/shared/reinet.css"
+        ],
+        "createdAt": "2026-12-12T14:26:02.921Z",
+        "reason": "Intentional: 4px bottom edge is the keycap depth of the physical-key gesture (TE/knob direction Angels chose on 12/12); it collapses on press"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "prototypes/puente/index.html"
+        ],
+        "createdAt": "2026-12-12T14:26:02.946Z",
+        "reason": "Intentional: keypad module (plate with keys) is the physical control of the PUENTE variant"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "prototypes/radar/index.html"
+        ],
+        "createdAt": "2026-12-12T14:26:02.963Z",
+        "reason": "Intentional: hardware-panel modules (count cells, balance plate) of the RADAR variant"
       }
     ]
   }
