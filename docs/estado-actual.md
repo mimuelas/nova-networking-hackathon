@@ -1,11 +1,11 @@
 # Estado actual
 
-Actualizado el 11/12/2026 a las 21:58.
+Actualizado el 12/12/2026 a las 11:26.
 
 ## Dónde estamos
 
 - Hackathon en curso (viernes 11/12 19:45 → domingo 13/12 15:30). **Equipo creado en BuilderBase: «ReiNet»**, 2 de 4 plazas (Angels, líder, y Miguel), con dos huecos libres (BuilderBase › My team, 11/12 a las 21:57). Entregas hechas: 0 de 4.
-- Fase: recabar y centralizar toda la información disponible. No hay código del reto ni idea elegida.
+- Fase: elegir idea. Hay tres finalistas tras el brainstorming del 12/12 (`docs/investigacion/ideas.md`, sección 6); la recomendada es «El salto acompañado» (rutas reales de Nova Recruiter + quién de tu red ya recorrió ese tramo y te ofrece ayuda). **El equipo aún no ha elegido.** No hay código del reto.
 - Créditos de la API de Claude: 100 $ por persona, solicitados; Anthropic confirmó por correo el primer tramo.
 - **Nova Recruiter**: cuenta creada en el entorno de pruebas con el Google de muelastenoriomiguel (empresa «Claude Code Community», la única forma de pasar el alta), plan Growth activo con la tarjeta de prueba de Stripe (sin cobro) y MCP conectado y probado. Para usarlo desde Claude Code en este repo está `.mcp.json`: al abrir una sesión nueva pide aprobar el servidor `nova-recruiter` y después se entra con esa cuenta desde `/mcp` (la aprobación se ha visto con `claude mcp list`; el inicio de sesión desde `/mcp` está sin probar).
 
@@ -22,6 +22,8 @@ Actualizado el 11/12/2026 a las 21:58.
   - Cargo de Javier Vadillo confirmado en LinkedIn: Founding Full-Stack AI Engineer en Karumi (`jurado.md`, sección 4).
   - Foto de equipos y participantes rehecha a las 20:36 (`participantes.md`).
   - Correo profesional revisado: nada nuevo de los organizadores desde las 19:49.
+
+- 12/12, hasta las 11:24: brainstorming con seis ideadores, jurado simulado (un agente por juez) y búsqueda de precedentes. 30 ideas, 10 candidatas, 3 finalistas, con lo que ya existe para cada una y las preguntas que haría cada juez: `docs/investigacion/ideas.md`. El MCP de Nova Recruiter quedó conectado desde Claude Code con `/mcp` (el inicio de sesión que estaba sin probar funciona).
 
 ## Pendiente
 
