@@ -85,6 +85,8 @@
   // (email, name, photo) stays in this browser's localStorage and is never sent anywhere.
   // "reinet:cuentas" maps email -> profile id, "reinet:sesion" is who is signed in now.
   const ACC = "reinet:cuentas", SES = "reinet:sesion";
+  // Page someone asked for before signing in; opened once they are in (this tab only).
+  const WANTED = "reinet:destino";
   const readJson = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
   const accounts = () => readJson(ACC, {});
   const session = () => readJson(SES, null);
@@ -169,9 +171,11 @@
     if (!who || !who.email) return toast("Google no ha devuelto tu cuenta. Prueba otra vez.");
     const pid = signIn({ email: String(who.email).toLowerCase(), name: who.name || who.given_name, picture: who.picture });
     vibrate(8);
+    const wanted = sessionStorage.getItem(WANTED);
+    sessionStorage.removeItem(WANTED);
     if (pid && feedOf(pid)) {
       toast(`Hola de nuevo, ${first(feedOf(pid).quien.nombre)}`);
-      return go(`#/primero/${pid}`);
+      return go(wanted || `#/primero/${pid}`);
     }
     go("#/entrar");
   }
@@ -233,7 +237,6 @@
 
   function viewStart() {
     const acct = session();
-    if (!acct) return go("#/acceso");
     const all = people();
     mount(`
       <section class="view start">
@@ -1184,7 +1187,12 @@
   function route() {
     closeSheet(true);
     const [, view, a, b, c] = location.hash.split("/");
-    if (view === "acceso") return viewLogin();
+    // Nothing in the app opens without a signed-in account. Only the splash and the sign-in screen are public.
+    if (view && view !== "acceso" && view !== "salir" && !session()) {
+      sessionStorage.setItem(WANTED, location.hash);
+      return go("#/acceso");
+    }
+    if (view === "acceso") return session() ? go(session().pid && feedOf(session().pid) ? `#/primero/${session().pid}` : "#/entrar") : viewLogin();
     if (view === "salir") { signOut(); return go("#/acceso"); }
     if (view === "entrar") return viewStart();
     if (view === "leyendo") { bindProfile(a); return viewReading(a); }
