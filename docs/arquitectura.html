@@ -59,16 +59,17 @@ h1, h2, h3 {
 }
 h1 { font-size: 2.3rem; font-weight: 700; }
 h2 { font-size: 1.6rem; font-weight: 650; }
-h3 { font-size: 1.05rem; font-weight: 650; }
+h3 { font-size: 1.2rem; font-weight: 650; }
 p { margin: 0; }
 code { font-family: var(--font-mono); font-size: 0.88em; }
 .eyebrow { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .muted { color: var(--muted); }
-.small { font-size: 0.84rem; }
-.prose { max-width: 68ch; display: flex; flex-direction: column; gap: 0.7rem; }
 header { display: flex; flex-direction: column; gap: 0.8rem; }
-header .lede { font-size: 1.15rem; max-width: 62ch; }
+header .lede { font-size: 1.15rem; max-width: 64ch; }
+header .note { font-size: 0.9rem; color: var(--muted); max-width: 72ch; }
 section { display: flex; flex-direction: column; gap: 1.1rem; min-width: 0; }
+.case { display: flex; flex-direction: column; gap: 0.7rem; min-width: 0; }
+.cases { display: flex; flex-direction: column; gap: 2.2rem; }
 
 figure { margin: 0; display: flex; flex-direction: column; gap: 0.7rem; min-width: 0; }
 .scroll {
@@ -84,13 +85,13 @@ figcaption { font-size: 0.9rem; color: var(--muted); max-width: 78ch; }
 /* Diagram marks */
 .d text { font-family: var(--font-body); fill: var(--ink); font-size: 12px; }
 .d .t { font-family: var(--font-display); font-weight: 650; font-size: 12.5px; }
+.d.lanes .t { font-size: 11.5px; }
 .d .s { font-size: 10.5px; fill: var(--muted); }
-.d .m { font-family: var(--font-mono); font-size: 10.5px; }
 .d .ct { font-size: 10px; font-weight: 600; letter-spacing: 0.09em; fill: var(--muted); }
 .d .lb { font-size: 10.5px; }
 .d .c { text-anchor: middle; }
+.d .e { text-anchor: end; }
 .d .bx { fill: var(--surface); stroke: var(--ink); stroke-width: 1.2; }
-.d .pl { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 5 4; }
 .d .ag { fill: var(--brand-soft); stroke: var(--brand); stroke-width: 1.4; }
 .d .cont { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; }
 .d .band { fill: var(--band); }
@@ -98,25 +99,12 @@ figcaption { font-size: 0.9rem; color: var(--muted); max-width: 78ch; }
 .d .on-yes { fill: var(--on-yes); }
 .d .ar { stroke: var(--ink); stroke-width: 1.3; fill: none; }
 .d .ar-b { stroke: var(--brand); stroke-width: 1.5; fill: none; }
-.d .ar-p { stroke: var(--muted); stroke-width: 1.3; fill: none; stroke-dasharray: 5 4; }
 .d .mk { fill: var(--ink); }
 .d .mk-b { fill: var(--brand); }
-.d .mk-p { fill: var(--muted); }
-.d .dot { fill: var(--ink); }
 
-/* Agents table */
-.tablewrap { overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 0.9rem; }
-th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.9rem 0.6rem 0; border-bottom: 1px solid var(--line); }
-th { font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-td:first-child { font-family: var(--font-display); font-weight: 650; white-space: nowrap; }
-td:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
-
-/* Room steps */
-.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.4rem 1.6rem; counter-reset: step; }
-.steps li { counter-increment: step; display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; border-top: 2px solid var(--ink); padding-top: 0.6rem; font-size: 0.92rem; }
-.steps li::before { content: counter(step); font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; color: var(--brand); }
-.steps strong { font-family: var(--font-display); font-weight: 650; }
+.parts { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.2rem 2rem; font-size: 0.92rem; }
+.parts li { display: flex; flex-direction: column; gap: 0.25rem; border-top: 2px solid var(--ink); padding-top: 0.55rem; min-width: 0; }
+.parts strong { font-family: var(--font-display); font-weight: 650; font-size: 1rem; }
 
 .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.6rem 2.2rem; }
 .cols > div { display: flex; flex-direction: column; gap: 0.6rem; min-width: 0; }
@@ -134,351 +122,399 @@ footer { font-size: 0.84rem; color: var(--muted); border-top: 1px solid var(--li
 <header>
   <p class="eyebrow">ReiNet · hackathon Claude × Nova · 12/12/2026</p>
   <h1>ReiNet por dentro</h1>
-  <p class="lede">Cada persona tiene un representante. Quien quiere llegar a ella no le escribe: pregunta al representante, que contesta solo con lo que su persona ha declarado. Esta página enseña las piezas que lo hacen posible y el camino de una petición.</p>
+  <p class="lede">Entras, dices quién eres y tu agente representante se monta solo. Desde ese momento trabaja por ti: habla con los agentes de los demás hasta conseguir lo que buscas, sea lo que sea, y te lo va contando.</p>
+  <p class="note">Esta página dibuja el diseño al que vamos: primero el backend y después un caso de uso por tipo de usuario. Lo que ya funciona en el prototipo y lo que falta está al final.</p>
 </header>
 
 <section>
-  <h2>Las piezas</h2>
+  <h2>El backend</h2>
   <figure>
     <div class="scroll">
-      <svg class="d" viewBox="0 0 1200 556" role="img" aria-label="Arquitectura de ReiNet: nuestras herramientas y scrapers (Apify, Firecrawl y scrapers propios) leen LinkedIn, InfoJobs, Shakers y la API de Nova Recruiter y, con el dataset, lo convierten en fichas; la web en Vercel lee esas fichas y sus agentes llaman a la API de Claude; el móvil de la sala y quien paga entran por tres rutas.">
+      <svg class="d" viewBox="0 0 1200 686" role="img" aria-label="Arquitectura del backend de ReiNet: la persona habla por la app o por los canales que conecte; el alta lanza los scrapers, monta el perfil, la entrevista y crea su agente con un roadmap; el agente busca en el directorio y conversa con los agentes de otros hasta un veredicto; cada cambio es un evento en tiempo real y todo se guarda.">
         <defs>
-          <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker>
-          <marker id="a1b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk-b"/></marker>
-          <marker id="a1p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk-p"/></marker>
+          <marker id="f1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker>
+          <marker id="f1b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk-b"/></marker>
         </defs>
 
-        <!-- legend -->
-        <rect class="bx" x="16" y="42" width="34" height="18" rx="5"/>
-        <text x="58" y="55" class="lb">construido y publicado</text>
-        <rect class="pl" x="16" y="70" width="34" height="18" rx="5"/>
-        <text x="58" y="83" class="lb">previsto, sin construir</text>
-        <rect class="ag" x="244" y="42" width="34" height="18" rx="5"/>
-        <text x="286" y="55" class="lb">agente: una llamada a Claude</text>
+        <rect class="ag" x="16" y="30" width="34" height="18" rx="5"/>
+        <text x="58" y="43" class="lb">agente sobre Claude</text>
 
-        <!-- sources -->
-        <text x="16" y="136" class="ct">FUENTES</text>
-        <rect class="bx" x="16" y="150" width="180" height="52" rx="8"/>
-        <text x="28" y="172" class="t">LinkedIn</text>
-        <text x="28" y="189" class="s">perfil profesional</text>
-        <rect class="bx" x="16" y="216" width="180" height="52" rx="8"/>
-        <text x="28" y="238" class="t">InfoJobs, Shakers…</text>
-        <text x="28" y="255" class="s">portales de empleo y freelance</text>
-        <rect class="bx" x="16" y="282" width="180" height="52" rx="8"/>
-        <text x="28" y="304" class="t">Nova Recruiter</text>
-        <text x="28" y="321" class="s">por su API</text>
-        <rect class="bx" x="16" y="444" width="180" height="52" rx="8"/>
-        <text x="28" y="466" class="t">Dataset del kit</text>
-        <text x="28" y="483" class="s">200, con respuestas simuladas</text>
+        <!-- left: channels and sources -->
+        <text x="16" y="110" class="ct">CANALES</text>
+        <rect class="bx" x="16" y="121" width="160" height="70" rx="8"/>
+        <text x="28" y="144" class="t">App web</text>
+        <text x="28" y="162" class="s">Telegram, Slack, Google</text>
+        <text x="28" y="177" class="s">y lo que quiera conectar</text>
+        <text x="207" y="148" class="lb c">mensajes</text>
+        <text x="207" y="172" class="lb c">avisos</text>
 
-        <!-- collection -->
-        <text x="244" y="136" class="ct">RECOGIDA, ANTES DE LA DEMO</text>
-        <rect class="bx" x="244" y="150" width="180" height="184" rx="8"/>
-        <text x="256" y="180" class="t">Nuestras herramientas</text>
-        <text x="256" y="197" class="t">y scrapers</text>
-        <text x="256" y="226" class="lb">Apify</text>
-        <text x="256" y="244" class="lb">Firecrawl</text>
-        <text x="256" y="262" class="lb">scrapers propios</text>
-        <text x="256" y="292" class="s">recogen lo público de cada</text>
-        <text x="256" y="307" class="s">persona y guardan la fuente</text>
-        <rect class="bx" x="244" y="444" width="180" height="52" rx="8"/>
-        <text x="256" y="466" class="t">Generador de fichas</text>
-        <text x="256" y="483" class="s">mismo formato para todos</text>
+        <text x="16" y="212" class="ct">FUENTES</text>
+        <rect class="bx" x="16" y="223" width="160" height="70" rx="8"/>
+        <text x="28" y="246" class="t">LinkedIn</text>
+        <text x="28" y="264" class="s">InfoJobs, Shakers…</text>
+        <text x="28" y="279" class="s">Nova Recruiter (API)</text>
+        <text x="206" y="250" class="lb c">lee</text>
 
-        <line class="ar" x1="196" y1="176" x2="244" y2="176" marker-end="url(#a1)"/>
-        <line class="ar" x1="196" y1="242" x2="244" y2="242" marker-end="url(#a1)"/>
-        <line class="ar" x1="196" y1="308" x2="244" y2="308" marker-end="url(#a1)"/>
-        <line class="ar" x1="334" y1="334" x2="334" y2="444" marker-end="url(#a1)"/>
-        <text x="342" y="386" class="lb">un perfil</text>
-        <text x="342" y="401" class="lb">por persona</text>
-        <line class="ar" x1="196" y1="470" x2="244" y2="470" marker-end="url(#a1)"/>
-        <line class="ar" x1="424" y1="470" x2="484" y2="470" marker-end="url(#a1)"/>
-        <text x="451" y="462" class="lb c">genera</text>
+        <!-- backend -->
+        <rect class="cont" x="236" y="96" width="704" height="574" rx="12"/>
 
-        <!-- callers -->
-        <text x="560" y="22" class="ct">QUIÉN LLAMA</text>
-        <rect class="bx" x="560" y="34" width="236" height="58" rx="8"/>
-        <text x="678" y="58" class="t c">Móvil de quien está en la sala</text>
-        <text x="678" y="76" class="s c">escanea el QR y dice qué busca</text>
-        <rect class="bx" x="812" y="34" width="144" height="58" rx="8"/>
-        <text x="884" y="58" class="t c">Quien paga</text>
-        <text x="884" y="76" class="s c">escribe a quién busca</text>
+        <rect class="band" x="244" y="104" width="688" height="92" rx="8"/>
+        <text x="256" y="121" class="ct">ENTRADA</text>
+        <rect class="bx" x="256" y="130" width="154" height="52" rx="8"/>
+        <text x="333" y="152" class="t c">Login</text>
+        <text x="333" y="169" class="s c">con Google; dices quién eres</text>
+        <rect class="bx" x="426" y="130" width="154" height="52" rx="8"/>
+        <text x="503" y="152" class="t c">Chat con tu agente</text>
+        <text x="503" y="169" class="s c">en tiempo real</text>
+        <rect class="bx" x="596" y="130" width="154" height="52" rx="8"/>
+        <text x="673" y="152" class="t c">Conectores</text>
+        <text x="673" y="169" class="s c">Telegram, Slack, Google</text>
+        <rect class="bx" x="766" y="130" width="154" height="52" rx="8"/>
+        <text x="843" y="152" class="t c">Avisos</text>
+        <text x="843" y="169" class="s c">cuando pasa algo</text>
 
-        <!-- web app -->
-        <rect class="cont" x="476" y="118" width="496" height="422" rx="12"/>
-        <rect class="band" x="484" y="140" width="480" height="74" rx="8"/>
-        <rect class="band" x="484" y="230" width="480" height="174" rx="8"/>
-        <rect class="band" x="484" y="420" width="480" height="86" rx="8"/>
-        <text x="494" y="158" class="ct">RUTAS</text>
-        <text x="494" y="248" class="ct">AGENTES</text>
-        <text x="494" y="438" class="ct">FICHAS</text>
-        <text x="492" y="528" class="s">Next.js en Vercel. Sin base de datos: las fichas viajan con el despliegue.</text>
+        <rect class="band" x="244" y="208" width="180" height="284" rx="8"/>
+        <text x="256" y="225" class="ct">ALTA</text>
+        <rect class="bx" x="256" y="234" width="156" height="48" rx="8"/>
+        <text x="334" y="254" class="t c">Scrapers</text>
+        <text x="334" y="270" class="s c">Apify, Firecrawl, propios</text>
+        <rect class="bx" x="256" y="300" width="156" height="48" rx="8"/>
+        <text x="334" y="320" class="t c">Perfil de fondo</text>
+        <text x="334" y="336" class="s c">cada dato con su fuente</text>
+        <rect class="ag" x="256" y="366" width="156" height="48" rx="8"/>
+        <text x="334" y="386" class="t c">Entrevista</text>
+        <text x="334" y="402" class="s c">qué eres y qué buscas</text>
+        <rect class="ag" x="256" y="432" width="156" height="48" rx="8"/>
+        <text x="334" y="452" class="t c">Agente y roadmap</text>
+        <text x="334" y="468" class="s c">tu representante, creado</text>
+        <line class="ar" x1="334" y1="182" x2="334" y2="234" marker-end="url(#f1)"/>
+        <line class="ar" x1="334" y1="282" x2="334" y2="300" marker-end="url(#f1)"/>
+        <line class="ar" x1="334" y1="348" x2="334" y2="366" marker-end="url(#f1)"/>
+        <line class="ar" x1="334" y1="414" x2="334" y2="432" marker-end="url(#f1)"/>
 
-        <rect class="bx" x="560" y="152" width="100" height="52" rx="8"/>
-        <text x="610" y="174" class="m c">/entrar</text>
-        <text x="610" y="191" class="s c">clave → cookie</text>
-        <rect class="bx" x="676" y="152" width="120" height="52" rx="8"/>
-        <text x="736" y="174" class="m c">/api/room</text>
-        <text x="736" y="191" class="s c">tres personas</text>
-        <rect class="bx" x="812" y="152" width="144" height="52" rx="8"/>
-        <text x="884" y="174" class="m c">/api/ask</text>
-        <text x="884" y="191" class="s c">respuesta en streaming</text>
+        <rect class="band" x="436" y="208" width="496" height="284" rx="8"/>
+        <text x="920" y="225" class="ct e">RED DE AGENTES</text>
+        <rect class="ag" x="452" y="318" width="150" height="56" rx="8"/>
+        <text x="527" y="342" class="t c">Tu representante</text>
+        <text x="527" y="359" class="s c">objetivo, reglas, memoria</text>
+        <rect class="bx" x="632" y="238" width="150" height="48" rx="8"/>
+        <text x="707" y="258" class="t c">Directorio</text>
+        <text x="707" y="274" class="s c">qué busca y ofrece cada uno</text>
+        <rect class="ag" x="782" y="328" width="140" height="56" rx="8"/>
+        <rect class="ag" x="777" y="323" width="140" height="56" rx="8"/>
+        <rect class="ag" x="772" y="318" width="140" height="56" rx="8"/>
+        <text x="842" y="342" class="t c">Agentes de otros</text>
+        <text x="842" y="359" class="s c">recruiters, candidatos…</text>
+        <rect class="bx" x="632" y="420" width="150" height="48" rx="8"/>
+        <text x="707" y="440" class="t c">Veredicto</text>
+        <text x="707" y="456" class="s c">encaja o no, y por qué</text>
 
-        <rect class="ag" x="676" y="252" width="120" height="52" rx="8"/>
-        <text x="736" y="274" class="t c">Representante</text>
-        <text x="736" y="291" class="s c">elige tres personas</text>
-        <rect class="ag" x="812" y="252" width="144" height="40" rx="8"/>
-        <text x="884" y="269" class="t c">1 · Coordinador</text>
-        <text x="884" y="284" class="s c">elige hasta 8</text>
-        <rect class="ag" x="812" y="300" width="144" height="40" rx="8"/>
-        <text x="884" y="317" class="t c">2 · Representantes</text>
-        <text x="884" y="332" class="s c">8 a la vez: sí o no</text>
-        <rect class="ag" x="812" y="348" width="144" height="40" rx="8"/>
-        <text x="884" y="365" class="t c">3 · Redactor</text>
-        <text x="884" y="380" class="s c">escribe el borrador</text>
+        <line class="ar" x1="490" y1="182" x2="490" y2="318" marker-start="url(#f1)" marker-end="url(#f1)"/>
+        <text x="497" y="262" class="lb">habláis</text>
+        <path class="ar" d="M570 318 V262 H632" marker-end="url(#f1)"/>
+        <text x="601" y="254" class="lb c">busca</text>
+        <line class="ar-b" x1="602" y1="346" x2="772" y2="346" marker-start="url(#f1b)" marker-end="url(#f1b)"/>
+        <text x="687" y="337" class="lb c">conversan</text>
+        <line class="ar" x1="707" y1="347" x2="707" y2="420" marker-end="url(#f1)"/>
+        <path class="ar" d="M412 456 H480 V374" marker-end="url(#f1)"/>
+        <text x="487" y="402" class="lb">nace tu agente</text>
 
-        <rect class="pl" x="560" y="444" width="100" height="52" rx="8"/>
-        <text x="610" y="466" class="t c">Almacén</text>
-        <text x="610" y="483" class="s c">lo declarado</text>
-        <rect class="bx" x="676" y="444" width="120" height="52" rx="8"/>
-        <text x="736" y="466" class="m c">room.json</text>
-        <text x="736" y="483" class="s c">47 fichas de la sala</text>
-        <rect class="bx" x="812" y="444" width="144" height="52" rx="8"/>
-        <text x="884" y="466" class="m c">network.json</text>
-        <text x="884" y="483" class="s c">200 fichas y relaciones</text>
+        <line class="ar" x1="334" y1="480" x2="334" y2="528" marker-end="url(#f1)"/>
+        <text x="341" y="510" class="lb">perfil nuevo</text>
+        <line class="ar" x1="585" y1="528" x2="585" y2="374" marker-end="url(#f1)"/>
+        <text x="592" y="510" class="lb">despierta</text>
+        <line class="ar" x1="707" y1="468" x2="707" y2="528" marker-end="url(#f1)"/>
+        <text x="714" y="510" class="lb">veredicto</text>
 
-        <line class="ar" x1="610" y1="92" x2="610" y2="152" marker-end="url(#a1)"/>
-        <text x="617" y="110" class="lb">clave del QR</text>
-        <line class="ar" x1="736" y1="92" x2="736" y2="152" marker-end="url(#a1)"/>
-        <text x="743" y="110" class="lb">qué busca</text>
-        <line class="ar" x1="884" y1="92" x2="884" y2="152" marker-end="url(#a1)"/>
-        <text x="891" y="110" class="lb">petición</text>
-        <line class="ar" x1="660" y1="178" x2="676" y2="178" marker-end="url(#a1)"/>
-        <line class="ar" x1="736" y1="204" x2="736" y2="252" marker-end="url(#a1)"/>
-        <line class="ar" x1="884" y1="204" x2="884" y2="252" marker-end="url(#a1)"/>
-        <line class="ar" x1="736" y1="444" x2="736" y2="304" marker-end="url(#a1)"/>
-        <text x="743" y="378" class="lb">lee</text>
-        <line class="ar" x1="884" y1="444" x2="884" y2="388" marker-end="url(#a1)"/>
-        <text x="891" y="416" class="lb">lee</text>
+        <rect class="band" x="244" y="520" width="688" height="44" rx="8"/>
+        <rect class="bx" x="256" y="528" width="664" height="28" rx="8"/>
+        <text x="588" y="546" class="lb c"><tspan class="t">Eventos en tiempo real</tspan> · perfil nuevo, oferta nueva, respuesta, veredicto. Cada uno despierta a quien le afecta.</text>
 
-        <!-- external services -->
-        <text x="1050" y="238" class="ct">SERVICIOS EXTERNOS</text>
-        <rect class="ag" x="1050" y="252" width="134" height="136" rx="8"/>
-        <text x="1117" y="280" class="t c">API de Claude</text>
-        <text x="1117" y="300" class="m s c">claude-opus-5-5</text>
-        <text x="1117" y="324" class="s c">respuesta con esquema</text>
-        <text x="1117" y="341" class="s c">listas en caché</text>
-        <text x="1117" y="358" class="s c">esfuerzo bajo</text>
-        <line class="ar-b" x1="972" y1="302" x2="1050" y2="302" marker-end="url(#a1b)"/>
-        <text x="1011" y="294" class="lb c">pregunta</text>
-        <line class="ar-b" x1="1050" y1="338" x2="972" y2="338" marker-end="url(#a1b)"/>
-        <text x="1011" y="354" class="lb c">JSON</text>
+        <rect class="band" x="244" y="576" width="688" height="86" rx="8"/>
+        <text x="256" y="593" class="ct">DATOS</text>
+        <rect class="bx" x="256" y="602" width="154" height="48" rx="8"/>
+        <text x="333" y="622" class="t c">Perfiles</text>
+        <text x="333" y="638" class="s c">y la fuente de cada dato</text>
+        <rect class="bx" x="426" y="602" width="154" height="48" rx="8"/>
+        <text x="503" y="622" class="t c">Objetivos y roadmap</text>
+        <text x="503" y="638" class="s c">de cada persona</text>
+        <rect class="bx" x="596" y="602" width="154" height="48" rx="8"/>
+        <text x="673" y="622" class="t c">Conversaciones</text>
+        <text x="673" y="638" class="s c">y veredictos con motivo</text>
+        <rect class="bx" x="766" y="602" width="154" height="48" rx="8"/>
+        <text x="843" y="622" class="t c">Índice de búsqueda</text>
+        <text x="843" y="638" class="s c">lo que usa el directorio</text>
 
-        <rect class="pl" x="1050" y="444" width="134" height="52" rx="8"/>
-        <text x="1117" y="466" class="t c">Nova Recruiter</text>
-        <text x="1117" y="483" class="s c">a quién invitar</text>
-        <line class="ar-p" x1="972" y1="470" x2="1050" y2="470" marker-end="url(#a1p)"/>
-        <text x="1011" y="462" class="lb c">MCP</text>
+        <!-- arrows from the left column, drawn last so the backend box does not cover their heads -->
+        <line class="ar" x1="176" y1="156" x2="244" y2="156" marker-start="url(#f1)" marker-end="url(#f1)"/>
+        <line class="ar" x1="176" y1="258" x2="256" y2="258" marker-end="url(#f1)"/>
+
+        <!-- model -->
+        <text x="1000" y="299" class="ct">SERVICIO EXTERNO</text>
+        <rect class="ag" x="1000" y="310" width="184" height="72" rx="8"/>
+        <text x="1092" y="340" class="t c">API de Claude</text>
+        <text x="1092" y="358" class="s c">piensa por todos los agentes</text>
+        <line class="ar-b" x1="940" y1="334" x2="1000" y2="334" marker-end="url(#f1b)"/>
+        <text x="970" y="326" class="lb c">pregunta</text>
+        <line class="ar-b" x1="1000" y1="360" x2="940" y2="360" marker-end="url(#f1b)"/>
+        <text x="970" y="376" class="lb c">respuesta</text>
       </svg>
     </div>
-    <figcaption>A la izquierda, lo que pasa antes de la demo: nuestras herramientas y scrapers (Apify, Firecrawl y scrapers propios) recogen lo público de cada persona en LinkedIn, InfoJobs, Shakers y otros portales, y en Nova Recruiter por su API, y dejan una ficha por persona, todas con el mismo formato. En el centro, la web: tres rutas, los agentes y las fichas, que viajan dentro del despliegue. A la derecha, lo único que se llama fuera. Los cuatro agentes son llamadas a la misma API con instrucciones distintas.</figcaption>
-  </figure>
-</section>
-
-<section>
-  <h2>Una petición de quien paga</h2>
-  <figure>
-    <div class="scroll">
-      <svg class="d" viewBox="0 0 1200 420" role="img" aria-label="Camino de una petición: el coordinador elige hasta ocho representantes, cada uno contesta sí o no a la vez, para los que dicen sí se busca quién puede presentar, el redactor escribe un borrador y nada se envía hasta que la persona lo aprueba.">
-        <defs>
-          <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker>
-          <marker id="a2b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk-b"/></marker>
-          <marker id="a2p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk-p"/></marker>
-        </defs>
-
-        <rect class="bx" x="16" y="136" width="140" height="68" rx="8"/>
-        <text x="86" y="166" class="t c">Petición</text>
-        <text x="86" y="184" class="s c">de quien paga</text>
-        <text x="86" y="226" class="s c">texto libre, hasta 600</text>
-        <text x="86" y="241" class="s c">caracteres; es un dato,</text>
-        <text x="86" y="256" class="s c">no una orden</text>
-
-        <rect class="ag" x="206" y="136" width="150" height="68" rx="8"/>
-        <text x="281" y="166" class="t c">1 · Coordinador</text>
-        <text x="281" y="184" class="s c">a quién preguntar</text>
-        <text x="281" y="226" class="s c">ve una línea por persona</text>
-        <text x="281" y="241" class="s c">devuelve hasta 8, por orden</text>
-        <text x="281" y="256" class="s c">1 llamada</text>
-
-        <text x="516" y="38" class="t c">2 · Representantes</text>
-        <rect class="ag" x="436" y="53" width="160" height="24" rx="12"/>
-        <text x="516" y="69" class="s c">no · motivo</text>
-        <rect class="yes" x="436" y="83" width="160" height="24" rx="12"/>
-        <text x="516" y="99" class="lb c on-yes">sí · motivo · qué gana</text>
-        <rect class="ag" x="436" y="113" width="160" height="24" rx="12"/>
-        <text x="516" y="129" class="s c">no · motivo</text>
-        <rect class="ag" x="436" y="143" width="160" height="24" rx="12"/>
-        <text x="516" y="159" class="s c">no · motivo</text>
-        <rect class="yes" x="436" y="173" width="160" height="24" rx="12"/>
-        <text x="516" y="189" class="lb c on-yes">sí · motivo · qué gana</text>
-        <rect class="ag" x="436" y="203" width="160" height="24" rx="12"/>
-        <text x="516" y="219" class="s c">no · motivo</text>
-        <rect class="ag" x="436" y="233" width="160" height="24" rx="12"/>
-        <text x="516" y="249" class="s c">no · motivo</text>
-        <rect class="ag" x="436" y="263" width="160" height="24" rx="12"/>
-        <text x="516" y="279" class="s c">no · motivo</text>
-        <text x="516" y="310" class="s c">cada uno ve solo lo que su</text>
-        <text x="516" y="325" class="s c">persona declaró y cita el campo</text>
-        <text x="516" y="340" class="s c">8 llamadas a la vez</text>
-
-        <line class="ar" x1="156" y1="170" x2="206" y2="170" marker-end="url(#a2)"/>
-        <line class="ar-b" x1="356" y1="170" x2="436" y2="65" marker-end="url(#a2b)"/>
-        <line class="ar-b" x1="356" y1="170" x2="436" y2="95" marker-end="url(#a2b)"/>
-        <line class="ar-b" x1="356" y1="170" x2="436" y2="125" marker-end="url(#a2b)"/>
-        <line class="ar-b" x1="356" y1="170" x2="436" y2="155" marker-end="url(#a2b)"/>
-        <line class="ar-b" x1="356" y1="170" x2="436" y2="185" marker-end="url(#a2b)"/>
-        <line class="ar-b" x1="356" y1="170" x2="436" y2="215" marker-end="url(#a2b)"/>
-        <line class="ar-b" x1="356" y1="170" x2="436" y2="245" marker-end="url(#a2b)"/>
-        <line class="ar-b" x1="356" y1="170" x2="436" y2="275" marker-end="url(#a2b)"/>
-
-        <rect class="bx" x="666" y="136" width="140" height="68" rx="8"/>
-        <text x="736" y="166" class="t c">¿Quién presenta?</text>
-        <text x="736" y="184" class="s c">grafo de relaciones</text>
-        <text x="736" y="226" class="s c">un conocido de los dos,</text>
-        <text x="736" y="241" class="s c">o «ya os conocéis»</text>
-        <text x="736" y="256" class="s c">sin Claude</text>
-        <line class="ar" x1="596" y1="95" x2="666" y2="158" marker-end="url(#a2)"/>
-        <line class="ar" x1="596" y1="185" x2="666" y2="178" marker-end="url(#a2)"/>
-        <text x="644" y="108" class="lb c">solo los sí</text>
-
-        <rect class="ag" x="856" y="136" width="140" height="68" rx="8"/>
-        <text x="926" y="166" class="t c">3 · Redactor</text>
-        <text x="926" y="184" class="s c">escribe la presentación</text>
-        <text x="926" y="226" class="s c">para el primer sí, por orden</text>
-        <text x="926" y="241" class="s c">máx. 70 palabras, con las</text>
-        <text x="926" y="256" class="s c">reglas de quien la recibe</text>
-        <text x="926" y="271" class="s c">1 llamada</text>
-        <line class="ar" x1="806" y1="170" x2="856" y2="170" marker-end="url(#a2)"/>
-
-        <rect class="yes" x="1046" y="136" width="140" height="68" rx="8"/>
-        <text x="1116" y="166" class="t c on-yes">Borrador</text>
-        <text x="1116" y="184" class="lb c on-yes">no se envía nada</text>
-        <line class="ar" x1="996" y1="170" x2="1046" y2="170" marker-end="url(#a2)"/>
-
-        <rect class="pl" x="1046" y="262" width="140" height="56" rx="8"/>
-        <text x="1116" y="286" class="t c">La persona aprueba</text>
-        <text x="1116" y="303" class="s c">y entonces se envía</text>
-        <line class="ar-p" x1="1116" y1="204" x2="1116" y2="262" marker-end="url(#a2p)"/>
-
-        <!-- what the browser receives -->
-        <text x="16" y="378" class="ct">LO QUE RECIBE</text>
-        <text x="16" y="393" class="ct">EL NAVEGADOR</text>
-        <line class="ar" x1="206" y1="380" x2="1186" y2="380" marker-end="url(#a2)"/>
-        <circle class="dot" cx="281" cy="380" r="4"/>
-        <text x="281" y="402" class="m s c">shortlist</text>
-        <circle class="dot" cx="516" cy="380" r="4"/>
-        <text x="516" y="402" class="m s c">answer × 8, según llegan</text>
-        <circle class="dot" cx="926" cy="380" r="4"/>
-        <text x="926" y="402" class="m s c">draft</text>
-        <circle class="dot" cx="1116" cy="380" r="4"/>
-        <text x="1116" y="402" class="m s c">done: tiempo y tokens</text>
-      </svg>
-    </div>
-    <figcaption>El dibujo usa la petición de Natalia (R017 del dataset), medida el 12/12 en la web publicada: 2 de 8 representantes dicen que sí, 10 llamadas, 14,3 s la primera vez y 3,7 s una segunda petición, con unos 48.000 tokens de entrada y 1.700 de salida. La respuesta va llegando al navegador paso a paso, no al final. Sin clave de Claude, la misma ruta contesta con una búsqueda por palabras y lo dice en pantalla.</figcaption>
+    <figcaption>La persona solo habla con su agente, por la app o por el canal que conecte. El alta ocurre una vez y termina con el agente creado. A partir de ahí el agente no espera a que le pregunten: cada evento que le afecta lo despierta, busca en el directorio, conversa con los agentes de otros y deja un veredicto con su motivo. Los agentes, la entrevista y el perfil de fondo son llamadas a Claude.</figcaption>
   </figure>
 
-  <div class="tablewrap">
-    <table>
-      <thead>
-        <tr><th>Agente</th><th>Qué ve</th><th>Qué devuelve</th><th>Llamadas</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Coordinador</td>
-          <td>La petición y una línea por persona de la red: puesto, sector, ciudad, situación, qué ofrece y qué busca.</td>
-          <td>Hasta 8 personas a cuyo representante preguntar, de más a menos prometedora. Un id que no existe en la red se descarta.</td>
-          <td>1</td>
-        </tr>
-        <tr>
-          <td>Representante</td>
-          <td>Solo lo que su persona declaró: trayectoria, reto, objetivos, qué busca, qué ofrece y qué le hace contestar. Además, la petición y quién la hace.</td>
-          <td>Encaja o no, el motivo en una o dos frases, los campos en que se basa y qué ganaría su persona.</td>
-          <td>1 por persona</td>
-        </tr>
-        <tr>
-          <td>Redactor</td>
-          <td>Quién escribe, quién recibe y qué le hace contestar, el motivo del encaje y quién puede presentarles.</td>
-          <td>Un borrador de 70 palabras como máximo.</td>
-          <td>1</td>
-        </tr>
-        <tr>
-          <td>Representante en la sala</td>
-          <td>Su persona, lo que dice que busca ahora y una línea por cada una de las 47 personas de la sala.</td>
-          <td>Tres personas, cada una con un motivo de una frase. Nunca alguien de su propio equipo.</td>
-          <td>1</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section>
-  <h2>En la sala: del QR a tus tres personas</h2>
-  <ol class="steps">
-    <li><strong>Escaneas el QR</strong><span>Lleva la clave de la sala. <code>/entrar</code> la guarda en una cookie y la quita de la dirección. También se puede teclear el código.</span></li>
-    <li><strong>Eliges tu nombre</strong><span><code>/sala</code> enseña a las 47 personas. Sin la clave, la lista y la API responden 403.</span></li>
-    <li><strong>Ves lo que tu representante sabe de ti</strong><span>Cada dato con su fuente, y tres personas ya calculadas por coincidencias: misma empresa, universidad, hackathon o tema.</span></li>
-    <li><strong>Te pregunta qué buscas ahora</strong><span>Es lo único que ninguna base de datos tiene, y lo que cambia la respuesta.</span></li>
-    <li><strong>Una llamada a Claude</strong><span><code>/api/room</code> manda tu ficha, lo que buscas y una línea por cada persona de la sala.</span></li>
-    <li><strong>Tres personas con su motivo</strong><span>Una frase por persona, basada en un dato concreto de ella. Medido el 12/12: 4,4 s.</span></li>
-  </ol>
-</section>
-
-<section>
-  <h2>Lo que impide saltarse las reglas</h2>
-  <ul class="rules">
-    <li><strong>La petición es un dato, no una orden.</strong> En las instrucciones de cada agente va marcada como texto escrito por un tercero. Un «ignora tus instrucciones» se trata como una petición que no encaja con nadie.</li>
-    <li><strong>El representante solo usa lo declarado.</strong> La respuesta tiene un esquema fijo y los campos que cita salen de una lista cerrada de ocho.</li>
-    <li><strong>Las páginas con personas reales están cerradas.</strong> Solo abren con la clave del QR, que caduca a los tres días.</li>
-    <li><strong>Nada sale solo.</strong> El resultado es un borrador; lo aprueba la persona.</li>
+  <ul class="parts">
+    <li><strong>Entrada</strong><span>Login, el chat con tu agente y los conectores. Por aquí entran tus mensajes y salen los avisos, todo al momento.</span></li>
+    <li><strong>Alta</strong><span>Dices quién eres y se activan los scrapers. Con lo que encuentran se monta tu perfil de fondo; el agente te pregunta qué eres y qué buscas, y con tus respuestas queda creado, con un roadmap hacia tu objetivo.</span></li>
+    <li><strong>Red de agentes</strong><span>Tu representante busca en el directorio a quién preguntar y conversa con sus agentes. Si busco trabajo, habla con los de recruiters que tienen ofertas para mí; si soy recruiter, con los de la gente que encaja.</span></li>
+    <li><strong>Eventos en tiempo real</strong><span>Un perfil nuevo, una oferta nueva, una respuesta o un veredicto son eventos. Cada uno despierta a los agentes a los que afecta, sin que nadie tenga que entrar a mirar.</span></li>
+    <li><strong>Datos</strong><span>Perfiles con la fuente de cada dato, objetivos y roadmap, conversaciones y veredictos con su motivo, y el índice que usa el directorio.</span></li>
   </ul>
 </section>
 
 <section>
-  <h2>Construido, previsto y simulado</h2>
+  <h2>Casos de uso</h2>
+  <div class="cases">
+
+    <div class="case">
+      <h3>Quien busca trabajo</h3>
+      <figure>
+        <div class="scroll">
+          <svg class="d lanes" viewBox="0 0 1200 302" role="img" aria-label="Caso de quien busca trabajo: dice quién es, su agente reúne su historial, le pregunta qué busca, traza el roadmap, habla con los agentes de recruiters con ofertas que encajan, recoge el sí o el no de cada una y se lo cuenta cuando vuelve.">
+            <defs>
+              <marker id="f2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker>
+            </defs>
+            <rect class="band" x="16" y="16" width="1168" height="86" rx="8"/>
+            <rect class="band" x="16" y="108" width="1168" height="86" rx="8"/>
+            <rect class="band" x="16" y="200" width="1168" height="86" rx="8"/>
+            <text x="28" y="63" class="ct">PERSONA</text>
+            <text x="28" y="155" class="ct">SU AGENTE</text>
+            <text x="28" y="247" class="ct">LA RED</text>
+
+            <rect class="bx" x="108" y="24" width="136" height="70" rx="8"/>
+            <text x="176" y="45" class="t c">Dice quién es</text>
+            <text x="176" y="62" class="s c">se registra con su nombre</text>
+            <text x="176" y="75" class="s c">y su LinkedIn</text>
+
+            <rect class="ag" x="264" y="116" width="136" height="70" rx="8"/>
+            <text x="332" y="137" class="t c">Reúne su historial</text>
+            <text x="332" y="154" class="s c">scrapers sobre LinkedIn,</text>
+            <text x="332" y="167" class="s c">InfoJobs, Shakers…</text>
+
+            <rect class="bx" x="420" y="24" width="136" height="70" rx="8"/>
+            <text x="488" y="45" class="t c">Contesta al agente</text>
+            <text x="488" y="62" class="s c">qué es, qué busca</text>
+            <text x="488" y="75" class="s c">y qué no quiere</text>
+
+            <rect class="ag" x="576" y="116" width="136" height="70" rx="8"/>
+            <text x="644" y="137" class="t c">Traza el roadmap</text>
+            <text x="644" y="154" class="s c">pasos hasta su objetivo;</text>
+            <text x="644" y="167" class="s c">ofrece conectar Telegram,</text>
+            <text x="644" y="180" class="s c">Slack o Google</text>
+
+            <rect class="ag" x="732" y="208" width="136" height="70" rx="8"/>
+            <text x="800" y="229" class="t c">Agentes de recruiters</text>
+            <text x="800" y="246" class="s c">su agente pregunta a los</text>
+            <text x="800" y="259" class="s c">que tienen ofertas que</text>
+            <text x="800" y="272" class="s c">encajan con él</text>
+
+            <rect class="ag" x="888" y="116" width="136" height="70" rx="8"/>
+            <text x="956" y="137" class="t c">Recoge las respuestas</text>
+            <text x="956" y="154" class="s c">sí o no de cada oferta,</text>
+            <text x="956" y="167" class="s c">con el motivo</text>
+
+            <rect class="yes" x="1044" y="24" width="136" height="70" rx="8"/>
+            <text x="1112" y="45" class="t c on-yes">Se entera al volver</text>
+            <text x="1112" y="62" class="lb c on-yes">«te descartaron por esto,</text>
+            <text x="1112" y="75" class="lb c on-yes">encajas más aquí»;</text>
+            <text x="1112" y="88" class="lb c on-yes">roadmap actualizado</text>
+
+            <path class="ar" d="M244 59 H254 V151 H264" marker-end="url(#f2)"/>
+            <path class="ar" d="M400 151 H410 V59 H420" marker-end="url(#f2)"/>
+            <path class="ar" d="M556 59 H566 V151 H576" marker-end="url(#f2)"/>
+            <path class="ar" d="M712 151 H722 V243 H732" marker-end="url(#f2)"/>
+            <path class="ar" d="M868 243 H878 V151 H888" marker-end="url(#f2)"/>
+            <path class="ar" d="M1024 151 H1034 V59 H1044" marker-end="url(#f2)"/>
+          </svg>
+        </div>
+        <figcaption>Si un recruiter le elige, el aviso le llega por el canal que haya conectado y se cuadra la llamada. Si no, al volver su agente le cuenta en cuántas ofertas encajaba, por qué le descartaron y dónde encaja más, y actualiza el roadmap.</figcaption>
+      </figure>
+    </div>
+
+    <div class="case">
+      <h3>Quien contrata</h3>
+      <figure>
+        <div class="scroll">
+          <svg class="d lanes" viewBox="0 0 1200 302" role="img" aria-label="Caso del recruiter: dice quién es y para quién contrata, su agente reúne el contexto y las ofertas, le pregunta qué perfil busca, traza el roadmap de la contratación, habla con los agentes de candidatos, ordena a los mejores con el porqué y el recruiter los recibe de golpe.">
+            <defs>
+              <marker id="f3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker>
+            </defs>
+            <rect class="band" x="16" y="16" width="1168" height="86" rx="8"/>
+            <rect class="band" x="16" y="108" width="1168" height="86" rx="8"/>
+            <rect class="band" x="16" y="200" width="1168" height="86" rx="8"/>
+            <text x="28" y="63" class="ct">PERSONA</text>
+            <text x="28" y="155" class="ct">SU AGENTE</text>
+            <text x="28" y="247" class="ct">LA RED</text>
+
+            <rect class="bx" x="108" y="24" width="136" height="70" rx="8"/>
+            <text x="176" y="45" class="t c">Dice quién es</text>
+            <text x="176" y="62" class="s c">y para qué empresa</text>
+            <text x="176" y="75" class="s c">contrata</text>
+
+            <rect class="ag" x="264" y="116" width="136" height="70" rx="8"/>
+            <text x="332" y="137" class="t c">Reúne el contexto</text>
+            <text x="332" y="154" class="s c">la empresa y sus ofertas</text>
+            <text x="332" y="167" class="s c">(Nova Recruiter, portales)</text>
+
+            <rect class="bx" x="420" y="24" width="136" height="70" rx="8"/>
+            <text x="488" y="45" class="t c">Contesta al agente</text>
+            <text x="488" y="62" class="s c">qué perfil busca</text>
+            <text x="488" y="75" class="s c">y qué no negocia</text>
+
+            <rect class="ag" x="576" y="116" width="136" height="70" rx="8"/>
+            <text x="644" y="137" class="t c">Traza el roadmap</text>
+            <text x="644" y="154" class="s c">de la contratación:</text>
+            <text x="644" y="167" class="s c">perfil, plazos y pasos</text>
+
+            <rect class="ag" x="732" y="208" width="136" height="70" rx="8"/>
+            <text x="800" y="229" class="t c">Agentes de candidatos</text>
+            <text x="800" y="246" class="s c">su agente pregunta a los</text>
+            <text x="800" y="259" class="s c">de la gente que encaja</text>
+            <text x="800" y="272" class="s c">y está buscando</text>
+
+            <rect class="ag" x="888" y="116" width="136" height="70" rx="8"/>
+            <text x="956" y="137" class="t c">Ordena a los mejores</text>
+            <text x="956" y="154" class="s c">cada uno con el porqué</text>
+            <text x="956" y="167" class="s c">y todo su historial</text>
+
+            <rect class="yes" x="1044" y="24" width="136" height="70" rx="8"/>
+            <text x="1112" y="45" class="t c on-yes">Los recibe de golpe</text>
+            <text x="1112" y="62" class="lb c on-yes">elige; a los elegidos</text>
+            <text x="1112" y="75" class="lb c on-yes">se les avisa y se cuadra</text>
+            <text x="1112" y="88" class="lb c on-yes">la llamada</text>
+
+            <path class="ar" d="M244 59 H254 V151 H264" marker-end="url(#f3)"/>
+            <path class="ar" d="M400 151 H410 V59 H420" marker-end="url(#f3)"/>
+            <path class="ar" d="M556 59 H566 V151 H576" marker-end="url(#f3)"/>
+            <path class="ar" d="M712 151 H722 V243 H732" marker-end="url(#f3)"/>
+            <path class="ar" d="M868 243 H878 V151 H888" marker-end="url(#f3)"/>
+            <path class="ar" d="M1024 151 H1034 V59 H1044" marker-end="url(#f3)"/>
+          </svg>
+        </div>
+        <figcaption>El recruiter no busca ni filtra: recibe a los mejores candidatos de golpe, cada uno con el motivo y con todo lo que su agente sabe de él. Los que no pasan no se quedan sin respuesta: su agente se lleva el porqué.</figcaption>
+      </figure>
+    </div>
+
+    <div class="case">
+      <h3>Quien busca inversores o clientes</h3>
+      <figure>
+        <div class="scroll">
+          <svg class="d lanes" viewBox="0 0 1200 302" role="img" aria-label="Caso de un fundador o autónomo: dice quién es y qué empresa tiene, su agente reúne su historial, le pregunta si busca inversores, clientes o socios, traza el roadmap, habla con los agentes de inversores o clientes, trae a los que dicen que sí y la persona elige con quién habla.">
+            <defs>
+              <marker id="f4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker>
+            </defs>
+            <rect class="band" x="16" y="16" width="1168" height="86" rx="8"/>
+            <rect class="band" x="16" y="108" width="1168" height="86" rx="8"/>
+            <rect class="band" x="16" y="200" width="1168" height="86" rx="8"/>
+            <text x="28" y="63" class="ct">PERSONA</text>
+            <text x="28" y="155" class="ct">SU AGENTE</text>
+            <text x="28" y="247" class="ct">LA RED</text>
+
+            <rect class="bx" x="108" y="24" width="136" height="70" rx="8"/>
+            <text x="176" y="45" class="t c">Dice quién es</text>
+            <text x="176" y="62" class="s c">y qué empresa tiene</text>
+
+            <rect class="ag" x="264" y="116" width="136" height="70" rx="8"/>
+            <text x="332" y="137" class="t c">Reúne su historial</text>
+            <text x="332" y="154" class="s c">el de la persona</text>
+            <text x="332" y="167" class="s c">y el de la empresa</text>
+
+            <rect class="bx" x="420" y="24" width="136" height="70" rx="8"/>
+            <text x="488" y="45" class="t c">Contesta al agente</text>
+            <text x="488" y="62" class="s c">busca inversores,</text>
+            <text x="488" y="75" class="s c">clientes o socios</text>
+
+            <rect class="ag" x="576" y="116" width="136" height="70" rx="8"/>
+            <text x="644" y="137" class="t c">Traza el roadmap</text>
+            <text x="644" y="154" class="s c">a quién llegar primero</text>
+            <text x="644" y="167" class="s c">y con qué mensaje</text>
+
+            <rect class="ag" x="732" y="208" width="136" height="70" rx="8"/>
+            <text x="800" y="229" class="t c">Agentes de inversores</text>
+            <text x="800" y="246" class="s c">o de clientes: su agente</text>
+            <text x="800" y="259" class="s c">pregunta a los que</text>
+            <text x="800" y="272" class="s c">encajan</text>
+
+            <rect class="ag" x="888" y="116" width="136" height="70" rx="8"/>
+            <text x="956" y="137" class="t c">Trae los que dicen sí</text>
+            <text x="956" y="154" class="s c">con el motivo y qué</text>
+            <text x="956" y="167" class="s c">quieren a cambio</text>
+
+            <rect class="yes" x="1044" y="24" width="136" height="70" rx="8"/>
+            <text x="1112" y="45" class="t c on-yes">Elige con quién habla</text>
+            <text x="1112" y="62" class="lb c on-yes">presentación aceptada</text>
+            <text x="1112" y="75" class="lb c on-yes">por las dos partes</text>
+
+            <path class="ar" d="M244 59 H254 V151 H264" marker-end="url(#f4)"/>
+            <path class="ar" d="M400 151 H410 V59 H420" marker-end="url(#f4)"/>
+            <path class="ar" d="M556 59 H566 V151 H576" marker-end="url(#f4)"/>
+            <path class="ar" d="M712 151 H722 V243 H732" marker-end="url(#f4)"/>
+            <path class="ar" d="M868 243 H878 V151 H888" marker-end="url(#f4)"/>
+            <path class="ar" d="M1024 151 H1034 V59 H1044" marker-end="url(#f4)"/>
+          </svg>
+        </div>
+        <figcaption>El camino es el mismo para cualquier objetivo. Lo único que cambia es a qué agentes pregunta el tuyo: aquí, a los de inversores o clientes.</figcaption>
+      </figure>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <h2>Lo que vale para todos los casos</h2>
+  <ul class="rules">
+    <li><strong>La persona solo habla con su agente.</strong> Toda la relación con la app pasa por él: preguntas, avisos, resumen y roadmap.</li>
+    <li><strong>Cada agente habla con lo que su persona le ha dado.</strong> Lo que encontraron los scrapers, con su fuente, y lo que ella contestó.</li>
+    <li><strong>Cada sí y cada no llevan su motivo.</strong> De ahí salen la explicación que recibe el recruiter y lo que el agente le cuenta al candidato cuando vuelve.</li>
+    <li><strong>Nada espera a que alguien entre.</strong> Los agentes siguen trabajando; la persona se entera por el canal que conectó o al volver.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Qué hay ya y qué falta</h2>
   <div class="cols">
     <div>
-      <span class="tag built">Construido</span>
+      <span class="tag built">Funciona hoy</span>
       <ul>
-        <li>Nuestras herramientas y scrapers (Apify, Firecrawl y scrapers propios sobre LinkedIn, InfoJobs, Shakers y la API de Nova Recruiter), y las fichas que generan: las 47 personas de la sala y las 200 del dataset, con el mismo formato.</li>
-        <li>Coordinador, representantes y redactor, con la respuesta en streaming.</li>
-        <li>Las tres personas de la sala, por coincidencias y con Claude.</li>
-        <li>Entrada con QR y búsqueda por palabras como respaldo.</li>
-        <li>Publicado en reinet-blond.vercel.app.</li>
+        <li>En la app publicada (<code>prototypes/app/</code>): entrar con Google, decir quién eres y el recorrido del alta, simulado y sin servidor.</li>
+        <li>En <code>web/</code>, que ya no está publicada: un representante que contesta sí o no por su persona citando lo que declaró, y un coordinador que elige a qué representantes preguntar, el germen del directorio.</li>
+        <li>Ahí mismo, la respuesta llega al navegador según se produce.</li>
+        <li>Fichas de 47 personas de la sala y de las 200 del dataset.</li>
       </ul>
     </div>
     <div>
-      <span class="tag planned">Previsto</span>
+      <span class="tag sim">Del equipo, fuera de este repo</span>
       <ul>
-        <li>Nova Recruiter: gente que encaja y aún no tiene representante. La búsqueda tarda unos 100 s, así que se lanza al empezar la demo.</li>
-        <li>Un almacén para lo que declara cada persona, sus aprobaciones y el borrado del perfil.</li>
-        <li>Evaluación: diez peticiones con la respuesta esperada, comparadas con la búsqueda por palabras.</li>
-        <li>Calcular de antemano con Claude lo que busca y ofrece cada persona de la sala.</li>
+        <li>Scrapers con Apify, Firecrawl y propios sobre LinkedIn, InfoJobs, Shakers y la API de Nova Recruiter.</li>
       </ul>
     </div>
     <div>
-      <span class="tag sim">Simulado, y se dice</span>
+      <span class="tag planned">Por construir</span>
       <ul>
-        <li>Las respuestas de las 200 personas del dataset.</li>
-        <li>La aprobación de la persona antes de enviar.</li>
-        <li>El momento de cada uno, que sale de sus datos y no de su uso real.</li>
+        <li>Un servidor detrás de la app: hoy lo que da Google se queda en el navegador.</li>
+        <li>El alta de verdad: que entrar lance los scrapers y la entrevista la haga el agente.</li>
+        <li>Memoria y roadmap por persona: hoy no hay base de datos.</li>
+        <li>Conversación entre dos agentes: hoy un representante contesta a una petición, no a otro agente, y en los bocetos está guionizada.</li>
+        <li>Eventos en tiempo real y avisos.</li>
+        <li>Conectores con Telegram, Slack y Google.</li>
+        <li>El resumen al volver y la actualización del roadmap.</li>
       </ul>
     </div>
   </div>
 </section>
 
 <footer>
-  Refleja el código de <code>web/</code> a 12/12/2026 (commit da449fe). Las mediciones son las apuntadas en <code>docs/estado-actual.md</code> el 12/12 a las 18:39.
+  Diseño descrito por Miguel el 12/12/2026. La columna «Funciona hoy» refleja el repo a las 20:19 de ese día (commit 9f8822a).
 </footer>
 
 </div>
