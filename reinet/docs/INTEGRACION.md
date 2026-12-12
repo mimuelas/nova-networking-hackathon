@@ -9,7 +9,8 @@ Un servidor Python sin dependencias que contesta en `POST /api/tool`. Hace cuatr
 | Herramienta | Qué devuelve | Clave que usa |
 |---|---|---|
 | `buscar_fuera` | Gente de fuera de la sala que encaja con una persona y un objetivo, con motivo, fuente y enlace | `FIRECRAWL_API_KEY` |
-| `enriquecer_perfil` | Experiencia, estudios, temas de sus publicaciones y un gancho, de un enlace de LinkedIn | `UNIPILE_API_KEY` (si falta, usa el buscador) |
+| `buscar_persona` | Ficha en vivo de cualquier persona por su nombre (con pista o enlace de LinkedIn opcionales): perfil, temas y gancho de sus publicaciones, menciones en la web, cada dato con su fuente y el tiempo de cada fuente. Alguien de la sala sale de lo ya leído, sin llamadas. También en `POST /api/persona` | `FIRECRAWL_API_KEY`; con `APIFY_TOKEN` o `UNIPILE_API_KEY`, experiencia y publicaciones |
+| `enriquecer_perfil` | Experiencia, estudios, temas de sus publicaciones y un gancho, de un enlace de LinkedIn | `UNIPILE_API_KEY` con LinkedIn conectado; si no, `APIFY_TOKEN` (perfil público, sin la cuenta de nadie); si no, el buscador |
 | `redactar_mensaje` | Borrador del primer mensaje, escrito por Claude con datos citados, más los datos usados y un aviso | `ANTHROPIC_API_KEY` |
 | `anuncios_marca` | Anuncios activos de una marca en la biblioteca de Meta | `APIFY_TOKEN` |
 | `sala_oportunidades` | Vacantes de las empresas del jurado y de la sala, proyectos abiertos de Shakers y cuánta gente hay fuera según Nova. Si la empresa de la persona tiene vacantes en España, quién de la sala encaja en cada una | Ninguna: es una foto con fecha guardada en `data/` |
@@ -73,6 +74,7 @@ const borrador = await motor("redactar_mensaje", { perfil: perfilDe(card), url: 
 | Herramienta | Argumentos | En `result` | Tiempo límite |
 |---|---|---|---|
 | `buscar_fuera` | `persona` o `perfil`; `objetivo` (`contratar`, `vender`, `socio`, `inversion`); `limite`; opcionales `consulta`, `ciudad`, `pais`, `excluir`, `min_puntos`, `comprobar_ciudad` | `modo`, `gente[]` (`nombre`, `titular`, `por_que`, `motivos[{dato, fuente}]`, `url`, `puntos`), `descartados`, `consultas`, `aviso`, `meta` | 20 s (30 s con `comprobar_ciudad`) |
+| `buscar_persona` | `nombre` (nombre y apellido); opcionales `pista` (empresa, ciudad o rol) y `linkedin` | `modo`, `candidatos[]`, `perfil` (`nombre`, `titular`, `ciudad`, `experiencia[]`, `estudios[]`, `acerca`, `foto`, `linkedin`), `temas[]`, `gancho`, `menciones[]` (`tipo`, `titulo`, `url`, `evidencia`, `confianza`), `hechos[]` (`categoria`, `texto`, `fuente`, `url`), `ficha` (para pasar como `perfil` a las demás), `fuentes[]` (`fuente`, `proveedor`, `ok`, `ms`, `nota`), `ms`, `meta` | 30 s (medido: 6 a 9 s) |
 | `enriquecer_perfil` | `url` | `modo`, `probados[]`, `perfil` (`nombre`, `titular`, `ciudad`, `experiencia[]`, `educacion[]`), `temas[]`, `gancho`, `aviso` | 30 s |
 | `redactar_mensaje` | `persona` o `perfil`; `url`; `objetivo`; `idioma` (`es`, `en`) | `modo`, `mensaje`, `datos_usados[]`, `aviso`, `leido_con`, `modelo`, `meta` | 30 s |
 | `anuncios_marca` | `marca`; `pais`; `limite` | `modo`, `anuncios[]` (`pagina`, `texto`, `desde`), `de_su_pagina` | 60 s |

@@ -1,0 +1,211 @@
+"""ReiNet · anyone, not only the room: a live profile for a name.
+
+The room has 47 people already read. This is what happens when somebody else types their name: the same tools, on demand.
+
+  1. Room first: if the name is in the room, the stored profile is returned and nothing is called.
+  2. Search engine (Firecrawl): which public LinkedIn profiles carry that name. With `linkedin` this step is skipped.
+  3. At the same time: the profile itself through the cascade of enriquecer.py (Unipile if a LinkedIn account is connected,
+     otherwise the public profile and posts through Apify, otherwise the search result) and the open web for that name.
+  4. One answer: profile, topics and hook from their posts, web mentions, every fact with its source, and how long each
+     source took.
+
+Code decides what is shown; no model is called here. Professional public data and city only: never email or phone.
+Web mentions match by name only, so they are returned apart and marked as not verified unless they also name the
+person's company.
+"""
+import concurrent.futures
+import os
+import re
+import time
+import urllib.parse
+
+import enriquecer
+import fuera
+import medir
+from sala import _norm
+
+AVISO = ("Public professional data, read on demand from a search engine and public profiles. Each fact carries its source. "
+         "Web mentions match by name and may belong to someone else with the same name.")
+MAX_CANDIDATOS = 5
+MAX_MENCIONES = 6
+TIPOS = (("github.com", "GitHub"), ("x.com", "X"), ("twitter.com", "X"), ("youtube.com", "YouTube"), ("medium.com", "article"),
+         ("substack.com", "article"), ("dev.to", "article"), ("crunchbase.com", "company profile"), ("instagram.com", "Instagram"))
+NO_WEB = ("linkedin.com", "facebook.com", "tiktok.com", "pinterest.", "rocketreach.", "zoominfo.", "signalhire.", "contactout.",
+          "apollo.io", "lusha.", "theorg.com", "idcrawl.", "peekyou.", "radaris.")  # LinkedIn has its own step; the rest sell contact data
+
+
+def _palabras(nombre):
+    return [w for w in re.split(r"[^a-z0-9]+", _norm(nombre)) if len(w) > 1]
+
+
+def _es(nombre, otro):
+    """Same person by name: every word of the shorter name is in the longer one."""
+    a, b = set(_palabras(nombre)), set(_palabras(otro))
+    return bool(a and b) and (a <= b or b <= a)
+
+
+def _paso(fuentes, fuente, proveedor, fn):
+    """Runs one source and records how long it took and what came back. A provider error is a result, not a crash."""
+    t0 = time.perf_counter()
+    try:
+        r, nota = fn()
+        ok = True
+    except ValueError as e:
+        r, nota, ok = None, str(e), False
+    fuentes.append({"fuente": fuente, "proveedor": proveedor, "ok": ok, "ms": round((time.perf_counter() - t0) * 1000), "nota": nota})
+    return r
+
+
+def _en_sala(sala, nombre):
+    hits = [k for k, b in sala.by.items() if _es(nombre, b["nombre"]) and len(_palabras(nombre)) >= 2]
+    return hits[0] if len(hits) == 1 else None
+
+
+def _candidatos(nombre, pista, fetch):
+    filas = fetch(f'site:linkedin.com/in "{nombre}" {pista or ""}'.strip(), MAX_CANDIDATOS + 3)
+    out, vistos = [], set()
+    for r in filas:
+        p = fuera._persona(r)
+        if not p or not _es(nombre, p["nombre"]):
+            continue
+        clave = re.sub(r"^https?://[^/]+", "", p["url"]).rstrip("/").lower()
+        if clave in vistos:
+            continue
+        vistos.add(clave)
+        out.append(p)
+    if not out:
+        raise ValueError("The search engine shows no public LinkedIn profile with that name")
+    return out[:MAX_CANDIDATOS], f"{len(out)} public profile(s) with that name"
+
+
+def _menciones(nombre, pista, fetch):
+    filas = fetch(f'"{nombre}" {pista or ""} -site:linkedin.com'.strip(), MAX_MENCIONES + 6)
+    out, vistos = [], set()
+    palabras = _palabras(nombre)
+    for r in filas:
+        host = (urllib.parse.urlparse(r["url"]).hostname or "").lower().removeprefix("www.")
+        txt = _norm(f"{r['titulo']} {r['extracto']}")
+        if not host or host in vistos or any(x in host for x in NO_WEB) or not all(w in txt for w in palabras):
+            continue
+        vistos.add(host)
+        out.append({"tipo": next((t for h, t in TIPOS if host == h or host.endswith("." + h)), "web"), "titulo": r["titulo"][:140],
+                    "extracto": r["extracto"][:240], "url": r["url"], "sitio": host})
+    return out[:MAX_MENCIONES], f"{len(out)} page(s) that name them, of {len(filas)} results"
+
+
+def _hechos(pf, lectura, url):
+    """Every fact as {categoria, texto, fuente, url}, the same shape the database and the cards use."""
+    h = []
+    if pf.get("titular"):
+        h.append({"categoria": "headline", "texto": pf["titular"], "fuente": "LinkedIn profile", "url": url})
+    if pf.get("acerca"):
+        h.append({"categoria": "about", "texto": pf["acerca"], "fuente": "LinkedIn profile", "url": url})
+    for e in pf.get("experiencia") or []:
+        if e.get("puesto") or e.get("empresa"):
+            cuando = " · ".join(x for x in (e.get("desde"), e.get("hasta") or "present") if x)
+            h.append({"categoria": "experience", "texto": " at ".join(x for x in (e.get("puesto"), e.get("empresa")) if x) + f" ({cuando})",
+                      "fuente": "LinkedIn profile", "url": url})
+    for e in pf.get("estudios") or []:
+        if e.get("centro"):
+            h.append({"categoria": "education", "texto": ", ".join(x for x in (e.get("titulo"), e.get("centro")) if x), "fuente": "LinkedIn profile", "url": url})
+    for t in lectura.get("temas") or []:
+        h.append({"categoria": "topic", "texto": f"Posts about {t['tema']}", "fuente": t["fuente"], "url": t.get("url"), "fecha": t.get("cuando")})
+    for s in lectura.get("senales") or []:
+        h.append({"categoria": "signal", "texto": s["senal"], "fuente": s["fuente"], "url": s.get("url"), "fecha": s.get("cuando")})
+    for f in lectura.get("faceta_humana") or []:
+        h.append({"categoria": "human", "texto": f"{f['que']}: {f['texto']}", "fuente": f["fuente"], "url": f.get("url"), "fecha": f.get("cuando")})
+    return h
+
+
+def _guardar(r, crudo):
+    """Stores the person, one row per source read and the facts, through reinet/motor/bd.py. Returns what was written."""
+    import bd
+    if not bd.conectado():
+        return {"guardado": False, "nota": "Database not configured (SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY)"}
+    pf = r["perfil"]
+    actual = next((e.get("empresa") for e in pf.get("experiencia") or [] if not e.get("hasta")), None)
+    p = bd.guardar_persona({"kind": "external", "nombre": pf.get("nombre") or r["nombre"], "titular": pf.get("titular"), "ciudad": pf.get("ciudad"),
+                            "empresa": actual, "linkedin": pf.get("linkedin"), "foto": pf.get("foto"), "bio": pf.get("acerca"),
+                            "temas": [t["tema"] for t in r.get("temas") or []],
+                            "perfil": {k: pf.get(k) for k in ("experiencia", "estudios", "seguidores")}})
+    n = 0
+    f = bd.guardar_fuente(p["id"], "linkedin", pf.get("linkedin") or "", raw=crudo.get("perfil"), herramienta=f"abierto.py · {r.get('leido_con')}")
+    fecha = lambda x: x if re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(x or "")) else None  # noqa: E731
+    n += bd.guardar_datos(p["id"], [{"categoria": h["categoria"], "texto": h["texto"], "url": h.get("url"), "evidencia": h["fuente"],
+                                     "fecha": fecha(h.get("fecha")), "confianza": "confirmed"} for h in r["hechos"]], fuente_id=f["id"])
+    if r.get("menciones"):
+        f2 = bd.guardar_fuente(p["id"], "firecrawl", "", raw=crudo.get("menciones"), herramienta="abierto.py · web search by name")
+        n += bd.guardar_datos(p["id"], [{"categoria": "web", "texto": m["titulo"], "detalle": m["extracto"], "url": m["url"], "evidencia": m["evidencia"],
+                                         "confianza": m["confianza"]} for m in r["menciones"]], fuente_id=f2["id"])
+    return {"guardado": True, "persona_id": p["id"], "datos": n}
+
+
+def persona(sala, nombre, pista=None, linkedin=None, guardar=None, fetch=None, leer=None):
+    """A live profile for `nombre`. `pista` narrows the search (company, city, role). `linkedin` skips the name search.
+
+    `fetch(q, n)` and `leer(url)` can be injected (tests). `guardar`: True stores the result in the database;
+    None follows REINET_GUARDAR_FUERA=1.
+    """
+    nombre = re.sub(r"\s+", " ", str(nombre or "")).strip()[:80]
+    pista = re.sub(r"\s+", " ", str(pista or "")).strip()[:80] or None
+    if len(_palabras(nombre)) < 2 and not linkedin:
+        raise ValueError("Give a first name and a surname, or a linkedin.com/in/… link")
+    if linkedin:
+        enriquecer._slug(linkedin)  # raises a clear error if it is not a profile link
+    medir.inicio()
+    t0 = time.perf_counter()
+    base = {"nombre": nombre, "pista": pista, "aviso": AVISO}
+    sid = _en_sala(sala, nombre) if nombre and not linkedin else None
+    if sid:  # already read and checked by hand: no provider is called
+        return dict(base, modo="room (already read, no network call)", persona=sid, ficha_sala=sala.persona(sala.by[sid]),
+                    fuentes=[{"fuente": "room data", "proveedor": "none", "ok": True, "ms": round((time.perf_counter() - t0) * 1000), "nota": "stored profile"}],
+                    ms=round((time.perf_counter() - t0) * 1000))
+    if fetch is None:
+        prov, fetch = fuera.buscador()
+        if not fetch and not linkedin:
+            return dict(base, modo="not connected", nota="Add FIRECRAWL_API_KEY (or APIFY_TOKEN) to search for people. Nothing is made up without it.")
+    else:
+        prov = "test"
+    leer = leer or enriquecer.perfil
+    fuentes, crudo = [], {}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
+        web = ex.submit(_paso, fuentes, "open web by name", prov, lambda: _menciones(nombre, pista, fetch)) if fetch and nombre else None
+        candidatos = [] if linkedin else _paso(fuentes, "LinkedIn profiles with that name", prov, lambda: _candidatos(nombre, pista, fetch)) or []
+        url = linkedin or (candidatos[0]["url"] if candidatos else None)
+        lectura = {}
+        if url:
+            def _leer():
+                r = leer(url)
+                if not r.get("perfil"):
+                    raise ValueError("; ".join(f"{t['proveedor']}: {t['nota']}" for t in r.get("probados") or []) or r.get("modo") or "nothing found")
+                return r, f"{r['modo']}: " + "; ".join(f"{t['proveedor']} {'ok' if t['ok'] else 'no'} ({t['nota']})" for t in r.get("probados") or [])
+            lectura = _paso(fuentes, "LinkedIn profile and posts", "cascade", _leer) or {}
+        menciones = (web.result() if web else None) or []
+    if not url and not menciones:
+        return dict(base, modo="nothing found", candidatos=[], fuentes=fuentes, ms=round((time.perf_counter() - t0) * 1000), meta=medir.meta(),
+                    nota="No public profile or page with that name. Try adding a company or a city, or paste the LinkedIn link.")
+    pf = dict(lectura.get("perfil") or {})
+    if candidatos and not pf.get("titular"):  # the cascade gave nothing better than the search result
+        pf.update({k: candidatos[0].get(k) for k in ("nombre", "titular", "extracto") if candidatos[0].get(k)})
+    pf["linkedin"] = (url or "").split("?")[0] or None
+    actual = next((e.get("empresa") for e in pf.get("experiencia") or [] if e.get("empresa") and not e.get("hasta")), None)
+    for m in menciones:  # a page that also names their company is very likely them; name alone is not checked
+        misma = bool(actual) and _norm(actual) in _norm(f"{m['titulo']} {m['extracto']}")
+        m.update(evidencia=f"Same full name and mentions {actual}" if misma else "Same full name only: not verified",
+                 confianza="inferred" if misma else "doubtful")
+    crudo.update(perfil=lectura or None, menciones=menciones)
+    hechos = _hechos(pf, lectura, pf["linkedin"])
+    texto = " ".join(x for x in [pf.get("titular"), pf.get("acerca"), pf.get("extracto")] + [e.get("puesto") for e in pf.get("experiencia") or []] if x)
+    r = dict(base, modo=f"live ({', '.join(sorted({f['proveedor'] for f in fuentes if f['ok']}))})", candidatos=candidatos, perfil=pf,
+             leido_con=lectura.get("modo"), publicaciones_leidas=lectura.get("publicaciones_leidas", 0),
+             temas=lectura.get("temas") or [], gancho=lectura.get("gancho"), senales=lectura.get("senales") or [],
+             faceta_humana=lectura.get("faceta_humana") or [], menciones=menciones, hechos=hechos,
+             # ready to pass as `perfil` to buscar_fuera, sala_oportunidades and redactar_mensaje
+             ficha={"nombre": pf.get("nombre") or nombre, "rol": pf.get("titular"), "empresa": actual, "ciudad": pf.get("ciudad"), "texto": texto[:2000]},
+             fuentes=fuentes, ms=round((time.perf_counter() - t0) * 1000), meta=medir.meta())
+    if guardar if guardar is not None else os.environ.get("REINET_GUARDAR_FUERA") == "1":
+        try:
+            r["guardado"] = _guardar(r, crudo)
+        except ValueError as e:  # the lookup still answers if the database does not
+            r["guardado"] = {"guardado": False, "nota": str(e)}
+    return r

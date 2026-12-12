@@ -175,7 +175,7 @@ check("initialize negocia la versión que pide el cliente", o2[1]["result"]["pro
 nombres = {t["name"]: t for t in o2[2]["result"]["tools"]}
 check("el MCP trae sala, publicaciones y vigía", {"sala_buscar", "sala_ficha", "sala_recomendaciones", "leer_publicaciones", "vigia_activar", "vigia_novedades", "vigia_desactivar"} <= set(nombres))
 check("anotaciones honestas: solo el vigía escribe, solo leer_publicaciones y buscar_fuera salen fuera",
-      all(t["annotations"]["readOnlyHint"] == (n not in ("vigia_activar", "vigia_desactivar")) and t["annotations"]["openWorldHint"] == (n in ("leer_publicaciones", "buscar_fuera", "enriquecer_perfil", "anuncios_marca", "redactar_mensaje")) for n, t in nombres.items()))
+      all(t["annotations"]["readOnlyHint"] == (n not in ("vigia_activar", "vigia_desactivar")) and t["annotations"]["openWorldHint"] == (n in ("leer_publicaciones", "buscar_fuera", "buscar_persona", "enriquecer_perfil", "anuncios_marca", "redactar_mensaje")) for n, t in nombres.items()))
 check("sala_buscar encuentra al equipo", len(o2[3]["result"]["structuredContent"]["items"]) == 3)
 rec = o2[4]["result"]["structuredContent"]["items"]
 check("recomendaciones por objetivo con motivo, fuente y mensaje", rec and all(r["por_que"] and r["primer_mensaje"].startswith("Hi ") for r in rec))
@@ -306,7 +306,7 @@ import mcp_server as _m
 _m.MODO_DEMO = True
 _dl = [t["name"] for t in _m.handle({"jsonrpc": "2.0", "id": 1, "method": "tools/list"})["result"]["tools"]]
 _m.MODO_DEMO = False
-check("modo demo: solo se anuncian las herramientas reales", set(_dl) == _m.DEMO and len(_dl) == 12, str(sorted(set(_dl) ^ _m.DEMO)))
+check("modo demo: solo se anuncian las herramientas reales", set(_dl) == _m.DEMO and len(_dl) == 13, str(sorted(set(_dl) ^ _m.DEMO)))
 import medir as _med
 _med.inicio(); _med.llamada("claude", 0.004); _med.cache()
 check("medidor: llamadas, caché y coste", _med.meta()["llamadas"] == {"claude": 1} and _med.meta()["cache_hits"] == 1 and _med.meta()["coste_est_usd"] == 0.004)
@@ -369,6 +369,41 @@ try:
 except ValueError as e:
     _eo = str(e)
 check("MCP sala_oportunidades: persona desconocida da error claro", "Persona desconocida" in _eo, _eo)
+
+print("Persona abierta (cualquiera, no solo la sala)")
+import abierto as _ab  # noqa: E402
+_nom = "Ada Ejemplo Prueba"
+_li = "https://www.linkedin.com/in/ada-ejemplo"
+_filas = {True: [{"titulo": f"{_nom} - Founder at Motores SL | LinkedIn", "extracto": "Builds engines.", "url": _li + "?trk=x"},
+                 {"titulo": "Otra Persona - CEO | LinkedIn", "extracto": "", "url": "https://www.linkedin.com/in/otra"}],
+          False: [{"titulo": f"{_nom} speaks at a conference", "extracto": "The founder of Motores SL on engines.", "url": "https://example.org/talk"},
+                  {"titulo": f"{_nom}, the painter", "extracto": "Oil on canvas.", "url": "https://example.com/art"},
+                  {"titulo": "Someone else entirely", "extracto": "No name here.", "url": "https://example.net/x"},
+                  {"titulo": f"{_nom} contact data", "extracto": "Email and phone.", "url": "https://rocketreach.co/ada"}]}
+_fetch = lambda q, n: _filas["site:linkedin.com/in" in q and "-site:" not in q]  # noqa: E731
+_leer = lambda u: {"modo": "live (apify)", "url": u, "probados": [{"proveedor": "apify", "ok": True, "nota": "1 roles, 1 posts"}],  # noqa: E731
+                   "perfil": {"nombre": _nom, "titular": "Founder at Motores SL", "ciudad": "Madrid, Spain",
+                              "experiencia": [{"puesto": "Founder", "empresa": "Motores SL", "desde": "2020", "hasta": None}], "estudios": [{"centro": "Una Universidad", "titulo": "Engineering"}]},
+                   "publicaciones_leidas": 1, "temas": [{"tema": "AI agents", "fuente": "LinkedIn post", "url": _li, "cuando": "2026-12-01"}],
+                   "gancho": {"texto": "I read your post.", "fuente": "LinkedIn post", "url": _li}, "senales": [], "faceta_humana": []}
+_p = _ab.persona(S, _nom, fetch=_fetch, leer=_leer, guardar=False)
+check("persona abierta: elige el perfil con ese nombre y trae titular, ciudad y experiencia", _p["modo"].startswith("live") and _p["perfil"]["linkedin"] == _li and _p["perfil"]["ciudad"] == "Madrid, Spain" and len(_p["candidatos"]) == 1, str(_p.get("modo")))
+check("persona abierta: cada hecho lleva fuente y enlace", _p["hechos"] and all(h["fuente"] and h["texto"] for h in _p["hechos"]) and any(h["categoria"] == "experience" for h in _p["hechos"]))
+check("persona abierta: una mención que nombra su empresa es probable; solo el nombre, sin verificar; nada de webs de datos de contacto",
+      {m["sitio"]: m["confianza"] for m in _p["menciones"]} == {"example.org": "inferred", "example.com": "doubtful"}, str(_p["menciones"]))
+check("persona abierta: dice cuánto tardó cada fuente", len(_p["fuentes"]) == 3 and all(isinstance(f["ms"], int) and f["ok"] for f in _p["fuentes"]))
+check("persona abierta: la ficha sirve tal cual para buscar fuera", _fuera.ficha_de(S, dict(_p["ficha"], sectores=["ai"]))["nombre"] == _nom)
+check("persona abierta: sin correo ni teléfono en la respuesta", not any(x in json.dumps(_p).lower() for x in ("@", "email\"", "telefono", "phone\"")))
+_sala_k = next(iter(S.by))
+_r = _m.call("buscar_persona", {"nombre": S.by[_sala_k]["nombre"]})
+check("MCP buscar_persona: alguien de la sala sale de lo ya leído, sin llamar a nadie", _r["modo"].startswith("room") and _r["persona"] == _sala_k and _r["meta"]["llamadas"] == {})
+_vacio = _ab.persona(S, _nom, fetch=lambda q, n: [], leer=_leer, guardar=False)
+check("persona abierta: sin resultados no inventa", _vacio["modo"] == "nothing found" and "perfil" not in _vacio)
+try:
+    _ab.persona(S, "Ada"); _ea = ""
+except ValueError as e:
+    _ea = str(e)
+check("persona abierta: pide nombre y apellido", "surname" in _ea, _ea)
 
 print(f"\n{ok} ok · {fail} fallos")
 sys.exit(1 if fail else 0)

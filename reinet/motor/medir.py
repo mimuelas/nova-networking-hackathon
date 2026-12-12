@@ -8,7 +8,8 @@ import threading
 import time
 
 TARIFAS = {"claude_entrada_mtok": 2.0, "claude_salida_mtok": 10.0,  # claude-sonnet-5-5, dólares por millón de tokens
-           "apify_anuncio": 3.40 / 1000}                           # apify/facebook-ads-scraper, por anuncio
+           "apify_anuncio": 3.40 / 1000,                           # apify/facebook-ads-scraper, por anuncio
+           "apify_perfil": 4.0 / 1000, "apify_post": 2.0 / 1000}   # harvestapi: perfil y post de LinkedIn (leído el 12/12/2026)
 _L = threading.Lock()
 _E = {"t0": time.perf_counter(), "llamadas": {}, "cache": 0, "usd": 0.0}
 

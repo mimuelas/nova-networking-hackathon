@@ -115,16 +115,69 @@ def _leer_unipile(url):
             "seguidores": p.get("followers_count"), "posts": posts}
 
 
-# ---------- 2. Apify (posts) ----------
+# ---------- 2. Apify (perfil público y posts, sin la cuenta de LinkedIn de nadie) ----------
+APIFY_PERFIL = "harvestapi~linkedin-profile-scraper"  # perfil público sin cookies; 0,004 $ por perfil (leído el 12/12/2026)
+APIFY_POSTS = "harvestapi~linkedin-profile-posts"     # posts públicos sin cookies; 0,002 $ por post
+
+
+def _apify(actor, payload):
+    return fuera._post(f"https://api.apify.com/v2/acts/{actor}/run-sync-get-dataset-items?timeout=60", payload, os.environ["APIFY_TOKEN"], timeout=90)
+
+
+def _txt(d):
+    return d.get("text") if isinstance(d, dict) else d
+
+
+def _apify_perfil(url):
+    """Titular, ciudad, experiencia y estudios del perfil público. Campos comprobados contra una respuesta real el 12/12/2026.
+    El actor también puede devolver correos: no se piden (modo sin email) ni se leen."""
+    rows = _apify(os.environ.get("APIFY_PROFILE_ACTOR") or APIFY_PERFIL,
+                  {"profileScraperMode": "Profile details no email ($4 per 1k)", "queries": [url]})
+    r = next((x for x in rows if isinstance(x, dict) and (x.get("firstName") or x.get("headline"))), None) if isinstance(rows, list) else None
+    if not r:
+        raise ValueError("The profile actor returned nothing for that link")
+    medir._E["usd"] += medir.TARIFAS["apify_perfil"]
+    loc = r.get("location") if isinstance(r.get("location"), dict) else {}
+    fin = lambda e: None if "present" in str(_txt(e.get("endDate")) or "present").lower() else _txt(e.get("endDate"))  # noqa: E731
+    exp = [{"puesto": e.get("position"), "empresa": e.get("companyName"), "desde": _txt(e.get("startDate")), "hasta": fin(e)}
+           for e in (r.get("experience") or [])[:4] if isinstance(e, dict)]
+    est = [{"centro": e.get("schoolName"), "titulo": " ".join(x for x in (e.get("degree"), e.get("fieldOfStudy")) if x) or None}
+           for e in (r.get("education") or [])[:3] if isinstance(e, dict)]
+    foto = r.get("photo") if isinstance(r.get("photo"), str) else None
+    return {"nombre": " ".join(x for x in (r.get("firstName"), r.get("lastName")) if x) or None, "titular": r.get("headline"),
+            "ciudad": (loc.get("parsed") or {}).get("text") or loc.get("linkedinText"), "experiencia": exp, "estudios": est,
+            "seguidores": r.get("followerCount"), "acerca": (r.get("about") or "")[:600] or None, "foto": foto}
+
+
+def _apify_posts(url):
+    rows = _apify(os.environ.get("APIFY_LINKEDIN_ACTOR") or APIFY_POSTS, {"targetUrls": [url], "maxPosts": MAX_POSTS})
+    posts = []
+    for x in (rows if isinstance(rows, list) else [])[:MAX_POSTS]:
+        if not isinstance(x, dict) or not (x.get("content") or x.get("text")):
+            continue
+        pa = x.get("postedAt")
+        fecha = pa.get("date") if isinstance(pa, dict) else pa if isinstance(pa, str) else None  # el actor da {date, timestamp…}
+        posts.append({"texto": x.get("content") or x.get("text") or "", "dias": _dias(fecha) if fecha else None, "cuando": (fecha or "")[:10] or None,
+                      "fuente": "LinkedIn post", "url": (x.get("linkedinUrl") or x.get("url") or "").split("?")[0] or None})
+    medir._E["usd"] += len(posts) * medir.TARIFAS["apify_post"]
+    return posts
+
+
 def por_apify(url):
-    actor = os.environ["APIFY_LINKEDIN_ACTOR"]
-    rows = fuera._post(f"https://api.apify.com/v2/acts/{actor}/run-sync-get-dataset-items?timeout=60",
-                       {"targetUrls": [url], "maxPosts": MAX_POSTS}, os.environ["APIFY_TOKEN"], timeout=90)
-    posts = [{"texto": x.get("content") or x.get("text") or "", "dias": None, "cuando": x.get("postedAt") if isinstance(x.get("postedAt"), str) else None,
-              "fuente": "LinkedIn post", "url": x.get("linkedinUrl") or x.get("url")} for x in (rows if isinstance(rows, list) else [])[:MAX_POSTS]]
-    if not posts:
-        raise ValueError("The actor returned no posts")
-    return {"nombre": None, "titular": None, "ciudad": None, "experiencia": [], "estudios": [], "posts": posts}
+    """Perfil y posts a la vez, por el perfil público: no usa la sesión de LinkedIn de nadie. Vale con que conteste uno de los dos."""
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as ex:
+        fp, fq = ex.submit(_apify_perfil, url), ex.submit(_apify_posts, url)
+        try:
+            datos = fp.result()
+        except ValueError:
+            datos = None
+        try:
+            posts = fq.result()
+        except ValueError:
+            posts = []
+    if not datos and not posts:
+        raise ValueError("The actors returned neither a profile nor posts")
+    return dict(datos or {"nombre": None, "titular": None, "ciudad": None, "experiencia": [], "estudios": []}, posts=posts)
 
 
 # ---------- 3. Buscador ----------
@@ -153,7 +206,7 @@ def linkedin_restantes():
 
 
 CASCADA = [("unipile", ("UNIPILE_API_KEY",), por_unipile),
-           ("apify", ("APIFY_TOKEN", "APIFY_LINKEDIN_ACTOR"), por_apify),
+           ("apify", ("APIFY_TOKEN",), por_apify),
            ("firecrawl", ("FIRECRAWL_API_KEY",), por_buscador)]
 
 
@@ -235,7 +288,7 @@ def en_ciudad(resultado, ciudad, leer=None):
         leidos = list(ex.map(lambda g: leer(g["url"]), candidatos))
     for g, r in zip(candidatos, leidos):
         donde = (r.get("perfil") or {}).get("ciudad")
-        if not donde or "(unipile" not in r["modo"]:
+        if not donde or not any(x in r["modo"] for x in ("(unipile", "(apify")):  # solo vale la ciudad que da el propio perfil
             sin.append(g["nombre"])
             porque.append({"nombre": g["nombre"], "motivo": "; ".join(f"{t['proveedor']}: {t['nota']}" for t in r.get("probados") or [] if not t.get("ok")) or "LinkedIn shows no location"})
         elif c in fuera._norm(donde):
