@@ -389,7 +389,7 @@
   // ---------- horizontal loader: one line under the bar, changing as it goes ----------
   // The bar runs without stops (linear, one step long per phrase); each phrase fades out
   // and the next one rises in gently, so there is time to read it.
-  function loader(title, steps, next, step = 1800) {
+  function loader(title, steps, next, step = 2000) {
     mount(`
       <section class="view gen">
         <div class="gen-in">
@@ -416,13 +416,45 @@
   }
 
   // ---------- 02a · connecting your tools, before the summary ----------
+  // A short history that scrolls: each tool spins, turns into a check, and the next one rises.
+  const TOOLS = [["Claude", "Claude conectado"], ["LinkedIn", "LinkedIn leído"], ["Nova", "Nova conectado"], ["Shakers", "Shakers conectado"], ["Luma", "Eventos de Luma cruzados"]];
   function viewReading(pid) {
     const f = feedOf(pid);
     if (!f) return go("#/entrar");
-    const steps = isPrepId(pid)
-      ? ["Conectando Claude", "Leyendo tu LinkedIn", "Mirando tu perfil público", "Conectando con Nova", "Conectando con Shakers", "Cruzando eventos de Luma"]
-      : ["Conectando Claude", "Leyendo tu LinkedIn", "Conectando con Nova", "Conectando con Shakers", "Leyendo con quién has trabajado", "Cruzando eventos de Luma"];
-    loader("Conectando tus herramientas", steps, `#/conectar/${pid}`);
+    const STEP = 2000, SPIN = 1300, ROW = 56;
+    mount(`
+      <section class="view gen">
+        <div class="gen-in">
+          <h1 class="title">Conectando tus herramientas</h1>
+          <div class="loader" role="progressbar" aria-label="Progreso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="bar" style="transition-duration:${STEP}ms"></i></div>
+          <div class="tl" aria-live="polite">
+            <ol class="tl-list" id="tl">${TOOLS.map(([t]) => `
+              <li class="tl-row"><span class="tl-ic"><i class="spin"></i>${CHECK}</span><span class="tl-t" data-done="">Conectando con ${esc(t)}…</span></li>`).join("")}
+            </ol>
+          </div>
+        </div>
+      </section>`, "connect");
+    const list = $("#tl"), rows = $$(".tl-row", list), bar = $("#bar"), pb = $(".loader");
+    let i = 0;
+    const tick = () => {
+      if (!document.body.contains(list)) return;
+      rows.forEach((r, k) => r.classList.toggle("next", k === i + 1));
+      rows[i].classList.add("now");
+      list.style.transform = `translateY(${-i * ROW}px)`;
+      const pct = Math.round(((i + 1) / rows.length) * 100);
+      bar.style.width = `${pct}%`; pb.setAttribute("aria-valuenow", String(pct));
+      const cur = i;
+      setTimeout(() => {
+        if (!document.body.contains(list)) return;
+        rows[cur].classList.remove("now"); rows[cur].classList.add("ok");
+        $(".tl-t", rows[cur]).textContent = TOOLS[cur][1];
+        vibrate(4);
+      }, SPIN);
+      i++;
+      if (i < rows.length) setTimeout(tick, STEP);
+      else setTimeout(() => { if (document.body.contains(list)) go(`#/conectar/${pid}`); }, STEP);
+    };
+    setTimeout(tick, 300);
   }
 
   // ---------- 03 · generating your connections ----------

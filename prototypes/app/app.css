@@ -328,10 +328,37 @@ p { margin: 0; }
 .gen { justify-content: center; }
 .gen-in { padding-bottom: 12vh; }
 .loader { height: 4px; border-radius: 4px; background: var(--alu-0); overflow: hidden; margin-top: 26px; }
-.loader i { display: block; height: 100%; width: 0; background: var(--ink); border-radius: 4px; transition: width 1.8s linear; }
+.loader i { display: block; height: 100%; width: 0; background: var(--ink); border-radius: 4px; transition: width 2s linear; }
 .gen-in { text-align: center; }
 .gen .title { animation: genIn 0.7s var(--ease) both; }
 .gen .loader { animation: genIn 0.7s var(--ease) 0.12s both; }
+
+/* tool history: three rows tall, fading out at the top and bottom */
+.tl {
+  position: relative; height: 168px; margin: 26px auto 0; max-width: 300px; overflow: hidden; text-align: left;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 34%, #000 66%, transparent 100%);
+          mask-image: linear-gradient(180deg, transparent 0, #000 34%, #000 66%, transparent 100%);
+  animation: genIn 0.7s var(--ease) 0.2s both;
+}
+.tl-list { list-style: none; margin: 0; padding: 56px 0 0; transition: transform 0.6s var(--ease); }
+.tl-row { position: relative; display: flex; align-items: center; gap: 14px; height: 56px; padding-left: 26px; opacity: 0; transition: opacity 0.5s var(--ease); }
+.tl-row.now, .tl-row.ok { opacity: 1; }
+.tl-row.next { opacity: 0.35; }
+/* the rail: a dot per row, joined by a line */
+.tl-row::before { content: ""; position: absolute; left: 4px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: var(--alu-0); transition: background 0.3s; }
+.tl-row::after { content: ""; position: absolute; left: 7px; top: calc(50% + 6px); height: calc(100% - 12px); width: 1px; background: var(--alu-0); }
+.tl-row:last-child::after { display: none; }
+.tl-row.now::before, .tl-row.ok::before { background: var(--ink); }
+.tl-row.ok::after { background: var(--ink); }
+.tl-ic { position: relative; flex: none; width: 24px; height: 24px; }
+.tl-ic .spin { position: absolute; inset: 2px; border-radius: 50%; border: 2px solid var(--alu-0); border-top-color: var(--ink); animation: spin 0.9s linear infinite; transition: opacity 0.25s; }
+.tl-ic svg { position: absolute; inset: 0; width: 24px; height: 24px; padding: 5px; box-sizing: border-box; border-radius: 50%; background: var(--ink); color: var(--alu-3); opacity: 0; transform: scale(0.6); transition: opacity 0.3s var(--ease), transform 0.3s var(--ease); }
+.tl-row.ok .spin { opacity: 0; }
+.tl-row.ok .tl-ic svg { opacity: 1; transform: none; }
+.tl-row.next .spin { animation: none; border-top-color: var(--alu-0); }
+.tl-t { font-size: 16.5px; color: var(--ink-2); }
+.tl-row.ok .tl-t { color: var(--ink); }
+@keyframes spin { to { transform: rotate(360deg); } }
 @keyframes genIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .gen-line {
   margin: 20px 0 0; min-height: 1.5em; color: var(--ink-2); font-size: 17px;
