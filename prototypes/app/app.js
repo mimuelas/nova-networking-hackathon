@@ -387,29 +387,32 @@
   }
 
   // ---------- horizontal loader: one line under the bar, changing as it goes ----------
-  function loader(title, steps, next, step = 440) {
+  // The bar runs without stops (linear, one step long per phrase); each phrase fades out
+  // and the next one rises in gently, so there is time to read it.
+  function loader(title, steps, next, step = 1100) {
     mount(`
       <section class="view gen">
         <div class="gen-in">
           <h1 class="title">${esc(title)}</h1>
-          <div class="loader" role="progressbar" aria-label="Progreso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="bar"></i></div>
-          <p class="gen-line" id="line" aria-live="polite"></p>
+          <div class="loader" role="progressbar" aria-label="Progreso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="bar" style="transition-duration:${step}ms"></i></div>
+          <p class="gen-line out" id="line" aria-live="polite"></p>
         </div>
       </section>`, "connect");
     const line = $("#line"), bar = $("#bar"), pb = $(".loader");
+    const FADE = 320;
     let i = 0;
     const tick = () => {
       if (!document.body.contains(bar)) return;
       const pct = Math.round(((i + 1) / steps.length) * 100);
       bar.style.width = `${pct}%`; pb.setAttribute("aria-valuenow", String(pct));
-      line.classList.add("out");
       const cur = i;
-      setTimeout(() => { line.textContent = `${steps[cur]}…`; line.classList.remove("out"); }, cur ? 120 : 0);
+      line.classList.add("out");
+      setTimeout(() => { line.textContent = `${steps[cur]}…`; line.classList.remove("out"); }, cur ? FADE : 0);
       i++;
       if (i < steps.length) setTimeout(tick, step);
-      else setTimeout(() => { if (document.body.contains(bar)) go(next); }, step);
+      else setTimeout(() => { if (document.body.contains(bar)) go(next); }, step + 250);
     };
-    tick();
+    setTimeout(tick, 350);
   }
 
   // ---------- 02a · connecting your tools, before the summary ----------
