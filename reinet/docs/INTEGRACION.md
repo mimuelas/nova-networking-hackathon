@@ -12,6 +12,7 @@ Un servidor Python sin dependencias que contesta en `POST /api/tool`. Hace cuatr
 | `enriquecer_perfil` | Experiencia, estudios, temas de sus publicaciones y un gancho, de un enlace de LinkedIn | `UNIPILE_API_KEY` (si falta, usa el buscador) |
 | `redactar_mensaje` | Borrador del primer mensaje, escrito por Claude con datos citados, más los datos usados y un aviso | `ANTHROPIC_API_KEY` |
 | `anuncios_marca` | Anuncios activos de una marca en la biblioteca de Meta | `APIFY_TOKEN` |
+| `sala_oportunidades` | Vacantes de las empresas del jurado y de la sala, proyectos abiertos de Shakers y cuánta gente hay fuera según Nova. Si la empresa de la persona tiene vacantes en España, quién de la sala encaja en cada una | Ninguna: es una foto con fecha guardada en `data/` |
 
 El código decide quién sale y por qué. Claude solo redacta. Nada se envía y nada de fuera de la sala se guarda en disco.
 
@@ -75,12 +76,29 @@ const borrador = await motor("redactar_mensaje", { perfil: perfilDe(card), url: 
 | `enriquecer_perfil` | `url` | `modo`, `probados[]`, `perfil` (`nombre`, `titular`, `ciudad`, `experiencia[]`, `educacion[]`), `temas[]`, `gancho`, `aviso` | 30 s |
 | `redactar_mensaje` | `persona` o `perfil`; `url`; `objetivo`; `idioma` (`es`, `en`) | `modo`, `mensaje`, `datos_usados[]`, `aviso`, `leido_con`, `modelo`, `meta` | 30 s |
 | `anuncios_marca` | `marca`; `pais`; `limite` | `modo`, `anuncios[]` (`pagina`, `texto`, `desde`), `de_su_pagina` | 60 s |
+| `sala_oportunidades` | `persona` o `perfil`; `limite`; opcional `objetivo` (`socio`, `inversion`, `vender`, `contratar_freelance`) | `vacantes[]` (`titulo`, `empresa`, `lugar`, `url`, `por_que`, `fuente`), `proyectos[]` (`titulo`, `horas_mes`, `modo`, `pais`, `idiomas`, `por_que`), `para_tus_vacantes[]` (`vacante`, `url`, `personas[]` con `motivo`), `empresas_sin_vacantes[]`, `mercado`, `consultado` | menos de 1 s, sin red |
 
 - `modo` dice qué pasó: `live (...)`, `cached (...)`, `not connected`, `nothing found`, `nothing to write from`, `declined`. Si no empieza por `live` o `cached`, enseña `nota`.
 - `puntos` es para ordenar, no para enseñar: el brand book no quiere «score» ni «match» en pantalla. Enseña `por_que` y `motivos`.
 - `meta` trae llamadas por proveedor, aciertos de caché, milisegundos, coste estimado en dólares y `linkedin_lecturas_restantes`.
 - Errores: 400 con `{"error"}` (uso incorrecto), 401 (token), 413 (cuerpo de más de 16 KB).
 - El resto de herramientas (`sala_buscar`, `sala_ficha`, `sala_recomendaciones`, `vigia_*`) van por el mismo endpoint y usan ids `S-…`.
+
+## Datos para la base de datos (foto del 12 de diciembre)
+
+Sacados una vez con los MCP de Nova Recruiter y de Shakers y con las páginas públicas de empleo. No gastan créditos ni se actualizan solos: cada fichero lleva `fuente` y `consultado`.
+
+| Fichero | Qué trae | De dónde |
+|---|---|---|
+| `data/nova/empresas.json` | 24 empresas de la sala con tamaño, ronda, año y país. 23 de las 47 personas quedan con empresa. Las dudosas, en `descartadas` con el motivo | Nova Recruiter |
+| `data/nova/mercado.json` | Cuánta gente hay fuera de la sala para encontrar socio, inversión, clientes o un freelance de IA, con los criterios y una muestra sin nombre | Nova Recruiter |
+| `data/vacantes.json` | 27 vacantes abiertas de Shakers, Karumi y Causa Prima, con enlace. Nova: su página dice que ahora no tiene ninguna | Página de empleo de cada empresa |
+| `data/shakers_proyectos.json` | 181 proyectos abiertos: rol, horas al mes, modalidad, país e idiomas. Sin empresa, sin descripción y sin ids | Shakers |
+| `data/export/enriquecimiento_sala.json` | Todo lo anterior ya cruzado por persona, para fundirlo en otra base | `python -I scripts/exportar_enriquecimiento.py` |
+
+El export trae, por persona: `facts[]` en el formato `{text, source}` de `RoomCard`, `vacantes_de_su_empresa[]`, `encajan_en_sus_vacantes[]` (para el jurado: quién de la sala encaja en lo que su empresa tiene abierto), `vacantes_para_el[]` y `proyectos_para_el[]`. Se cruza con otra base por `nombre`; los ids `S-…` son de este motor.
+
+Tres avisos. El cruce es por familia de rol (IA, full-stack, ventas…) y va explicado en `por_que` o `motivo`: no hay puntuación. La muestra de Nova sale de una cuenta de pruebas que anonimiza los nombres; aquí solo se guarda cargo, empresa, ciudad y años. Los proyectos de Shakers los ve cualquier freelance con sesión, pero son de Shakers: uso interno de la demo, y preguntar antes de enseñarlos fuera.
 
 ## LinkedIn: con cuidado
 

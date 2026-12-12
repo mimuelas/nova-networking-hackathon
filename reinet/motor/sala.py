@@ -224,7 +224,7 @@ class Sala:
                     xe = self.t(b, "busca", x)
                     return 3, {"texto": f"Potential client: looking for “{_limpio(xe)}”, which is what you do", "fuente": "public profile", "peso": 3,
                                "msg": f"you're looking for {_bajo(xe)} and that's exactly what I do"}
-            emp = self.nova.empresa(b.get("titular"))
+            emp = self.empresa(b)
             if self.nova.con_presupuesto(emp):
                 return 2, {"texto": f"Potential client: {fb} works at {self.nova.resumen(emp)}", "fuente": "Nova", "peso": 2,
                            "msg": f"I think what I do could be useful at {emp['nombre']}"}
@@ -279,6 +279,11 @@ class Sala:
                 "contexto": [],
                 "msg": mot[0].get("msg") if mot else "we're both in the room today"}
 
+    def empresa(self, b):
+        """La empresa de la persona según Nova: por su titular, su trayectoria de Nova o su LinkedIn ya leído."""
+        k = next((kk for kk, v in self.by.items() if v is b), None)
+        return self.nova.empresa_de(k, b.get("titular"), (self.li.get(k) or {}).get("org"))
+
     def persona(self, b):
         """Lo que se enseña de B: solo lo que publica, cada hecho con su fuente. Sin email, teléfono ni dirección."""
         k = sid(b["id"])
@@ -289,7 +294,7 @@ class Sala:
             pieza = " · ".join(x for x in (li.get("headline"), li.get("org"), li.get("estudios")) if x)
             hechos = ([{"texto": li["about"], "fuente": "LinkedIn", "url": li["url"]}] if li.get("about") else []) + \
                      ([{"texto": pieza, "fuente": "LinkedIn", "url": li["url"]}] if pieza else []) + hechos
-        emp = self.nova.empresa(b.get("titular"))
+        emp = self.empresa(b)
         if emp:
             hechos = hechos + [self.nova.hecho(emp)]
         tr = self.nova.hecho_trayectoria(k)

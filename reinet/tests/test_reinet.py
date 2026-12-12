@@ -306,7 +306,7 @@ import mcp_server as _m
 _m.MODO_DEMO = True
 _dl = [t["name"] for t in _m.handle({"jsonrpc": "2.0", "id": 1, "method": "tools/list"})["result"]["tools"]]
 _m.MODO_DEMO = False
-check("modo demo: solo se anuncian las herramientas reales", set(_dl) == _m.DEMO and len(_dl) == 11, str(sorted(set(_dl) ^ _m.DEMO)))
+check("modo demo: solo se anuncian las herramientas reales", set(_dl) == _m.DEMO and len(_dl) == 12, str(sorted(set(_dl) ^ _m.DEMO)))
 import medir as _med
 _med.inicio(); _med.llamada("claude", 0.004); _med.cache()
 check("medidor: llamadas, caché y coste", _med.meta()["llamadas"] == {"claude": 1} and _med.meta()["cache_hits"] == 1 and _med.meta()["coste_est_usd"] == 0.004)
@@ -329,6 +329,42 @@ except ValueError as e:
     _tope = str(e)
 _enr._LEIDOS["n"] = 0
 check("LinkedIn: pasado el tope no se lee ni un perfil más", "budget" in _tope and _enr.linkedin_restantes() == _enr.MAX_LINKEDIN, _tope)
+
+# --- Empresas por trayectoria y LinkedIn, vacantes, proyectos y mercado (datos con fecha, sin red)
+import oportunidades as _op
+check("empresa: el titular manda sobre la organización de LinkedIn", NV.empresa_de("S-x", "Engineer en Palantir", "Igeneris")["nombre"] == "Palantir")
+check("empresa: sin titular, vale la organización de LinkedIn ya leída", (NV.empresa_de("S-x", "Participante", "Amazon Web Services (AWS)") or {}).get("nombre") == "Amazon Web Services")
+check("empresa: Nova como organización no basta si la persona no la nombra", NV.empresa_de("S-x", "Estudiante de ingeniería", "Nova") is None)
+check("empresa: una empresa dudosa no entra", all(n not in NV.emp for n in ("Respondo", "WhiteBox", "Nextbit")))
+_lee = lambda f: (ROOT / "data" / f).read_text(encoding="utf-8")  # noqa: E731
+check("datos nuevos sin emails ni enlaces de perfil",
+      not _re.search(r"[\w.+-]+@[\w-]+\.[a-z]{2,}|linkedin\.com/in/|anon-", _lee("nova/mercado.json") + _lee("vacantes.json") + _lee("shakers_proyectos.json")))
+check("proyectos de Shakers y mercado de Nova: sin ids, sin empresa enmascarada y sin el encaje de quien consultó",
+      not _re.search(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-|\*\*\*|positionId|\"match\"|novaUrl|profileId", _lee("nova/mercado.json") + _lee("shakers_proyectos.json")))
+_O = _op.Oportunidades()
+check("mercado: la muestra de fuera no guarda nombre ni titular", all(set(p) == {"cargo", "empresa", "ciudad", "anos"} for b in _O.M["busquedas"].values() for p in b["perfiles"]))
+check("vacantes: un puesto comercial es comercial aunque diga AI o Developer", _op.familias_puesto("AI Sales Developer - UK Market") == ["sales"])
+_pv = _O.para("AI engineer building agents and RAG")
+check("oportunidades: cada vacante lleva enlace, fuente y la familia que coincide",
+      _pv["vacantes"] and all(v["url"] and v["fuente"] and v["por_que"].startswith("Role family in common") for v in _pv["vacantes"]))
+check("oportunidades: los proyectos no llevan empresa ni id", _pv["proyectos"] and all(set(p) == {"titulo", "horas_mes", "modo", "pais", "idiomas", "por_que", "fuente"} for p in _pv["proyectos"]))
+check("oportunidades: a un perfil comercial no le salen puestos de ingeniería primero", "sales" in _O.para("Ventas y emprendimiento")["vacantes"][0]["por_que"])
+_kj = next(k for k, b in S.by.items() if S.es_jurado(b) and (S.empresa(b) or {}).get("nombre") == "Karumi")
+_cj = _O.candidatos(S, _kj)
+check("jurado: su empresa tiene vacantes en España y sale gente de la sala con motivo", _cj and all(x["url"] and x["personas"] for x in _cj))
+check("jurado: no sale jurado ni gente de su misma empresa",
+      all(not S.es_jurado(S.by[p["id"]]) and (S.empresa(S.by[p["id"]]) or {}).get("nombre") != "Karumi" for x in _cj for p in x["personas"]))
+check("jurado: sin vacantes abiertas no se inventa nada", _O.candidatos(S, next(k for k, b in S.by.items() if (S.empresa(b) or {}).get("nombre") == "Nova")) == []
+      and any(e["empresa"] == "Nova" for e in _O.sin_vacantes()))
+_mo = _m.call("sala_oportunidades", {"persona": _kj})
+check("MCP sala_oportunidades: por id de sala", set(_mo) >= {"vacantes", "proyectos", "para_tus_vacantes", "mercado", "consultado", "nota"} and _mo["para_tus_vacantes"])
+_mp = _m.call("sala_oportunidades", {"perfil": {"nombre": "Prueba", "rol": "Junior AI engineer", "busca": ["first job"]}, "objetivo": "socio"})
+check("MCP sala_oportunidades: por ficha suelta y con muestra de mercado", _mp["vacantes"] and _mp["para_tus_vacantes"] == [] and _mp["mercado"]["total"] == 500)
+try:
+    _m.call("sala_oportunidades", {"persona": "S-noexiste"}); _eo = ""
+except ValueError as e:
+    _eo = str(e)
+check("MCP sala_oportunidades: persona desconocida da error claro", "Persona desconocida" in _eo, _eo)
 
 print(f"\n{ok} ok · {fail} fallos")
 sys.exit(1 if fail else 0)

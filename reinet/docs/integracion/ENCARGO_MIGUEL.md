@@ -98,6 +98,16 @@ Antes de tocar rutas o componentes, lee `web/AGENTS.md`: esta versión de Next c
 
 `MOTOR_URL` (la dirección del paso 4, sin barra final) y `MOTOR_TOKEN` (el mismo valor que `REINET_MCP_TOKEN`). Luego `npx vercel deploy --prod` desde `web/`, como hasta ahora.
 
+### 7. Opcional: meter el enriquecimiento en la base de datos
+
+`reinet/data/export/enriquecimiento_sala.json` trae, por persona de la sala, hechos nuevos ya en el formato `{text, source}` de `RoomCard.facts`: su empresa según Nova, si esa empresa tiene vacantes abiertas y su trayectoria. Para el jurado trae además `encajan_en_sus_vacantes`: quién de la sala encaja en cada vacante de su empresa, con el motivo.
+
+- Se cruza por `nombre`. Lo que no cruce, se deja fuera: no adivines.
+- Añade los `facts` a los que ya tiene la ficha, sin duplicar por `text`.
+- `encajan_en_sus_vacantes` y `vacantes_para_el` son tarjetas nuevas, no `matches`: enseña el motivo y el enlace de la vacante.
+- `proyectos_para_el` (Shakers) es de uso interno: no lo enseñes en la app pública sin que Alex lo confirme.
+- Se regenera con `python -I reinet/scripts/exportar_enriquecimiento.py`. El detalle de cada fichero está en `reinet/docs/INTEGRACION.md`.
+
 ## Reglas
 
 - El token y las claves no llegan nunca al navegador. Las llamadas al motor salen de las rutas de `web/app/api/`, no de un componente.

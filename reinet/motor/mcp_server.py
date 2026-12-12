@@ -56,6 +56,7 @@ TOOLS = [
     {"name": "sala_buscar", "title": "Find someone in the room", "description": "Hackathon room (47 real people, 43 participants and 4 jurors): find people by name, team, company or topic. Returns their room id (S-…).", "inputSchema": {"type": "object", "properties": {"texto": {"type": "string", "description": "Name, team, company or topic"}}, "required": ["texto"]}},
     {"name": "sala_ficha", "title": "Profile with sources", "description": "Full profile of one person in the room: what they do, what they look for and offer, career (LinkedIn, Nova), projects and articles. Every fact with its source.", "inputSchema": {"type": "object", "properties": {"persona": S_ID}, "required": ["persona"]}},
     {"name": "sala_recomendaciones", "title": "Who to talk to in the room", "description": "Up to 8 people in the room for this person, with % fit, the reason, its source and a first message. Optional goal: contratar (hire), vender (sell), socio (co-founder), inversion (investment).", "inputSchema": {"type": "object", "properties": {"persona": S_ID, "objetivo": OBJ, "limite": {"type": "integer", "description": "Max people (default 8)"}}, "required": ["persona"]}},
+    {"name": "sala_oportunidades", "title": "Open roles and projects for this person", "description": "No network, dated snapshot: open vacancies published by companies of the jury and the room (with link), open Shakers projects by role, and how many people Nova Recruiter finds outside the room for each goal. If the person's company has open roles in Spain, also who in the room fits each one and why. Matching is by role family; every item carries its source.", "inputSchema": {"type": "object", "properties": {"persona": S_ID, "perfil": PERFIL, "objetivo": {"type": "string", "enum": ["socio", "inversion", "vender", "contratar_freelance"], "description": "Return the sample of outside profiles for this goal (optional)"}, "limite": {"type": "integer", "description": "Vacancies and projects to return, 5 by default"}}, "required": []}},
     {"name": "leer_publicaciones", "title": "Read what someone posts", "description": "Reads what a person publishes (LinkedIn posts, articles, projects) and returns the topics, the human side (a graduation, a first time, a win, sport) and a hook for the first message, each with its source. Room people: already read, no network call. External Instagram or LinkedIn URL: only with APIFY_TOKEN; never returns who follows them, only how many.", "inputSchema": {"type": "object", "properties": {"persona": S_ID, "url": {"type": "string", "description": "instagram.com/… or linkedin.com/in/… (external profile, optional)"}}}},
     {"name": "vigia_activar", "title": "Switch on the watcher", "description": "Switches on ReiNet's background watcher for a person: a scheduled job checks for new matches, events and posts and emails them only when there is something new. Stores the email locally, outside git.", "inputSchema": {"type": "object", "properties": {"persona": S_ID, "email": {"type": "string", "description": "Where to send the alerts"}, "objetivo": OBJ, "frecuencia": {"type": "string", "enum": ["daily", "hourly"]}}, "required": ["persona", "email"]}},
     {"name": "vigia_novedades", "title": "What's new since last time", "description": "What the watcher would send right now: new people who fit, upcoming Luma events, contacts who just posted (with a ready hook). Preview only: marks nothing as sent.", "inputSchema": {"type": "object", "properties": {"persona": S_ID}, "required": ["persona"]}},
@@ -71,7 +72,7 @@ TOOLS = [
 # Anotaciones honestas (spec MCP, ToolAnnotations): qué no cambia nada y qué habla con terceros.
 ESCRIBE = {"vigia_activar", "vigia_desactivar"}
 # --modo demo: solo lo que es real (sala, fuera y vigía). Las del dataset simulado siguen existiendo, pero no se anuncian.
-DEMO = {"sala_buscar", "sala_ficha", "sala_recomendaciones", "buscar_fuera", "enriquecer_perfil", "anuncios_marca", "redactar_mensaje",
+DEMO = {"sala_buscar", "sala_ficha", "sala_recomendaciones", "sala_oportunidades", "buscar_fuera", "enriquecer_perfil", "anuncios_marca", "redactar_mensaje",
         "leer_publicaciones", "vigia_activar", "vigia_novedades", "vigia_desactivar"}
 MODO_DEMO = "--modo" in sys.argv and sys.argv[sys.argv.index("--modo") + 1:][:1] == ["demo"]
 MAX_BODY = 1_000_000  # 1 MB: ninguna llamada legítima se acerca
@@ -188,6 +189,29 @@ def call_sala(name, a):
         if a.get("persona"):
             return X.analizar(persona=a["persona"])
         return X.analizar(url=a.get("url"))
+    if name == "sala_oportunidades":
+        import fuera
+        import oportunidades
+        O = _S.get("O") or _S.setdefault("O", oportunidades.Oportunidades())
+        quien = a.get("perfil") or a.get("persona", "")
+        if isinstance(quien, dict):
+            f = fuera.ficha_de(S, quien)
+            texto = " ".join([str(f.get("rol") or ""), str(quien.get("texto") or "")[:2000]] + f["sala"]["busca"] + f["sala"]["ofrece"])
+            emp, mias = None, []
+        else:
+            if quien not in S.by:
+                raise ValueError(f"Persona desconocida en la sala: {quien}. Busca su id con sala_buscar.")
+            b = S.by[quien]
+            f = {"nombre": b["nombre"]}
+            texto = " ".join([S.t(b, "titular") or ""] + [S.t(b, "busca", x) or x for x in (b.get("busca") or [])])
+            emp, mias = S.empresa(b), O.candidatos(S, quien)
+        if a.get("objetivo") and not O.mercado(a["objetivo"]):
+            raise ValueError("Objetivo no válido: socio, inversion, vender o contratar_freelance")
+        r = O.para(texto, int(a.get("limite") or 5), empresa_propia=(emp or {}).get("nombre"))
+        return {"persona": f["nombre"], "vacantes": r["vacantes"], "proyectos": r["proyectos"], "para_tus_vacantes": mias,
+                "empresas_sin_vacantes": O.sin_vacantes(), "mercado": O.mercado(a.get("objetivo")), "consultado": O.consultado(),
+                "nota": "Dated snapshot, not live. Vacancies come from each company's public careers page, projects from Shakers and market "
+                        "counts from Nova Recruiter. Matching is by role family, shown in por_que."}
     pid = a.get("persona", "")
     if pid not in S.by:
         raise ValueError(f"Persona desconocida en la sala: {pid}. Busca su id con sala_buscar.")

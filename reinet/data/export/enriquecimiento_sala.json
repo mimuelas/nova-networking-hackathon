@@ -1,0 +1,3490 @@
+{
+ "consultado": {
+  "vacantes": "2026-12-12",
+  "proyectos": "2026-12-12",
+  "mercado": "2026-12-12"
+ },
+ "fuentes": [
+  "Nova Recruiter (empresas y trayectoria)",
+  "páginas públicas de empleo",
+  "Shakers (proyectos abiertos)"
+ ],
+ "nota": "Foto con fecha, no en vivo. El cruce es por familia de rol y va explicado en por_que o motivo; no hay puntuaciones. Los proyectos de Shakers son de uso interno de la demo.",
+ "mercado": {
+  "socio": {
+   "total": 500,
+   "tope": true,
+   "criterios": "CTO, Co-Founder or Technical Co-Founder (current or past) · Madrid + 50 km · must: AI OR machine learning OR LLM OR agents · nice: company of 2-50 people"
+  },
+  "inversion": {
+   "total": 427,
+   "tope": false,
+   "criterios": "Investor, Venture Capital Partner, Investment Principal or Angel Investor (current) · Spain · must: seed OR pre-seed OR early stage OR business angel · nice: AI, SaaS, software"
+  },
+  "vender": {
+   "total": 500,
+   "tope": true,
+   "criterios": "Head of AI, Head of Innovation, Chief Innovation Officer, Head of Digital Transformation or Chief Data Officer (current) · Spain · company of 51-1,000 people"
+  },
+  "contratar_freelance": {
+   "total": 70,
+   "tope": false,
+   "criterios": "AI Engineer, Machine Learning Engineer or LLM Engineer (current) · Spain · employment: Freelance or Self-employed (current) · must: agents OR LLM OR RAG"
+  }
+ },
+ "empresas_sin_vacantes": [
+  {
+   "empresa": "Nova",
+   "fuente": "https://www.novatalent.com/careers/"
+  }
+ ],
+ "personas": [
+  {
+   "id": "S-judgecri",
+   "nombre": "Cristian García Fernández",
+   "jurado": true,
+   "empresa": "Nova",
+   "facts": [
+    {
+     "text": "Empresa según Nova: Nova · Series A · 11-50 personas · fundada en 2020",
+     "source": "Nova Recruiter"
+    },
+    {
+     "text": "Nova no tiene vacantes abiertas ahora",
+     "source": "https://www.novatalent.com/careers/"
+    },
+    {
+     "text": "Trayectoria: Chief Product Officer at Nova Talent (2024–) · Head of Product at Nova (2023–2024) · Product Manager at Nova Talent (2021–2023)",
+     "source": "Nova Recruiter"
+    }
+   ],
+   "vacantes_de_su_empresa": [],
+   "encajan_en_sus_vacantes": [],
+   "vacantes_para_el": [],
+   "proyectos_para_el": []
+  },
+  {
+   "id": "S-ed27238b",
+   "nombre": "Enrique",
+   "jurado": false,
+   "empresa": null,
+   "facts": [],
+   "vacantes_de_su_empresa": [],
+   "encajan_en_sus_vacantes": [],
+   "vacantes_para_el": [],
+   "proyectos_para_el": [
+    {
+     "titulo": "Senior Data Scientist",
+     "horas_mes": 100,
+     "modo": "HYBRID",
+     "pais": "PT",
+     "idiomas": [
+      "EN",
+      "PT"
+     ],
+     "por_que": "Role family in common: data",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "Senior Data Architect",
+     "horas_mes": 160,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "ES",
+      "EN"
+     ],
+     "por_que": "Role family in common: data",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "Ingeniero de Datos (Azure / Databricks / Fabric)",
+     "horas_mes": 160,
+     "modo": "REMOTE",
+     "pais": null,
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: data",
+     "fuente": "Shakers"
+    }
+   ]
+  },
+  {
+   "id": "S-afbc88fe",
+   "nombre": "Danil Miachin",
+   "jurado": false,
+   "empresa": "Align Technology",
+   "facts": [
+    {
+     "text": "Empresa según Nova: Align Technology · Series D · 10001+ personas · fundada en 1997",
+     "source": "Nova Recruiter"
+    }
+   ],
+   "vacantes_de_su_empresa": [],
+   "encajan_en_sus_vacantes": [],
+   "vacantes_para_el": [
+    {
+     "titulo": "Product Engineer (Full-Stack)",
+     "empresa": "Karumi",
+     "lugar": "New York / Madrid",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/ISjUPEb-product-engineer-full-stack",
+     "por_que": "Role family in common: full-stack and product engineering",
+     "fuente": "https://www.ycombinator.com/companies/karumi/jobs"
+    },
+    {
+     "titulo": "Engineering Lead",
+     "empresa": "Causa Prima",
+     "lugar": "Madrid",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/b36db785-b1b1-48bb-b413-3a9cf75bf2e1",
+     "por_que": "Role family in common: full-stack and product engineering",
+     "fuente": "https://jobs.ashbyhq.com/causaprima"
+    },
+    {
+     "titulo": "Staff Engineer",
+     "empresa": "Causa Prima",
+     "lugar": "Munich",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/931ea133-158d-409e-8a25-d26c4999df10",
+     "por_que": "Role family in common: full-stack and product engineering",
+     "fuente": "https://jobs.ashbyhq.com/causaprima"
+    }
+   ],
+   "proyectos_para_el": [
+    {
+     "titulo": "SeniorFull Stack Developer",
+     "horas_mes": 100,
+     "modo": "HYBRID",
+     "pais": "PT",
+     "idiomas": [
+      "EN",
+      "PT"
+     ],
+     "por_que": "Role family in common: full-stack and product engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "Full Stack Kotlin Developer",
+     "horas_mes": 100,
+     "modo": "HYBRID",
+     "pais": "PT",
+     "idiomas": [
+      "EN",
+      "PT"
+     ],
+     "por_que": "Role family in common: full-stack and product engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "Full Stack AI Engineer",
+     "horas_mes": 120,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "EN"
+     ],
+     "por_que": "Role family in common: full-stack and product engineering",
+     "fuente": "Shakers"
+    }
+   ]
+  },
+  {
+   "id": "S-74efd689",
+   "nombre": "Ivan Dmitriev",
+   "jurado": false,
+   "empresa": "Amazon Web Services",
+   "facts": [
+    {
+     "text": "Empresa según Nova: Amazon Web Services · Other Financing · 10001+ personas · fundada en 2006",
+     "source": "Nova Recruiter"
+    }
+   ],
+   "vacantes_de_su_empresa": [],
+   "encajan_en_sus_vacantes": [],
+   "vacantes_para_el": [],
+   "proyectos_para_el": []
+  },
+  {
+   "id": "S-7a6b06d5",
+   "nombre": "Jorge Asenjo",
+   "jurado": false,
+   "empresa": null,
+   "facts": [],
+   "vacantes_de_su_empresa": [],
+   "encajan_en_sus_vacantes": [],
+   "vacantes_para_el": [
+    {
+     "titulo": "AI/ML Harness Engineer",
+     "empresa": "Karumi",
+     "lugar": "New York / Madrid",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/Ht5Bs00-ai-ml-harness-engineer",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://www.ycombinator.com/companies/karumi/jobs"
+    },
+    {
+     "titulo": "Agentic Security Engineer",
+     "empresa": "Causa Prima",
+     "lugar": "Munich",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/30ca8d0b-d204-4cd6-8659-14235385119e",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://jobs.ashbyhq.com/causaprima"
+    }
+   ],
+   "proyectos_para_el": [
+    {
+     "titulo": "Part-time Forward Deployed Engineer: AI Platform Roll-out & Adoption (Madrid)",
+     "horas_mes": 80,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "Full Stack AI Engineer",
+     "horas_mes": 120,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "EN"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "AI Team Lead",
+     "horas_mes": 160,
+     "modo": "REMOTE",
+     "pais": null,
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    }
+   ]
+  },
+  {
+   "id": "S-3225265c",
+   "nombre": "Antonio Rivero Toledo",
+   "jurado": false,
+   "empresa": "EDIBS",
+   "facts": [
+    {
+     "text": "Empresa según Nova: EDIBS · 51-200 personas",
+     "source": "Nova Recruiter"
+    }
+   ],
+   "vacantes_de_su_empresa": [],
+   "encajan_en_sus_vacantes": [],
+   "vacantes_para_el": [
+    {
+     "titulo": "AI/ML Harness Engineer",
+     "empresa": "Karumi",
+     "lugar": "New York / Madrid",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/Ht5Bs00-ai-ml-harness-engineer",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://www.ycombinator.com/companies/karumi/jobs"
+    },
+    {
+     "titulo": "Agentic Security Engineer",
+     "empresa": "Causa Prima",
+     "lugar": "Munich",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/30ca8d0b-d204-4cd6-8659-14235385119e",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://jobs.ashbyhq.com/causaprima"
+    }
+   ],
+   "proyectos_para_el": [
+    {
+     "titulo": "Part-time Forward Deployed Engineer: AI Platform Roll-out & Adoption (Madrid)",
+     "horas_mes": 80,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "Full Stack AI Engineer",
+     "horas_mes": 120,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "EN"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "AI Team Lead",
+     "horas_mes": 160,
+     "modo": "REMOTE",
+     "pais": null,
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    }
+   ]
+  },
+  {
+   "id": "S-ef4d2a36",
+   "nombre": "Miguel Sánchez Velo",
+   "jurado": false,
+   "empresa": "Indra",
+   "facts": [
+    {
+     "text": "Empresa según Nova: Indra · IPO · 10001+ personas · fundada en 1993",
+     "source": "Nova Recruiter"
+    }
+   ],
+   "vacantes_de_su_empresa": [],
+   "encajan_en_sus_vacantes": [],
+   "vacantes_para_el": [
+    {
+     "titulo": "AI/ML Harness Engineer",
+     "empresa": "Karumi",
+     "lugar": "New York / Madrid",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/Ht5Bs00-ai-ml-harness-engineer",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://www.ycombinator.com/companies/karumi/jobs"
+    },
+    {
+     "titulo": "Agentic Security Engineer",
+     "empresa": "Causa Prima",
+     "lugar": "Munich",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/30ca8d0b-d204-4cd6-8659-14235385119e",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://jobs.ashbyhq.com/causaprima"
+    }
+   ],
+   "proyectos_para_el": [
+    {
+     "titulo": "Part-time Forward Deployed Engineer: AI Platform Roll-out & Adoption (Madrid)",
+     "horas_mes": 80,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "Full Stack AI Engineer",
+     "horas_mes": 120,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "EN"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "AI Team Lead",
+     "horas_mes": 160,
+     "modo": "REMOTE",
+     "pais": null,
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    }
+   ]
+  },
+  {
+   "id": "S-a40e33f8",
+   "nombre": "Tina Azimi",
+   "jurado": false,
+   "empresa": null,
+   "facts": [],
+   "vacantes_de_su_empresa": [],
+   "encajan_en_sus_vacantes": [],
+   "vacantes_para_el": [
+    {
+     "titulo": "Product Engineer (Full-Stack)",
+     "empresa": "Karumi",
+     "lugar": "New York / Madrid",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/ISjUPEb-product-engineer-full-stack",
+     "por_que": "Role family in common: full-stack and product engineering",
+     "fuente": "https://www.ycombinator.com/companies/karumi/jobs"
+    },
+    {
+     "titulo": "Engineering Lead",
+     "empresa": "Causa Prima",
+     "lugar": "Madrid",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/b36db785-b1b1-48bb-b413-3a9cf75bf2e1",
+     "por_que": "Role family in common: full-stack and product engineering",
+     "fuente": "https://jobs.ashbyhq.com/causaprima"
+    },
+    {
+     "titulo": "Staff Engineer",
+     "empresa": "Causa Prima",
+     "lugar": "Munich",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/931ea133-158d-409e-8a25-d26c4999df10",
+     "por_que": "Role family in common: full-stack and product engineering",
+     "fuente": "https://jobs.ashbyhq.com/causaprima"
+    }
+   ],
+   "proyectos_para_el": [
+    {
+     "titulo": "SeniorFull Stack Developer",
+     "horas_mes": 100,
+     "modo": "HYBRID",
+     "pais": "PT",
+     "idiomas": [
+      "EN",
+      "PT"
+     ],
+     "por_que": "Role family in common: full-stack and product engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "Full Stack Kotlin Developer",
+     "horas_mes": 100,
+     "modo": "HYBRID",
+     "pais": "PT",
+     "idiomas": [
+      "EN",
+      "PT"
+     ],
+     "por_que": "Role family in common: full-stack and product engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "Full Stack AI Engineer",
+     "horas_mes": 120,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "EN"
+     ],
+     "por_que": "Role family in common: full-stack and product engineering",
+     "fuente": "Shakers"
+    }
+   ]
+  },
+  {
+   "id": "S-b27768b4",
+   "nombre": "Njegos Jankovic",
+   "jurado": false,
+   "empresa": "Mjølner Informatics",
+   "facts": [
+    {
+     "text": "Empresa según Nova: Mjølner Informatics · 201-500 personas · fundada en 1988",
+     "source": "Nova Recruiter"
+    },
+    {
+     "text": "Trayectoria: AI Engineer at Mjølner Informatics (2026–) · Control Engineer at Mjølner Informatics (2024–2026) · Control Engineer, power electronics at SepsaMedha (2023–2024)",
+     "source": "Nova Recruiter"
+    }
+   ],
+   "vacantes_de_su_empresa": [],
+   "encajan_en_sus_vacantes": [],
+   "vacantes_para_el": [
+    {
+     "titulo": "AI/ML Harness Engineer",
+     "empresa": "Karumi",
+     "lugar": "New York / Madrid",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/Ht5Bs00-ai-ml-harness-engineer",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://www.ycombinator.com/companies/karumi/jobs"
+    },
+    {
+     "titulo": "Agentic Security Engineer",
+     "empresa": "Causa Prima",
+     "lugar": "Munich",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/30ca8d0b-d204-4cd6-8659-14235385119e",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://jobs.ashbyhq.com/causaprima"
+    }
+   ],
+   "proyectos_para_el": [
+    {
+     "titulo": "Part-time Forward Deployed Engineer: AI Platform Roll-out & Adoption (Madrid)",
+     "horas_mes": 80,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "Full Stack AI Engineer",
+     "horas_mes": 120,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "EN"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "AI Team Lead",
+     "horas_mes": 160,
+     "modo": "REMOTE",
+     "pais": null,
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    }
+   ]
+  },
+  {
+   "id": "S-a9911e5e",
+   "nombre": "Salome Shioshvili",
+   "jurado": false,
+   "empresa": null,
+   "facts": [],
+   "vacantes_de_su_empresa": [],
+   "encajan_en_sus_vacantes": [],
+   "vacantes_para_el": [
+    {
+     "titulo": "AI/ML Harness Engineer",
+     "empresa": "Karumi",
+     "lugar": "New York / Madrid",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/Ht5Bs00-ai-ml-harness-engineer",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://www.ycombinator.com/companies/karumi/jobs"
+    },
+    {
+     "titulo": "Product Engineer (Full-Stack)",
+     "empresa": "Karumi",
+     "lugar": "New York / Madrid",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/ISjUPEb-product-engineer-full-stack",
+     "por_que": "Role family in common: full-stack and product engineering",
+     "fuente": "https://www.ycombinator.com/companies/karumi/jobs"
+    },
+    {
+     "titulo": "Engineering Lead",
+     "empresa": "Causa Prima",
+     "lugar": "Madrid",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/b36db785-b1b1-48bb-b413-3a9cf75bf2e1",
+     "por_que": "Role family in common: full-stack and product engineering",
+     "fuente": "https://jobs.ashbyhq.com/causaprima"
+    }
+   ],
+   "proyectos_para_el": [
+    {
+     "titulo": "Full Stack AI Engineer",
+     "horas_mes": 120,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "EN"
+     ],
+     "por_que": "Role family in common: AI engineering, full-stack and product engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "AI Product Engineer: agents, context engineering and evals for an industrial AI platform",
+     "horas_mes": 160,
+     "modo": "REMOTE",
+     "pais": "ES",
+     "idiomas": [
+      "ES",
+      "EN"
+     ],
+     "por_que": "Role family in common: AI engineering, full-stack and product engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "AI Agent Developer",
+     "horas_mes": 160,
+     "modo": "HYBRID",
+     "pais": "PT",
+     "idiomas": [
+      "EN",
+      "PT"
+     ],
+     "por_que": "Role family in common: AI engineering, full-stack and product engineering",
+     "fuente": "Shakers"
+    }
+   ]
+  },
+  {
+   "id": "S-6f9be528",
+   "nombre": "Alonso Sandoval",
+   "jurado": false,
+   "empresa": "Caudals",
+   "facts": [
+    {
+     "text": "Empresa según Nova: Caudals · 2-10 personas · fundada en 2025",
+     "source": "Nova Recruiter"
+    }
+   ],
+   "vacantes_de_su_empresa": [],
+   "encajan_en_sus_vacantes": [],
+   "vacantes_para_el": [
+    {
+     "titulo": "AI/ML Harness Engineer",
+     "empresa": "Karumi",
+     "lugar": "New York / Madrid",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/Ht5Bs00-ai-ml-harness-engineer",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://www.ycombinator.com/companies/karumi/jobs"
+    },
+    {
+     "titulo": "Agentic Security Engineer",
+     "empresa": "Causa Prima",
+     "lugar": "Munich",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/30ca8d0b-d204-4cd6-8659-14235385119e",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://jobs.ashbyhq.com/causaprima"
+    }
+   ],
+   "proyectos_para_el": [
+    {
+     "titulo": "Part-time Forward Deployed Engineer: AI Platform Roll-out & Adoption (Madrid)",
+     "horas_mes": 80,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "Full Stack AI Engineer",
+     "horas_mes": 120,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "EN"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "AI Team Lead",
+     "horas_mes": 160,
+     "modo": "REMOTE",
+     "pais": null,
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    }
+   ]
+  },
+  {
+   "id": "S-d22cce5c",
+   "nombre": "Juan González Magadalena",
+   "jurado": false,
+   "empresa": "Management Solutions",
+   "facts": [
+    {
+     "text": "Empresa según Nova: Management Solutions · Other Financing · 1001-5000 personas · fundada en 2002",
+     "source": "Nova Recruiter"
+    },
+    {
+     "text": "Trayectoria: Senior Data Scientist / AI Specialist at Management Solutions (2025–) · Data Scientist at Management Solutions (2023–2025) · Research intern (IoT) at AIR Institute (Valladolid) (2023–2023)",
+     "source": "Nova Recruiter"
+    }
+   ],
+   "vacantes_de_su_empresa": [],
+   "encajan_en_sus_vacantes": [],
+   "vacantes_para_el": [
+    {
+     "titulo": "AI/ML Harness Engineer",
+     "empresa": "Karumi",
+     "lugar": "New York / Madrid",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/Ht5Bs00-ai-ml-harness-engineer",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://www.ycombinator.com/companies/karumi/jobs"
+    },
+    {
+     "titulo": "Agentic Security Engineer",
+     "empresa": "Causa Prima",
+     "lugar": "Munich",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/30ca8d0b-d204-4cd6-8659-14235385119e",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://jobs.ashbyhq.com/causaprima"
+    }
+   ],
+   "proyectos_para_el": [
+    {
+     "titulo": "Data Scientist / AI Engineer (Document AI & GenAI)",
+     "horas_mes": 160,
+     "modo": "REMOTE",
+     "pais": null,
+     "idiomas": [
+      "IT"
+     ],
+     "por_que": "Role family in common: AI engineering, data",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "Part-time Forward Deployed Engineer: AI Platform Roll-out & Adoption (Madrid)",
+     "horas_mes": 80,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "Senior Data Scientist",
+     "horas_mes": 100,
+     "modo": "HYBRID",
+     "pais": "PT",
+     "idiomas": [
+      "EN",
+      "PT"
+     ],
+     "por_que": "Role family in common: data",
+     "fuente": "Shakers"
+    }
+   ]
+  },
+  {
+   "id": "S-judgeedu",
+   "nombre": "Eduardo García-Garzón",
+   "jurado": true,
+   "empresa": "Shakers",
+   "facts": [
+    {
+     "text": "Empresa según Nova: Shakers · Series A · 51-200 personas · fundada en 2021",
+     "source": "Nova Recruiter"
+    },
+    {
+     "text": "Shakers tiene 9 vacantes abiertas",
+     "source": "https://careers.shakersworks.com/jobs"
+    },
+    {
+     "text": "Trayectoria: Head of AI at Shakers (2026–) · Product IA Lead at Shakers (2022–2026) · Associate Professor (Contratado Doctor) at Universidad Camilo José Cela (2020–2022)",
+     "source": "Nova Recruiter"
+    }
+   ],
+   "vacantes_de_su_empresa": [
+    {
+     "titulo": "AI Sales Developer - UK Market",
+     "lugar": "Shakers House Madrid",
+     "modo": "Hybrid",
+     "url": "https://careers.shakersworks.com/jobs/8837024-ai-sales-developer-uk-market"
+    },
+    {
+     "titulo": "AI Sales Executive - Portuguese Speaker",
+     "lugar": "Shakers House Madrid",
+     "modo": "Hybrid",
+     "url": "https://careers.shakersworks.com/jobs/8819949-ai-sales-executive-portuguese-speaker"
+    },
+    {
+     "titulo": "AI Sales Developer - Portuguese Speaker",
+     "lugar": "Shakers House Madrid",
+     "modo": "Hybrid",
+     "url": "https://careers.shakersworks.com/jobs/8819936-ai-sales-developer-portuguese-speaker"
+    },
+    {
+     "titulo": "Account Executive - Portuguese Speaker",
+     "lugar": "Shakers House Madrid",
+     "modo": "Hybrid",
+     "url": "https://careers.shakersworks.com/jobs/8680808-account-executive-portuguese-speaker"
+    },
+    {
+     "titulo": "Account Executive - Italian Speaker",
+     "lugar": "Shakers House Madrid",
+     "modo": "Hybrid",
+     "url": "https://careers.shakersworks.com/jobs/8674440-account-executive-italian-speaker"
+    },
+    {
+     "titulo": "AI Sales Executive",
+     "lugar": "Shakers House Madrid",
+     "modo": "Hybrid",
+     "url": "https://careers.shakersworks.com/jobs/8459538-ai-sales-executive"
+    },
+    {
+     "titulo": "Business Developer - UK Market",
+     "lugar": "Shakers House Madrid",
+     "modo": "Hybrid",
+     "url": "https://careers.shakersworks.com/jobs/8183768-business-developer-uk-market"
+    },
+    {
+     "titulo": "Business Developer - Portuguese Speaker",
+     "lugar": "Shakers House Madrid",
+     "modo": "Hybrid",
+     "url": "https://careers.shakersworks.com/jobs/8183649-business-developer-portuguese-speaker"
+    },
+    {
+     "titulo": "Account Executive",
+     "lugar": "Shakers House Madrid",
+     "modo": "Hybrid",
+     "url": "https://careers.shakersworks.com/jobs/8169719-account-executive"
+    }
+   ],
+   "encajan_en_sus_vacantes": [
+    {
+     "vacante": "AI Sales Developer - UK Market",
+     "lugar": "Shakers House Madrid",
+     "url": "https://careers.shakersworks.com/jobs/8837024-ai-sales-developer-uk-market",
+     "personas": [
+      {
+       "id": "S-c1005b43",
+       "nombre": "Javier",
+       "rol": "Solutions Engineer for banks and fintechs in Europe, LATAM and Asia",
+       "motivo": "Their profile mentions sales",
+       "fuente": "public profile"
+      },
+      {
+       "id": "S-e96bafdc",
+       "nombre": "Ignacio José Caamaño Martín",
+       "rol": "Entrepreneurship and sales; founded a student association in Oviedo",
+       "motivo": "Their profile mentions sales",
+       "fuente": "public profile"
+      }
+     ]
+    },
+    {
+     "vacante": "AI Sales Executive - Portuguese Speaker",
+     "lugar": "Shakers House Madrid",
+     "url": "https://careers.shakersworks.com/jobs/8819949-ai-sales-executive-portuguese-speaker",
+     "personas": [
+      {
+       "id": "S-c1005b43",
+       "nombre": "Javier",
+       "rol": "Solutions Engineer for banks and fintechs in Europe, LATAM and Asia",
+       "motivo": "Their profile mentions sales",
+       "fuente": "public profile"
+      },
+      {
+       "id": "S-e96bafdc",
+       "nombre": "Ignacio José Caamaño Martín",
+       "rol": "Entrepreneurship and sales; founded a student association in Oviedo",
+       "motivo": "Their profile mentions sales",
+       "fuente": "public profile"
+      }
+     ]
+    },
+    {
+     "vacante": "AI Sales Developer - Portuguese Speaker",
+     "lugar": "Shakers House Madrid",
+     "url": "https://careers.shakersworks.com/jobs/8819936-ai-sales-developer-portuguese-speaker",
+     "personas": [
+      {
+       "id": "S-c1005b43",
+       "nombre": "Javier",
+       "rol": "Solutions Engineer for banks and fintechs in Europe, LATAM and Asia",
+       "motivo": "Their profile mentions sales",
+       "fuente": "public profile"
+      },
+      {
+       "id": "S-e96bafdc",
+       "nombre": "Ignacio José Caamaño Martín",
+       "rol": "Entrepreneurship and sales; founded a student association in Oviedo",
+       "motivo": "Their profile mentions sales",
+       "fuente": "public profile"
+      }
+     ]
+    },
+    {
+     "vacante": "Account Executive - Portuguese Speaker",
+     "lugar": "Shakers House Madrid",
+     "url": "https://careers.shakersworks.com/jobs/8680808-account-executive-portuguese-speaker",
+     "personas": [
+      {
+       "id": "S-c1005b43",
+       "nombre": "Javier",
+       "rol": "Solutions Engineer for banks and fintechs in Europe, LATAM and Asia",
+       "motivo": "Their profile mentions sales",
+       "fuente": "public profile"
+      },
+      {
+       "id": "S-e96bafdc",
+       "nombre": "Ignacio José Caamaño Martín",
+       "rol": "Entrepreneurship and sales; founded a student association in Oviedo",
+       "motivo": "Their profile mentions sales",
+       "fuente": "public profile"
+      }
+     ]
+    },
+    {
+     "vacante": "Account Executive - Italian Speaker",
+     "lugar": "Shakers House Madrid",
+     "url": "https://careers.shakersworks.com/jobs/8674440-account-executive-italian-speaker",
+     "personas": [
+      {
+       "id": "S-c1005b43",
+       "nombre": "Javier",
+       "rol": "Solutions Engineer for banks and fintechs in Europe, LATAM and Asia",
+       "motivo": "Their profile mentions sales",
+       "fuente": "public profile"
+      },
+      {
+       "id": "S-e96bafdc",
+       "nombre": "Ignacio José Caamaño Martín",
+       "rol": "Entrepreneurship and sales; founded a student association in Oviedo",
+       "motivo": "Their profile mentions sales",
+       "fuente": "public profile"
+      }
+     ]
+    },
+    {
+     "vacante": "AI Sales Executive",
+     "lugar": "Shakers House Madrid",
+     "url": "https://careers.shakersworks.com/jobs/8459538-ai-sales-executive",
+     "personas": [
+      {
+       "id": "S-c1005b43",
+       "nombre": "Javier",
+       "rol": "Solutions Engineer for banks and fintechs in Europe, LATAM and Asia",
+       "motivo": "Their profile mentions sales",
+       "fuente": "public profile"
+      },
+      {
+       "id": "S-e96bafdc",
+       "nombre": "Ignacio José Caamaño Martín",
+       "rol": "Entrepreneurship and sales; founded a student association in Oviedo",
+       "motivo": "Their profile mentions sales",
+       "fuente": "public profile"
+      }
+     ]
+    },
+    {
+     "vacante": "Business Developer - UK Market",
+     "lugar": "Shakers House Madrid",
+     "url": "https://careers.shakersworks.com/jobs/8183768-business-developer-uk-market",
+     "personas": [
+      {
+       "id": "S-c1005b43",
+       "nombre": "Javier",
+       "rol": "Solutions Engineer for banks and fintechs in Europe, LATAM and Asia",
+       "motivo": "Their profile mentions sales",
+       "fuente": "public profile"
+      },
+      {
+       "id": "S-e96bafdc",
+       "nombre": "Ignacio José Caamaño Martín",
+       "rol": "Entrepreneurship and sales; founded a student association in Oviedo",
+       "motivo": "Their profile mentions sales",
+       "fuente": "public profile"
+      }
+     ]
+    },
+    {
+     "vacante": "Business Developer - Portuguese Speaker",
+     "lugar": "Shakers House Madrid",
+     "url": "https://careers.shakersworks.com/jobs/8183649-business-developer-portuguese-speaker",
+     "personas": [
+      {
+       "id": "S-c1005b43",
+       "nombre": "Javier",
+       "rol": "Solutions Engineer for banks and fintechs in Europe, LATAM and Asia",
+       "motivo": "Their profile mentions sales",
+       "fuente": "public profile"
+      },
+      {
+       "id": "S-e96bafdc",
+       "nombre": "Ignacio José Caamaño Martín",
+       "rol": "Entrepreneurship and sales; founded a student association in Oviedo",
+       "motivo": "Their profile mentions sales",
+       "fuente": "public profile"
+      }
+     ]
+    },
+    {
+     "vacante": "Account Executive",
+     "lugar": "Shakers House Madrid",
+     "url": "https://careers.shakersworks.com/jobs/8169719-account-executive",
+     "personas": [
+      {
+       "id": "S-c1005b43",
+       "nombre": "Javier",
+       "rol": "Solutions Engineer for banks and fintechs in Europe, LATAM and Asia",
+       "motivo": "Their profile mentions sales",
+       "fuente": "public profile"
+      },
+      {
+       "id": "S-e96bafdc",
+       "nombre": "Ignacio José Caamaño Martín",
+       "rol": "Entrepreneurship and sales; founded a student association in Oviedo",
+       "motivo": "Their profile mentions sales",
+       "fuente": "public profile"
+      }
+     ]
+    }
+   ],
+   "vacantes_para_el": [],
+   "proyectos_para_el": []
+  },
+  {
+   "id": "S-c0886d30",
+   "nombre": "Ernesto Contreras Alarcón",
+   "jurado": false,
+   "empresa": null,
+   "facts": [],
+   "vacantes_de_su_empresa": [],
+   "encajan_en_sus_vacantes": [],
+   "vacantes_para_el": [
+    {
+     "titulo": "AI/ML Harness Engineer",
+     "empresa": "Karumi",
+     "lugar": "New York / Madrid",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/Ht5Bs00-ai-ml-harness-engineer",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://www.ycombinator.com/companies/karumi/jobs"
+    },
+    {
+     "titulo": "Agentic Security Engineer",
+     "empresa": "Causa Prima",
+     "lugar": "Munich",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/30ca8d0b-d204-4cd6-8659-14235385119e",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://jobs.ashbyhq.com/causaprima"
+    }
+   ],
+   "proyectos_para_el": [
+    {
+     "titulo": "Data Scientist / AI Engineer (Document AI & GenAI)",
+     "horas_mes": 160,
+     "modo": "REMOTE",
+     "pais": null,
+     "idiomas": [
+      "IT"
+     ],
+     "por_que": "Role family in common: AI engineering, data",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "Junior AI Deployment & Adoption Analyst",
+     "horas_mes": 160,
+     "modo": "REMOTE",
+     "pais": "ES",
+     "idiomas": [
+      "ES",
+      "EN"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "Part-time Forward Deployed Engineer: AI Platform Roll-out & Adoption (Madrid)",
+     "horas_mes": 80,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    }
+   ]
+  },
+  {
+   "id": "S-fb67bfb1",
+   "nombre": "Edu Labrador",
+   "jurado": false,
+   "empresa": null,
+   "facts": [],
+   "vacantes_de_su_empresa": [],
+   "encajan_en_sus_vacantes": [],
+   "vacantes_para_el": [],
+   "proyectos_para_el": []
+  },
+  {
+   "id": "S-7b5de624",
+   "nombre": "Iñaki Dellibarda",
+   "jurado": false,
+   "empresa": "CSIC",
+   "facts": [
+    {
+     "text": "Empresa según Nova: CSIC · 10001+ personas · fundada en 1939",
+     "source": "Nova Recruiter"
+    }
+   ],
+   "vacantes_de_su_empresa": [],
+   "encajan_en_sus_vacantes": [],
+   "vacantes_para_el": [],
+   "proyectos_para_el": []
+  },
+  {
+   "id": "S-9cf850dc",
+   "nombre": "Keneth Guillermo Ruiz Martinez",
+   "jurado": false,
+   "empresa": null,
+   "facts": [],
+   "vacantes_de_su_empresa": [],
+   "encajan_en_sus_vacantes": [],
+   "vacantes_para_el": [
+    {
+     "titulo": "AI/ML Harness Engineer",
+     "empresa": "Karumi",
+     "lugar": "New York / Madrid",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/Ht5Bs00-ai-ml-harness-engineer",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://www.ycombinator.com/companies/karumi/jobs"
+    },
+    {
+     "titulo": "Product Engineer (Full-Stack)",
+     "empresa": "Karumi",
+     "lugar": "New York / Madrid",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/ISjUPEb-product-engineer-full-stack",
+     "por_que": "Role family in common: full-stack and product engineering",
+     "fuente": "https://www.ycombinator.com/companies/karumi/jobs"
+    },
+    {
+     "titulo": "Engineering Lead",
+     "empresa": "Causa Prima",
+     "lugar": "Madrid",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/b36db785-b1b1-48bb-b413-3a9cf75bf2e1",
+     "por_que": "Role family in common: full-stack and product engineering",
+     "fuente": "https://jobs.ashbyhq.com/causaprima"
+    }
+   ],
+   "proyectos_para_el": [
+    {
+     "titulo": "Full Stack AI Engineer",
+     "horas_mes": 120,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "EN"
+     ],
+     "por_que": "Role family in common: AI engineering, full-stack and product engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "AI Product Engineer: agents, context engineering and evals for an industrial AI platform",
+     "horas_mes": 160,
+     "modo": "REMOTE",
+     "pais": "ES",
+     "idiomas": [
+      "ES",
+      "EN"
+     ],
+     "por_que": "Role family in common: AI engineering, full-stack and product engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "AI Agent Developer",
+     "horas_mes": 160,
+     "modo": "HYBRID",
+     "pais": "PT",
+     "idiomas": [
+      "EN",
+      "PT"
+     ],
+     "por_que": "Role family in common: AI engineering, full-stack and product engineering",
+     "fuente": "Shakers"
+    }
+   ]
+  },
+  {
+   "id": "S-71c71e9c",
+   "nombre": "ángel martín",
+   "jurado": false,
+   "empresa": "Causa Prima",
+   "facts": [
+    {
+     "text": "Empresa según Nova: Causa Prima · Seed · 11-50 personas",
+     "source": "Nova Recruiter"
+    },
+    {
+     "text": "Causa Prima tiene 11 vacantes abiertas",
+     "source": "https://jobs.ashbyhq.com/causaprima"
+    }
+   ],
+   "vacantes_de_su_empresa": [
+    {
+     "titulo": "Engineering Lead",
+     "lugar": "Madrid",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/b36db785-b1b1-48bb-b413-3a9cf75bf2e1"
+    },
+    {
+     "titulo": "Agentic Security Engineer",
+     "lugar": "Munich",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/30ca8d0b-d204-4cd6-8659-14235385119e"
+    },
+    {
+     "titulo": "Senior SAP / ABAP Engineer",
+     "lugar": "Munich",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/0f411cc8-3bcf-492c-8425-e7505a55add7"
+    },
+    {
+     "titulo": "Staff Engineer",
+     "lugar": "Munich",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/931ea133-158d-409e-8a25-d26c4999df10"
+    },
+    {
+     "titulo": "Content Engineer (Brand & Communications)",
+     "lugar": "Madrid",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/71cce354-e282-4ab7-9bf6-cd083dd9d7c4"
+    },
+    {
+     "titulo": "Partnerships Lead",
+     "lugar": "Madrid",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/5bc3451e-b29d-4901-b30e-649c99e55811"
+    },
+    {
+     "titulo": "Forward Deployed Engineer, SAP",
+     "lugar": "Madrid",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/ee786fde-55eb-42da-b9f2-09a1fc2619a5"
+    },
+    {
+     "titulo": "Executive Assistant",
+     "lugar": "Madrid",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/e547f117-a090-49ee-998a-2b9e643e8ff9"
+    },
+    {
+     "titulo": "Talent Engineer",
+     "lugar": "Madrid; Munich",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/b6a7ca86-c0d4-468b-aef4-7cbed3f13cfb"
+    },
+    {
+     "titulo": "Product Engineer, Accounts Receivable",
+     "lugar": "Madrid",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/7369fdd9-01a3-47cf-884a-17c3b0bd02f3"
+    },
+    {
+     "titulo": "Product Engineer, Treasury & Working Capital",
+     "lugar": "Madrid; Munich",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/da95bcac-462f-4780-8151-3b7b41fe6bf8"
+    }
+   ],
+   "encajan_en_sus_vacantes": [
+    {
+     "vacante": "Engineering Lead",
+     "lugar": "Madrid",
+     "url": "https://jobs.ashbyhq.com/causaprima/b36db785-b1b1-48bb-b413-3a9cf75bf2e1",
+     "personas": [
+      {
+       "id": "S-a40e33f8",
+       "nombre": "Tina Azimi",
+       "rol": "Senior full-stack engineer (React/Next.js), 12 years; now in Madrid, remote",
+       "motivo": "Their profile mentions full-stack and product engineering; they say they look for: “Senior full-stack or front-end remote roles with companies outside Spain”",
+       "fuente": "public profile"
+      },
+      {
+       "id": "S-afbc88fe",
+       "nombre": "Danil Miachin",
+       "rol": "Software Engineer at Align Technology",
+       "motivo": "Their profile mentions full-stack and product engineering",
+       "fuente": "public profile"
+      },
+      {
+       "id": "S-a9911e5e",
+       "nombre": "Salome Shioshvili",
+       "rol": "Front-end, mobile, game and full-stack developer, focused on AI",
+       "motivo": "Their profile mentions full-stack and product engineering",
+       "fuente": "public profile"
+      }
+     ]
+    },
+    {
+     "vacante": "Partnerships Lead",
+     "lugar": "Madrid",
+     "url": "https://jobs.ashbyhq.com/causaprima/5bc3451e-b29d-4901-b30e-649c99e55811",
+     "personas": [
+      {
+       "id": "S-c1005b43",
+       "nombre": "Javier",
+       "rol": "Solutions Engineer for banks and fintechs in Europe, LATAM and Asia",
+       "motivo": "Their profile mentions sales",
+       "fuente": "public profile"
+      },
+      {
+       "id": "S-e96bafdc",
+       "nombre": "Ignacio José Caamaño Martín",
+       "rol": "Entrepreneurship and sales; founded a student association in Oviedo",
+       "motivo": "Their profile mentions sales",
+       "fuente": "public profile"
+      }
+     ]
+    },
+    {
+     "vacante": "Forward Deployed Engineer, SAP",
+     "lugar": "Madrid",
+     "url": "https://jobs.ashbyhq.com/causaprima/ee786fde-55eb-42da-b9f2-09a1fc2619a5",
+     "personas": [
+      {
+       "id": "S-c1005b43",
+       "nombre": "Javier",
+       "rol": "Solutions Engineer for banks and fintechs in Europe, LATAM and Asia",
+       "motivo": "Their profile mentions forward deployed",
+       "fuente": "public profile"
+      },
+      {
+       "id": "S-915b21fd",
+       "nombre": "Luis Garcia Castro",
+       "rol": "Forward Deployed Engineer at Palantir",
+       "motivo": "Their profile mentions forward deployed",
+       "fuente": "public profile"
+      }
+     ]
+    },
+    {
+     "vacante": "Product Engineer, Accounts Receivable",
+     "lugar": "Madrid",
+     "url": "https://jobs.ashbyhq.com/causaprima/7369fdd9-01a3-47cf-884a-17c3b0bd02f3",
+     "personas": [
+      {
+       "id": "S-a40e33f8",
+       "nombre": "Tina Azimi",
+       "rol": "Senior full-stack engineer (React/Next.js), 12 years; now in Madrid, remote",
+       "motivo": "Their profile mentions full-stack and product engineering; they say they look for: “Senior full-stack or front-end remote roles with companies outside Spain”",
+       "fuente": "public profile"
+      },
+      {
+       "id": "S-afbc88fe",
+       "nombre": "Danil Miachin",
+       "rol": "Software Engineer at Align Technology",
+       "motivo": "Their profile mentions full-stack and product engineering",
+       "fuente": "public profile"
+      },
+      {
+       "id": "S-a9911e5e",
+       "nombre": "Salome Shioshvili",
+       "rol": "Front-end, mobile, game and full-stack developer, focused on AI",
+       "motivo": "Their profile mentions full-stack and product engineering",
+       "fuente": "public profile"
+      }
+     ]
+    },
+    {
+     "vacante": "Product Engineer, Treasury & Working Capital",
+     "lugar": "Madrid; Munich",
+     "url": "https://jobs.ashbyhq.com/causaprima/da95bcac-462f-4780-8151-3b7b41fe6bf8",
+     "personas": [
+      {
+       "id": "S-a40e33f8",
+       "nombre": "Tina Azimi",
+       "rol": "Senior full-stack engineer (React/Next.js), 12 years; now in Madrid, remote",
+       "motivo": "Their profile mentions full-stack and product engineering; they say they look for: “Senior full-stack or front-end remote roles with companies outside Spain”",
+       "fuente": "public profile"
+      },
+      {
+       "id": "S-afbc88fe",
+       "nombre": "Danil Miachin",
+       "rol": "Software Engineer at Align Technology",
+       "motivo": "Their profile mentions full-stack and product engineering",
+       "fuente": "public profile"
+      },
+      {
+       "id": "S-a9911e5e",
+       "nombre": "Salome Shioshvili",
+       "rol": "Front-end, mobile, game and full-stack developer, focused on AI",
+       "motivo": "Their profile mentions full-stack and product engineering",
+       "fuente": "public profile"
+      }
+     ]
+    }
+   ],
+   "vacantes_para_el": [
+    {
+     "titulo": "AI/ML Harness Engineer",
+     "empresa": "Karumi",
+     "lugar": "New York / Madrid",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/Ht5Bs00-ai-ml-harness-engineer",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://www.ycombinator.com/companies/karumi/jobs"
+    },
+    {
+     "titulo": "Product Engineer (Full-Stack)",
+     "empresa": "Karumi",
+     "lugar": "New York / Madrid",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/ISjUPEb-product-engineer-full-stack",
+     "por_que": "Role family in common: full-stack and product engineering",
+     "fuente": "https://www.ycombinator.com/companies/karumi/jobs"
+    }
+   ],
+   "proyectos_para_el": [
+    {
+     "titulo": "Full Stack AI Engineer",
+     "horas_mes": 120,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "EN"
+     ],
+     "por_que": "Role family in common: AI engineering, full-stack and product engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "AI Product Engineer: agents, context engineering and evals for an industrial AI platform",
+     "horas_mes": 160,
+     "modo": "REMOTE",
+     "pais": "ES",
+     "idiomas": [
+      "ES",
+      "EN"
+     ],
+     "por_que": "Role family in common: AI engineering, full-stack and product engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "AI Agent Developer",
+     "horas_mes": 160,
+     "modo": "HYBRID",
+     "pais": "PT",
+     "idiomas": [
+      "EN",
+      "PT"
+     ],
+     "por_que": "Role family in common: AI engineering, full-stack and product engineering",
+     "fuente": "Shakers"
+    }
+   ]
+  },
+  {
+   "id": "S-28640f43",
+   "nombre": "Pablo Tuñón Laguna",
+   "jurado": false,
+   "empresa": null,
+   "facts": [],
+   "vacantes_de_su_empresa": [],
+   "encajan_en_sus_vacantes": [],
+   "vacantes_para_el": [
+    {
+     "titulo": "AI/ML Harness Engineer",
+     "empresa": "Karumi",
+     "lugar": "New York / Madrid",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/Ht5Bs00-ai-ml-harness-engineer",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://www.ycombinator.com/companies/karumi/jobs"
+    },
+    {
+     "titulo": "Agentic Security Engineer",
+     "empresa": "Causa Prima",
+     "lugar": "Munich",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/30ca8d0b-d204-4cd6-8659-14235385119e",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://jobs.ashbyhq.com/causaprima"
+    }
+   ],
+   "proyectos_para_el": [
+    {
+     "titulo": "Part-time Forward Deployed Engineer: AI Platform Roll-out & Adoption (Madrid)",
+     "horas_mes": 80,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "Full Stack AI Engineer",
+     "horas_mes": 120,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "EN"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "AI Team Lead",
+     "horas_mes": 160,
+     "modo": "REMOTE",
+     "pais": null,
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    }
+   ]
+  },
+  {
+   "id": "S-c1005b43",
+   "nombre": "Javier",
+   "jurado": false,
+   "empresa": null,
+   "facts": [],
+   "vacantes_de_su_empresa": [],
+   "encajan_en_sus_vacantes": [],
+   "vacantes_para_el": [
+    {
+     "titulo": "AI Sales Developer - UK Market",
+     "empresa": "Shakers",
+     "lugar": "Shakers House Madrid",
+     "modo": "Hybrid",
+     "url": "https://careers.shakersworks.com/jobs/8837024-ai-sales-developer-uk-market",
+     "por_que": "Role family in common: sales",
+     "fuente": "https://careers.shakersworks.com/jobs"
+    },
+    {
+     "titulo": "AI Sales Executive - Portuguese Speaker",
+     "empresa": "Shakers",
+     "lugar": "Shakers House Madrid",
+     "modo": "Hybrid",
+     "url": "https://careers.shakersworks.com/jobs/8819949-ai-sales-executive-portuguese-speaker",
+     "por_que": "Role family in common: sales",
+     "fuente": "https://careers.shakersworks.com/jobs"
+    },
+    {
+     "titulo": "AI Sales Developer - Portuguese Speaker",
+     "empresa": "Shakers",
+     "lugar": "Shakers House Madrid",
+     "modo": "Hybrid",
+     "url": "https://careers.shakersworks.com/jobs/8819936-ai-sales-developer-portuguese-speaker",
+     "por_que": "Role family in common: sales",
+     "fuente": "https://careers.shakersworks.com/jobs"
+    }
+   ],
+   "proyectos_para_el": [
+    {
+     "titulo": "Part-time Forward Deployed Engineer: AI Platform Roll-out & Adoption (Madrid)",
+     "horas_mes": 80,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: AI engineering, forward deployed",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "AI Solutions Architect",
+     "horas_mes": 160,
+     "modo": "REMOTE",
+     "pais": null,
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: AI engineering, forward deployed",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "Forward Deployed Engineer: Agentic AI for Industrial Operations (Madrid hybrid)",
+     "horas_mes": 160,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "ES",
+      "EN"
+     ],
+     "por_que": "Role family in common: AI engineering, forward deployed",
+     "fuente": "Shakers"
+    }
+   ]
+  },
+  {
+   "id": "S-f987bd5f",
+   "nombre": "Alba Colomer Soler",
+   "jurado": false,
+   "empresa": null,
+   "facts": [],
+   "vacantes_de_su_empresa": [],
+   "encajan_en_sus_vacantes": [],
+   "vacantes_para_el": [
+    {
+     "titulo": "AI/ML Harness Engineer",
+     "empresa": "Karumi",
+     "lugar": "New York / Madrid",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/Ht5Bs00-ai-ml-harness-engineer",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://www.ycombinator.com/companies/karumi/jobs"
+    },
+    {
+     "titulo": "Agentic Security Engineer",
+     "empresa": "Causa Prima",
+     "lugar": "Munich",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/30ca8d0b-d204-4cd6-8659-14235385119e",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://jobs.ashbyhq.com/causaprima"
+    }
+   ],
+   "proyectos_para_el": [
+    {
+     "titulo": "Part-time Forward Deployed Engineer: AI Platform Roll-out & Adoption (Madrid)",
+     "horas_mes": 80,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "Full Stack AI Engineer",
+     "horas_mes": 120,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "EN"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "AI Team Lead",
+     "horas_mes": 160,
+     "modo": "REMOTE",
+     "pais": null,
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    }
+   ]
+  },
+  {
+   "id": "S-84e428d3",
+   "nombre": "Alex Aguirre",
+   "jurado": false,
+   "empresa": null,
+   "facts": [],
+   "vacantes_de_su_empresa": [],
+   "encajan_en_sus_vacantes": [],
+   "vacantes_para_el": [
+    {
+     "titulo": "AI/ML Harness Engineer",
+     "empresa": "Karumi",
+     "lugar": "New York / Madrid",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/Ht5Bs00-ai-ml-harness-engineer",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://www.ycombinator.com/companies/karumi/jobs"
+    },
+    {
+     "titulo": "Agentic Security Engineer",
+     "empresa": "Causa Prima",
+     "lugar": "Munich",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/30ca8d0b-d204-4cd6-8659-14235385119e",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://jobs.ashbyhq.com/causaprima"
+    }
+   ],
+   "proyectos_para_el": [
+    {
+     "titulo": "Part-time Forward Deployed Engineer: AI Platform Roll-out & Adoption (Madrid)",
+     "horas_mes": 80,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "Full Stack AI Engineer",
+     "horas_mes": 120,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "EN"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "AI Team Lead",
+     "horas_mes": 160,
+     "modo": "REMOTE",
+     "pais": null,
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    }
+   ]
+  },
+  {
+   "id": "S-3e64bd82",
+   "nombre": "Mario Medrano",
+   "jurado": false,
+   "empresa": "Caudals",
+   "facts": [
+    {
+     "text": "Empresa según Nova: Caudals · 2-10 personas · fundada en 2025",
+     "source": "Nova Recruiter"
+    },
+    {
+     "text": "Trayectoria: Cofounder at Caudals (2025–) · Research Intern, deep learning for rehabilitation at ETSIT Universidad de Valladolid (2024–2026)",
+     "source": "Nova Recruiter"
+    }
+   ],
+   "vacantes_de_su_empresa": [],
+   "encajan_en_sus_vacantes": [],
+   "vacantes_para_el": [
+    {
+     "titulo": "AI/ML Harness Engineer",
+     "empresa": "Karumi",
+     "lugar": "New York / Madrid",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/Ht5Bs00-ai-ml-harness-engineer",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://www.ycombinator.com/companies/karumi/jobs"
+    },
+    {
+     "titulo": "Agentic Security Engineer",
+     "empresa": "Causa Prima",
+     "lugar": "Munich",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/30ca8d0b-d204-4cd6-8659-14235385119e",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://jobs.ashbyhq.com/causaprima"
+    }
+   ],
+   "proyectos_para_el": [
+    {
+     "titulo": "Data Scientist / AI Engineer (Document AI & GenAI)",
+     "horas_mes": 160,
+     "modo": "REMOTE",
+     "pais": null,
+     "idiomas": [
+      "IT"
+     ],
+     "por_que": "Role family in common: AI engineering, data",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "Part-time Forward Deployed Engineer: AI Platform Roll-out & Adoption (Madrid)",
+     "horas_mes": 80,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "Senior Data Scientist",
+     "horas_mes": 100,
+     "modo": "HYBRID",
+     "pais": "PT",
+     "idiomas": [
+      "EN",
+      "PT"
+     ],
+     "por_que": "Role family in common: data",
+     "fuente": "Shakers"
+    }
+   ]
+  },
+  {
+   "id": "S-9828acc2",
+   "nombre": "Álvaro Torró",
+   "jurado": false,
+   "empresa": "Shakers",
+   "facts": [
+    {
+     "text": "Empresa según Nova: Shakers · Series A · 51-200 personas · fundada en 2021",
+     "source": "Nova Recruiter"
+    },
+    {
+     "text": "Shakers tiene 9 vacantes abiertas",
+     "source": "https://careers.shakersworks.com/jobs"
+    },
+    {
+     "text": "Trayectoria: AI Engineer at Shakers (2025–) · Junior Ambassador, Innovation and Prototyping at Microsoft (2025–2025) · Product Intern at Shakers (2025–2025)",
+     "source": "Nova Recruiter"
+    }
+   ],
+   "vacantes_de_su_empresa": [
+    {
+     "titulo": "AI Sales Developer - UK Market",
+     "lugar": "Shakers House Madrid",
+     "modo": "Hybrid",
+     "url": "https://careers.shakersworks.com/jobs/8837024-ai-sales-developer-uk-market"
+    },
+    {
+     "titulo": "AI Sales Executive - Portuguese Speaker",
+     "lugar": "Shakers House Madrid",
+     "modo": "Hybrid",
+     "url": "https://careers.shakersworks.com/jobs/8819949-ai-sales-executive-portuguese-speaker"
+    },
+    {
+     "titulo": "AI Sales Developer - Portuguese Speaker",
+     "lugar": "Shakers House Madrid",
+     "modo": "Hybrid",
+     "url": "https://careers.shakersworks.com/jobs/8819936-ai-sales-developer-portuguese-speaker"
+    },
+    {
+     "titulo": "Account Executive - Portuguese Speaker",
+     "lugar": "Shakers House Madrid",
+     "modo": "Hybrid",
+     "url": "https://careers.shakersworks.com/jobs/8680808-account-executive-portuguese-speaker"
+    },
+    {
+     "titulo": "Account Executive - Italian Speaker",
+     "lugar": "Shakers House Madrid",
+     "modo": "Hybrid",
+     "url": "https://careers.shakersworks.com/jobs/8674440-account-executive-italian-speaker"
+    },
+    {
+     "titulo": "AI Sales Executive",
+     "lugar": "Shakers House Madrid",
+     "modo": "Hybrid",
+     "url": "https://careers.shakersworks.com/jobs/8459538-ai-sales-executive"
+    },
+    {
+     "titulo": "Business Developer - UK Market",
+     "lugar": "Shakers House Madrid",
+     "modo": "Hybrid",
+     "url": "https://careers.shakersworks.com/jobs/8183768-business-developer-uk-market"
+    },
+    {
+     "titulo": "Business Developer - Portuguese Speaker",
+     "lugar": "Shakers House Madrid",
+     "modo": "Hybrid",
+     "url": "https://careers.shakersworks.com/jobs/8183649-business-developer-portuguese-speaker"
+    },
+    {
+     "titulo": "Account Executive",
+     "lugar": "Shakers House Madrid",
+     "modo": "Hybrid",
+     "url": "https://careers.shakersworks.com/jobs/8169719-account-executive"
+    }
+   ],
+   "encajan_en_sus_vacantes": [
+    {
+     "vacante": "AI Sales Developer - UK Market",
+     "lugar": "Shakers House Madrid",
+     "url": "https://careers.shakersworks.com/jobs/8837024-ai-sales-developer-uk-market",
+     "personas": [
+      {
+       "id": "S-c1005b43",
+       "nombre": "Javier",
+       "rol": "Solutions Engineer for banks and fintechs in Europe, LATAM and Asia",
+       "motivo": "Their profile mentions sales",
+       "fuente": "public profile"
+      },
+      {
+       "id": "S-e96bafdc",
+       "nombre": "Ignacio José Caamaño Martín",
+       "rol": "Entrepreneurship and sales; founded a student association in Oviedo",
+       "motivo": "Their profile mentions sales",
+       "fuente": "public profile"
+      }
+     ]
+    },
+    {
+     "vacante": "AI Sales Executive - Portuguese Speaker",
+     "lugar": "Shakers House Madrid",
+     "url": "https://careers.shakersworks.com/jobs/8819949-ai-sales-executive-portuguese-speaker",
+     "personas": [
+      {
+       "id": "S-c1005b43",
+       "nombre": "Javier",
+       "rol": "Solutions Engineer for banks and fintechs in Europe, LATAM and Asia",
+       "motivo": "Their profile mentions sales",
+       "fuente": "public profile"
+      },
+      {
+       "id": "S-e96bafdc",
+       "nombre": "Ignacio José Caamaño Martín",
+       "rol": "Entrepreneurship and sales; founded a student association in Oviedo",
+       "motivo": "Their profile mentions sales",
+       "fuente": "public profile"
+      }
+     ]
+    },
+    {
+     "vacante": "AI Sales Developer - Portuguese Speaker",
+     "lugar": "Shakers House Madrid",
+     "url": "https://careers.shakersworks.com/jobs/8819936-ai-sales-developer-portuguese-speaker",
+     "personas": [
+      {
+       "id": "S-c1005b43",
+       "nombre": "Javier",
+       "rol": "Solutions Engineer for banks and fintechs in Europe, LATAM and Asia",
+       "motivo": "Their profile mentions sales",
+       "fuente": "public profile"
+      },
+      {
+       "id": "S-e96bafdc",
+       "nombre": "Ignacio José Caamaño Martín",
+       "rol": "Entrepreneurship and sales; founded a student association in Oviedo",
+       "motivo": "Their profile mentions sales",
+       "fuente": "public profile"
+      }
+     ]
+    },
+    {
+     "vacante": "Account Executive - Portuguese Speaker",
+     "lugar": "Shakers House Madrid",
+     "url": "https://careers.shakersworks.com/jobs/8680808-account-executive-portuguese-speaker",
+     "personas": [
+      {
+       "id": "S-c1005b43",
+       "nombre": "Javier",
+       "rol": "Solutions Engineer for banks and fintechs in Europe, LATAM and Asia",
+       "motivo": "Their profile mentions sales",
+       "fuente": "public profile"
+      },
+      {
+       "id": "S-e96bafdc",
+       "nombre": "Ignacio José Caamaño Martín",
+       "rol": "Entrepreneurship and sales; founded a student association in Oviedo",
+       "motivo": "Their profile mentions sales",
+       "fuente": "public profile"
+      }
+     ]
+    },
+    {
+     "vacante": "Account Executive - Italian Speaker",
+     "lugar": "Shakers House Madrid",
+     "url": "https://careers.shakersworks.com/jobs/8674440-account-executive-italian-speaker",
+     "personas": [
+      {
+       "id": "S-c1005b43",
+       "nombre": "Javier",
+       "rol": "Solutions Engineer for banks and fintechs in Europe, LATAM and Asia",
+       "motivo": "Their profile mentions sales",
+       "fuente": "public profile"
+      },
+      {
+       "id": "S-e96bafdc",
+       "nombre": "Ignacio José Caamaño Martín",
+       "rol": "Entrepreneurship and sales; founded a student association in Oviedo",
+       "motivo": "Their profile mentions sales",
+       "fuente": "public profile"
+      }
+     ]
+    },
+    {
+     "vacante": "AI Sales Executive",
+     "lugar": "Shakers House Madrid",
+     "url": "https://careers.shakersworks.com/jobs/8459538-ai-sales-executive",
+     "personas": [
+      {
+       "id": "S-c1005b43",
+       "nombre": "Javier",
+       "rol": "Solutions Engineer for banks and fintechs in Europe, LATAM and Asia",
+       "motivo": "Their profile mentions sales",
+       "fuente": "public profile"
+      },
+      {
+       "id": "S-e96bafdc",
+       "nombre": "Ignacio José Caamaño Martín",
+       "rol": "Entrepreneurship and sales; founded a student association in Oviedo",
+       "motivo": "Their profile mentions sales",
+       "fuente": "public profile"
+      }
+     ]
+    },
+    {
+     "vacante": "Business Developer - UK Market",
+     "lugar": "Shakers House Madrid",
+     "url": "https://careers.shakersworks.com/jobs/8183768-business-developer-uk-market",
+     "personas": [
+      {
+       "id": "S-c1005b43",
+       "nombre": "Javier",
+       "rol": "Solutions Engineer for banks and fintechs in Europe, LATAM and Asia",
+       "motivo": "Their profile mentions sales",
+       "fuente": "public profile"
+      },
+      {
+       "id": "S-e96bafdc",
+       "nombre": "Ignacio José Caamaño Martín",
+       "rol": "Entrepreneurship and sales; founded a student association in Oviedo",
+       "motivo": "Their profile mentions sales",
+       "fuente": "public profile"
+      }
+     ]
+    },
+    {
+     "vacante": "Business Developer - Portuguese Speaker",
+     "lugar": "Shakers House Madrid",
+     "url": "https://careers.shakersworks.com/jobs/8183649-business-developer-portuguese-speaker",
+     "personas": [
+      {
+       "id": "S-c1005b43",
+       "nombre": "Javier",
+       "rol": "Solutions Engineer for banks and fintechs in Europe, LATAM and Asia",
+       "motivo": "Their profile mentions sales",
+       "fuente": "public profile"
+      },
+      {
+       "id": "S-e96bafdc",
+       "nombre": "Ignacio José Caamaño Martín",
+       "rol": "Entrepreneurship and sales; founded a student association in Oviedo",
+       "motivo": "Their profile mentions sales",
+       "fuente": "public profile"
+      }
+     ]
+    },
+    {
+     "vacante": "Account Executive",
+     "lugar": "Shakers House Madrid",
+     "url": "https://careers.shakersworks.com/jobs/8169719-account-executive",
+     "personas": [
+      {
+       "id": "S-c1005b43",
+       "nombre": "Javier",
+       "rol": "Solutions Engineer for banks and fintechs in Europe, LATAM and Asia",
+       "motivo": "Their profile mentions sales",
+       "fuente": "public profile"
+      },
+      {
+       "id": "S-e96bafdc",
+       "nombre": "Ignacio José Caamaño Martín",
+       "rol": "Entrepreneurship and sales; founded a student association in Oviedo",
+       "motivo": "Their profile mentions sales",
+       "fuente": "public profile"
+      }
+     ]
+    }
+   ],
+   "vacantes_para_el": [
+    {
+     "titulo": "AI/ML Harness Engineer",
+     "empresa": "Karumi",
+     "lugar": "New York / Madrid",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/Ht5Bs00-ai-ml-harness-engineer",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://www.ycombinator.com/companies/karumi/jobs"
+    },
+    {
+     "titulo": "Agentic Security Engineer",
+     "empresa": "Causa Prima",
+     "lugar": "Munich",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/30ca8d0b-d204-4cd6-8659-14235385119e",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://jobs.ashbyhq.com/causaprima"
+    }
+   ],
+   "proyectos_para_el": [
+    {
+     "titulo": "Junior AI Deployment & Adoption Analyst",
+     "horas_mes": 160,
+     "modo": "REMOTE",
+     "pais": "ES",
+     "idiomas": [
+      "ES",
+      "EN"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "Part-time Forward Deployed Engineer: AI Platform Roll-out & Adoption (Madrid)",
+     "horas_mes": 80,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "Full Stack AI Engineer",
+     "horas_mes": 120,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "EN"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    }
+   ]
+  },
+  {
+   "id": "S-judgejav",
+   "nombre": "Javier Sánchez Vadillo",
+   "jurado": true,
+   "empresa": "Karumi",
+   "facts": [
+    {
+     "text": "Empresa según Nova: Karumi · Seed · 11-50 personas",
+     "source": "Nova Recruiter"
+    },
+    {
+     "text": "Karumi tiene 7 vacantes abiertas",
+     "source": "https://www.ycombinator.com/companies/karumi/jobs"
+    },
+    {
+     "text": "Trayectoria: Full-Stack AI Engineer at Karumi (YC F25) (2026–) · AI Evaluation & Technical Specialist (contract) at Mercor (2026–2026) · Founder at Stealth AI startup (2026–2026)",
+     "source": "Nova Recruiter"
+    }
+   ],
+   "vacantes_de_su_empresa": [
+    {
+     "titulo": "AI/ML Harness Engineer",
+     "lugar": "New York / Madrid",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/Ht5Bs00-ai-ml-harness-engineer"
+    },
+    {
+     "titulo": "Product Engineer (Full-Stack)",
+     "lugar": "New York / Madrid",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/ISjUPEb-product-engineer-full-stack"
+    },
+    {
+     "titulo": "Forward Deployed Engineer (FDE)",
+     "lugar": "New York / San Francisco",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/mzQuJ9K-forward-deployed-engineer-fde"
+    },
+    {
+     "titulo": "Account Executive",
+     "lugar": "New York",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/DGBA3tj-account-executive"
+    },
+    {
+     "titulo": "Growth",
+     "lugar": "New York",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/GzM0fwO-growth"
+    },
+    {
+     "titulo": "Customer Success",
+     "lugar": "New York",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/GVmMw8S-customer-success"
+    },
+    {
+     "titulo": "Marketing",
+     "lugar": "New York",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/y543CfF-marketing"
+    }
+   ],
+   "encajan_en_sus_vacantes": [
+    {
+     "vacante": "AI/ML Harness Engineer",
+     "lugar": "New York / Madrid",
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/Ht5Bs00-ai-ml-harness-engineer",
+     "personas": [
+      {
+       "id": "S-c0886d30",
+       "nombre": "Ernesto Contreras Alarcón",
+       "rol": "Junior AI engineer: hybrid RAG and reliable agents with real data",
+       "motivo": "Their profile mentions AI engineering; they say they look for: “His first AI Engineer role, on a team where he can learn fast building things real users use”",
+       "fuente": "public profile"
+      },
+      {
+       "id": "S-f987bd5f",
+       "nombre": "Alba Colomer Soler",
+       "rol": "Computer Science graduate with startup experience; looking for AI and product roles",
+       "motivo": "Their profile mentions AI engineering; they say they look for: “AI, product or customer-facing technical roles, on fast-moving teams”",
+       "fuente": "public profile"
+      },
+      {
+       "id": "S-71c71e9c",
+       "nombre": "ángel martín",
+       "rol": "Computer Science student at UC3M: backend, architecture and applied AI",
+       "motivo": "Their profile mentions AI engineering",
+       "fuente": "public profile"
+      }
+     ]
+    },
+    {
+     "vacante": "Product Engineer (Full-Stack)",
+     "lugar": "New York / Madrid",
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/ISjUPEb-product-engineer-full-stack",
+     "personas": [
+      {
+       "id": "S-a40e33f8",
+       "nombre": "Tina Azimi",
+       "rol": "Senior full-stack engineer (React/Next.js), 12 years; now in Madrid, remote",
+       "motivo": "Their profile mentions full-stack and product engineering; they say they look for: “Senior full-stack or front-end remote roles with companies outside Spain”",
+       "fuente": "public profile"
+      },
+      {
+       "id": "S-afbc88fe",
+       "nombre": "Danil Miachin",
+       "rol": "Software Engineer at Align Technology",
+       "motivo": "Their profile mentions full-stack and product engineering",
+       "fuente": "public profile"
+      },
+      {
+       "id": "S-a9911e5e",
+       "nombre": "Salome Shioshvili",
+       "rol": "Front-end, mobile, game and full-stack developer, focused on AI",
+       "motivo": "Their profile mentions full-stack and product engineering",
+       "fuente": "public profile"
+      }
+     ]
+    }
+   ],
+   "vacantes_para_el": [],
+   "proyectos_para_el": []
+  },
+  {
+   "id": "S-046e3b47",
+   "nombre": "Jaime González Casero",
+   "jurado": false,
+   "empresa": "Julius Baer",
+   "facts": [
+    {
+     "text": "Empresa según Nova: Julius Baer · IPO · 5001-10000 personas · fundada en 1890",
+     "source": "Nova Recruiter"
+    },
+    {
+     "text": "Trayectoria: Forward Deployed Engineer (AI Lab) at Alvarez & Marsal (2026–) · Tech Lead, pricing app at Julius Baer at UST (2026–2026) · AI Engineer & Tech Lead (agent framework) at CaixaBank Tech (2025–2026)",
+     "source": "Nova Recruiter"
+    }
+   ],
+   "vacantes_de_su_empresa": [],
+   "encajan_en_sus_vacantes": [],
+   "vacantes_para_el": [
+    {
+     "titulo": "Product Engineer (Full-Stack)",
+     "empresa": "Karumi",
+     "lugar": "New York / Madrid",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/ISjUPEb-product-engineer-full-stack",
+     "por_que": "Role family in common: full-stack and product engineering",
+     "fuente": "https://www.ycombinator.com/companies/karumi/jobs"
+    },
+    {
+     "titulo": "Engineering Lead",
+     "empresa": "Causa Prima",
+     "lugar": "Madrid",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/b36db785-b1b1-48bb-b413-3a9cf75bf2e1",
+     "por_que": "Role family in common: full-stack and product engineering",
+     "fuente": "https://jobs.ashbyhq.com/causaprima"
+    },
+    {
+     "titulo": "Staff Engineer",
+     "empresa": "Causa Prima",
+     "lugar": "Munich",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/931ea133-158d-409e-8a25-d26c4999df10",
+     "por_que": "Role family in common: full-stack and product engineering",
+     "fuente": "https://jobs.ashbyhq.com/causaprima"
+    }
+   ],
+   "proyectos_para_el": [
+    {
+     "titulo": "SeniorFull Stack Developer",
+     "horas_mes": 100,
+     "modo": "HYBRID",
+     "pais": "PT",
+     "idiomas": [
+      "EN",
+      "PT"
+     ],
+     "por_que": "Role family in common: full-stack and product engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "Full Stack Kotlin Developer",
+     "horas_mes": 100,
+     "modo": "HYBRID",
+     "pais": "PT",
+     "idiomas": [
+      "EN",
+      "PT"
+     ],
+     "por_que": "Role family in common: full-stack and product engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "Full Stack AI Engineer",
+     "horas_mes": 120,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "EN"
+     ],
+     "por_que": "Role family in common: full-stack and product engineering",
+     "fuente": "Shakers"
+    }
+   ]
+  },
+  {
+   "id": "S-2f1d5707",
+   "nombre": "German Parada",
+   "jurado": false,
+   "empresa": "Finlai",
+   "facts": [
+    {
+     "text": "Empresa según Nova: Finlai · 2-10 personas · fundada en 2026",
+     "source": "Nova Recruiter"
+    },
+    {
+     "text": "Trayectoria: Co-founder & CEO at Finlai (2026–) · AI Engineer / Forward Deployed Engineer at StackAI (2025–2026) · Senior Data Scientist at McKinsey & Company (2024–2025)",
+     "source": "Nova Recruiter"
+    }
+   ],
+   "vacantes_de_su_empresa": [],
+   "encajan_en_sus_vacantes": [],
+   "vacantes_para_el": [
+    {
+     "titulo": "AI/ML Harness Engineer",
+     "empresa": "Karumi",
+     "lugar": "New York / Madrid",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/Ht5Bs00-ai-ml-harness-engineer",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://www.ycombinator.com/companies/karumi/jobs"
+    },
+    {
+     "titulo": "Agentic Security Engineer",
+     "empresa": "Causa Prima",
+     "lugar": "Munich",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/30ca8d0b-d204-4cd6-8659-14235385119e",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://jobs.ashbyhq.com/causaprima"
+    }
+   ],
+   "proyectos_para_el": [
+    {
+     "titulo": "Part-time Forward Deployed Engineer: AI Platform Roll-out & Adoption (Madrid)",
+     "horas_mes": 80,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "Full Stack AI Engineer",
+     "horas_mes": 120,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "EN"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "AI Team Lead",
+     "horas_mes": 160,
+     "modo": "REMOTE",
+     "pais": null,
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    }
+   ]
+  },
+  {
+   "id": "S-8fd43c92",
+   "nombre": "Simeón Martín Kupriyenko",
+   "jurado": false,
+   "empresa": "Sopra Steria",
+   "facts": [
+    {
+     "text": "Empresa según Nova: Sopra Steria · 10001+ personas · fundada en 1968",
+     "source": "Nova Recruiter"
+    },
+    {
+     "text": "Trayectoria: AI Engineer (multi-agent AIOps, LangGraph, MCP) at Sopra Steria (2026–) · Forward Deployed Engineer at Horse Powertrain (2025–2026)",
+     "source": "Nova Recruiter"
+    }
+   ],
+   "vacantes_de_su_empresa": [],
+   "encajan_en_sus_vacantes": [],
+   "vacantes_para_el": [
+    {
+     "titulo": "AI/ML Harness Engineer",
+     "empresa": "Karumi",
+     "lugar": "New York / Madrid",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/Ht5Bs00-ai-ml-harness-engineer",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://www.ycombinator.com/companies/karumi/jobs"
+    },
+    {
+     "titulo": "Agentic Security Engineer",
+     "empresa": "Causa Prima",
+     "lugar": "Munich",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/30ca8d0b-d204-4cd6-8659-14235385119e",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://jobs.ashbyhq.com/causaprima"
+    }
+   ],
+   "proyectos_para_el": [
+    {
+     "titulo": "Part-time Forward Deployed Engineer: AI Platform Roll-out & Adoption (Madrid)",
+     "horas_mes": 80,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "Full Stack AI Engineer",
+     "horas_mes": 120,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "EN"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "AI Team Lead",
+     "horas_mes": 160,
+     "modo": "REMOTE",
+     "pais": null,
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    }
+   ]
+  },
+  {
+   "id": "S-bda27910",
+   "nombre": "Leticia Ramos",
+   "jurado": false,
+   "empresa": null,
+   "facts": [],
+   "vacantes_de_su_empresa": [],
+   "encajan_en_sus_vacantes": [],
+   "vacantes_para_el": [],
+   "proyectos_para_el": []
+  },
+  {
+   "id": "S-1c3cf1f2",
+   "nombre": "Javier Milagro Caro",
+   "jurado": false,
+   "empresa": null,
+   "facts": [],
+   "vacantes_de_su_empresa": [],
+   "encajan_en_sus_vacantes": [],
+   "vacantes_para_el": [
+    {
+     "titulo": "AI/ML Harness Engineer",
+     "empresa": "Karumi",
+     "lugar": "New York / Madrid",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/Ht5Bs00-ai-ml-harness-engineer",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://www.ycombinator.com/companies/karumi/jobs"
+    },
+    {
+     "titulo": "Agentic Security Engineer",
+     "empresa": "Causa Prima",
+     "lugar": "Munich",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/30ca8d0b-d204-4cd6-8659-14235385119e",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://jobs.ashbyhq.com/causaprima"
+    }
+   ],
+   "proyectos_para_el": [
+    {
+     "titulo": "Part-time Forward Deployed Engineer: AI Platform Roll-out & Adoption (Madrid)",
+     "horas_mes": 80,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "Full Stack AI Engineer",
+     "horas_mes": 120,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "EN"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "AI Team Lead",
+     "horas_mes": 160,
+     "modo": "REMOTE",
+     "pais": null,
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    }
+   ]
+  },
+  {
+   "id": "S-629745d0",
+   "nombre": "Héctor Moyano Vélez",
+   "jurado": false,
+   "empresa": null,
+   "facts": [],
+   "vacantes_de_su_empresa": [],
+   "encajan_en_sus_vacantes": [],
+   "vacantes_para_el": [
+    {
+     "titulo": "AI/ML Harness Engineer",
+     "empresa": "Karumi",
+     "lugar": "New York / Madrid",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/Ht5Bs00-ai-ml-harness-engineer",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://www.ycombinator.com/companies/karumi/jobs"
+    },
+    {
+     "titulo": "Agentic Security Engineer",
+     "empresa": "Causa Prima",
+     "lugar": "Munich",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/30ca8d0b-d204-4cd6-8659-14235385119e",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://jobs.ashbyhq.com/causaprima"
+    }
+   ],
+   "proyectos_para_el": [
+    {
+     "titulo": "Part-time Forward Deployed Engineer: AI Platform Roll-out & Adoption (Madrid)",
+     "horas_mes": 80,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "Full Stack AI Engineer",
+     "horas_mes": 120,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "EN"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "AI Team Lead",
+     "horas_mes": 160,
+     "modo": "REMOTE",
+     "pais": null,
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    }
+   ]
+  },
+  {
+   "id": "S-915b21fd",
+   "nombre": "Luis Garcia Castro",
+   "jurado": false,
+   "empresa": "Palantir",
+   "facts": [
+    {
+     "text": "Empresa según Nova: Palantir · IPO · 1001-5000 personas",
+     "source": "Nova Recruiter"
+    },
+    {
+     "text": "Trayectoria: Palantir Deployment Strategist at Igeneris (2025–) · Strategy Associate at EY-Parthenon (2024–2025) · Global Strategy & Data Analytics at Baker McKenzie (2024–2024)",
+     "source": "Nova Recruiter"
+    }
+   ],
+   "vacantes_de_su_empresa": [],
+   "encajan_en_sus_vacantes": [],
+   "vacantes_para_el": [
+    {
+     "titulo": "Forward Deployed Engineer (FDE)",
+     "empresa": "Karumi",
+     "lugar": "New York / San Francisco",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/mzQuJ9K-forward-deployed-engineer-fde",
+     "por_que": "Role family in common: forward deployed",
+     "fuente": "https://www.ycombinator.com/companies/karumi/jobs"
+    },
+    {
+     "titulo": "Forward Deployed Engineer, SAP",
+     "empresa": "Causa Prima",
+     "lugar": "Madrid",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/ee786fde-55eb-42da-b9f2-09a1fc2619a5",
+     "por_que": "Role family in common: forward deployed",
+     "fuente": "https://jobs.ashbyhq.com/causaprima"
+    }
+   ],
+   "proyectos_para_el": [
+    {
+     "titulo": "Arquitecto/a Salesforce (Preventa RFP)",
+     "horas_mes": 40,
+     "modo": "REMOTE",
+     "pais": null,
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: forward deployed",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "Part-time Forward Deployed Engineer: AI Platform Roll-out & Adoption (Madrid)",
+     "horas_mes": 80,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: forward deployed",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "AI Solutions Architect",
+     "horas_mes": 160,
+     "modo": "REMOTE",
+     "pais": null,
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: forward deployed",
+     "fuente": "Shakers"
+    }
+   ]
+  },
+  {
+   "id": "S-804fd579",
+   "nombre": "Claudia Lollobattista",
+   "jurado": false,
+   "empresa": null,
+   "facts": [],
+   "vacantes_de_su_empresa": [],
+   "encajan_en_sus_vacantes": [],
+   "vacantes_para_el": [
+    {
+     "titulo": "AI/ML Harness Engineer",
+     "empresa": "Karumi",
+     "lugar": "New York / Madrid",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/Ht5Bs00-ai-ml-harness-engineer",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://www.ycombinator.com/companies/karumi/jobs"
+    },
+    {
+     "titulo": "Agentic Security Engineer",
+     "empresa": "Causa Prima",
+     "lugar": "Munich",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/30ca8d0b-d204-4cd6-8659-14235385119e",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://jobs.ashbyhq.com/causaprima"
+    }
+   ],
+   "proyectos_para_el": [
+    {
+     "titulo": "Part-time Forward Deployed Engineer: AI Platform Roll-out & Adoption (Madrid)",
+     "horas_mes": 80,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "Full Stack AI Engineer",
+     "horas_mes": 120,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "EN"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "AI Team Lead",
+     "horas_mes": 160,
+     "modo": "REMOTE",
+     "pais": null,
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    }
+   ]
+  },
+  {
+   "id": "S-a9fac5c6",
+   "nombre": "Angels",
+   "jurado": false,
+   "empresa": "haddock",
+   "facts": [
+    {
+     "text": "Empresa según Nova: haddock · Debt Financing · 11-50 personas · fundada en 2021",
+     "source": "Nova Recruiter"
+    }
+   ],
+   "vacantes_de_su_empresa": [],
+   "encajan_en_sus_vacantes": [],
+   "vacantes_para_el": [
+    {
+     "titulo": "AI/ML Harness Engineer",
+     "empresa": "Karumi",
+     "lugar": "New York / Madrid",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/Ht5Bs00-ai-ml-harness-engineer",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://www.ycombinator.com/companies/karumi/jobs"
+    },
+    {
+     "titulo": "Agentic Security Engineer",
+     "empresa": "Causa Prima",
+     "lugar": "Munich",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/30ca8d0b-d204-4cd6-8659-14235385119e",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://jobs.ashbyhq.com/causaprima"
+    }
+   ],
+   "proyectos_para_el": [
+    {
+     "titulo": "Part-time Forward Deployed Engineer: AI Platform Roll-out & Adoption (Madrid)",
+     "horas_mes": 80,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "Full Stack AI Engineer",
+     "horas_mes": 120,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "EN"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "AI Team Lead",
+     "horas_mes": 160,
+     "modo": "REMOTE",
+     "pais": null,
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    }
+   ]
+  },
+  {
+   "id": "S-e8958e25",
+   "nombre": "Emilio Molina Román",
+   "jurado": false,
+   "empresa": null,
+   "facts": [
+    {
+     "text": "Trayectoria: Founder · AI implementation, security and AI Act compliance at Ercel AI (2026–) · Full stack developer at IRIS Technology Solutions (2023–2025)",
+     "source": "Nova Recruiter"
+    }
+   ],
+   "vacantes_de_su_empresa": [],
+   "encajan_en_sus_vacantes": [],
+   "vacantes_para_el": [
+    {
+     "titulo": "AI/ML Harness Engineer",
+     "empresa": "Karumi",
+     "lugar": "New York / Madrid",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/Ht5Bs00-ai-ml-harness-engineer",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://www.ycombinator.com/companies/karumi/jobs"
+    },
+    {
+     "titulo": "Agentic Security Engineer",
+     "empresa": "Causa Prima",
+     "lugar": "Munich",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/30ca8d0b-d204-4cd6-8659-14235385119e",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://jobs.ashbyhq.com/causaprima"
+    }
+   ],
+   "proyectos_para_el": [
+    {
+     "titulo": "Part-time Forward Deployed Engineer: AI Platform Roll-out & Adoption (Madrid)",
+     "horas_mes": 80,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "Full Stack AI Engineer",
+     "horas_mes": 120,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "EN"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "AI Team Lead",
+     "horas_mes": 160,
+     "modo": "REMOTE",
+     "pais": null,
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    }
+   ]
+  },
+  {
+   "id": "S-dcdfe41e",
+   "nombre": "Ramses Contreras",
+   "jurado": false,
+   "empresa": "Evios",
+   "facts": [
+    {
+     "text": "Empresa según Nova: Evios · 11-50 personas",
+     "source": "Nova Recruiter"
+    },
+    {
+     "text": "Trayectoria: Founding Engineer at Evios (2026–) · Process Intelligence and AI Consultant at Celonis (2024–2025) · Data Scientist (internal AI and automation) at Celonis (2023–2024)",
+     "source": "Nova Recruiter"
+    }
+   ],
+   "vacantes_de_su_empresa": [],
+   "encajan_en_sus_vacantes": [],
+   "vacantes_para_el": [
+    {
+     "titulo": "AI/ML Harness Engineer",
+     "empresa": "Karumi",
+     "lugar": "New York / Madrid",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/Ht5Bs00-ai-ml-harness-engineer",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://www.ycombinator.com/companies/karumi/jobs"
+    },
+    {
+     "titulo": "Product Engineer (Full-Stack)",
+     "empresa": "Karumi",
+     "lugar": "New York / Madrid",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/ISjUPEb-product-engineer-full-stack",
+     "por_que": "Role family in common: full-stack and product engineering",
+     "fuente": "https://www.ycombinator.com/companies/karumi/jobs"
+    },
+    {
+     "titulo": "Engineering Lead",
+     "empresa": "Causa Prima",
+     "lugar": "Madrid",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/b36db785-b1b1-48bb-b413-3a9cf75bf2e1",
+     "por_que": "Role family in common: full-stack and product engineering",
+     "fuente": "https://jobs.ashbyhq.com/causaprima"
+    }
+   ],
+   "proyectos_para_el": [
+    {
+     "titulo": "Full Stack AI Engineer",
+     "horas_mes": 120,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "EN"
+     ],
+     "por_que": "Role family in common: AI engineering, full-stack and product engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "AI Product Engineer: agents, context engineering and evals for an industrial AI platform",
+     "horas_mes": 160,
+     "modo": "REMOTE",
+     "pais": "ES",
+     "idiomas": [
+      "ES",
+      "EN"
+     ],
+     "por_que": "Role family in common: AI engineering, full-stack and product engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "AI Agent Developer",
+     "horas_mes": 160,
+     "modo": "HYBRID",
+     "pais": "PT",
+     "idiomas": [
+      "EN",
+      "PT"
+     ],
+     "por_que": "Role family in common: AI engineering, full-stack and product engineering",
+     "fuente": "Shakers"
+    }
+   ]
+  },
+  {
+   "id": "S-judgeram",
+   "nombre": "Ramón Rodrigáñez Riesco",
+   "jurado": true,
+   "empresa": "Nova",
+   "facts": [
+    {
+     "text": "Empresa según Nova: Nova · Series A · 11-50 personas · fundada en 2020",
+     "source": "Nova Recruiter"
+    },
+    {
+     "text": "Nova no tiene vacantes abiertas ahora",
+     "source": "https://www.novatalent.com/careers/"
+    },
+    {
+     "text": "Trayectoria: Co-Founder & CEO at Nova Talent (2020–) · Angel Investor (pre-seed) at Cofrai (2024–) · Angel Investor (pre-seed) at Bihar Batteries (2024–)",
+     "source": "Nova Recruiter"
+    }
+   ],
+   "vacantes_de_su_empresa": [],
+   "encajan_en_sus_vacantes": [],
+   "vacantes_para_el": [],
+   "proyectos_para_el": []
+  },
+  {
+   "id": "S-e79841cb",
+   "nombre": "Sergio González",
+   "jurado": false,
+   "empresa": "IBM",
+   "facts": [
+    {
+     "text": "Empresa según Nova: IBM · 10001+ personas",
+     "source": "Nova Recruiter"
+    },
+    {
+     "text": "Trayectoria: MarTech Solution Architect (pre-sales, IBEX 35 accounts) at IBM (2023–) · Frontend Developer at Accenture Song (2021–2022)",
+     "source": "Nova Recruiter"
+    }
+   ],
+   "vacantes_de_su_empresa": [],
+   "encajan_en_sus_vacantes": [],
+   "vacantes_para_el": [],
+   "proyectos_para_el": []
+  },
+  {
+   "id": "S-cb9ee16a",
+   "nombre": "Enrique Aldama",
+   "jurado": false,
+   "empresa": "JetBrains",
+   "facts": [
+    {
+     "text": "Empresa según Nova: JetBrains · 1001-5000 personas · fundada en 2000",
+     "source": "Nova Recruiter"
+    },
+    {
+     "text": "Trayectoria: Research Intern at JetBrains (2026–) · Front-end lead at Portrip (2024–2026)",
+     "source": "Nova Recruiter"
+    }
+   ],
+   "vacantes_de_su_empresa": [],
+   "encajan_en_sus_vacantes": [],
+   "vacantes_para_el": [
+    {
+     "titulo": "AI/ML Harness Engineer",
+     "empresa": "Karumi",
+     "lugar": "New York / Madrid",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/Ht5Bs00-ai-ml-harness-engineer",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://www.ycombinator.com/companies/karumi/jobs"
+    },
+    {
+     "titulo": "Agentic Security Engineer",
+     "empresa": "Causa Prima",
+     "lugar": "Munich",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/30ca8d0b-d204-4cd6-8659-14235385119e",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://jobs.ashbyhq.com/causaprima"
+    }
+   ],
+   "proyectos_para_el": [
+    {
+     "titulo": "Part-time Forward Deployed Engineer: AI Platform Roll-out & Adoption (Madrid)",
+     "horas_mes": 80,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "Full Stack AI Engineer",
+     "horas_mes": 120,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "EN"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "AI Team Lead",
+     "horas_mes": 160,
+     "modo": "REMOTE",
+     "pais": null,
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    }
+   ]
+  },
+  {
+   "id": "S-e96bafdc",
+   "nombre": "Ignacio José Caamaño Martín",
+   "jurado": false,
+   "empresa": null,
+   "facts": [],
+   "vacantes_de_su_empresa": [],
+   "encajan_en_sus_vacantes": [],
+   "vacantes_para_el": [
+    {
+     "titulo": "AI Sales Developer - UK Market",
+     "empresa": "Shakers",
+     "lugar": "Shakers House Madrid",
+     "modo": "Hybrid",
+     "url": "https://careers.shakersworks.com/jobs/8837024-ai-sales-developer-uk-market",
+     "por_que": "Role family in common: sales",
+     "fuente": "https://careers.shakersworks.com/jobs"
+    },
+    {
+     "titulo": "AI Sales Executive - Portuguese Speaker",
+     "empresa": "Shakers",
+     "lugar": "Shakers House Madrid",
+     "modo": "Hybrid",
+     "url": "https://careers.shakersworks.com/jobs/8819949-ai-sales-executive-portuguese-speaker",
+     "por_que": "Role family in common: sales",
+     "fuente": "https://careers.shakersworks.com/jobs"
+    },
+    {
+     "titulo": "AI Sales Developer - Portuguese Speaker",
+     "empresa": "Shakers",
+     "lugar": "Shakers House Madrid",
+     "modo": "Hybrid",
+     "url": "https://careers.shakersworks.com/jobs/8819936-ai-sales-developer-portuguese-speaker",
+     "por_que": "Role family in common: sales",
+     "fuente": "https://careers.shakersworks.com/jobs"
+    }
+   ],
+   "proyectos_para_el": [
+    {
+     "titulo": "Salesforce Sales Cloud Consultant",
+     "horas_mes": 100,
+     "modo": "REMOTE",
+     "pais": null,
+     "idiomas": [
+      "EN"
+     ],
+     "por_que": "Role family in common: sales",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "Consultor/a Funcional Salesforce Sales Cloud",
+     "horas_mes": 160,
+     "modo": "HYBRID",
+     "pais": null,
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: sales",
+     "fuente": "Shakers"
+    }
+   ]
+  },
+  {
+   "id": "S-b56d4a0f",
+   "nombre": "Alvaro Carpintero",
+   "jurado": false,
+   "empresa": null,
+   "facts": [],
+   "vacantes_de_su_empresa": [],
+   "encajan_en_sus_vacantes": [],
+   "vacantes_para_el": [
+    {
+     "titulo": "AI/ML Harness Engineer",
+     "empresa": "Karumi",
+     "lugar": "New York / Madrid",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/Ht5Bs00-ai-ml-harness-engineer",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://www.ycombinator.com/companies/karumi/jobs"
+    },
+    {
+     "titulo": "Product Engineer (Full-Stack)",
+     "empresa": "Karumi",
+     "lugar": "New York / Madrid",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/ISjUPEb-product-engineer-full-stack",
+     "por_que": "Role family in common: full-stack and product engineering",
+     "fuente": "https://www.ycombinator.com/companies/karumi/jobs"
+    },
+    {
+     "titulo": "Engineering Lead",
+     "empresa": "Causa Prima",
+     "lugar": "Madrid",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/b36db785-b1b1-48bb-b413-3a9cf75bf2e1",
+     "por_que": "Role family in common: full-stack and product engineering",
+     "fuente": "https://jobs.ashbyhq.com/causaprima"
+    }
+   ],
+   "proyectos_para_el": [
+    {
+     "titulo": "Full Stack AI Engineer",
+     "horas_mes": 120,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "EN"
+     ],
+     "por_que": "Role family in common: AI engineering, full-stack and product engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "AI Product Engineer: agents, context engineering and evals for an industrial AI platform",
+     "horas_mes": 160,
+     "modo": "REMOTE",
+     "pais": "ES",
+     "idiomas": [
+      "ES",
+      "EN"
+     ],
+     "por_que": "Role family in common: AI engineering, full-stack and product engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "AI Agent Developer",
+     "horas_mes": 160,
+     "modo": "HYBRID",
+     "pais": "PT",
+     "idiomas": [
+      "EN",
+      "PT"
+     ],
+     "por_que": "Role family in common: AI engineering, full-stack and product engineering",
+     "fuente": "Shakers"
+    }
+   ]
+  },
+  {
+   "id": "S-d9b8d5b6",
+   "nombre": "Mario Castro",
+   "jurado": false,
+   "empresa": null,
+   "facts": [],
+   "vacantes_de_su_empresa": [],
+   "encajan_en_sus_vacantes": [],
+   "vacantes_para_el": [],
+   "proyectos_para_el": []
+  },
+  {
+   "id": "S-83a80f91",
+   "nombre": "Paula Romero Simarro",
+   "jurado": false,
+   "empresa": null,
+   "facts": [],
+   "vacantes_de_su_empresa": [],
+   "encajan_en_sus_vacantes": [],
+   "vacantes_para_el": [
+    {
+     "titulo": "AI/ML Harness Engineer",
+     "empresa": "Karumi",
+     "lugar": "New York / Madrid",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/Ht5Bs00-ai-ml-harness-engineer",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://www.ycombinator.com/companies/karumi/jobs"
+    },
+    {
+     "titulo": "Agentic Security Engineer",
+     "empresa": "Causa Prima",
+     "lugar": "Munich",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/30ca8d0b-d204-4cd6-8659-14235385119e",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://jobs.ashbyhq.com/causaprima"
+    }
+   ],
+   "proyectos_para_el": [
+    {
+     "titulo": "Data Scientist / AI Engineer (Document AI & GenAI)",
+     "horas_mes": 160,
+     "modo": "REMOTE",
+     "pais": null,
+     "idiomas": [
+      "IT"
+     ],
+     "por_que": "Role family in common: AI engineering, data",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "Junior AI Deployment & Adoption Analyst",
+     "horas_mes": 160,
+     "modo": "REMOTE",
+     "pais": "ES",
+     "idiomas": [
+      "ES",
+      "EN"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "Part-time Forward Deployed Engineer: AI Platform Roll-out & Adoption (Madrid)",
+     "horas_mes": 80,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    }
+   ]
+  },
+  {
+   "id": "S-7b9209b6",
+   "nombre": "Marcos Laina",
+   "jurado": false,
+   "empresa": null,
+   "facts": [],
+   "vacantes_de_su_empresa": [],
+   "encajan_en_sus_vacantes": [],
+   "vacantes_para_el": [
+    {
+     "titulo": "Product Engineer (Full-Stack)",
+     "empresa": "Karumi",
+     "lugar": "New York / Madrid",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/ISjUPEb-product-engineer-full-stack",
+     "por_que": "Role family in common: full-stack and product engineering",
+     "fuente": "https://www.ycombinator.com/companies/karumi/jobs"
+    },
+    {
+     "titulo": "Engineering Lead",
+     "empresa": "Causa Prima",
+     "lugar": "Madrid",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/b36db785-b1b1-48bb-b413-3a9cf75bf2e1",
+     "por_que": "Role family in common: full-stack and product engineering",
+     "fuente": "https://jobs.ashbyhq.com/causaprima"
+    },
+    {
+     "titulo": "Staff Engineer",
+     "empresa": "Causa Prima",
+     "lugar": "Munich",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/931ea133-158d-409e-8a25-d26c4999df10",
+     "por_que": "Role family in common: full-stack and product engineering",
+     "fuente": "https://jobs.ashbyhq.com/causaprima"
+    }
+   ],
+   "proyectos_para_el": [
+    {
+     "titulo": "Cloud & DevOps Engineer per progetto in rapida crescita",
+     "horas_mes": 80,
+     "modo": "REMOTE",
+     "pais": null,
+     "idiomas": [
+      "IT"
+     ],
+     "por_que": "Role family in common: cloud and devops",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "SeniorFull Stack Developer",
+     "horas_mes": 100,
+     "modo": "HYBRID",
+     "pais": "PT",
+     "idiomas": [
+      "EN",
+      "PT"
+     ],
+     "por_que": "Role family in common: full-stack and product engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "Full Stack Kotlin Developer",
+     "horas_mes": 100,
+     "modo": "HYBRID",
+     "pais": "PT",
+     "idiomas": [
+      "EN",
+      "PT"
+     ],
+     "por_que": "Role family in common: full-stack and product engineering",
+     "fuente": "Shakers"
+    }
+   ]
+  },
+  {
+   "id": "S-afcc9ad2",
+   "nombre": "Maytee",
+   "jurado": false,
+   "empresa": null,
+   "facts": [],
+   "vacantes_de_su_empresa": [],
+   "encajan_en_sus_vacantes": [],
+   "vacantes_para_el": [],
+   "proyectos_para_el": []
+  },
+  {
+   "id": "S-dd18333f",
+   "nombre": "Miguel Muelas Tenorio",
+   "jurado": false,
+   "empresa": null,
+   "facts": [],
+   "vacantes_de_su_empresa": [],
+   "encajan_en_sus_vacantes": [],
+   "vacantes_para_el": [],
+   "proyectos_para_el": []
+  },
+  {
+   "id": "S-db6c22b3",
+   "nombre": "Jin fa Zheng",
+   "jurado": false,
+   "empresa": null,
+   "facts": [],
+   "vacantes_de_su_empresa": [],
+   "encajan_en_sus_vacantes": [],
+   "vacantes_para_el": [
+    {
+     "titulo": "AI/ML Harness Engineer",
+     "empresa": "Karumi",
+     "lugar": "New York / Madrid",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/Ht5Bs00-ai-ml-harness-engineer",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://www.ycombinator.com/companies/karumi/jobs"
+    },
+    {
+     "titulo": "Agentic Security Engineer",
+     "empresa": "Causa Prima",
+     "lugar": "Munich",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/30ca8d0b-d204-4cd6-8659-14235385119e",
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "https://jobs.ashbyhq.com/causaprima"
+    }
+   ],
+   "proyectos_para_el": [
+    {
+     "titulo": "Data Scientist / AI Engineer (Document AI & GenAI)",
+     "horas_mes": 160,
+     "modo": "REMOTE",
+     "pais": null,
+     "idiomas": [
+      "IT"
+     ],
+     "por_que": "Role family in common: AI engineering, data",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "Junior AI Deployment & Adoption Analyst",
+     "horas_mes": 160,
+     "modo": "REMOTE",
+     "pais": "ES",
+     "idiomas": [
+      "ES",
+      "EN"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    },
+    {
+     "titulo": "Part-time Forward Deployed Engineer: AI Platform Roll-out & Adoption (Madrid)",
+     "horas_mes": 80,
+     "modo": "HYBRID",
+     "pais": "ES",
+     "idiomas": [
+      "ES"
+     ],
+     "por_que": "Role family in common: AI engineering",
+     "fuente": "Shakers"
+    }
+   ]
+  }
+ ]
+}
