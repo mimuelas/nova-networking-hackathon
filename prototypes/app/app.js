@@ -10,6 +10,15 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const first = (n) => String(n || "").split(" ")[0];
   const initials = (n) => String(n || "").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+  // Photo of a real person (jury, team) if we have one; initials otherwise. Dataset people never get one.
+  const FOTOS = window.REINET_FOTOS || {};
+  const face = (id, nombre, cls) => {
+    const url = FOTOS[id];
+    const ini = esc(initials(nombre));
+    return url
+      ? `<span class="${cls} has-photo" data-ini="${ini}"><img src="${esc(url)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('has-photo');this.parentNode.textContent=this.parentNode.dataset.ini"></span>`
+      : `<span class="${cls}">${ini}</span>`;
+  };
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const vibrate = (ms) => navigator.vibrate && navigator.vibrate(ms);
@@ -129,28 +138,53 @@
           <label class="sr" for="q">Entra como alguien del reto: busca tu nombre</label>
           <div class="search-box">
             <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg>
-            <input id="q" type="search" autocomplete="off" placeholder="Busca tu nombre, rol o empresa">
+            <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Busca tu nombre, rol o empresa" aria-controls="res" aria-autocomplete="list">
+            <button class="clear" type="button" id="clear" aria-label="Borrar" hidden><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg></button>
           </div>
-          <div class="rows results" id="res" hidden></div>
-          <p class="none" id="none" hidden>Nadie con ese nombre en el reto.</p>
+          <div class="dd" id="res" role="listbox" aria-label="Personas del reto" hidden></div>
         </div>
         </div>
         <p class="foot"><button class="linkish" type="button" data-go="#/generando/EMPRESA">Buscar perfiles como empresa</button></p>
         <p class="foot note">Datos del reto con respuestas simuladas. Eventos de Luma reales, consultados el 12/12.</p>
       </section>`, "start");
     typewriter($("#tw"));
-    const q = $("#q"), res = $("#res");
-    q.addEventListener("input", () => {
+    const q = $("#q"), res = $("#res"), clear = $("#clear");
+    // names first (any word starting with what you type), then role or company from 3 letters
+    const find = (t) => {
+      const words = (x) => norm(x).split(/[\s.·,()-]+/);
+      const byName = all.filter((p) => words(p.nombre).some((w) => w.startsWith(t)) || norm(p.nombre).startsWith(t));
+      const byRest = t.length < 3 ? [] : all.filter((p) => !byName.includes(p) && words(`${p.sub} ${p.grupo}`).some((w) => w.startsWith(t)));
+      return byName.concat(byRest).slice(0, 5);
+    };
+    const tag = (p) => (p.grupo === "Persona del reto" ? "" : `<span class="tag">${esc(p.grupo)}</span>`);
+    const render = () => {
       const t = norm(q.value.trim());
-      const hits = t ? all.filter((p) => norm(`${p.nombre} ${p.sub} ${p.grupo}`).includes(t)).slice(0, 6) : [];
-      res.hidden = !hits.length;
-      $("#none").hidden = !t || hits.length > 0;
-      res.innerHTML = hits.map((p) => `
-        <button class="row" type="button" data-go="#/conectar/${esc(p.id)}">
-          <span class="avatar soft">${esc(initials(p.nombre))}</span>
-          <span class="grow"><span class="name">${esc(p.nombre)}</span><span class="role">${esc(p.grupo)} · ${esc(p.sub)}</span></span>
-          <span class="chev">${icon.chev}</span>
-        </button>`).join("");
+      clear.hidden = !q.value;
+      if (!t) { res.hidden = true; res.innerHTML = ""; return; }
+      const hits = find(t);
+      res.innerHTML = hits.length
+        ? hits.map((p) => `
+          <button class="dd-item" type="button" role="option" data-go="#/conectar/${esc(p.id)}">
+            ${face(p.id, p.nombre, "dd-av")}
+            <span class="dd-txt"><span class="dd-name">${esc(p.nombre)}</span><span class="dd-sub">${esc(p.sub)}</span></span>
+            ${tag(p)}
+          </button>`).join("")
+        : `<p class="dd-none">Nadie con ese nombre en el reto.</p>`;
+      if (res.hidden) { res.hidden = false; res.classList.remove("in"); void res.offsetWidth; res.classList.add("in"); }
+    };
+    q.addEventListener("input", render);
+    clear.addEventListener("click", () => { q.value = ""; render(); q.focus(); });
+    q.addEventListener("keydown", (e) => {
+      const first_ = $(".dd-item", res);
+      if (e.key === "Enter" && first_) { e.preventDefault(); first_.click(); }
+      if (e.key === "ArrowDown" && first_) { e.preventDefault(); first_.focus(); }
+      if (e.key === "Escape") { q.value = ""; render(); }
+    });
+    res.addEventListener("keydown", (e) => {
+      const items = $$(".dd-item", res), i = items.indexOf(document.activeElement);
+      if (e.key === "ArrowDown" && i < items.length - 1) { e.preventDefault(); items[i + 1].focus(); }
+      if (e.key === "ArrowUp") { e.preventDefault(); (i > 0 ? items[i - 1] : q).focus(); }
+      if (e.key === "Escape") { q.focus(); }
     });
   }
 
@@ -384,7 +418,7 @@
       <section class="view feed" data-pid="${esc(pid)}" style="padding:0">
         <div class="top">
           <button class="back" type="button" data-go="#/entrar" aria-label="Volver">${icon.back}</button>
-          <div class="who grow"><span class="avatar">${esc(initials(q.nombre))}</span><span style="min-width:0"><div class="name">${esc(q.nombre)}</div><div class="role">${esc(q.rol || q.cargo || "")}</div></span></div>
+          <div class="who grow">${face(pid, q.nombre, "avatar")}<span style="min-width:0"><div class="name">${esc(q.nombre)}</div><div class="role">${esc(q.rol || q.cargo || "")}</div></span></div>
         </div>
         <div class="deck-head"><h1 class="title deck-title">${esc(label(deck))}</h1><p class="deck-hint">${esc(hint)}</p></div>
         <div class="stack" id="stack"></div>

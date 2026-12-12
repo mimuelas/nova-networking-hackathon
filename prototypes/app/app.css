@@ -263,12 +263,47 @@ p { margin: 0; }
   background: #fff; border: 1px solid var(--hair); border-radius: 18px;
   color: var(--grey); transition: border-color 0.2s;
 }
-.search-box:focus-within { border-color: var(--ink); }
+.search-box:focus-within { border-color: var(--line); box-shadow: 0 1px 2px rgba(17, 17, 16, 0.05), 0 8px 24px -14px rgba(17, 17, 16, 0.25); }
 .search-box input { flex: 1; min-width: 0; height: 54px; border: 0; outline: 0; background: transparent; font: inherit; font-size: 16px; color: var(--ink); }
 .search-box input::placeholder { color: #7a7974; }
 .search-box.ok { border-color: var(--ink); }
-.results { margin-top: 12px; }
-.none { margin: 14px 2px 0; color: var(--grey); }
+/* search results: a floating sheet under the field, soft shadow, no dividers */
+.search { position: relative; }
+.search-box input::-webkit-search-cancel-button { display: none; }
+.clear {
+  flex: none; width: 30px; height: 30px; margin-right: 4px; border: 0; border-radius: 50%;
+  background: var(--alu-1); color: var(--ink-2); display: grid; place-items: center; cursor: pointer;
+}
+.dd {
+  position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 10;
+  padding: 6px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 1px 2px rgba(17, 17, 16, 0.06), 0 14px 36px -10px rgba(17, 17, 16, 0.22);
+  max-height: 336px; overflow-y: auto;
+}
+.dd.in { animation: ddIn 0.18s var(--ease) both; }
+@keyframes ddIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.dd-item {
+  display: flex; align-items: center; gap: 12px;
+  width: 100%; padding: 9px 10px; border: 0; border-radius: 14px;
+  background: transparent; text-align: left; cursor: pointer;
+  transition: background 0.15s;
+}
+.dd-item:hover, .dd-item:focus-visible { background: var(--alu-2); outline: none; }
+.dd-av {
+  flex: none; width: 36px; height: 36px; border-radius: 50%;
+  background: var(--alu-1); color: var(--ink-2);
+  display: grid; place-items: center; font-size: 12.5px; font-weight: 600; letter-spacing: 0.02em;
+}
+.dd-txt { flex: 1; min-width: 0; }
+.has-photo { overflow: hidden; padding: 0; background: var(--alu-1); }
+.has-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.dd-name, .dd-sub { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dd-name { font-weight: 600; font-size: 15.5px; }
+.dd-sub { font-size: 13px; color: var(--grey); }
+.dd .tag { flex: none; font-size: 12px; color: var(--grey); padding: 3px 9px; border-radius: 999px; background: var(--alu-2); }
+.dd-none { margin: 0; padding: 14px 12px; color: var(--grey); font-size: 14.5px; }
 .key.sm { min-height: 40px; padding: 0 14px; font-size: 14.5px; border-radius: 12px; }
 
 /* ---------- Connect ---------- */
