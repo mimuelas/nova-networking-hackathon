@@ -302,14 +302,10 @@ p { margin: 0; }
 .gen { justify-content: center; }
 .gen-in { padding-bottom: 12vh; }
 .loader { height: 4px; border-radius: 4px; background: var(--alu-0); overflow: hidden; margin-top: 26px; }
-.loader i { display: block; height: 100%; width: 0; background: var(--ink); border-radius: 4px; transition: width 0.26s linear; }
-.gen-steps { list-style: none; margin: 22px 0 0; padding: 0; }
-.gen-steps li { display: flex; align-items: center; gap: 12px; padding: 7px 0; color: var(--grey); opacity: 0; transform: translateY(6px); transition: opacity 0.2s var(--ease), transform 0.2s var(--ease), color 0.2s; }
-.gen-steps li.on { opacity: 1; transform: none; }
-.gen-steps li.ok { color: var(--ink); }
-.gen-steps .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line); flex: none; }
-.gen-steps li.now .dot { background: var(--orange); animation: blink 0.9s ease-in-out infinite; }
-.gen-steps li.ok .dot { background: var(--led); }
+.loader i { display: block; height: 100%; width: 0; background: var(--ink); border-radius: 4px; transition: width 0.44s linear; }
+.gen-in { text-align: center; }
+.gen-line { margin: 16px 0 0; min-height: 1.5em; color: var(--grey); transition: opacity 0.12s, transform 0.12s; }
+.gen-line.out { opacity: 0; transform: translateY(3px); }
 .sources { margin-top: 24px; display: grid; gap: 22px; }
 .src { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 12px; padding: 11px 0; border-top: 1px solid var(--hair); }
 .src .what { font-size: 13.5px; color: var(--grey); grid-column: 1; }

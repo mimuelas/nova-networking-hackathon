@@ -207,7 +207,7 @@
       $("#addUrl").textContent = "Listo";
       ready.add("url"); gen.disabled = false; vibrate(8);
     });
-    gen.addEventListener("click", () => go(`#/generando/${pid}`));
+    gen.addEventListener("click", () => { state.connected = [...ready]; go(`#/generando/${pid}`); });
   }
 
   // ---------- 03 · generating your connections ----------
@@ -215,30 +215,35 @@
     const f = feedOf(pid);
     if (!f) return go("#/entrar");
     const isCompany = pid === "EMPRESA";
+    // one line under the loader, naming the tool being connected right now
+    const TOOL = { url: "Leyendo tu LinkedIn", cv: "Leyendo tu CV", li: "Generando tu CV desde LinkedIn", nova: "Conectando con Nova y Shakers", ai: "Conectando con tu Claude" };
+    const picked = (state.connected || []).map((k) => TOOL[k]).filter(Boolean);
     const steps = isCompany
       ? ["Conectando Claude", "Leyendo las búsquedas", "Mirando perfiles del reto", "Viendo cómo prefiere cada uno que le escriban"]
-      : ["Conectando Claude", "Sacando tus intereses", "Mirando tu perfil", "Leyendo con quién has trabajado", "Buscando quién te puede presentar", "Cruzando eventos de esta semana en Luma"];
+      : ["Conectando Claude", ...picked.filter((t) => t !== TOOL.ai), "Sacando tus intereses", "Buscando quién te puede presentar", "Cruzando eventos de Luma"];
     mount(`
       <section class="view gen">
         <div class="gen-in">
           <h1 class="title">${isCompany ? "Estamos preparando tu búsqueda" : "Estamos generando tus conexiones"}</h1>
           <div class="loader" role="progressbar" aria-label="Progreso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="bar"></i></div>
-          <ul class="gen-steps">${steps.map((s) => `<li><span class="dot"></span><span>${esc(s)}</span></li>`).join("")}</ul>
+          <p class="gen-line" id="line" aria-live="polite"></p>
         </div>
       </section>`, "connect");
-    const li = $$(".gen-steps li"), bar = $("#bar"), pb = $(".loader");
+    const line = $("#line"), bar = $("#bar"), pb = $(".loader");
+    const STEP = 440;
     let i = 0;
     const tick = () => {
       if (!document.body.contains(bar)) return;
-      if (i > 0) { li[i - 1].classList.remove("now"); li[i - 1].classList.add("ok"); }
-      if (i < li.length) li[i].classList.add("on", "now");
-      const pct = Math.round((i / li.length) * 100);
+      const pct = Math.round(((i + 1) / steps.length) * 100);
       bar.style.width = `${pct}%`; pb.setAttribute("aria-valuenow", String(pct));
+      line.classList.add("out");
+      const cur = i;
+      setTimeout(() => { line.textContent = `${steps[cur]}…`; line.classList.remove("out"); }, cur ? 120 : 0);
       i++;
-      if (i <= li.length) setTimeout(tick, 260);
-      else setTimeout(() => go(`#/feed/${pid}/${Object.keys(f.barajas)[0]}`), 200);
+      if (i < steps.length) setTimeout(tick, STEP);
+      else setTimeout(() => go(`#/feed/${pid}/${Object.keys(f.barajas)[0]}`), STEP);
     };
-    setTimeout(tick, 120);
+    tick();
   }
 
   // ---------- 04 · feed ----------
