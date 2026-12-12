@@ -21,7 +21,7 @@ window.ReiNetChat = (() => {
 
   // ---------- state ----------
   const load = (pid) => { try { return JSON.parse(localStorage.getItem(KEY(pid))) || { items: [], transcript: [] }; } catch { return { items: [], transcript: [] }; } };
-  function save(pid, st) {
+  function save(ck, st) {
     try { localStorage.setItem(KEY(pid), JSON.stringify(st)); }
     catch { try { localStorage.setItem(KEY(pid), JSON.stringify({ items: st.items.slice(-30), transcript: [] })); } catch { /* storage full: the chat lives until reload */ } }
   }
@@ -127,7 +127,12 @@ window.ReiNetChat = (() => {
     return "";
   }
 
+  // Someone looked up live (vivo.js) has no deck: their profile is what that screen left in this tab.
+  const LIVE = "reinet:vivo"; // sessionStorage: { nombre, ficha }
+  const live = () => { try { const v = JSON.parse(sessionStorage.getItem(LIVE)); return v && v.nombre ? v : null; } catch { return null; } };
+
   function perfilOf(pid) {
+    if (pid === "vivo") { const v = live() || {}; return { nombre: v.nombre || "", leido_en_vivo_de_fuentes_publicas: v.ficha || {} }; }
     const f = H.feedOf(pid), q = (f && f.quien) || {}, o = H.onb(pid), s = H.session() || {};
     const name = (list, k) => (list.find((x) => x[0] === k) || [])[1];
     return {
@@ -143,15 +148,17 @@ window.ReiNetChat = (() => {
   // ---------- the screen ----------
   function view(h, pid) {
     H = h;
-    const f = H.feedOf(pid);
+    const lv = pid === "vivo" ? live() : null;
+    const f = lv ? { quien: { nombre: lv.nombre }, barajas: {} } : H.feedOf(pid);
     if (!f || pid === "EMPRESA") return H.redirect("#/entrar");
     const { $, $$, esc, lu } = H;
-    const st = load(pid);
+    const ck = lv ? `vivo:${lv.nombre}` : pid; // one conversation per person
+    const st = load(ck);
     const hello = `Hola, ${H.first(f.quien.nombre)}. Soy tu agente: conozco a la gente de la sala, el dataset del reto y puedo buscar fuera. Dime qué necesitas y te preparo el paso; enviarlo es cosa tuya.`;
     H.mount(`
       <section class="view chat">
         <div class="chat-top">
-          <button class="back" type="button" data-go="#/inicio/${esc(pid)}" aria-label="Volver">${lu("chevron-left", 22)}</button>
+          <button class="back" type="button" data-go="${lv ? `#/vivo/${esc(encodeURIComponent(lv.nombre))}` : `#/inicio/${esc(pid)}`}" aria-label="Volver">${lu("chevron-left", 22)}</button>
           <div class="chat-h"><h1 class="title">Tu agente</h1><p class="chat-sub"><span class="led-dot"></span>Con Claude · prepara, tú envías</p></div>
           <button class="icon-btn" type="button" id="chatNew" aria-label="Nueva conversación">${lu("rotate-ccw", 20)}</button>
         </div>
@@ -187,7 +194,7 @@ window.ReiNetChat = (() => {
     input.addEventListener("input", grow);
     input.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); box.requestSubmit(); } });
     box.addEventListener("submit", (e) => { e.preventDefault(); send(input.value); });
-    $("#chatNew").addEventListener("click", () => { if (busy) return; st.items = []; st.transcript = []; save(pid, st); drawAll(); input.focus(); });
+    $("#chatNew").addEventListener("click", () => { if (busy) return; st.items = []; st.transcript = []; save(ck, st); drawAll(); input.focus(); });
 
     // draft cards and idea chips: one delegated listener
     list.addEventListener("click", async (e) => {
@@ -210,7 +217,7 @@ window.ReiNetChat = (() => {
           const j = await r.json();
           if (!r.ok) throw new Error(j.error || "");
           d.texto = text; d.gmail = { ok: true, message_id: j.message_id || "", cuenta: g.email || "" };
-          save(pid, st);
+          save(ck, st);
           if (card.isConnected) { card.outerHTML = itemHtml(it); fit(); }
           H.toast("Guardado en tus borradores", "Ábrelo en Gmail, revísalo y envíalo tú", "check");
         } catch { b.disabled = false; H.toast("No se pudo guardar en Gmail", "Vuelve a conectar Gmail e inténtalo otra vez"); }
@@ -220,7 +227,7 @@ window.ReiNetChat = (() => {
     list.addEventListener("change", (e) => {
       const ta = e.target.closest(".cc-text"); if (!ta) return;
       const it = st.items.find((x) => x.k === "draft" && x.draft.id === ta.closest(".chat-card").dataset.id);
-      if (it) { it.draft.texto = ta.value; save(pid, st); }
+      if (it) { it.draft.texto = ta.value; save(ck, st); }
     });
 
     async function send(raw) {
@@ -280,7 +287,7 @@ window.ReiNetChat = (() => {
       // a tool left spinning (the stream broke) is closed as failed
       st.items.forEach((x) => { if (x.k === "steps" && x.steps.some((s) => s.ok === undefined)) { x.steps.forEach((s) => { if (s.ok === undefined) s.ok = false; }); redrawSteps(x); } });
       const w = $("#chatWait"); if (w) w.remove();
-      save(pid, st);
+      save(ck, st);
       busy = false;
       if (box.isConnected) { box.classList.remove("busy"); if (matchMedia("(hover: hover)").matches) input.focus(); }
     }

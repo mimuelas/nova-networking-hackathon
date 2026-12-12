@@ -6,7 +6,7 @@
 // The bot only ever writes to the chat that wrote to it. Drafts come as text: the person copies and sends them.
 import { timingSafeEqual } from "node:crypto";
 import { runAgent } from "./_agent.js";
-import { dropState, findState, getState, setState, stateReady, telegram, telegramReady, telegramSay } from "./_connectors.js";
+import { dropState, dropStateWhere, findState, getState, setState, stateReady, telegram, telegramReady, telegramSay } from "./_connectors.js";
 
 const MAX_TRANSCRIPT = 400_000; // characters kept between turns; past that the conversation starts over
 
@@ -38,6 +38,7 @@ async function handle(req, updateId, chatId, msg, text) {
     if (!link || !(link.value.expires_at > Date.now())) {
       return telegramSay(chatId, "Ese enlace ha caducado. En ReiNet, abre Configuración › Herramientas y pulsa «Enlazar» en Telegram otra vez.");
     }
+    await dropStateWhere("telegram", "chat_id", chatId); // this chat may have been linked to another account before
     await setState(link.user_id, "telegram", { chat_id: chatId, username: (msg.from && msg.from.username) || "", pid: link.value.pid || "", perfil: link.value.perfil || {}, last_update: updateId });
     await Promise.all([dropState(link.user_id, "telegram_link"), dropState(link.user_id, "chat:telegram")]);
     const nombre = String((link.value.perfil && link.value.perfil.nombre) || "").split(" ")[0];

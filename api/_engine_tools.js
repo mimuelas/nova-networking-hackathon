@@ -2,7 +2,7 @@
 export const ENGINE_TOOLS = [
   {
     "name": "buscar_persona",
-    "description": "Live profile of anyone. For someone who is NOT in the room: type a full name (optionally a hint such as company or city, or their linkedin.com/in/… link) and get their public professional profile read live: headline, city, experience, education, topics and a hook from their public posts, pages on the open web that name them, every fact with its source, and how long each source took. Room people are answered from the stored profile with no call. The returned `ficha` can be passed as `perfil` to buscar_fuera, sala_oportunidades and redactar_mensaje. Needs FIRECRAWL_API_KEY; APIFY_TOKEN or UNIPILE_API_KEY add experience and posts. No emails or phones.",
+    "description": "Live profile of anyone. For someone who is NOT in the room: type a full name (optionally a hint such as company or city, or their linkedin.com/in/… link) and get their public professional profile read live: headline, city, experience, education, topics and a hook from their public posts, pages on the open web that name them, every fact with its source, and how long each source took. Room people are answered from the stored profile with no call. The returned `ficha` can be passed as `perfil` to buscar_fuera, sala_oportunidades and redactar_mensaje. Needs FIRECRAWL_API_KEY; APIFY_TOKEN or UNIPILE_API_KEY add experience and posts. No emails or phones. When the server keeps lookups (demo), the answer says so in `aviso` and a repeated lookup is answered from the database.",
     "input_schema": {
       "type": "object",
       "properties": {
@@ -17,6 +17,10 @@ export const ENGINE_TOOLS = [
         "linkedin": {
           "type": "string",
           "description": "Optional linkedin.com/in/… link; skips the search by name"
+        },
+        "refrescar": {
+          "type": "boolean",
+          "description": "Read live again even if this person was already looked up and kept"
         }
       }
     }

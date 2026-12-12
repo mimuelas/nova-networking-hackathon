@@ -103,6 +103,10 @@ export async function setState(userId, key, value) {
 export async function dropState(userId, key) {
   await rest(`agent_state?user_id=eq.${userId}&key=eq.${encodeURIComponent(key)}`, { method: "DELETE", headers: { Prefer: "return=minimal" } });
 }
+// Removes every row of that key carrying a value, whoever owns it (a Telegram chat belongs to one account only).
+export async function dropStateWhere(key, field, value) {
+  await rest(`agent_state?key=eq.${encodeURIComponent(key)}&value->>${field}=eq.${encodeURIComponent(value)}`, { method: "DELETE", headers: { Prefer: "return=minimal" } });
+}
 // Finds whose row carries a value, e.g. the account behind a Telegram chat or a pending link code.
 export async function findState(key, field, value) {
   const rows = await rest(`agent_state?key=eq.${encodeURIComponent(key)}&value->>${field}=eq.${encodeURIComponent(value)}&select=user_id,value&limit=1`);
