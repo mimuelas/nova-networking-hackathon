@@ -2,9 +2,10 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "buildCommand": "",
-  "installCommand": "",
+  "installCommand": "npm install",
   "outputDirectory": "prototypes",
   "functions": {
+    "api/*.js": { "maxDuration": 120 },
     "api/*.py": {
       "maxDuration": 120,
       "includeFiles": "reinet/{motor,data}/**",

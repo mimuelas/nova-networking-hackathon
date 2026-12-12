@@ -11,5 +11,10 @@
     "doctor": "python -I reinet/scripts/doctor.py",
     "test:engine": "python -I reinet/tests/test_reinet.py"
   },
-  "engines": { "node": ">=22" }
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.20.0"
+  }
 }
