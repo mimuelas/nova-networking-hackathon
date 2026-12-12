@@ -32,6 +32,8 @@ Hackathon Claude Community × Nova «Reinventing Networking in the AI Era» (Mad
 | `docs/investigacion/lecciones-hackiamm.md` | Qué funcionó y qué no en el hackathon anterior, y piezas reutilizables |
 | `docs/investigacion/ideas.md` | Brainstorming del 12/12: las 10 ideas candidatas, votos de los ideadores, notas y preguntas del jurado simulado, lo que ya existe para cada una y las tres finalistas |
 | `docs/investigacion/propuesta-equipo.md` | La propuesta de valor que el equipo está perfilando (correo de Angels del 12/12): qué dice, qué problemas ataca con su dato, con qué candidatas coincide y qué le falta |
+| `docs/producto/brand-book-v1.pdf` | **Brand book v1 de ReiNet** (12/12): claim, creencias, personalidad, posicionamiento, logotipo, color y contraste, tipografía (solo Archivo), los tres controles, voz, tono, vocabulario, microcopy, deck, vídeo y post. Lo marcado «Propuesta» está sin validar; los tokens en código están en `prototypes/app/app.css` (`:root`) |
+| `docs/producto/brief-marca.md` | Encargo con el que se hizo el brand book. Su sección 8 está superada: IBM Plex Mono se retiró, manda el brand book |
 | `docs/producto/flujos.md` | ReiNet: decisiones de producto, usuarios, flujos numerados, caso de demo (Claudia G., R097) y las tres variantes de prototipo |
 | `docs/post-linkedin.md` | Borradores del post de LinkedIn (sin publicar) |
 | `kit/` | Kit del reto tal cual lo dan los organizadores: diapositivas (`Nova_Hackathon_The_Challenge.pdf`), `LEEME.md`, frase de entrevista y el dataset en Excel, `csv/` y `json/` |
