@@ -1,10 +1,10 @@
 # Estado actual
 
-Actualizado el 12/12/2026 a las 15:21.
+Actualizado el 12/12/2026 a las 15:48.
 
 ## Dónde estamos
 
-- Hackathon en curso (viernes 11/12 19:45 → domingo 13/12 15:30). **Equipo creado en BuilderBase: «ReiNet»**, 2 de 4 plazas (Angels, líder, y Miguel), con dos huecos libres (BuilderBase › My team, 11/12 a las 21:57). Entregas hechas: 0 de 4.
+- Hackathon en curso (viernes 11/12 19:45 → domingo 13/12 15:30). **Equipo creado en BuilderBase: «ReiNet»**, 3 de 4 plazas (Angels, líder, Miguel y Alex Aguirre), con un hueco libre (BuilderBase › My team, 12/12 a las 15:47). Entregas hechas: 0 de 4.
 - Fase: elegir idea. Hay tres finalistas tras el brainstorming del 12/12 (informe para decidir en `docs/informe-ideas.md`; detalle en `docs/investigacion/ideas.md`); la recomendada es «El salto acompañado» (rutas reales de Nova Recruiter + quién de tu red ya recorrió ese tramo y te ofrece ayuda). **El equipo aún no ha elegido**, pero está perfilando una propuesta propia: presentaciones cálidas a través de la red débil, hechas por personas y a cambio de ayuda mutua (`docs/investigacion/propuesta-equipo.md`, correo de Angels del 12/12 a las 14:06). Coincide con la parte de personas de la finalista 1; le falta el papel de Nova Recruiter y recortar funcionalidades. No hay código del reto.
 - Créditos de la API de Claude: 100 $ por persona, solicitados; Anthropic confirmó por correo el primer tramo.
 - **Nova Recruiter**: cuenta creada en el entorno de pruebas con el Google de muelastenoriomiguel (empresa «Claude Code Community», la única forma de pasar el alta), plan Growth activo con la tarjeta de prueba de Stripe (sin cobro) y MCP conectado y probado. Para usarlo desde Claude Code en este repo está `.mcp.json`: al abrir una sesión nueva pide aprobar el servidor `nova-recruiter` y después se entra con esa cuenta desde `/mcp` (la aprobación se ha visto con `claude mcp list`; el inicio de sesión desde `/mcp` está sin probar).
@@ -28,6 +28,7 @@ Actualizado el 12/12/2026 a las 15:21.
 - 12/12, 14:02: charla de Karumi (sábado 12:00, Tony, cofundador) guardada y resumida. Angels la grabó y transcribió con Granola: la transcripción y el PDF del resumen están en `docs/charlas/2026-12-12-karumi-agent-to-agent/` y lo que nos sirve, en `docs/investigacion/charlas.md`. No hay audio. Añadido `.gitattributes` para que git trate los PDF como binarios.
 - 12/12, 14:14: leída y guardada la propuesta de valor que mandó Angels (`docs/investigacion/propuesta-equipo.md`). Según un correo de BuilderBase («Alex Aguirre joined ReiNet»), Alex ya está en el equipo: serían 3 de 4; sin comprobar en el panel.
 - 12/12, 14:58: el equipo amplía la propuesta a «un agente que representa a cada persona y habla con los agentes de los demás», para todo tipo de usuario. Apuntada en `propuesta-equipo.md` con lo que ya existe: Jack & Jill hace el caso candidato-recruiter (60 M$ levantados). Recomendación de Claude: construir solo la pieza de agentes dentro de la red que la persona ya tiene. Sin decidir.
+- 12/12, 15:48: el equipo se inclina por la plataforma de agentes con demo sobre la gente de la sala (`propuesta-equipo.md`, tercera vuelta). Reparto dicho por Miguel: un compañero se encarga de reunir la información de cada persona; el resto, de la plataforma y de la conversación entre agentes. Comprobado en BuilderBase a las 15:47: sigue habiendo 42 personas y 11 equipos, y el panel solo enseña el correo de los miembros del propio equipo; de los demás da nombre, bio, foto y enlace a LinkedIn (41 de 42).
 
 ## Pendiente
 

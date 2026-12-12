@@ -125,3 +125,9 @@ Opinión de Claude
 - Lo que la hace networking es lo que los agentes hacen entre sí: que cada persona vea con qué tres personas de la sala debería hablar antes de irse, por qué y qué puede darle a cada una.
 - Sigue sin convencer: montar esta noche varios conectores por ingeniería inversa. No hacen falta para esa demo y es donde se iría la noche.
 - Precedente a comprobar: el emparejamiento de asistentes en eventos ya existe (Brella, Grip, Swapcard; de memoria, sin buscar hoy).
+
+### Comprobado en BuilderBase (12/12, 15:47)
+
+- Browse teams and people: 11 equipos y 42 personas, igual que el viernes. Las 24 primeras personas tienen la misma bio y el mismo enlace que en `analisis/builderbase/participants.json`; las otras 18 no se han vuelto a leer.
+- El panel solo da el correo de los miembros del propio equipo (My team). De los demás: nombre, bio, foto y enlace a LinkedIn (41 de 42) o GitHub. Para entrar en la demo vale el nombre o el enlace de LinkedIn; no hacen falta correos.
+- Reparto dicho por Miguel: un compañero reúne la información de cada persona (y si no llega, se simula); el resto del equipo hace la plataforma y la conversación entre agentes. Nova Recruiter entra como una fuente más.
