@@ -49,7 +49,7 @@
     '<svg viewBox="0 0 22 22" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="15" height="13.5" rx="3"/><path d="M3.5 9.5h15M8 3v4M14 3v4"/></svg>',
   ];
 
-  const state = { idx: {}, flows: {}, toastT: 0 };
+  const state = { onb: {}, idx: {}, flows: {}, toastT: 0 };
 
   function toast(text) {
     let t = $(".toast");
@@ -188,60 +188,202 @@
     });
   }
 
-  // ---------- 02 · connect your profile (mock) ----------
-  const OPTS = [
-    ["cv", "Sube tu CV", "PDF o Word", "Listo · cv.pdf", '<path d="M6 3h6l4 4v10H6z"/><path d="M12 3v4h4M9 12l2-2 2 2M11 10v5"/>'],
-    ["li", "Genera tu CV desde LinkedIn", "Con tu sesión, vía Unipile", "Listo · 4 experiencias", '<rect x="3.5" y="3.5" width="13" height="13" rx="3"/><path d="M7 9v4M7 6.6v.1M10 13v-4m0 1.6c0-1 1-1.6 2-1.6s1.6.6 1.6 1.8V13"/>'],
-    ["nova", "Conecta Nova o Shakers", "Tu perfil de talento, por su MCP", "Conectado", '<path d="M8 3v4M12 3v4M6 7h8v3a4 4 0 0 1-8 0zM10 14v3"/>'],
-    ["ai", "Conecta tu Claude o ChatGPT", "Lo que ya sabe de ti, por MCP", "Conectado", '<path d="M10 3v14M3 10h14M5 5l10 10M15 5 5 15"/>'],
+  // ---------- 02 · onboarding after picking yourself ----------
+  // summary of what we know → profile you aim for → what you look for → how you like to connect
+  // → thinking → "we have your first next X" with one card
+  const onb = (pid) => (state.onb[pid] ||= { cv: false });
+  const GOALS = [
+    ["trabajo", "Trabajo", "Un puesto nuevo o un cambio de rumbo", "trabajo"],
+    ["clientes", "Clientes", "Proyectos o gente que te contrate", "cliente"],
+    ["inversor", "Inversor", "Financiación para lo que montas", "inversor"],
+    ["network", "Network", "Gente con la que compartir y aprender", "contacto"],
+    ["otro", "Otro", "Cuéntanos qué", "conexión"],
   ];
-  function viewConnect(pid) {
+  const WAYS = [
+    ["eventos", "Eventos", "Conocer gente en persona"],
+    ["cafe", "Coffee talk", "Un café de 20 minutos"],
+    ["mensajes", "Enviar mensajes", "Escribir y que te contesten"],
+  ];
+  const isPrepId = (pid) => pid.startsWith("J-") || pid.startsWith("T-");
+  function suggestGoal(pid) {
+    if (pid === "EMPRESA") return "clientes";
+    if (isPrepId(pid)) return "network";
+    return "trabajo";
+  }
+  function suggestAims(pid) {
+    const f = feedOf(pid);
+    const out = [];
+    (f.barajas.rutas || []).forEach((c) => {
+      const m = String(c.por_que || "").match(/→\s*(.+)$/);
+      if (m) { const r = m[1].replace(/\s*\(.*\)\s*$/, "").trim(); if (!out.includes(r)) out.push(r); }
+    });
+    return out.slice(0, 3);
+  }
+  const steps3 = (n) => `<div class="onb-steps" aria-label="Paso ${n} de 3">${[1, 2, 3].map((i) => `<i class="${i <= n ? "on" : ""}"></i>`).join("")}</div>`;
+  const onbTop = (back, n) => `<div class="top flush"><button class="back" type="button" data-go="${back}" aria-label="Volver">${icon.back}</button>${n ? steps3(n) : ""}</div>`;
+  const CHECK = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>';
+
+  function viewSummary(pid) {
     const f = feedOf(pid);
     if (!f) return go("#/entrar");
-    const ready = new Set();
-    const opt = ([k, t, d, , path]) => `
-      <button class="opt" type="button" data-k="${k}" aria-pressed="false">
-        <span class="ic"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg></span>
-        <span><span class="t">${esc(t)}</span><span class="d">${esc(d)}</span></span>
-        <span class="st"><span class="dot"></span><span class="sl">Añadir</span></span>
-      </button>`;
+    const q = f.quien, imp = f.importado || {}, o = onb(pid);
+    const role = q.rol || q.cargo || "";
+    const rows = [
+      ["Rol", role], ["Empresa", q.empresa], ["Sector", q.sector || q.area], ["Experiencia", q.seniority], ["Ciudad", q.ciudad],
+      ["Trayectoria", imp.experiencias != null ? `${imp.experiencias} puestos` : null],
+      ["Tu red", imp.contactos != null ? `${imp.contactos} contactos` : null],
+      ["Empresas que te interesan", imp.empresas_objetivo != null ? imp.empresas_objetivo : null],
+      ["Temas", (q.temas || []).filter((t) => !t.startsWith("(")).join(" · ") || null],
+      ["Publicaciones", imp.publicaciones ? `${imp.publicaciones} recientes` : null],
+    ].filter(([, v]) => v != null && v !== "");
+    const missingCv = !isPrepId(pid) && pid !== "EMPRESA" && (imp.experiencias || 0) < 3;
+    const srcLine = isPrepId(pid) ? "Perfil público y lo que nos contaste" : "Nova · LinkedIn · Datos del reto (simulado)";
     mount(`
-      <section class="view connect">
-        <div class="top flush"><button class="back" type="button" data-go="#/entrar" aria-label="Volver">${icon.back}</button></div>
-        <h1 class="title">Hola, ${esc(first(f.quien.nombre))}. Conecta tu perfil</h1>
-        <p class="sub">Elige una o varias. Es una demo: no sale nada de tu móvil.</p>
-        <div class="url">
-          <label class="label" for="url">Pega tu LinkedIn o tu web</label>
-          <div class="search-box"><input id="url" type="url" inputmode="url" autocomplete="off" placeholder="linkedin.com/in/…"><button class="key sm" type="button" id="addUrl">Añadir</button></div>
-        </div>
-        <div class="opts">${OPTS.map(opt).join("")}</div>
-        <div class="actions one" style="margin-left:calc(var(--pad) * -1);margin-right:calc(var(--pad) * -1)">
-          <button class="key primary block" type="button" id="gen" disabled>Generar mis conexiones</button>
+      <section class="view onb">
+        ${onbTop("#/entrar", 0)}
+        <div class="sum-head">${face(pid, q.nombre, "avatar lg")}<div><h1 class="title">Hola, ${esc(first(q.nombre))}</h1><p class="muted">Esto es lo que ya sabemos de ti</p></div></div>
+        <div class="sum-list">${rows.map(([k, v]) => `<div class="sum-row"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`).join("")}</div>
+        <p class="sum-src">${esc(srcLine)}</p>
+        ${missingCv
+          ? `<div class="sum-miss ${o.cv ? "ok" : ""}" id="miss">
+               <div><b>${o.cv ? "CV añadido" : "Nos falta tu CV"}</b><span>${o.cv ? "Con él afinamos a quién escribir." : "Solo vemos 2 de tus puestos. Con el CV afinamos a quién escribir."}</span></div>
+               <button class="key sm" type="button" id="cv">${o.cv ? CHECK + " Listo" : "Subir CV"}</button>
+             </div>`
+          : `<div class="sum-ok"><span class="led-dot"></span>Tenemos tu información completa</div>`}
+        <div class="actions one onb-act">
+          <button class="key primary block" type="button" data-go="#/aspira/${esc(pid)}">${missingCv && !o.cv ? "Seguir sin CV" : "Seguir"}</button>
         </div>
       </section>`, "connect");
-    const gen = $("#gen");
-    const mark = (el, label) => {
-      el.classList.add("wait");
-      setTimeout(() => {
-        el.classList.remove("wait"); el.classList.add("ok");
-        el.setAttribute("aria-pressed", "true");
-        $(".sl", el) && ($(".sl", el).textContent = label);
-        ready.add(el.dataset.k || "url"); gen.disabled = false; vibrate(8);
-      }, 320);
-    };
-    $$(".opt").forEach((b) => b.addEventListener("click", () => {
-      if (b.classList.contains("ok") || b.classList.contains("wait")) return;
-      mark(b, OPTS.find((o) => o[0] === b.dataset.k)[3]);
-    }));
-    $("#addUrl").addEventListener("click", () => {
-      const u = $("#url");
-      if (!u.value.trim()) u.value = `linkedin.com/in/${norm(first(f.quien.nombre))}`;
-      const box = u.closest(".search-box");
-      box.classList.add("ok");
-      $("#addUrl").textContent = "Listo";
-      ready.add("url"); gen.disabled = false; vibrate(8);
+    const cv = $("#cv");
+    if (cv && !o.cv) cv.addEventListener("click", () => {
+      cv.textContent = "Subiendo…"; cv.disabled = true;
+      setTimeout(() => { o.cv = true; vibrate(8); viewSummary(pid); }, 600);
     });
-    gen.addEventListener("click", () => { state.connected = [...ready]; go(`#/generando/${pid}`); });
+  }
+
+  function viewAim(pid) {
+    const f = feedOf(pid);
+    if (!f) return go("#/entrar");
+    const o = onb(pid), sugg = suggestAims(pid);
+    if (o.aspira == null) o.aspira = sugg[0] || "";
+    mount(`
+      <section class="view onb">
+        ${onbTop(`#/conectar/${esc(pid)}`, 1)}
+        <h1 class="title">¿A qué perfil aspiras?</h1>
+        <p class="sub">Lo que te gustaría ser en uno o dos años. Buscamos gente que ya hizo ese camino.</p>
+        ${sugg.length ? `<div class="chips onb-chips" id="aims">${sugg.map((s, i) => `<button class="chip" type="button" data-v="${esc(s)}" aria-pressed="${s === o.aspira}">${esc(s)}${i === 0 ? '<span class="sug">Sugerido</span>' : ""}</button>`).join("")}</div>` : ""}
+        <label class="label onb-l" for="aim">O escríbelo a tu manera</label>
+        <div class="search-box"><input id="aim" type="text" autocomplete="off" placeholder="Por ejemplo, Engineering manager" value="${esc(sugg.includes(o.aspira) ? "" : o.aspira)}"></div>
+        <div class="actions one onb-act"><button class="key primary block" type="button" id="next">Seguir</button></div>
+      </section>`, "connect");
+    const input = $("#aim"), next = $("#next");
+    const sync = () => { next.disabled = !o.aspira.trim(); };
+    $$("#aims .chip").forEach((b) => b.addEventListener("click", () => {
+      o.aspira = b.dataset.v; input.value = "";
+      $$("#aims .chip").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); sync();
+    }));
+    input.addEventListener("input", () => {
+      o.aspira = input.value || ($("#aims .chip[aria-pressed=true]") || {}).dataset?.v || "";
+      if (input.value) $$("#aims .chip").forEach((x) => x.setAttribute("aria-pressed", "false"));
+      sync();
+    });
+    sync();
+    next.addEventListener("click", () => go(`#/busca/${pid}`));
+  }
+
+  const choice = (k, t, d, on, sug) => `
+    <button class="pick" type="button" data-k="${k}" aria-pressed="${on}">
+      <span class="pick-t">${esc(t)}${sug ? '<span class="sug">Sugerido</span>' : ""}</span>
+      <span class="pick-d">${esc(d)}</span>
+      <span class="pick-c">${CHECK}</span>
+    </button>`;
+
+  function viewGoal(pid) {
+    const f = feedOf(pid);
+    if (!f) return go("#/entrar");
+    const o = onb(pid), sug = suggestGoal(pid);
+    if (!o.busca) o.busca = sug;
+    mount(`
+      <section class="view onb">
+        ${onbTop(`#/aspira/${esc(pid)}`, 2)}
+        <h1 class="title">¿Qué buscas?</h1>
+        <p class="sub">Te marcamos lo que encaja con tu perfil. Cámbialo si no.</p>
+        <div class="picks" id="picks">${GOALS.map(([k, t, d]) => choice(k, t, d, k === o.busca, k === sug)).join("")}</div>
+        <div class="search-box other" id="otherBox" ${o.busca === "otro" ? "" : "hidden"}><input id="other" type="text" autocomplete="off" placeholder="¿Qué buscas?" value="${esc(o.otro || "")}"></div>
+        <div class="actions one onb-act"><button class="key primary block" type="button" data-go="#/como/${esc(pid)}">Seguir</button></div>
+      </section>`, "connect");
+    $$("#picks .pick").forEach((b) => b.addEventListener("click", () => {
+      o.busca = b.dataset.k; vibrate(6);
+      $$("#picks .pick").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      $("#otherBox").hidden = o.busca !== "otro";
+      if (o.busca === "otro") $("#other").focus();
+    }));
+    $("#other").addEventListener("input", (e) => (o.otro = e.target.value));
+  }
+
+  function viewWays(pid) {
+    const f = feedOf(pid);
+    if (!f) return go("#/entrar");
+    const o = onb(pid);
+    if (!o.como) o.como = ["cafe", "mensajes"];
+    mount(`
+      <section class="view onb">
+        ${onbTop(`#/busca/${esc(pid)}`, 3)}
+        <h1 class="title">¿Cómo te gusta conectar?</h1>
+        <p class="sub">Elige una o varias. Así te proponemos el primer paso que más te va.</p>
+        <div class="picks" id="picks">${WAYS.map(([k, t, d]) => choice(k, t, d, o.como.includes(k), false)).join("")}</div>
+        <div class="actions one onb-act"><button class="key primary block" type="button" id="next">Buscar</button></div>
+      </section>`, "connect");
+    const next = $("#next");
+    const sync = () => { next.disabled = !o.como.length; };
+    $$("#picks .pick").forEach((b) => b.addEventListener("click", () => {
+      const k = b.dataset.k; vibrate(6);
+      o.como = o.como.includes(k) ? o.como.filter((x) => x !== k) : o.como.concat(k);
+      b.setAttribute("aria-pressed", String(o.como.includes(k))); sync();
+    }));
+    sync();
+    next.addEventListener("click", () => go(`#/generando/${pid}`));
+  }
+
+  // the first card: from the deck that fits what you look for and how you like to connect
+  function pickFirst(pid) {
+    const f = feedOf(pid), o = onb(pid), B = f.barajas;
+    const has = (d) => B[d] && B[d].length;
+    let order = { trabajo: ["conocer", "rutas", "reactivar"], clientes: ["conocer", "reactivar"], inversor: ["conocer", "reactivar"], network: ["reactivar", "conocer", "eventos"], otro: ["reactivar", "conocer"] }[o.busca] || ["conocer", "reactivar"];
+    if ((o.como || []).length === 1 && o.como[0] === "eventos") order = ["eventos"].concat(order);
+    if (pid === "EMPRESA") order = Object.keys(B);
+    const deck = order.find(has) || Object.keys(B).find(has);
+    return deck ? { deck, card: B[deck][0], n: B[deck].length } : null;
+  }
+
+  function viewFirst(pid) {
+    const f = feedOf(pid);
+    if (!f) return go("#/entrar");
+    const o = onb(pid), pick = pickFirst(pid);
+    if (!pick) return go(`#/feed/${pid}`);
+    const x = (GOALS.find((g) => g[0] === o.busca) || GOALS[3])[3];
+    const pr = primaryFor(pick.deck, pick.card);
+    const cafe = (o.como || []).includes("cafe") && pr.kind === "draft" && pick.deck !== "rutas";
+    const label = cafe ? `Proponer un café a ${esc(first(pick.card.persona.nombre))}` : esc(pr.label);
+    mount(`
+      <section class="view first">
+        <div class="top flush"><span class="wordmark sm">ReiNet</span></div>
+        <h1 class="title first-h">¡Tenemos tu primer paso hacia tu siguiente ${esc(x)}!</h1>
+        <div class="stack first-stack"><article class="card in" id="card">${cardHtml(pid, pick.deck, pick.card, 0, pick.n)}</article></div>
+        <div class="actions first-act">
+          <button class="key" type="button" data-go="#/feed/${esc(pid)}/${pick.deck}">Ver más</button>
+          ${pr.kind === "link"
+            ? `<a class="key primary" href="${esc(pr.href)}" target="_blank" rel="noopener">${label} ${icon.out}</a>`
+            : `<button class="key primary" type="button" id="primary">${label}</button>`}
+        </div>
+      </section>`, "done");
+    const more = $(".more");
+    if (more) more.addEventListener("click", () => { const e = $(".extra"); e.hidden = !e.hidden; more.setAttribute("aria-expanded", String(!e.hidden)); });
+    const p = $("#primary");
+    if (p) p.addEventListener("click", () => {
+      if (pr.kind === "ask") return openAsk(pid, pick.card);
+      openDraft(pid, pick.card, () => go(`#/feed/${pid}/${pick.deck}`), cafe);
+    });
   }
 
   // ---------- 03 · generating your connections ----------
@@ -249,16 +391,18 @@
     const f = feedOf(pid);
     if (!f) return go("#/entrar");
     const isCompany = pid === "EMPRESA";
-    // one line under the loader, naming the tool being connected right now
-    const TOOL = { url: "Leyendo tu LinkedIn", cv: "Leyendo tu CV", li: "Generando tu CV desde LinkedIn", nova: "Conectando con Nova y Shakers", ai: "Conectando con tu Claude" };
-    const picked = (state.connected || []).map((k) => TOOL[k]).filter(Boolean);
+    const o = onb(pid);
+    const x = (GOALS.find((g) => g[0] === o.busca) || GOALS[3])[3];
     const steps = isCompany
       ? ["Conectando Claude", "Leyendo las búsquedas", "Mirando perfiles del reto", "Viendo cómo prefiere cada uno que le escriban"]
-      : ["Conectando Claude", ...picked.filter((t) => t !== TOOL.ai), "Sacando tus intereses", "Buscando quién te puede presentar", "Cruzando eventos de Luma"];
+      : ["Conectando Claude", o.cv ? "Leyendo tu CV" : "Mirando tu perfil",
+         o.aspira ? `Buscando gente que ya llegó a ${o.aspira}` : "Sacando tus intereses",
+         `Buscando tu siguiente ${x}`, "Viendo quién te puede presentar",
+         ...((o.como || []).includes("eventos") ? ["Cruzando eventos de Luma"] : [])];
     mount(`
       <section class="view gen">
         <div class="gen-in">
-          <h1 class="title">${isCompany ? "Estamos preparando tu búsqueda" : "Estamos generando tus conexiones"}</h1>
+          <h1 class="title">${isCompany ? "Estamos preparando tu búsqueda" : "Pensando…"}</h1>
           <div class="loader" role="progressbar" aria-label="Progreso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="bar"></i></div>
           <p class="gen-line" id="line" aria-live="polite"></p>
         </div>
@@ -275,7 +419,7 @@
       setTimeout(() => { line.textContent = `${steps[cur]}…`; line.classList.remove("out"); }, cur ? 120 : 0);
       i++;
       if (i < steps.length) setTimeout(tick, STEP);
-      else setTimeout(() => go(`#/feed/${pid}/${Object.keys(f.barajas)[0]}`), STEP);
+      else setTimeout(() => go(isCompany ? `#/feed/${pid}/${Object.keys(f.barajas)[0]}` : `#/primero/${pid}`), STEP);
     };
     tick();
   }
@@ -518,9 +662,10 @@
     setTimeout(() => { sh.remove(); sc.remove(); }, 450);
   }
 
-  function openDraft(pid, card, after) {
+  function openDraft(pid, card, after, cafe) {
     const p = card.persona;
-    const step = card.primer_paso || {};
+    const step = Object.assign({}, card.primer_paso || {});
+    if (cafe && step.mensaje && !/café/i.test(step.mensaje)) step.mensaje = step.mensaje.replace(/\s*$/, " ¿Te apetece un café de 20 minutos esta semana?");
     const to = step.para || p.email || {};
     const sh = sheet(`
       <h2 class="title">Borrador para ${esc(first(p.nombre))}</h2>
@@ -766,7 +911,11 @@
     closeSheet(true);
     const [, view, a, b, c] = location.hash.split("/");
     if (view === "entrar") return viewStart();
-    if (view === "conectar") return viewConnect(a);
+    if (view === "conectar") return viewSummary(a);
+    if (view === "aspira") return viewAim(a);
+    if (view === "busca") return viewGoal(a);
+    if (view === "como") return viewWays(a);
+    if (view === "primero") return viewFirst(a);
     if (view === "generando") return viewGenerating(a);
     if (view === "feed") return viewFeed(a, b);
     if (view === "espera") return viewWait(a, b);
