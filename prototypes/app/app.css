@@ -557,14 +557,17 @@ textarea.field { min-height: 150px; margin-top: var(--sp-3_5); }
 .sum-row { display: flex; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-3) 0; border-top: 1px solid var(--alu-2); font-size: var(--fs-md); }
 .sum-row .k { color: var(--grey); }
 .sum-row .v { text-align: right; font-weight: 500; }
-.sum-src { margin: var(--sp-3_5) 0 0; font-size: var(--fs-2xs); color: var(--grey); }
+.sum-row.tags { flex-direction: column; gap: var(--sp-2); }
+.sum-row.tags .v { display: flex; flex-wrap: wrap; gap: var(--sp-1_5); text-align: left; }
+.sum-tag { padding: var(--sp-1_5) var(--sp-3); border-radius: var(--r-pill); background: var(--alu-2); font-size: var(--fs-sm); font-weight: 500; }
+.sum-src { margin: var(--sp-4) 0 0; font-size: var(--fs-2xs); color: var(--grey); }
 .sum-miss { display: flex; align-items: center; gap: var(--sp-3_5); margin-top: var(--sp-2); padding: var(--sp-3_5) var(--sp-3_5) var(--sp-3_5) var(--sp-4); border-radius: var(--r-md); background: var(--orange-wash); text-align: left; }
 .sum-miss.ok { background: var(--alu-2); }
 .sum-miss > div { flex: 1; min-width: 0; }
 .sum-miss b, .sum-miss span { display: block; }
 .sum-miss span { margin-top: var(--sp-0_5); font-size: var(--fs-xs); color: var(--ink-2); }
 .sum-miss .key svg { margin-right: -2px; }
-.sum-ok { display: inline-flex; align-items: center; margin-top: var(--sp-2); padding: var(--sp-2) var(--sp-4); border-radius: var(--r-pill); background: var(--ok-wash); color: var(--ok-ink); font-size: var(--fs-sm); font-weight: 600; }
+.sum-ok { display: inline-flex; align-items: center; margin-top: var(--sp-2_5); padding: var(--sp-2) var(--sp-4); border-radius: var(--r-pill); background: var(--ok-wash); color: var(--ok-ink); font-size: var(--fs-sm); font-weight: 600; }
 
 /* aim: free-text field first, about five pills below; white on aluminium, ink border when picked */
 .aim-pills { gap: var(--sp-2); }

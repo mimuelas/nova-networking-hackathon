@@ -281,9 +281,9 @@
       ["Trayectoria", imp.experiencias != null ? `${imp.experiencias} puestos` : null],
       ["Tu red", imp.contactos != null ? `${imp.contactos} contactos` : null],
       ["Empresas que te interesan", imp.empresas_objetivo != null ? imp.empresas_objetivo : null],
-      ["Temas", (q.temas || []).filter((t) => !t.startsWith("(")).join(" · ") || null],
+      ["Temas", (q.temas || []).filter((t) => !t.startsWith("(")).slice(0, 4)],
       ["Publicaciones", imp.publicaciones ? `${imp.publicaciones} recientes` : null],
-    ].filter(([, v]) => v != null && v !== "")
+    ].filter(([, v]) => v != null && v !== "" && !(Array.isArray(v) && !v.length))
       // a verification card, not a CV: the five most telling facts, in this order
       .sort((x, y) => SUM_ORDER.indexOf(x[0]) - SUM_ORDER.indexOf(y[0])).slice(0, 5);
     const missingCv = !isPrepId(pid) && pid !== "EMPRESA" && (imp.experiencias || 0) < 3;
@@ -292,14 +292,18 @@
       <section class="view onb">
         ${onbTop("#/entrar", 0)}
         <div class="sum-card">
-          <div class="sum-id">${face(pid, q.nombre, "avatar xl")}<h1 class="title">Hola, ${esc(first(q.nombre))}</h1><p class="muted">Esto es lo que ya sabemos de ti</p></div>
-          <div class="sum-list">${rows.map(([k, v]) => `<div class="sum-row"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`).join("")}</div>
+          <div class="sum-id">${face(pid, q.nombre, "avatar xl")}<h1 class="title">Hola, ${esc(first(q.nombre))}</h1>
+            ${missingCv ? `<p class="muted">Esto es lo que ya sabemos de ti</p>` : `<div class="sum-ok">Tenemos tu información completa</div>`}</div>
+          <div class="sum-list">${rows.map(([k, v]) => Array.isArray(v)
+            // topics as pills under their label: a list of tags reads better than one long line
+            ? `<div class="sum-row tags"><span class="k">${esc(k)}</span><span class="v">${v.map((t) => `<span class="sum-tag">${esc(t)}</span>`).join("")}</span></div>`
+            : `<div class="sum-row"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`).join("")}</div>
           ${missingCv
             ? `<div class="sum-miss ${o.cv ? "ok" : ""}" id="miss">
                  <div><b>${o.cv ? "CV añadido" : "Nos falta tu CV"}</b><span>${o.cv ? "Con él afinamos a quién escribir." : "Solo vemos 2 de tus puestos. Con el CV afinamos a quién escribir."}</span></div>
                  <button class="key sm" type="button" id="cv">${o.cv ? CHECK + " Listo" : "Subir CV"}</button>
                </div>`
-            : `<div class="sum-ok">Tenemos tu información completa</div>`}
+            : ""}
           <p class="sum-src">${esc(srcLine)}</p>
         </div>
         <div class="actions one onb-act">
