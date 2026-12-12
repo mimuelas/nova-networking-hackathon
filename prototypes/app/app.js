@@ -460,15 +460,14 @@
       <section class="view gen">
         <div class="gen-in">
           <h1 class="title">Conectando tus herramientas</h1>
-          <div class="loader" role="progressbar" aria-label="Progreso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="bar" style="transition-duration:${STEP}ms"></i></div>
-          <div class="tl" aria-live="polite">
+          <div class="tl" id="tlw" role="progressbar" aria-label="Progreso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="--fill:${STEP - SPIN}ms">
             <ol class="tl-list" id="tl">${TOOLS.map(([t]) => `
               <li class="tl-row"><span class="tl-ic"><i class="spin"></i>${CHECK}</span><span class="tl-t" data-done="">Conectando con ${esc(t)}…</span></li>`).join("")}
             </ol>
           </div>
         </div>
       </section>`, "connect");
-    const list = $("#tl"), rows = $$(".tl-row", list), bar = $("#bar"), pb = $(".loader");
+    const list = $("#tl"), rows = $$(".tl-row", list), pb = $("#tlw");
     let i = 0;
     const tick = () => {
       if (!document.body.contains(list)) return;
@@ -476,7 +475,7 @@
       rows[i].classList.add("now");
       list.style.transform = `translateY(${-i * ROW}px)`;
       const pct = Math.round(((i + 1) / rows.length) * 100);
-      bar.style.width = `${pct}%`; pb.setAttribute("aria-valuenow", String(pct));
+      pb.setAttribute("aria-valuenow", String(pct));
       const cur = i;
       setTimeout(() => {
         if (!document.body.contains(list)) return;
