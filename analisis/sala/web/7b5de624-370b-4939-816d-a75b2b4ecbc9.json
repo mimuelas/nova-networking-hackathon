@@ -1,0 +1,224 @@
+{
+  "id": "7b5de624-370b-4939-816d-a75b2b4ecbc9",
+  "name": "Iñaki Dellibarda",
+  "researched_at": "2026-12-12",
+  "anchors": "Iñaki Dellibarda Varela: investigador predoctoral en el Centro de Automática y Robótica (CSIC-UPM), BioRobotics Group; doctorado UPM desde marzo 2027; fundador de Tangent Scholars; Torrelodones/Madrid. Primer autor en arXiv con afiliación CAR CSIC-UPM.",
+  "personal_site": [
+    {
+      "url": "https://tangentscholars.com",
+      "summary": "Tangent Scholars: plataforma gratuita que conecta investigadores por afinidad de su trabajo ('Where curious minds meet').",
+      "evidence": "Su bio de BuilderBase y su LinkedIn la presentan como proyecto que fundó."
+    }
+  ],
+  "github": {
+    "login": "11inaki11",
+    "url": "https://github.com/11inaki11",
+    "evidence": "Nombre 'Iñaki Dellibarda'; repos POIROT y BLAME coinciden con su preprint y la web poirot-framework.com; CursoLangChain es el curso que anuncia en LinkedIn; JornadasPredoc coincide con las Jornadas Predoc del CAR.",
+    "bio": "",
+    "company": "",
+    "blog": "",
+    "public_repos": 18,
+    "followers": 2,
+    "languages": {
+      "HTML": 8,
+      "Python": 6,
+      "TypeScript": 1,
+      "CSS": 1,
+      "sin lenguaje": 2
+    },
+    "notable_repos": [
+      {
+        "name": "POIROT",
+        "url": "https://github.com/11inaki11/POIROT",
+        "language": "Python",
+        "description": "POIROT public python library (pip install poirot-framework)",
+        "stars": 3,
+        "pushed_at": "2026-10-21"
+      },
+      {
+        "name": "BLAME",
+        "url": "https://github.com/11inaki11/BLAME",
+        "language": "Python",
+        "description": "Benchmark abierto de atribución de fallos en sistemas multiagente (robótica médica CORTEX y TradingAgents).",
+        "stars": 1,
+        "pushed_at": "2026-05-08"
+      },
+      {
+        "name": "ClaudeWrapped",
+        "url": "https://github.com/11inaki11/ClaudeWrapped",
+        "language": "HTML",
+        "description": "Skill de Claude Code que genera un 'Wrapped' anual de tu uso de Claude, en local.",
+        "stars": 2,
+        "pushed_at": "2026-12-06"
+      },
+      {
+        "name": "CursoLangChain",
+        "url": "https://github.com/11inaki11/CursoLangChain",
+        "language": "HTML",
+        "description": "Curso interactivo de agentes LLM con LangChain/LangGraph donde cada ejemplo es un robot.",
+        "stars": 0,
+        "pushed_at": "2026-09-29"
+      },
+      {
+        "name": "POIROT-web",
+        "url": "https://github.com/11inaki11/POIROT-web",
+        "language": "TypeScript",
+        "description": "Web del proyecto POIROT con demos.",
+        "stars": 0,
+        "pushed_at": "2026-06-18"
+      },
+      {
+        "name": "ZebraLens",
+        "url": "https://github.com/11inaki11/ZebraLens",
+        "language": "Python",
+        "description": "IA de apoyo clínico para diagnóstico de enfermedades raras.",
+        "stars": 0,
+        "pushed_at": "2026-02-05"
+      }
+    ]
+  },
+  "publications": [
+    {
+      "title": "POIROT: Agents as their own auditors for failure attribution in large language model multi-agent systems",
+      "url": "https://arxiv.org/abs/2606.02282",
+      "date": "2026-06-01 (v2 2026-11-12)",
+      "venue": "arXiv (preprint)",
+      "summary": "Protocolo en el que los propios agentes votan qué agente causó un fallo; mejora a un evaluador LLM único. Incluye el benchmark BLAME.",
+      "evidence": "Primer autor con afiliación CAR CSIC-UPM; lo anuncia en su LinkedIn."
+    },
+    {
+      "title": "Sensorimotor Self-Recognition in Multimodal Large Language Model-Driven Robots",
+      "url": "https://arxiv.org/abs/2505.19237",
+      "date": "2025-05-25 (v2 2026-04-19)",
+      "venue": "arXiv (preprint)",
+      "summary": "LLM multimodal en un robot móvil que muestra autorreconocimiento a partir de sensores y memoria.",
+      "evidence": "Primer autor; coautores del BioRobotics Group CSIC citados en su LinkedIn."
+    },
+    {
+      "title": "Control semántico de un robot rehabilitador mediante modelos de lenguaje",
+      "url": "https://revistas.udc.gal/index.php/JA_CEA/article/view/13823",
+      "date": "2026-09-01",
+      "venue": "Jornadas de Automática n.º 47 (CEA)",
+      "summary": "Agente LLM que convierte instrucciones del clínico en planes para el robot pediátrico Discover2Walk, con capa de seguridad determinista.",
+      "evidence": "Coautor con afiliación CAR (CSIC-UPM)."
+    },
+    {
+      "title": "Embodied Artificial Cognition: Evaluating Self-Awareness in Multimodal LLMs with Robotic Sensory Integration (TFM)",
+      "url": "https://oa.upm.es/91258/1/TFM_I_L_D_V.pdf",
+      "date": "2025-09",
+      "venue": "Archivo Digital UPM (Trabajo Fin de Máster)",
+      "summary": "Tesis de máster sobre autoconciencia en LLM multimodales embebidos en un robot.",
+      "evidence": "Iniciales I.L.D.V. y tutores Rocon/Cebrián (CSIC-UPM), según el resultado de búsqueda."
+    }
+  ],
+  "talks": [
+    {
+      "title": "Retos de integrar LLMs en sistemas robóticos (sesión con MadAI)",
+      "url": "https://www.linkedin.com/company/puerta-innovacion/",
+      "date": "2026",
+      "event": "Evento en Puerta de Innovación (Ayuntamiento de Madrid)",
+      "evidence": "Mencionado en una publicación compartida en su LinkedIn (raw); no se halló página pública del evento."
+    }
+  ],
+  "projects": [
+    {
+      "name": "Tangent Scholars",
+      "url": "https://tangentscholars.com",
+      "role": "Fundador",
+      "summary": "Empareja investigadores por su trabajo y papers; briefing por match; todo en hardware propio.",
+      "evidence": "Bio BuilderBase y LinkedIn."
+    },
+    {
+      "name": "POIROT / BLAME",
+      "url": "https://poirot-framework.com",
+      "role": "Autor principal y mantenedor",
+      "summary": "Librería Python compatible con LangChain y benchmark de atribución de fallos en sistemas multiagente.",
+      "evidence": "La web del proyecto le lista como autor de correspondencia; repos en su GitHub."
+    },
+    {
+      "name": "Curso de agentes LLM para robots (LangChain/LangGraph)",
+      "url": "https://github.com/11inaki11/CursoLangChain",
+      "role": "Co-creador",
+      "summary": "Curso abierto con simulaciones y casos reales; apoyado por BioRobotics Group CSIC y Robolabo.",
+      "evidence": "Anunciado en su LinkedIn; repo en su GitHub."
+    },
+    {
+      "name": "ClaudeWrapped",
+      "url": "https://github.com/11inaki11/ClaudeWrapped",
+      "role": "autor",
+      "summary": "Skill de Claude Code tipo 'Spotify Wrapped'.",
+      "evidence": "Repo en su GitHub."
+    }
+  ],
+  "press": [],
+  "hackathons": [
+    {
+      "event": "Claude Community Madrid x Nova Talent Hackathon",
+      "url": "https://www.linkedin.com/in/inakidelli",
+      "date": "2026-12-11",
+      "result": "Participante",
+      "project": "",
+      "evidence": "Sus publicaciones en LinkedIn (raw)."
+    }
+  ],
+  "awards": [],
+  "other_profiles": [
+    {
+      "site": "POIROT project site",
+      "url": "https://poirot-framework.com",
+      "summary": "Web del framework con demos CORTEX y TradingAgents.",
+      "evidence": "Le lista como autor de correspondencia con afiliación CAR CSIC-UPM."
+    }
+  ],
+  "organizations": [
+    {
+      "name": "Centro de Automática y Robótica (CAR, CSIC-UPM) - BioRobotics Group",
+      "kind": "other",
+      "website": "https://www.car.upm-csic.es",
+      "what": "Centro mixto de investigación en robótica; grupo de exoesqueletos y neurorrehabilitación",
+      "sector": "Investigación pública",
+      "size": "",
+      "hq": "Madrid / Arganda del Rey",
+      "source_url": "https://arxiv.org/abs/2606.02282"
+    },
+    {
+      "name": "CSIC",
+      "kind": "other",
+      "website": "https://www.csic.es",
+      "what": "Consejo Superior de Investigaciones Científicas, mayor organismo público de investigación de España",
+      "sector": "Investigación",
+      "size": "Muy grande",
+      "hq": "Madrid",
+      "source_url": "https://www.csic.es"
+    },
+    {
+      "name": "Universidad Politécnica de Madrid (UPM)",
+      "kind": "university",
+      "website": "https://www.upm.es",
+      "what": "Universidad técnica pública; máster y futuro doctorado en Automática y Robótica",
+      "sector": "Educación superior",
+      "size": "Grande",
+      "hq": "Madrid",
+      "source_url": "https://oa.upm.es/91258/1/TFM_I_L_D_V.pdf"
+    },
+    {
+      "name": "Tangent Scholars",
+      "kind": "company",
+      "website": "https://tangentscholars.com",
+      "what": "Plataforma de matching entre investigadores",
+      "sector": "Software / investigación",
+      "size": "Proyecto en fase inicial",
+      "hq": "Madrid",
+      "source_url": "https://tangentscholars.com"
+    }
+  ],
+  "doubtful": [
+    {
+      "claim": "Relación con ROBOMINERS (proyecto H2020 de robots mineros liderado por el CAR), por el enlace 'robominex' de su LinkedIn",
+      "url": "https://cordis.europa.eu/article/id/125539-launch-of-robominers-project",
+      "why": "El enlace es a una página 'robominex' de LinkedIn; no se confirmó qué es ni su papel."
+    }
+  ],
+  "coverage": "rica",
+  "notes": "Sin Google Scholar ni ORCID encontrados; tangentscholars.com apenas tiene texto público; la ficha de PyPI no cargó."
+}

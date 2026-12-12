@@ -1,0 +1,193 @@
+{
+  "id": "1c3cf1f2-7810-4507-bb20-f879b998be5a",
+  "name": "Javier Milagro Caro",
+  "researched_at": "2026-12-12",
+  "anchors": "LinkedIn /in/javier-milagro-caro: «Mathematical Engineering & AI student (iMAT) @ Comillas ICAI · Founder of Rebotica»; ex jugador profesional de Call of Duty (Misfits Gaming, Team Heretics) en Miami; BuilderBase enlaza rebotica.ai y github.com/JaviMilagro; alias de esports «Vikul».",
+  "personal_site": [
+    {
+      "url": "https://rebotica.ai",
+      "summary": "Web de Rebotica: asistentes de IA para farmacias online con el nombre, imagen y catálogo de cada farmacia; asistente Lourdes en Farmacia Norte; panel de métricas; busca 5 farmacias piloto.",
+      "evidence": "Enlazada en su bio y LinkedIn; la web cita a su fundador Javier, estudiante de Ing. Matemática e IA en Madrid."
+    }
+  ],
+  "github": {
+    "login": "JaviMilagro",
+    "url": "https://github.com/JaviMilagro",
+    "evidence": "Enlazado en su bio de BuilderBase y LinkedIn; nombre «Javier Milagro Caro», bio de iMAT en ICAI; su README cuenta su etapa de esports como «Vikul».",
+    "bio": "Mathematical Engineering and Artificial Intelligence student at ICAI (Comillas)",
+    "company": "",
+    "blog": "",
+    "public_repos": 7,
+    "followers": 1,
+    "languages": {
+      "Python": 4,
+      "HTML": 1,
+      "Jupyter Notebook": 1
+    },
+    "notable_repos": [
+      {
+        "name": "asistente-farmacia-ia",
+        "url": "https://github.com/JaviMilagro/asistente-farmacia-ia",
+        "language": "Python",
+        "description": "Sin descripción (HIPÓTESIS: origen del asistente de farmacia de Rebotica).",
+        "stars": 0,
+        "pushed_at": "2026-10-03"
+      },
+      {
+        "name": "agente-estudio",
+        "url": "https://github.com/JaviMilagro/agente-estudio",
+        "language": "Python",
+        "description": "Agente RAG de estudio: transcribe apuntes a mano y diapositivas y genera preguntas de examen basadas en ellos.",
+        "stars": 0,
+        "pushed_at": "2026-09-25"
+      },
+      {
+        "name": "chinese-learning-app",
+        "url": "https://github.com/JaviMilagro/chinese-learning-app",
+        "language": "HTML",
+        "description": "App móvil para aprender chino diseñada por un pipeline multiagente (Gemini diseña, Claude revisa, un agente adversario rompe).",
+        "stars": 0,
+        "pushed_at": "2026-12-06"
+      },
+      {
+        "name": "ajustar-imagenes",
+        "url": "https://github.com/JaviMilagro/ajustar-imagenes",
+        "language": "Python",
+        "description": "App de escritorio que normaliza fotos de producto a 800x800 con superresolución opcional por IA; hecha para un usuario real.",
+        "stars": 0,
+        "pushed_at": "2026-10-03"
+      },
+      {
+        "name": "me204-final-project",
+        "url": "https://github.com/JaviMilagro/me204-final-project",
+        "language": "Jupyter Notebook",
+        "description": "Proyecto final de ME204 (LSE Summer School 2026): efecto de los impuestos al azúcar en refrescos en 4 países de la UE.",
+        "stars": 0,
+        "pushed_at": "2026-07-31"
+      }
+    ]
+  },
+  "publications": [],
+  "talks": [],
+  "projects": [
+    {
+      "name": "Rebotica / Lourdes",
+      "url": "https://rebotica.ai",
+      "role": "Fundador (ago. 2026)",
+      "summary": "Asistente de compra con Claude y tool use sobre un catálogo PrestaShop de 7.000 productos; búsqueda híbrida BM25 + embeddings con RRF, guardarraíles sanitarios (deriva al farmacéutico) y evaluación con 38 conversaciones y juez LLM. En producción en Farmacia Norte (Marbella).",
+      "evidence": "Web enlazada desde su perfil; detalle técnico de su LinkedIn."
+    }
+  ],
+  "press": [
+    {
+      "title": "Vikul announces his retirement",
+      "url": "https://breakingpoint.gg/posts/vikul-announces-his-retirement",
+      "date": "",
+      "outlet": "Breaking Point",
+      "summary": "Javier «Vikul» Milagro deja el Call of Duty competitivo tras dos años como profesional (Ultra Academy, Florida Mutineers, Miami Heretics) para volver a la universidad a estudiar matemáticas. Sin fecha visible (HIPÓTESIS: finales de 2024, al salir de Miami Heretics).",
+      "evidence": "Nombre completo y alias Vikul (el mismo de su README de GitHub); equipos de su LinkedIn."
+    },
+    {
+      "title": "Miami Heretics ¡Take My Vamos!, Spain is coming to take over the CDL",
+      "url": "https://esports.gg/news/call-of-duty/miami-heretics-take-my-vamos-spain-is-coming-to-take-over-the-cdl",
+      "date": "",
+      "outlet": "esports.gg",
+      "summary": "Artículo sobre el roster mayoritariamente español de Miami Heretics en la Call of Duty League (visto en resultados de búsqueda, no abierto).",
+      "evidence": "Salió buscando «Javier Milagro» + Heretics; coincide equipo y época, pero no se ha leído si le nombra."
+    }
+  ],
+  "hackathons": [],
+  "awards": [
+    {
+      "title": "Math Team Contest (MTC) Winner - Geometry and Algebra (Comillas ICAI)",
+      "url": "https://www.linkedin.com/in/javier-milagro-caro/",
+      "date": "2026-04",
+      "evidence": "Sección Reconocimientos de su LinkedIn (sin fuente externa)."
+    },
+    {
+      "title": "Top 6 mundial en Call of Duty profesional; ~81.295 $ en premios en 26 torneos",
+      "url": "https://www.esportsearnings.com/players/79036-vikul-javier-milagro",
+      "date": "2021-2024",
+      "evidence": "Esports Earnings: «Javier \"Vikul\" Milagro», España, Miami Heretics; el top 6 lo dice su LinkedIn."
+    }
+  ],
+  "other_profiles": [
+    {
+      "site": "Esports Earnings",
+      "url": "https://www.esportsearnings.com/players/79036-vikul-javier-milagro/team-history",
+      "summary": "Historial: TrainHard eSport (2021), Toronto Ultra Academy NA (2022), Florida Mutineers, Miami Heretics (dic. 2023-dic. 2024).",
+      "evidence": "Nombre y alias coinciden; equipos coinciden con LinkedIn (Misfits Gaming era dueño de Florida Mutineers)."
+    },
+    {
+      "site": "LinkedIn (empresa Rebotica)",
+      "url": "https://www.linkedin.com/company/rebotica-ai/",
+      "summary": "Página de empresa de Rebotica.",
+      "evidence": "Enlazada desde su perfil de LinkedIn."
+    }
+  ],
+  "organizations": [
+    {
+      "name": "Rebotica",
+      "kind": "company",
+      "website": "https://rebotica.ai",
+      "what": "Asistentes de IA para tiendas online de farmacias",
+      "sector": "Healthtech / e-commerce con IA",
+      "size": "Unipersonal, en piloto",
+      "hq": "Madrid",
+      "source_url": "https://rebotica.ai"
+    },
+    {
+      "name": "Team Heretics (Miami Heretics)",
+      "kind": "company",
+      "website": "https://teamheretics.com",
+      "what": "Club español de esports; franquicia Miami Heretics en la Call of Duty League",
+      "sector": "Esports",
+      "size": "Mediana (varios rosters internacionales)",
+      "hq": "Madrid (franquicia en Miami)",
+      "source_url": "https://www.esportsearnings.com/players/79036-vikul-javier-milagro/team-history"
+    },
+    {
+      "name": "Misfits Gaming Group (Florida Mutineers)",
+      "kind": "company",
+      "website": "https://misfitsgaming.gg",
+      "what": "Organización de esports; dueña de Florida Mutineers en la CDL, que pasó a Miami Heretics",
+      "sector": "Esports",
+      "size": "",
+      "hq": "Florida (EE. UU.)",
+      "source_url": "https://breakingpoint.gg/posts/vikul-announces-his-retirement"
+    },
+    {
+      "name": "Universidad Pontificia Comillas (ICAI)",
+      "kind": "university",
+      "website": "https://www.comillas.edu",
+      "what": "Universidad privada jesuita; ICAI es su escuela de ingeniería (grado iMAT)",
+      "sector": "Educación superior",
+      "size": "~12.000 estudiantes",
+      "hq": "Madrid",
+      "source_url": "https://www.comillas.edu"
+    },
+    {
+      "name": "London School of Economics (LSE)",
+      "kind": "university",
+      "website": "https://www.lse.ac.uk",
+      "what": "Universidad de ciencias sociales; cursó ME204 en su Summer School (2026)",
+      "sector": "Educación superior",
+      "size": "~12.000 estudiantes",
+      "hq": "Londres",
+      "source_url": "https://github.com/JaviMilagro/me204-final-project"
+    },
+    {
+      "name": "Rice University",
+      "kind": "university",
+      "website": "https://www.rice.edu",
+      "what": "Universidad privada de investigación; cursó un año de B.S. Mathematics",
+      "sector": "Educación superior",
+      "size": "~8.000 estudiantes",
+      "hq": "Houston (EE. UU.)",
+      "source_url": "https://github.com/JaviMilagro/JaviMilagro"
+    }
+  ],
+  "doubtful": [],
+  "coverage": "rica",
+  "notes": "Rebotica y Lourdes no tienen prensa indexada; no se hallaron hackathons, Kaggle ni Hugging Face. La etapa de esports está bien documentada fuera de LinkedIn."
+}

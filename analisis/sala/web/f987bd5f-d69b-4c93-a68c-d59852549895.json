@@ -1,0 +1,163 @@
+{
+  "id": "f987bd5f-d69b-4c93-a68c-d59852549895",
+  "name": "Alba Colomer Soler",
+  "researched_at": "2026-12-12",
+  "anchors": "LinkedIn alba-colomer: Software Engineer en Gestmusic (Banijay Iberia) construyendo KAI; Ilimit, AlphaOptions, Robin Travel; Ingeniería Informática UAB (2022-2026), Erasmus en Verona; equipo RecIprocA. GitHub albacolomer: nombre completo, company 'Gestmusic (Banijay)', Barcelona.",
+  "personal_site": [],
+  "github": {
+    "login": "albacolomer",
+    "url": "https://github.com/albacolomer",
+    "evidence": "Nombre 'Alba Colomer Soler', company 'Gestmusic (Banijay)' y bio 'Technical background + customer-facing skills', idéntica a su titular de LinkedIn; también commitea en el repo del equipo RecIprocA (madel-04/Reciproca).",
+    "bio": "Software Engineer · Passionate about product, AI & UX · Technical background + customer-facing skills",
+    "company": "Gestmusic (Banijay)",
+    "blog": "",
+    "public_repos": 8,
+    "followers": 0,
+    "languages": {
+      "TypeScript": 3,
+      "Python": 1,
+      "Dart": 1,
+      "HTML": 1
+    },
+    "notable_repos": [
+      {
+        "name": "Crosscheck",
+        "url": "https://github.com/albacolomer/Crosscheck",
+        "language": "TypeScript",
+        "description": "Copiloto de fact-checking en directo para periodistas (OpenAI Realtime + Tavily), hecho en 4 h por un equipo de 5 en el hackathon OpenAI DevDay Exchange Barcelona (nov 2026).",
+        "stars": 0,
+        "pushed_at": "2026-12-01"
+      },
+      {
+        "name": "SomLocal",
+        "url": "https://github.com/albacolomer/SomLocal",
+        "language": "Dart",
+        "description": "TFG en Ingeniería Informática (UAB), nota 9,4: app Flutter que conecta comercios locales, compradores y asociaciones de comerciantes.",
+        "stars": 0,
+        "pushed_at": "2026-11-26"
+      },
+      {
+        "name": "prosperAI-podcast-generator",
+        "url": "https://github.com/albacolomer/prosperAI-podcast-generator",
+        "language": "TypeScript",
+        "description": "ProsperPod: podcast de noticias personalizado con IA, con verificación contra fuentes para evitar alucinaciones.",
+        "stars": 0,
+        "pushed_at": "2026-11-26"
+      },
+      {
+        "name": "pretty-strong",
+        "url": "https://github.com/albacolomer/pretty-strong",
+        "language": "TypeScript",
+        "description": "Gym tracker para entrenamiento híbrido (fuerza, HYROX, carrera), iPhone + web (prettystrong.vercel.app).",
+        "stars": 0,
+        "pushed_at": "2026-11-30"
+      },
+      {
+        "name": "index_TFG",
+        "url": "https://github.com/albacolomer/index_TFG",
+        "language": "HTML",
+        "description": "Web del TFG Som Local (resumen, informes, prototipo Figma, vídeos).",
+        "stars": 0,
+        "pushed_at": "2026-11-26"
+      }
+    ]
+  },
+  "publications": [],
+  "talks": [],
+  "projects": [
+    {
+      "name": "Som Local (TFG)",
+      "url": "https://github.com/albacolomer/SomLocal",
+      "role": "Autora",
+      "summary": "App móvil con cuatro roles (compradores, comercios, asociaciones, admin) para digitalizar el comercio local; nota 9,4/10 en la UAB.",
+      "evidence": "Repo en su cuenta confirmada; UAB coincide con LinkedIn."
+    },
+    {
+      "name": "KAI (Gestmusic + Amplify)",
+      "url": "https://theiabm.org/?p=529807",
+      "role": "Software Engineer (según LinkedIn)",
+      "summary": "Herramienta de IA que indexa material bruto y monta historias por prompts hasta el timeline de edición; lanzada en ene 2026, pruebas en IBC 2026.",
+      "evidence": "Su LinkedIn dice 'Building KAI, an AI-powered platform that transforms raw footage...' en Gestmusic; la nota de prensa no la nombra."
+    },
+    {
+      "name": "Talent Universe / Reciproca (hackathon Claude x Nova)",
+      "url": "https://github.com/madel-04/Reciproca",
+      "role": "Contribuidora",
+      "summary": "Describes un objetivo profesional; Claude detecta huecos, busca gente que resolvió lo mismo y propone camino caliente por tu red e intro.",
+      "evidence": "albacolomer figura como contribuidora del repo del equipo RecIprocA."
+    }
+  ],
+  "press": [],
+  "hackathons": [
+    {
+      "event": "OpenAI DevDay Exchange Barcelona hackathon",
+      "url": "https://github.com/albacolomer/Crosscheck",
+      "date": "2026-11",
+      "result": "No consta",
+      "project": "Crosscheck (demo: https://www.youtube.com/watch?v=Zb3NJbo-pWo)",
+      "evidence": "README del repo en su cuenta confirmada."
+    },
+    {
+      "event": "Claude Community x Nova Hackathon (Madrid)",
+      "url": "https://github.com/madel-04/Reciproca",
+      "date": "2026-12",
+      "result": "En curso",
+      "project": "Talent Universe (equipo RecIprocA)",
+      "evidence": "Contribuidora del repo; post de LinkedIn sobre el hackathon."
+    }
+  ],
+  "awards": [],
+  "other_profiles": [
+    {
+      "site": "GitHub (cuenta antigua de la UAB)",
+      "url": "https://github.com/NIU1665391",
+      "summary": "Cuenta de 2022 con prácticas de primer curso (3 repos).",
+      "evidence": "Nombre 'Alba Colomer Soler'; el login es un NIU (número de estudiante UAB) y se creó en oct 2022, al empezar su grado en la UAB."
+    }
+  ],
+  "organizations": [
+    {
+      "name": "Gestmusic (Banijay Iberia)",
+      "kind": "company",
+      "website": "https://www.gestmusic.es",
+      "what": "Productora de entretenimiento TV del grupo Banijay; impulsa KAI, herramienta de IA para producción.",
+      "sector": "Audiovisual / media",
+      "size": "Mediana (Banijay es grande, ~5.000+ global)",
+      "hq": "Barcelona",
+      "source_url": "https://www.panoramaaudiovisual.com/en/2026/01/20/ia-gestionar-grandes-producciones-entretenimiento-kai-iniciativa-gestmusic-amplify/"
+    },
+    {
+      "name": "Ilimit Comunicacions",
+      "kind": "company",
+      "website": "https://www.ilimit.com",
+      "what": "Proveedor de cloud gestionado, hosting y servicios TI (1995), con datacenter propio y +1.000 clientes.",
+      "sector": "Cloud / servicios TI",
+      "size": "Pequeña-mediana",
+      "hq": "Terrassa (Barcelona)",
+      "source_url": "https://www.ilimit.com/en/qui-som"
+    },
+    {
+      "name": "Universitat Autònoma de Barcelona",
+      "kind": "university",
+      "website": "https://www.uab.cat",
+      "what": "Universidad pública; Grado en Ingeniería Informática (2022-2026).",
+      "sector": "Educación superior",
+      "size": "Grande (~40.000 estudiantes)",
+      "hq": "Bellaterra (Barcelona)",
+      "source_url": "https://www.uab.cat"
+    },
+    {
+      "name": "Università degli Studi di Verona",
+      "kind": "university",
+      "website": "https://www.univr.it",
+      "what": "Universidad pública italiana; Erasmus en Computer Science (2026).",
+      "sector": "Educación superior",
+      "size": "Grande (~27.000 estudiantes)",
+      "hq": "Verona, Italia",
+      "source_url": "https://www.univr.it"
+    }
+  ],
+  "doubtful": [],
+  "coverage": "media",
+  "notes": "Sin web personal activa (la GitHub Page del TFG da 404), publicaciones ni prensa con su nombre; búsquedas de nombre devuelven a una arquitecta homónima de Olot (no es ella). AlphaOptions y Robin Travel no aparecen en la web."
+}

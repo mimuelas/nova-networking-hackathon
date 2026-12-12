@@ -1,0 +1,205 @@
+{
+  "id": "a9911e5e-4186-427c-8454-adda6e894c9e",
+  "name": "Salome Shioshvili",
+  "researched_at": "2026-12-12",
+  "anchors": "LinkedIn salome-shioshvili: 'CS & AI @ IE University | GDG President | Hackathon builder | Cala Comet'; Bachelor CS & AI en IE School of Science and Technology (2024-2028); presidenta GDG IE University, VP IE Big Data & AI Club, Notion Campus Leader, intern en Artspace, TBC Tech School; georgiana, Madrid; equipo RecIprocA. GitHub salomeshioshvili tiene fork del repo del equipo (Reciproca).",
+  "personal_site": [
+    {
+      "url": "https://salomeshioshvili.github.io/my-portfolio/",
+      "summary": "Portfolio (React + Vite) en GitHub Pages; solo muestra nombre y 'CS & AI Student' sin JS.",
+      "evidence": "Publicado desde su repo my-portfolio en la cuenta confirmada."
+    }
+  ],
+  "github": {
+    "login": "salomeshioshvili",
+    "url": "https://github.com/salomeshioshvili",
+    "evidence": "Nombre completo; tiene fork del repo del equipo RecIprocA (madel-04/Reciproca, del que es contribuidora) y proyectos de la IE (food-radar raspa IE Connects; asignaturas SDD de IE BCSAI).",
+    "bio": "",
+    "company": "",
+    "blog": "",
+    "public_repos": 39,
+    "followers": 15,
+    "languages": {
+      "Python": 8,
+      "JavaScript": 7,
+      "TypeScript": 3,
+      "C#": 2,
+      "HTML": 1,
+      "PHP": 1,
+      "Svelte": 1,
+      "C++": 1,
+      "C": 1
+    },
+    "notable_repos": [
+      {
+        "name": "ghosts_of_wikipedia",
+        "url": "https://github.com/salomeshioshvili/ghosts_of_wikipedia",
+        "language": "Python",
+        "description": "Ghosts of Wikipedia: recupera frases borradas de 19.742 artículos finlandeses con system versioning de MariaDB y vectores EmbeddingGemma; reto 'Wikipedia Through Time' de MariaDB en Junction 2026.",
+        "stars": 1,
+        "pushed_at": "2026-11-20"
+      },
+      {
+        "name": "HackJournal",
+        "url": "https://github.com/salomeshioshvili/HackJournal",
+        "language": "Python",
+        "description": "Tracker personal de hackathons (deadlines, proyectos, compañeros, insights), desplegado en Azure; asignatura de diseño de software.",
+        "stars": 0,
+        "pushed_at": "2026-11-24"
+      },
+      {
+        "name": "SleepInbox",
+        "url": "https://github.com/salomeshioshvili/SleepInbox",
+        "language": "Python",
+        "description": "Captura de pensamientos nocturnos por voz con placa Tuya T5AI-CORE y nota matinal en Telegram (proyecto de hackathon).",
+        "stars": 0,
+        "pushed_at": "2026-07-25"
+      },
+      {
+        "name": "CAPTCHAVision",
+        "url": "https://github.com/salomeshioshvili/CAPTCHAVision",
+        "language": "Python",
+        "description": "CNNs para resolver CAPTCHAs de texto y reCAPTCHA v2 (equipo de 4).",
+        "stars": 0,
+        "pushed_at": "2026-05-03"
+      },
+      {
+        "name": "my-text-editor",
+        "url": "https://github.com/salomeshioshvili/my-text-editor",
+        "language": "C",
+        "description": "Editor de texto de terminal en C desde cero.",
+        "stars": 0,
+        "pushed_at": "2025-05-22"
+      },
+      {
+        "name": "booking-agent",
+        "url": "https://github.com/salomeshioshvili/booking-agent",
+        "language": "JavaScript",
+        "description": "App de reservas con chatbot conversacional y dashboard admin (React, FastAPI, SQLite).",
+        "stars": 0,
+        "pushed_at": "2026-02-05"
+      },
+      {
+        "name": "my-portfolio",
+        "url": "https://github.com/salomeshioshvili/my-portfolio",
+        "language": "JavaScript",
+        "description": "Portfolio personal (React + Vite).",
+        "stars": 1,
+        "pushed_at": "2026-12-02"
+      }
+    ]
+  },
+  "publications": [],
+  "talks": [],
+  "projects": [
+    {
+      "name": "Talent Universe / Reciproca (hackathon Claude x Nova)",
+      "url": "https://github.com/madel-04/Reciproca",
+      "role": "Contribuidora",
+      "summary": "Networking basado en lo que puedes aportar, con caminos calientes por tu red.",
+      "evidence": "Contribuidora del repo y fork en su cuenta."
+    },
+    {
+      "name": "Siesta: Listen, Look, Send (EDTH Paris 2026)",
+      "url": "https://github.com/salomeshioshvili/EU_DEFENSE_HACKATON",
+      "role": "P2, tracking del reto 6",
+      "summary": "Detección y seguimiento de drones por vídeo y audio (RF-DETR, AudioSet) para el track de Axelera.",
+      "evidence": "README del repo (fork de TheAleZap) la lista como 'Salo, p2-track'; es contribuidora."
+    }
+  ],
+  "press": [],
+  "hackathons": [
+    {
+      "event": "Junction 2026 (reto MariaDB 'Wikipedia Through Time')",
+      "url": "https://github.com/salomeshioshvili/ghosts_of_wikipedia",
+      "date": "2026-11",
+      "result": "No consta",
+      "project": "Ghosts of Wikipedia",
+      "evidence": "Repo propio cuyo README dice 'Built at Junction 2026'."
+    },
+    {
+      "event": "European Defence Tech Hackathon (EDTH) Paris 2026",
+      "url": "https://github.com/salomeshioshvili/EU_DEFENSE_HACKATON",
+      "date": "2026-11-21",
+      "result": "No consta",
+      "project": "Siesta (drones, retos 6 y 9)",
+      "evidence": "Contribuidora; listada en el equipo del README."
+    },
+    {
+      "event": "Build with AI Hackathon: GDG x IE University",
+      "url": "https://gdg.community.dev/events/details/google-gdg-on-campus-ie-university-madrid-spain-presents-build-with-ai-hackathon-gdg-x-ie-university/",
+      "date": "2025-03-25",
+      "result": "Organizadora",
+      "project": "Torneo de agentes de RL (equipos entrenan un agente tirador)",
+      "evidence": "La página del evento la lista como organizadora; ella es del GDG IE University."
+    },
+    {
+      "event": "Claude Community x Nova Hackathon (Madrid)",
+      "url": "https://github.com/madel-04/Reciproca",
+      "date": "2026-12",
+      "result": "En curso",
+      "project": "Talent Universe (equipo RecIprocA)",
+      "evidence": "Contribuidora del repo."
+    }
+  ],
+  "awards": [],
+  "other_profiles": [
+    {
+      "site": "GDG on Campus IE University (event page)",
+      "url": "https://gdg.community.dev/events/details/google-gdg-on-campus-ie-university-madrid-spain-presents-build-with-ai-hackathon-gdg-x-ie-university/",
+      "summary": "Aparece en el equipo organizador del capítulo.",
+      "evidence": "Nombre y capítulo coinciden con su LinkedIn (GDG IE University)."
+    }
+  ],
+  "organizations": [
+    {
+      "name": "IE School of Science and Technology (IE University)",
+      "kind": "university",
+      "website": "https://www.ie.edu/school-science-technology/",
+      "what": "Escuela de ciencia y tecnología de IE University; Bachelor en Computer Science & AI.",
+      "sector": "Educación superior",
+      "size": "IE University ~10.000 estudiantes",
+      "hq": "Madrid / Segovia",
+      "source_url": "https://www.ie.edu/school-science-technology/"
+    },
+    {
+      "name": "Google Developer Group on Campus IE University",
+      "kind": "other",
+      "website": "https://gdg.community.dev",
+      "what": "Club estudiantil de desarrolladores apoyado por Google; organiza hackathons y talleres. Ella es presidenta.",
+      "sector": "Comunidad tech",
+      "size": "Club universitario",
+      "hq": "Madrid",
+      "source_url": "https://gdg.community.dev/events/details/google-gdg-on-campus-ie-university-madrid-spain-presents-build-with-ai-hackathon-gdg-x-ie-university/"
+    },
+    {
+      "name": "Notion",
+      "kind": "company",
+      "website": "https://www.notion.so",
+      "what": "Software de productividad y documentación; programa Campus Leader.",
+      "sector": "SaaS productividad",
+      "size": "Grande (~1.000+)",
+      "hq": "San Francisco",
+      "source_url": "https://www.notion.so"
+    },
+    {
+      "name": "TBC (TBC Tech School)",
+      "kind": "company",
+      "website": "https://www.tbcbank.ge",
+      "what": "Banco georgiano con escuela tecnológica (TBC Tech School); asistente del curso 'Introduction to AI'.",
+      "sector": "Banca / educación tech",
+      "size": "Grande (TBC Bank Group)",
+      "hq": "Tiflis, Georgia",
+      "source_url": "https://www.tbcbank.ge"
+    }
+  ],
+  "doubtful": [
+    {
+      "claim": "'Cala Comet' del titular: posible programa de Cala AI (Barcelona, startup de IA del fundador de Vilynx)",
+      "url": "https://www.jobfluent.com/company/cala",
+      "why": "Su LinkedIn enlaza la página de empresa cala-ai, pero no se encontró qué es 'Comet' ni su papel."
+    }
+  ],
+  "coverage": "rica",
+  "notes": "GitHub muy activo (26 repos propios). No hay prensa ni publicaciones con su nombre; la búsqueda de nombre devuelve a homónimas georgianas. Artspace sin ficha localizable."
+}

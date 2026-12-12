@@ -1,0 +1,179 @@
+{
+  "id": "c0886d30-5d7d-42c3-8054-339caa5a9c4a",
+  "name": "Ernesto Contreras Alarcón",
+  "researched_at": "2026-12-12",
+  "anchors": "LinkedIn: «AI Engineer | RAG & agentic systems | Python · OpenAI API · Azure | First-Class Honours BSc», Madrid; York St John University; bio BuilderBase con prácticas en Universidad CEU Cardenal Herrera y portfolio ernesto2604.github.io.",
+  "personal_site": [
+    {
+      "url": "https://ernesto2604.github.io",
+      "summary": "Portfolio: AI Engineer en Madrid; proyectos Ring TelemetryOps, Hybrid RAG API y WakeMap; prácticas de AI Software Developer en el departamento de innovación TI del CEU (feb-jun 2025): tutor IA con datos de Snowflake y OpenAI en Azure, probado con ~20 usuarios; BSc (Hons) Software Engineering York St John (First Class, 74,5 %); DAM en CEU Cardenal Herrera; certificado Hugging Face AI Agents Course.",
+      "evidence": "Enlazado en su bio de BuilderBase; enlaza a su LinkedIn y a github.com/ernesto2604."
+    }
+  ],
+  "github": {
+    "login": "ernesto2604",
+    "url": "https://github.com/ernesto2604",
+    "evidence": "Enlazado desde su portfolio; nombre completo en el perfil; el repo claudeHackathon es de este hackathon (creado 11/12/2026).",
+    "bio": "🎓 Software Engineering Graduate | DAM Graduate. 💻 Java • React • Python • SQL. 🤖 AI & Automation. 🔍 Seeking opportunities. 🛡️ AI & Cybersecurity enthusiast",
+    "company": "",
+    "blog": "",
+    "public_repos": 11,
+    "followers": 0,
+    "languages": {
+      "Python": 3,
+      "TypeScript": 2,
+      "Dart": 2,
+      "JavaScript": 1,
+      "Go": 1
+    },
+    "notable_repos": [
+      {
+        "name": "ring-telemetryops",
+        "url": "https://github.com/ernesto2604/ring-telemetryops",
+        "language": "Python",
+        "description": "Autonomous diagnostic & remediation agent for Ring cameras: OpenCV telemetry, Ring-informed knowledge base and Amazon Bedrock (Claude Haiku 4.5).",
+        "stars": 0,
+        "pushed_at": "2026-10-23T18:07:55Z"
+      },
+      {
+        "name": "hybrid-rag-api",
+        "url": "https://github.com/ernesto2604/hybrid-rag-api",
+        "language": "Python",
+        "description": "Production-ready Hybrid RAG API built from scratch with FastAPI, pgvector, and Gemini.",
+        "stars": 0,
+        "pushed_at": "2026-11-06T23:03:34Z"
+      },
+      {
+        "name": "claudeHackathon",
+        "url": "https://github.com/ernesto2604/claudeHackathon",
+        "language": "JavaScript",
+        "description": "",
+        "stars": 0,
+        "pushed_at": "2026-12-12T01:10:59Z"
+      },
+      {
+        "name": "AI_surveillance_hub",
+        "url": "https://github.com/ernesto2604/AI_surveillance_hub",
+        "language": "Python",
+        "description": "An automated object detection system using YOLOv8, Raspberry Pi, and Arduino. Features real-time Telegram alerts and centralized CSV logging via a Flask backend.",
+        "stars": 0,
+        "pushed_at": "2026-02-12T19:08:11Z"
+      },
+      {
+        "name": "secure-auth-go",
+        "url": "https://github.com/ernesto2604/secure-auth-go",
+        "language": "Go",
+        "description": "Secure authentication backend in Go with SQLite, featuring password hashing, token-based sessions, and secure middleware",
+        "stars": 0,
+        "pushed_at": "2026-02-12T18:42:32Z"
+      },
+      {
+        "name": "wakeMap_submission",
+        "url": "https://github.com/ernesto2604/wakeMap_submission",
+        "language": "Dart",
+        "description": "",
+        "stars": 0,
+        "pushed_at": "2026-05-23T23:57:57Z"
+      }
+    ]
+  },
+  "publications": [],
+  "talks": [],
+  "projects": [
+    {
+      "name": "Ring TelemetryOps",
+      "url": "https://github.com/ernesto2604/ring-telemetryops",
+      "role": "Autor",
+      "summary": "Agente autónomo de diagnóstico y gemelo digital para timbres Ring: métricas OpenCV, base de conocimiento y razonamiento multimodal con Claude Haiku 4.5 en Amazon Bedrock, FastAPI.",
+      "evidence": "Repo en su GitHub; lo cita en su bio y portfolio."
+    },
+    {
+      "name": "Hybrid RAG API",
+      "url": "https://github.com/ernesto2604/hybrid-rag-api",
+      "role": "Autor",
+      "summary": "API RAG híbrida con FastAPI, PostgreSQL/pgvector (HNSW, GIN, RRF) y Gemini; ingesta y troceado de PDFs.",
+      "evidence": "Repo en su GitHub; citado en bio y portfolio."
+    },
+    {
+      "name": "WakeMap",
+      "url": "https://github.com/ernesto2604/wakeMap_submission",
+      "role": "Autor (prototipo de TFG)",
+      "summary": "App Flutter de alarmas por geolocalización y guía de viaje con IA (Gemini vía backend Node.js); prototipo de su trabajo de fin de grado.",
+      "evidence": "Repo en su GitHub y listado en su portfolio."
+    },
+    {
+      "name": "AI Surveillance Hub",
+      "url": "https://github.com/ernesto2604/AI_surveillance_hub",
+      "role": "Autor",
+      "summary": "Sistema IoT: Arduino + Raspberry Pi con YOLOv8, alertas por Telegram y panel Flask.",
+      "evidence": "Repo en su GitHub."
+    },
+    {
+      "name": "Tutor IA personalizado (prácticas CEU)",
+      "url": "https://ernesto2604.github.io",
+      "role": "AI Software Developer Intern",
+      "summary": "Tutor con OpenAI API y Agents SDK, salida JSON estructurada, memoria conversacional en Azure y datos de alumnos desde Snowflake.",
+      "evidence": "Descrito en su portfolio y en su bio de BuilderBase/LinkedIn."
+    }
+  ],
+  "press": [],
+  "hackathons": [
+    {
+      "event": "Build, Ship, Shape: Amazon Developer Hackathon 2026 (track Ring + mini retos AWS Builder y Open Source)",
+      "url": "https://github.com/ernesto2604/ring-telemetryops",
+      "date": "2026",
+      "result": "No consta",
+      "project": "Ring TelemetryOps",
+      "evidence": "El README de su repo dice que se desarrolló para ese hackathon. No se encontró su página de Devpost."
+    },
+    {
+      "event": "Claude Community × Nova Hackathon, Madrid",
+      "url": "https://github.com/ernesto2604/claudeHackathon",
+      "date": "2026-12-11",
+      "result": "En curso",
+      "project": "«Retos de 2 horas» (repo claudeHackathon)",
+      "evidence": "Repo en su GitHub creado el 11/12/2026 con el README del reto; él lo anuncia en LinkedIn como su primer hackathon."
+    }
+  ],
+  "awards": [
+    {
+      "title": "BSc (Hons) Software Engineering con First Class Honours, York St John University",
+      "url": "https://ernesto2604.github.io",
+      "date": "2026-11-18",
+      "evidence": "Portfolio y su post de graduación en LinkedIn."
+    }
+  ],
+  "other_profiles": [
+    {
+      "site": "GitHub (cuenta secundaria)",
+      "url": "https://github.com/ErnestoContrerasAlarcon",
+      "summary": "4 repos (vision_ai, WakeMap, tiendaOnline, f1Project: análisis de radio de F1 con Whisper + NLP, FastAPI + React).",
+      "evidence": "Nombre completo idéntico y repo WakeMap, el mismo proyecto que su cuenta principal."
+    }
+  ],
+  "organizations": [
+    {
+      "name": "York St John University",
+      "kind": "university",
+      "website": "https://www.yorksj.ac.uk",
+      "what": "Universidad pública en York (Reino Unido), establecida en 1841, estatus universitario en 2006.",
+      "sector": "Educación superior",
+      "size": "",
+      "hq": "York, Reino Unido",
+      "source_url": "https://en.wikipedia.org/wiki/York_St_John_University"
+    },
+    {
+      "name": "Universidad CEU Cardenal Herrera",
+      "kind": "university",
+      "website": "https://www.uchceu.es",
+      "what": "Universidad privada de la Fundación CEU en la Comunidad Valenciana; hizo allí el DAM y las prácticas de IA en el departamento de innovación TI.",
+      "sector": "Educación superior",
+      "size": "",
+      "hq": "Valencia (Alfara del Patriarca)",
+      "source_url": "https://en.wikipedia.org/wiki/CEU_Cardinal_Herrera_University"
+    }
+  ],
+  "doubtful": [],
+  "coverage": "media",
+  "notes": "Sin publicaciones, charlas ni prensa. No se encontró su Devpost ni resultado del hackathon de Amazon; Hugging Face sin comprobar. Perfil junior con huella casi toda en GitHub y portfolio."
+}

@@ -1,0 +1,212 @@
+{
+  "id": "046e3b47-1f83-4a64-951f-6cd6bfd143fe",
+  "name": "Jaime González Casero",
+  "researched_at": "2026-12-12",
+  "anchors": "LinkedIn: «Forward Deployed Engineer @A&M | Fintech & Core Banking», Madrid; Alvarez & Marsal (AI Lab); antes CaixaBank Tech, Julius Baer (vía UST), SS&C, Reale, Vodafone; Ingeniero Informático y Matemático (URJC), máster en Ciencias Actuariales y Financieras (URJC).",
+  "personal_site": [],
+  "github": {
+    "login": "dejaimenpax",
+    "url": "https://github.com/dejaimenpax",
+    "evidence": "Nombre completo en el perfil, company «Alvarez & Marsal», README con la misma trayectoria (CaixaBank Tech, Julius Baer vía UST, SS&C, Reale, Vodafone) y enlace a su LinkedIn /in/jaime-gonzalez-casero.",
+    "bio": "AI Forward-Deployed Engineer at Alvarez & Marsal · Computer Engineer & Mathematician · LLM systems, RAG and quantitative finance",
+    "company": "Alvarez & Marsal",
+    "blog": "",
+    "public_repos": 5,
+    "followers": 0,
+    "languages": {
+      "Python": 2,
+      "TypeScript": 1,
+      "JavaScript": 1
+    },
+    "notable_repos": [
+      {
+        "name": "spanish-insurance-law-rag",
+        "url": "https://github.com/dejaimenpax/spanish-insurance-law-rag",
+        "language": "Python",
+        "description": "RAG over Spanish insurance law (BOE consolidated texts): hybrid retrieval, article-level citations and Claude-generated answers, with an evaluation suite and one-command Docker deployment.",
+        "stars": 0,
+        "pushed_at": "2026-12-10T22:02:48Z"
+      },
+      {
+        "name": "matemapi",
+        "url": "https://github.com/dejaimenpax/matemapi",
+        "language": "JavaScript",
+        "description": "Full-stack maths practice platform for primary school (React, Express, MongoDB, JWT roles). Computer Engineering final-year project, URJC.",
+        "stars": 0,
+        "pushed_at": "2026-12-10T21:33:29Z"
+      },
+      {
+        "name": "TFGGrobnerJaime",
+        "url": "https://github.com/dejaimenpax/TFGGrobnerJaime",
+        "language": "Python",
+        "description": "Buchberger's algorithm and reduced Gröbner bases from scratch in Python, applied to graph colouring and timetabling. Mathematics final-year project, URJC.",
+        "stars": 0,
+        "pushed_at": "2026-12-10T21:23:45Z"
+      },
+      {
+        "name": "hackathon-app",
+        "url": "https://github.com/dejaimenpax/hackathon-app",
+        "language": "TypeScript",
+        "description": "Hackathon project (working name)",
+        "stars": 0,
+        "pushed_at": "2026-12-12T14:17:34Z"
+      }
+    ]
+  },
+  "publications": [],
+  "talks": [
+    {
+      "title": "Presentación de una línea de su TFM: ajuste de las proyecciones de población del INE a la realidad",
+      "url": "https://www.linkedin.com/in/jaime-gonzalez-casero/",
+      "date": "2026-07",
+      "event": "Conferencia sobre economía de la longevidad y reto demográfico (nombre no identificado)",
+      "evidence": "Solo su propio post de LinkedIn (hace ~5 meses); no se encontró la página del evento."
+    }
+  ],
+  "projects": [
+    {
+      "name": "spanish-insurance-law-rag",
+      "url": "https://github.com/dejaimenpax/spanish-insurance-law-rag",
+      "role": "Autor",
+      "summary": "RAG sobre la ley de seguros española (textos consolidados del BOE): recuperación híbrida + reranking (MRR 0,76 a 0,91 en 177 preguntas), citas por artículo, abstención, respuestas con Claude, CI y despliegue Docker.",
+      "evidence": "Repo destacado en su README de GitHub."
+    },
+    {
+      "name": "matemapi",
+      "url": "https://github.com/dejaimenpax/matemapi",
+      "role": "Autor (TFG Ingeniería Informática, URJC)",
+      "summary": "Plataforma full-stack de práctica de matemáticas para primaria (React, Express, MongoDB, roles JWT), 30 PRs en un año.",
+      "evidence": "Repo en su GitHub."
+    },
+    {
+      "name": "TFGGrobnerJaime",
+      "url": "https://github.com/dejaimenpax/TFGGrobnerJaime",
+      "role": "Autor (TFG Matemáticas, URJC)",
+      "summary": "Algoritmo de Buchberger y bases de Gröbner reducidas desde cero en Python, aplicados a coloreado de grafos y horarios.",
+      "evidence": "Repo en su GitHub."
+    },
+    {
+      "name": "Plataforma multiagente en CaixaBank Tech",
+      "url": "https://github.com/dejaimenpax/dejaimenpax",
+      "role": "Diseñador y desarrollador",
+      "summary": "Framework de orquestación en Python (hexagonal, Kafka, Redis), gobernanza de LLMs con Apigee y observabilidad con Elastic y OpenTelemetry; ~30 % menos tiempo para integrar modelos (según su LinkedIn).",
+      "evidence": "Autodescrito en LinkedIn y bio de BuilderBase; el README de GitHub confirma la etapa en CaixaBank Tech. Sin fuente externa."
+    }
+  ],
+  "press": [],
+  "hackathons": [
+    {
+      "event": "Claude Community × Nova Hackathon, Madrid",
+      "url": "https://github.com/dejaimenpax/hackathon-app",
+      "date": "2026-12-11",
+      "result": "En curso",
+      "project": "hackathon-app (working name)",
+      "evidence": "Repo creado el 11/12/2026 en su GitHub."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Claude Certified Architect – Professional (CCAR-P), Anthropic",
+      "url": "https://www.linkedin.com/in/jaime-gonzalez-casero/",
+      "date": "2026-10",
+      "evidence": "Su post de LinkedIn (vía partnership UST-Anthropic); sin credencial pública verificada."
+    }
+  ],
+  "other_profiles": [],
+  "organizations": [
+    {
+      "name": "Alvarez & Marsal (AI Lab)",
+      "kind": "company",
+      "website": "https://www.alvarezandmarsal.com",
+      "what": "Firma global de servicios profesionales (reestructuraciones, mejora de resultados); su AI Lab de ingeniería IA forward-deployed para EMEA arranca desde Madrid.",
+      "sector": "Consultoría",
+      "size": "Multinacional (miles de empleados)",
+      "hq": "Nueva York (AI Lab: Madrid)",
+      "source_url": "https://careers.alvarezandmarsal.com/jobs/18176750-ai-forward-deployed-engineer"
+    },
+    {
+      "name": "CaixaBank Tech",
+      "kind": "company",
+      "website": "https://www.caixabank.com",
+      "what": "Filial tecnológica de CaixaBank, tercer banco español por capitalización.",
+      "sector": "Banca / tecnología",
+      "size": "Grupo grande",
+      "hq": "Valencia (operaciones en Barcelona y Madrid)",
+      "source_url": "https://en.wikipedia.org/wiki/CaixaBank"
+    },
+    {
+      "name": "Julius Baer",
+      "kind": "company",
+      "website": "https://www.juliusbaer.com",
+      "what": "Grupo suizo de banca privada y gestión patrimonial; trabajó en pricing para banca privada vía UST.",
+      "sector": "Banca privada",
+      "size": "Multinacional",
+      "hq": "Zúrich",
+      "source_url": "https://en.wikipedia.org/wiki/Julius_Baer_Group"
+    },
+    {
+      "name": "UST",
+      "kind": "company",
+      "website": "https://www.ust.com",
+      "what": "Proveedor estadounidense de transformación digital y servicios TI.",
+      "sector": "Servicios TI",
+      "size": "Multinacional",
+      "hq": "Aliso Viejo (California)",
+      "source_url": "https://en.wikipedia.org/wiki/UST_(company)"
+    },
+    {
+      "name": "SS&C Technologies (Intralinks)",
+      "kind": "company",
+      "website": "https://www.ssctech.com",
+      "what": "Software y SaaS para servicios financieros; Intralinks es su filial de colaboración y transacciones.",
+      "sector": "Fintech",
+      "size": "Multinacional",
+      "hq": "Windsor (Connecticut)",
+      "source_url": "https://en.wikipedia.org/wiki/SS%26C_Technologies"
+    },
+    {
+      "name": "Reale Seguros",
+      "kind": "company",
+      "website": "https://www.reale.es",
+      "what": "Aseguradora española (auto, hogar, vida, salud), del grupo Reale Mutua.",
+      "sector": "Seguros",
+      "size": "",
+      "hq": "",
+      "source_url": "https://www.reale.es"
+    },
+    {
+      "name": "Vodafone España",
+      "kind": "company",
+      "website": "https://www.vodafone.es",
+      "what": "Operadora de telecomunicaciones; desde 2024 propiedad de Zegona. Su primer empleo.",
+      "sector": "Telecomunicaciones",
+      "size": "Grande",
+      "hq": "Madrid",
+      "source_url": "https://en.wikipedia.org/wiki/Vodafone_Espa%C3%B1a"
+    },
+    {
+      "name": "Universidad Rey Juan Carlos (URJC)",
+      "kind": "university",
+      "website": "https://www.urjc.es",
+      "what": "Universidad pública del sur de la Comunidad de Madrid; doble grado Informática + Matemáticas y máster actuarial.",
+      "sector": "Educación superior",
+      "size": "",
+      "hq": "Móstoles y otros campus (Madrid)",
+      "source_url": "https://en.wikipedia.org/wiki/King_Juan_Carlos_University"
+    }
+  ],
+  "doubtful": [
+    {
+      "claim": "Doctorado en nowcasting de estrés en mercados financieros",
+      "url": "https://github.com/dejaimenpax/dejaimenpax",
+      "why": "Solo lo dice su README; no se encontró programa ni universidad."
+    },
+    {
+      "claim": "Cuenta de GitHub jaimegonzalezc (Cloud Security Engineer en Plain Concepts)",
+      "url": "https://github.com/jaimegonzalezc",
+      "why": "Otra persona con nombre parecido; empleador distinto."
+    }
+  ],
+  "coverage": "media",
+  "notes": "Sin web personal, artículos ni prensa. No se encontró la conferencia actuarial donde presentó ni su TFM publicado."
+}

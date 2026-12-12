@@ -1,0 +1,35 @@
+{
+  "id": "d22cce5c-c5fb-46a2-a64c-399770f64b11",
+  "name": "Juan González Magdalena",
+  "researched_at": "2026-12-12",
+  "anchors": "LinkedIn: Senior AI & Data Science Consultant en Management Solutions (Madrid, I+D); antes GRASP Global (Lille, 2022) y Digitel TS (Valladolid, 2021-22); doble grado Informática + Estadística en la Universidad de Valladolid; máster en Comillas; certificación Claude Certified Architect.",
+  "personal_site": [],
+  "github": null,
+  "publications": [
+    {"title": "Resultados de prácticas en GRASP (pipeline KBIN-GRASP, absorción y radiancia TOA) presentados en AGU Fall Meeting 2022", "url": "https://www.linkedin.com/in/juan-gonzalez-magdalena/", "date": "2022-12", "venue": "AGU Fall Meeting 2022, Chicago", "summary": "Él lo declara en LinkedIn y en su bio; no se encontró el abstract ni consta si figura como autor.", "evidence": "Solo su propio perfil; búsquedas en agu.confex.com y web sin resultado."}
+  ],
+  "talks": [],
+  "projects": [
+    {"name": "Resolver de DIDs did:ala para el Universal Resolver (W3C/DIF), con Alastria", "url": "https://www.linkedin.com/in/juan-gonzalez-magdalena/", "role": "Desarrollador en prácticas en Digitel TS", "summary": "Driver de resolución de identificadores descentralizados del método did:ala (red Alastria) publicado en el Universal Resolver.", "evidence": "Lo declara en LinkedIn; el repo público existe (ver doubtful) pero no se pudo atribuir a él."}
+  ],
+  "press": [],
+  "hackathons": [
+    {"event": "HP CodeWars Barcelona 2019", "url": "https://codewarsbcn.hpcloud.hp.com/faq/", "date": "2019", "result": "Participante (reconocimiento en LinkedIn)", "project": "", "evidence": "Solo en su LinkedIn ('HPCodeWars de Barcelona 2019'); la web oficial no publica listas de participantes."},
+    {"event": "HP CodeWars, sede de León 2019", "url": "https://www.corresponsables.com/social/alumnos-espana-programacion-hp-codewars/", "date": "2019", "result": "Campeón (según LinkedIn: 'Campeón HP SCDS León 2019')", "project": "", "evidence": "Solo en su LinkedIn; el artículo confirma que hubo sede en León con equipos de Valladolid, pero no le nombra."}
+  ],
+  "awards": [],
+  "other_profiles": [],
+  "organizations": [
+    {"name": "Management Solutions", "kind": "company", "website": "https://www.managementsolutions.com", "what": "Consultora de negocio, riesgos y tecnología, sobre todo para banca y seguros.", "sector": "Consultoría", "size": "1.000-5.000 empleados (estimación de terceros)", "hq": "Madrid (Plaza Pablo Ruiz Picasso 1)", "source_url": "https://craft.co/gms-management-solutions"},
+    {"name": "GRASP SAS (GRASP Global - Space Services)", "kind": "company", "website": "", "what": "Desarrolla y explota GRASP, algoritmo de recuperación de propiedades de aerosoles y superficie a partir de teledetección; ligada al LOA de la Universidad de Lille.", "sector": "Espacio / teledetección", "size": "Pequeña", "hq": "Lezennes / Villeneuve d'Ascq (Lille), Francia", "source_url": "https://aero.und.edu/atmos/icap/_files/docs/icap-13/day-3/aerosol-retrieval-products-retrieved-from-different-satellite-observations-using-grasp-platform.pdf"},
+    {"name": "Digitel TS (Digitel On Trusted Services, S.L.U.)", "kind": "company", "website": "https://digitelts.com", "what": "Prestador cualificado de servicios de confianza eIDAS: firma electrónica, identidad digital, notarización blockchain.", "sector": "Ciberseguridad / identidad digital", "size": "Pequeña-mediana", "hq": "Valladolid, España", "source_url": "https://digitelts.com/"},
+    {"name": "Universidad de Valladolid", "kind": "university", "website": "https://www.uva.es", "what": "Universidad pública; doble grado en Ingeniería Informática y Estadística (2019-2024).", "sector": "Educación superior", "size": "Grande", "hq": "Valladolid, España", "source_url": "https://uvadoc.uva.es/bitstream/handle/10324/43381/TFM-J-41.pdf?sequence=1"},
+    {"name": "Universidad Pontificia Comillas (ICAI-ICADE)", "kind": "university", "website": "https://www.comillas.edu", "what": "Universidad privada; máster en Business Consulting (desde 2024).", "sector": "Educación superior", "size": "Mediana", "hq": "Madrid, España", "source_url": "https://repositorio.comillas.edu/xmlui/handle/11531/74701"},
+    {"name": "Alastria", "kind": "other", "website": "https://alastria.io", "what": "Consorcio español de blockchain e identidad digital (red did:ala).", "sector": "Blockchain", "size": "Asociación multisectorial", "hq": "Madrid, España", "source_url": "https://github.com/alastria/uni-resolver-driver-did-alastria"}
+  ],
+  "doubtful": [
+    {"claim": "Repo del driver did:ala para el Universal Resolver", "url": "https://github.com/alastria/uni-resolver-driver-did-alastria", "why": "Creado en abril de 2022, dentro de su etapa en Digitel TS, pero el único contribuidor visible es otra cuenta (alejandroalffer); no se puede atribuir a él."}
+  ],
+  "coverage": "pobre",
+  "notes": "Nombre muy común: búsquedas por nombre completo, GitHub (usuarios y repos), abstract de AGU 2022 y HP CodeWars no devolvieron nada que se le pueda atribuir. Todo lo propio sale de su LinkedIn."
+}

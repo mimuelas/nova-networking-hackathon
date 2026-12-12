@@ -1,0 +1,70 @@
+{
+  "id": "ef4d2a36-baa4-4b9c-8885-e844e234feab",
+  "name": "Miguel Sánchez Velo",
+  "researched_at": "2026-12-12",
+  "anchors": "Titular LinkedIn 'Simulation engineer | AI Solutions | Sustainability'; Indra (Torrejón, desde 2024), Airbus Defence and Space (Getafe), Volkswagen Motorsport; Máster en Ingeniería Aeronáutica UPM; Madrid. Sin handles en perfiles.",
+  "personal_site": [],
+  "github": null,
+  "publications": [],
+  "talks": [],
+  "projects": [],
+  "press": [],
+  "hackathons": [],
+  "awards": [],
+  "other_profiles": [],
+  "organizations": [
+    {
+      "name": "Indra",
+      "kind": "company",
+      "website": "https://www.indragroup.com",
+      "what": "Multinacional de defensa, aeroespacial, transporte y tecnología (Minsait es su filial de TI).",
+      "sector": "Defensa / aeroespacial / TI",
+      "size": "~60.000 empleados (aprox.)",
+      "hq": "Alcobendas (Madrid), España",
+      "source_url": "https://www.indragroup.com/es"
+    },
+    {
+      "name": "Airbus (incl. Airbus Defence and Space)",
+      "kind": "company",
+      "website": "https://www.airbus.com",
+      "what": "Fabricante aeroespacial europeo: aviones comerciales, helicópteros, defensa y espacio; Getafe es una de sus sedes en España.",
+      "sector": "Aeroespacial / defensa",
+      "size": "~150.000 empleados (aprox.)",
+      "hq": "Leiden (sede legal) / Toulouse, Francia",
+      "source_url": "https://www.airbus.com/en/products-services/defence"
+    },
+    {
+      "name": "Volkswagen Motorsport GmbH",
+      "kind": "company",
+      "website": "",
+      "what": "División de competición del grupo Volkswagen (rallies, circuitos).",
+      "sector": "Automoción / motorsport",
+      "size": "Cientos de empleados (aprox.)",
+      "hq": "Hannover, Alemania",
+      "source_url": "https://en.wikipedia.org/wiki/Volkswagen_Motorsport"
+    },
+    {
+      "name": "Universidad Politécnica de Madrid (UPM)",
+      "kind": "university",
+      "website": "https://www.upm.es",
+      "what": "Universidad pública politécnica; la ETSIAE imparte el Máster en Ingeniería Aeronáutica.",
+      "sector": "Educación superior",
+      "size": "~35.000 estudiantes (aprox.)",
+      "hq": "Madrid, España",
+      "source_url": "https://www.upm.es"
+    },
+    {
+      "name": "Universidad Camilo José Cela",
+      "kind": "university",
+      "website": "https://www.ucjc.edu",
+      "what": "Universidad privada; máster propio en gestión organizacional en entornos digitales y analítica de datos.",
+      "sector": "Educación superior",
+      "size": "~10.000 estudiantes (aprox.)",
+      "hq": "Villanueva de la Cañada (Madrid), España",
+      "source_url": "https://www.ucjc.edu"
+    }
+  ],
+  "doubtful": [],
+  "coverage": "pobre",
+  "notes": "Búsquedas exactas del nombre (con y sin tilde, con UPM/Airbus/Indra) y en GitHub sin resultados propios; el archivo oa.upm.es (TFM) bloquea el acceso automatizado. Solo consta lo de LinkedIn (incl. certificado Anthropic 'Claude Code in action', sept. 2026)."
+}

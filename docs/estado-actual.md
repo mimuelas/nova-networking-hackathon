@@ -1,6 +1,6 @@
 # Estado actual
 
-Actualizado el 12/12/2026 a las 16:55.
+Actualizado el 12/12/2026 a las 16:57.
 
 ## Dónde estamos
 
@@ -32,6 +32,7 @@ Actualizado el 12/12/2026 a las 16:55.
 - 12/12, 16:03: lista de la gente de la sala en `analisis/sala/personas.json` y `personas.csv`: 43 participantes (los 42 del panel más Miguel, que el panel no se lista a sí mismo) y los 4 jueces; 46 de 47 con enlace de LinkedIn (falta el de Maytee, que no lo puso). Es la entrada para construir los perfiles de la demo. Sin correos. Acordado con Miguel: en la demo cada persona elige su nombre tras escanear el QR.
 - 12/12, 16:29: empezada la recogida de información pública de la gente de la sala, para tener con qué comparar las herramientas del compañero. Leídos 18 de 46 perfiles de LinkedIn (`analisis/sala/linkedin/raw/`, con `analisis/scripts/sala/linkedin_profiles.js`: uno a uno y despacio, con la cuenta de Miguel). El resto, y la búsqueda en otras webs, pasa a una sesión aparte que abre el frente.
 - 12/12, 16:55: LinkedIn de la sala completo: 46 de 46 perfiles leídos enteros. Los 18 primeros se habían guardado sin experiencia ni estudios (el perfil carga esas secciones al hacer scroll dentro de la página, no de la ventana) y se han vuelto a leer con el lector corregido. Perfil estructurado por persona en `analisis/sala/linkedin/perfiles.json` (titular, ubicación, acerca de, experiencia, estudios, certificaciones, proyectos, premios, idiomas, enlaces y contactos en común que enseña LinkedIn) y publicaciones recientes aparte y recortadas en `actividad.json`, con `analisis/scripts/sala/parse_linkedin.py`. LinkedIn solo enseña en el perfil los primeros puestos y estudios de cada lista. Corregido en `build_people.py` el enlace de Edu Labrador, que venía de BuilderBase con texto pegado detrás.
+- 12/12, 16:57: búsqueda fuera de LinkedIn de los 43 participantes con 7 agentes en paralelo: una ficha por persona en `analisis/sala/web/` (web personal, GitHub, publicaciones, charlas, proyectos, prensa, hackathons, premios y una línea por empresa y universidad), cada dato con su URL y por qué es esa persona. GitHub confirmado de 32, proyectos de 38, hackathons anteriores de 25. Quedan pobres los 4 jueces (tienen `jurado.md`), Maytee (sin LinkedIn ni rastro), Leticia Ramos, Miguel Sánchez Velo, Luis García Castro y Angels. Coincidencias entre personas de la sala (misma empresa, universidad o hackathon) en `analisis/sala/coincidencias.json`. Resumen y límites para comparar con el scraper del compañero en `docs/investigacion/personas-sala.md`.
 
 ## Pendiente
 

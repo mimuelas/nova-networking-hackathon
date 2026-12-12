@@ -1,0 +1,190 @@
+{
+  "id": "cb9ee16a-ed94-4359-a6f3-9ea57a04a827",
+  "name": "Enrique Aldama",
+  "researched_at": "2026-12-12",
+  "anchors": "Titular 'AI Research @ JetBrains | Double BSc SWE + Maths @ URJC | Startup Dev' (LinkedIn y BuilderBase), Madrid; GitHub EnriqueAldama con nombre completo 'Enrique Aldama Moradillo' y CV público que enlaza su LinkedIn enrique-aldama-moradillo.",
+  "personal_site": [],
+  "github": {
+    "login": "EnriqueAldama",
+    "url": "https://github.com/EnriqueAldama",
+    "evidence": "Nombre 'Enrique Aldama Moradillo' en GitHub; su repo my-cv (CV en LaTeX) enlaza a linkedin.com/in/enrique-aldama-moradillo; repo nova-greddy creado el 12/12/2026 (equipo Greedy del hackathon).",
+    "bio": "Majoring in a double MsC in Maths and Software Engineering",
+    "company": "",
+    "blog": "",
+    "public_repos": 7,
+    "followers": 2,
+    "languages": {
+      "Python": 1,
+      "Java": 1,
+      "HTML": 1,
+      "TeX": 1,
+      "sin lenguaje": 2
+    },
+    "notable_repos": [
+      {
+        "name": "jetbrains-agent-quality-internship-26",
+        "url": "https://github.com/EnriqueAldama/jetbrains-agent-quality-internship-26",
+        "language": "Python",
+        "description": "TrajLens: analizador de calidad de trayectorias de agentes mini-SWE-agent v2 (uso de herramientas, churn, exploración).",
+        "stars": 0,
+        "pushed_at": "2026-05-11"
+      },
+      {
+        "name": "my-cv",
+        "url": "https://github.com/EnriqueAldama/my-cv",
+        "language": "TeX",
+        "description": "Latex CV and PDF compilations",
+        "stars": 0,
+        "pushed_at": "2026-11-08"
+      },
+      {
+        "name": "nova-greddy",
+        "url": "https://github.com/EnriqueAldama/nova-greddy",
+        "language": "",
+        "description": "Repo del equipo en este hackathon (sin descripción).",
+        "stars": 0,
+        "pushed_at": "2026-12-12"
+      },
+      {
+        "name": "DAS-Practica-1",
+        "url": "https://github.com/EnriqueAldama/DAS-Practica-1",
+        "language": "",
+        "description": "Práctica universitaria.",
+        "stars": 0,
+        "pushed_at": "2026-11-19"
+      }
+    ]
+  },
+  "publications": [],
+  "talks": [],
+  "projects": [
+    {
+      "name": "Generación de tests E2E para benchmarks de LLM (JetBrains)",
+      "url": "https://github.com/EnriqueAldama/my-cv",
+      "role": "AI Researcher (prácticas, 14 semanas)",
+      "summary": "Convierte tests unitarios en tests end-to-end para evaluar agentes de código sin filtrar la interfaz del parche; tasa de generación del 4,5% al 80%; tareas con 3,9x más código y 2,6x más tokens de razonamiento.",
+      "evidence": "CV público en su GitHub y publicaciones en su LinkedIn (raw)."
+    },
+    {
+      "name": "Portrip",
+      "url": "https://www.ucm.es/compluemprende/noticias/portrip-recibe-la-mencion-especial-en-la-ii-edicion-del-programa-impulsa-startup-despega-de-la-camara-de-comercio-de-espana",
+      "role": "Founding Engineer y desarrollador full-stack (2024-2026)",
+      "summary": "Plataforma de transporte de objetos voluminosos; hizo la web completa y un modelo de precios con XGBoost; 1.000+ envíos y 150.000 EUR de facturación el primer año (según su CV).",
+      "evidence": "Rol en su CV de GitHub; la página de la UCM describe la startup (no le nombra a él)."
+    },
+    {
+      "name": "TrajLens",
+      "url": "https://github.com/EnriqueAldama/jetbrains-agent-quality-internship-26",
+      "role": "autor",
+      "summary": "Herramienta Python que puntúa trayectorias de agentes de SWE-bench.",
+      "evidence": "Repo en su cuenta de GitHub."
+    },
+    {
+      "name": "Fed Rate Arbitrage: Polymarket vs. futuros",
+      "url": "https://github.com/EnriqueAldama/my-cv",
+      "role": "autor (en curso)",
+      "summary": "Arbitraje entre mercados de decisiones de la Fed en Polymarket y futuros de Fed Funds; backtest de 218 operaciones.",
+      "evidence": "Sección Projects de su CV público."
+    },
+    {
+      "name": "Freelance: Agro4data, Grúas Fácil, Conectim.club",
+      "url": "https://github.com/EnriqueAldama/my-cv",
+      "role": "desarrollador full-stack freelance (2023-2025)",
+      "summary": "APIs serverless en GCP para sensores agrícolas, seguimiento en tiempo real de una flota de grúas (50+ conductores) y un marketplace WordPress.",
+      "evidence": "CV público en su GitHub."
+    }
+  ],
+  "press": [],
+  "hackathons": [
+    {
+      "event": "HackSpain 2026 (The Exponential Fellowship)",
+      "url": "https://github.com/EnriqueAldama/my-cv",
+      "date": "2026-09",
+      "result": "1.º en el track de Theker",
+      "project": "Algoritmo de paletizado de cajas con visión por computador para un robot industrial",
+      "evidence": "CV ('Winner of Hackspain, Sep.') y su publicación en LinkedIn (raw) sobre el track Theker."
+    },
+    {
+      "event": "Hackathon JetBrains x UC3M",
+      "url": "https://github.com/EnriqueAldama/my-cv",
+      "date": "2026-04",
+      "result": "Ganador",
+      "project": "",
+      "evidence": "CV público y agradecimientos a UC3M y JetBrains en su LinkedIn (raw)."
+    },
+    {
+      "event": "IndesIA Hackathon, track Técnicas Reunidas",
+      "url": "https://www.linkedin.com/in/enrique-aldama-moradillo",
+      "date": "2026-11/12",
+      "result": "1.º del track (tercera victoria seguida, según él)",
+      "project": "Generación autónoma de modelos 3D a partir de planos de maquinaria industrial",
+      "evidence": "Solo su publicación de LinkedIn (raw); no se halló página pública del evento."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Becas Europa XVIII Santander-UFV (2023): uno de 50 seleccionados",
+      "url": "https://www.santander.com/es/sala-de-comunicacion/notas-de-prensa/2023/04/becas-europa-santander-ufv-elige-a-los-50-estudiantes-mas-brillantes-de-espana",
+      "date": "2023",
+      "evidence": "Lo declara su CV de GitHub con enlace a Diario de Burgos; la nota de Santander confirma el programa, no se comprobó su nombre en ella (Diario de Burgos no se pudo abrir)."
+    },
+    {
+      "title": "Olimpiada Matemática regional: 2 veces ganador, 4 finalista (2020-2023)",
+      "url": "https://github.com/EnriqueAldama/my-cv",
+      "date": "2020-2023",
+      "evidence": "CV público."
+    }
+  ],
+  "other_profiles": [],
+  "organizations": [
+    {
+      "name": "JetBrains",
+      "kind": "company",
+      "website": "https://www.jetbrains.com",
+      "what": "Herramientas para desarrolladores (IntelliJ, Kotlin, IA para código)",
+      "sector": "Software",
+      "size": "~2.000+ empleados (aprox.)",
+      "hq": "Ámsterdam según su publicación; origen en Praga",
+      "source_url": "https://www.jetbrains.com"
+    },
+    {
+      "name": "Universidad Rey Juan Carlos (URJC)",
+      "kind": "university",
+      "website": "https://www.urjc.es",
+      "what": "Universidad pública; doble grado Matemáticas + Ingeniería del Software (2023-2028)",
+      "sector": "Educación superior",
+      "size": "Grande (decenas de miles de estudiantes)",
+      "hq": "Madrid (varios campus)",
+      "source_url": "https://www.urjc.es"
+    },
+    {
+      "name": "Portrip",
+      "kind": "company",
+      "website": "",
+      "what": "Startup que conecta particulares y empresas con transportistas para objetos voluminosos",
+      "sector": "Logística",
+      "size": "Startup pequeña",
+      "hq": "Madrid",
+      "source_url": "https://www.ucm.es/compluemprende/noticias/portrip-recibe-la-mencion-especial-en-la-ii-edicion-del-programa-impulsa-startup-despega-de-la-camara-de-comercio-de-espana"
+    },
+    {
+      "name": "WeBuild Entrepreneurship Club (URJC)",
+      "kind": "other",
+      "website": "",
+      "what": "Club de emprendimiento universitario; vicepresidente en 2026",
+      "sector": "Asociación estudiantil",
+      "size": "",
+      "hq": "Madrid",
+      "source_url": "https://github.com/EnriqueAldama/my-cv"
+    }
+  ],
+  "doubtful": [
+    {
+      "claim": "Otros 'Enrique Aldama' en buscadores (p. ej., Enrique Aldama Orozco, CFO de Dorna Sports)",
+      "url": "https://www.dorna.com/?p=494",
+      "why": "Otra persona: distinto segundo apellido y trayectoria; descartado."
+    }
+  ],
+  "coverage": "rica",
+  "notes": "No hay web personal, Scholar ni Devpost; los hackathons solo constan en su CV y LinkedIn (no hay páginas públicas de resultados de HackSpain ni IndesIA)."
+}

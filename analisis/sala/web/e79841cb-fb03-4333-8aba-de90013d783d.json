@@ -1,0 +1,91 @@
+{
+  "id": "e79841cb-fb03-4333-8aba-de90013d783d",
+  "name": "Sergio González García",
+  "researched_at": "2026-12-12",
+  "anchors": "LinkedIn: «IBM Consultant and Solution Architect», España; IBM (IBM iX / IBM Consulting, MarTech y CRO); University of York (Interactive Media con año en empresa, 2:1); prácticas en Accenture Song. Bio BuilderBase: «IBM Consultant | MarTech Architect».",
+  "personal_site": [],
+  "github": null,
+  "publications": [],
+  "talks": [
+    {
+      "title": "Ponente de IBM en #GENMarketing (2.ª edición): experiencia digital, datos unificados y CDP",
+      "url": "https://www.linkedin.com/in/sergio-gonz%C3%A1lez-garc%C3%ADa-2605851a6/",
+      "date": "2026-05",
+      "event": "GENMarketing, UNIE Universidad",
+      "evidence": "Su propio post de LinkedIn (hace ~7 meses) y el de una compañera de IBM; no se encontró la página del evento."
+    }
+  ],
+  "projects": [
+    {
+      "name": "Proyecto MarTech/CRO de IBM iX para un gran retailer español",
+      "url": "https://www.linkedin.com/in/sergio-gonz%C3%A1lez-garc%C3%ADa-2605851a6/",
+      "role": "Consultor",
+      "summary": "Optimización de conversión con analítica (FullStory, Tealeaf, Quantum Metric, Contentsquare, Google Analytics).",
+      "evidence": "Su post de LinkedIn al pasar a Associate Consultant; cliente sin nombrar."
+    }
+  ],
+  "press": [],
+  "hackathons": [],
+  "awards": [
+    {
+      "title": "Claude Certified Architect – Professional (Anthropic)",
+      "url": "https://www.linkedin.com/in/sergio-gonz%C3%A1lez-garc%C3%ADa-2605851a6/",
+      "date": "2026-10",
+      "evidence": "Su post de LinkedIn; sin credencial pública verificada."
+    },
+    {
+      "title": "IBM Architectural Thinking (badge Credly)",
+      "url": "https://www.linkedin.com/in/sergio-gonz%C3%A1lez-garc%C3%ADa-2605851a6/",
+      "date": "2025",
+      "evidence": "Post de LinkedIn con badge de Credly a nombre de Sergio Gonzalez Garcia."
+    },
+    {
+      "title": "Registered Product Owner (curso en IBM Leicester)",
+      "url": "https://www.linkedin.com/in/sergio-gonz%C3%A1lez-garc%C3%ADa-2605851a6/",
+      "date": "2025",
+      "evidence": "Su post de LinkedIn."
+    }
+  ],
+  "other_profiles": [],
+  "organizations": [
+    {
+      "name": "IBM (IBM Consulting / IBM iX)",
+      "kind": "company",
+      "website": "https://www.ibm.com/consulting/ibmix",
+      "what": "Multinacional tecnológica; IBM iX es la consultora de diseño de experiencia y MarTech de IBM Consulting.",
+      "sector": "Tecnología / consultoría",
+      "size": "Multinacional (cientos de miles)",
+      "hq": "Armonk (Nueva York)",
+      "source_url": "https://en.wikipedia.org/wiki/IBM"
+    },
+    {
+      "name": "University of York",
+      "kind": "university",
+      "website": "https://www.york.ac.uk",
+      "what": "Universidad pública de investigación en York (1963); grado en Interactive Media.",
+      "sector": "Educación superior",
+      "size": "",
+      "hq": "York, Reino Unido",
+      "source_url": "https://en.wikipedia.org/wiki/University_of_York"
+    },
+    {
+      "name": "Accenture Song",
+      "kind": "company",
+      "website": "https://www.accenture.com",
+      "what": "Rama creativa y de experiencia de cliente de Accenture, consultora tecnológica global.",
+      "sector": "Consultoría / marketing",
+      "size": "Multinacional",
+      "hq": "Dublín",
+      "source_url": "https://en.wikipedia.org/wiki/Accenture"
+    }
+  ],
+  "doubtful": [
+    {
+      "claim": "Cuenta de GitHub sergiogonzalezgarcia221-sudo",
+      "url": "https://github.com/sergiogonzalezgarcia221-sudo",
+      "why": "Vacía, sin nombre ni bio; nada la une a él."
+    }
+  ],
+  "coverage": "pobre",
+  "notes": "Nombre muy común: búsquedas por nombre + IBM, UNIE o York no devuelven páginas suyas. Sin GitHub, web, publicaciones ni prensa confirmados; todo procede de su LinkedIn."
+}

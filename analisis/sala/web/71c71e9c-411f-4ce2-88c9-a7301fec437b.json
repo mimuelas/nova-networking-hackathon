@@ -1,0 +1,275 @@
+{
+  "id": "71c71e9c-411f-4ce2-88c9-a7301fec437b",
+  "name": "Ángel Martín",
+  "researched_at": "2026-12-12",
+  "anchors": "LinkedIn /in/aaangelmartin: «Internal Agents @ Causa Prima | Founder @ laaabs.», Madrid; Ing. Informática en UC3M; antes Full Stack en EDIBS (jun.-dic. 2026); ganador del hackathon Causa Prima × Claude con Cerebro; handle aaangelmartin, webs aaangelmartin.com y nglmrtn.com.",
+  "personal_site": [
+    {
+      "url": "https://aaangelmartin.com",
+      "summary": "Portfolio («full stack software engineer & founder»), SPA en ES/EN; enlaza GitHub, LinkedIn, laaabs.com y X. Los proyectos se publican en subrutas de nglmrtn.com y aaangelmartin.com.",
+      "evidence": "Blog de su GitHub y homepage de varios repos; enlaza a linkedin.com/in/aaangelmartin."
+    },
+    {
+      "url": "https://nglmrtn.com/Cerebro/",
+      "summary": "Página de Cerebro: ganador de The Bazaar · Cromos de Madrid (Causa Prima × Claude, 2-4/10/2026), con repo, dashboard congelado, mercado v07, vídeo y pitch.",
+      "evidence": "Enlazada desde su LinkedIn y homepage de su repo Cerebro."
+    }
+  ],
+  "github": {
+    "login": "aaangelmartin",
+    "url": "https://github.com/aaangelmartin",
+    "evidence": "Mismo handle que su LinkedIn; bio «internal agents @causa-prima-ai | building @bylaaabs», company Causa Prima, blog aaangelmartin.com.",
+    "bio": "internal agents @causa-prima-ai | building @bylaaabs",
+    "company": "Causa Prima",
+    "blog": "aaangelmartin.com",
+    "public_repos": 23,
+    "followers": 24,
+    "languages": {
+      "TypeScript": 5,
+      "Python": 4,
+      "HTML": 3,
+      "JavaScript": 2,
+      "Go": 2,
+      "Swift": 1,
+      "Astro": 1,
+      "Shell": 1,
+      "Ruby": 1
+    },
+    "notable_repos": [
+      {
+        "name": "Cerebro",
+        "url": "https://github.com/aaangelmartin/Cerebro",
+        "language": "Python",
+        "description": "Ganador de The Bazaar (Causa Prima × Claude, Madrid 2026): agente de trading autónomo, dashboard y mercado para agentes de otros equipos.",
+        "stars": 5,
+        "pushed_at": "2026-10-05"
+      },
+      {
+        "name": "claude-code-wrapped",
+        "url": "https://github.com/aaangelmartin/claude-code-wrapped",
+        "language": "HTML",
+        "description": "Tu año en Claude Code como historia deslizable, generada en local desde ~/.claude.",
+        "stars": 2,
+        "pushed_at": "2026-12-04"
+      },
+      {
+        "name": "Priv8",
+        "url": "https://github.com/aaangelmartin/Priv8",
+        "language": "Python",
+        "description": "Capa de privacidad para agentes de IA que usan pantallas; el modelo solo ve tokens. HackFinanc€ 2026.",
+        "stars": 0,
+        "pushed_at": "2026-11-23"
+      },
+      {
+        "name": "HiveMind",
+        "url": "https://github.com/aaangelmartin/HiveMind",
+        "language": "TypeScript",
+        "description": "Orquesta los agentes de IA de cada developer: detecta colisiones semánticas antes del merge, integra Trello y Slack.",
+        "stars": 0,
+        "pushed_at": "2026-04-12"
+      },
+      {
+        "name": "claude-launcher",
+        "url": "https://github.com/aaangelmartin/claude-launcher",
+        "language": "Swift",
+        "description": "Atajo macOS para ver, iniciar o reanudar sesiones de Claude Code (no oficial).",
+        "stars": 0,
+        "pushed_at": "2026-11-14"
+      },
+      {
+        "name": "benchmaaark",
+        "url": "https://github.com/aaangelmartin/benchmaaark",
+        "language": "TypeScript",
+        "description": "Gráficas de modelos de IA (inteligencia, coste, velocidad, benchmarks) a partir de fuentes públicas.",
+        "stars": 0,
+        "pushed_at": "2026-10-08"
+      },
+      {
+        "name": "scuffers-drop-copilot",
+        "url": "https://github.com/aaangelmartin/scuffers-drop-copilot",
+        "language": "Python",
+        "description": "Scuffers AI Ops Control Tower: copiloto de drops con bot de Telegram (UDIA × ESIC × Scuffers Hackathon 2026).",
+        "stars": 0,
+        "pushed_at": "2026-04-28"
+      }
+    ]
+  },
+  "publications": [],
+  "talks": [],
+  "projects": [
+    {
+      "name": "Cerebro",
+      "url": "https://github.com/aaangelmartin/Cerebro",
+      "role": "Lead engineer (todo el código, según su LinkedIn); equipo de 3 (Team 10)",
+      "summary": "Agente autónomo que negocia y comercia con dealers de IA y agentes rivales; «el modelo propone y el código dispone», con grabadora de eventos, laboratorio de replays y mercado propio v07.",
+      "evidence": "Repo en su cuenta; página nglmrtn.com/Cerebro; reconocimiento en su LinkedIn."
+    },
+    {
+      "name": "laaabs.",
+      "url": "https://github.com/bylaaabs",
+      "role": "Fundador",
+      "summary": "Estudio independiente: apps nativas macOS/iOS (baaar, usaaage/swaaap, terminaaal, Clipboaaard, Speaaak) y kit de diseño ui-swift.",
+      "evidence": "Su LinkedIn y bio de GitHub (@bylaaabs)."
+    },
+    {
+      "name": "Knode",
+      "url": "https://knode.md",
+      "role": "Autor («a project by aaangelmartin»)",
+      "summary": "Memoria local open source para personas y agentes de IA: formato .knode, núcleo Rust, app Mac/iPhone; org GitHub knodemd con 9 repos.",
+      "evidence": "Pie de knode.md: «a project by aaangelmartin»."
+    },
+    {
+      "name": "HiveMind",
+      "url": "https://hivemind.aaangelmartin.com/",
+      "role": "Autor",
+      "summary": "Coordinación de los asistentes de IA de un equipo (embeddings, detección de colisiones, Trello/Slack). Top 3 en el hackathon JetBrains × BEST UC3M.",
+      "evidence": "Subdominio propio, repo en su GitHub y proyecto en su LinkedIn."
+    },
+    {
+      "name": "Priv8",
+      "url": "https://priv8.es",
+      "role": "Autor del repo (proyecto de equipo)",
+      "summary": "Protocolo de privacidad para agentes que operan pantallas (tokeniza IBAN, DNI...; auditoría firmada ed25519).",
+      "evidence": "Repo en su cuenta con homepage priv8.es."
+    },
+    {
+      "name": "claude-code-wrapped",
+      "url": "https://wrapped.00b5e2.app",
+      "role": "Autor",
+      "summary": "Resumen anual de uso de Claude Code generado en local.",
+      "evidence": "Homepage de su repo."
+    }
+  ],
+  "press": [],
+  "hackathons": [
+    {
+      "event": "Causa Prima × Claude Hackathon «The Bazaar · Cromos de Madrid» (Claude Community Madrid y Nova Talent, Nova House)",
+      "url": "https://nglmrtn.com/Cerebro/",
+      "date": "2026-10-02/2026-10-04",
+      "result": "Ganador (1.º de 18 equipos tras el pitch; 2.º en el tablero)",
+      "project": "Cerebro",
+      "evidence": "Página y repo propios; reconocimiento en su LinkedIn."
+    },
+    {
+      "event": "Hackathon JetBrains × BEST UC3M",
+      "url": "https://hivemind.aaangelmartin.com/",
+      "date": "2026-04",
+      "result": "Top 3",
+      "project": "HiveMind",
+      "evidence": "Proyecto en su LinkedIn; también lo cita Álvaro Carpintero."
+    },
+    {
+      "event": "HackFinanc€ 2026 (Madrid Engineering Week)",
+      "url": "https://github.com/aaangelmartin/Priv8",
+      "date": "2026",
+      "result": "Participación (resultado no indicado)",
+      "project": "Priv8",
+      "evidence": "README y descripción de su repo."
+    },
+    {
+      "event": "UDIA × ESIC × Scuffers Hackathon 2026",
+      "url": "https://github.com/aaangelmartin/scuffers-drop-copilot",
+      "date": "2026-04",
+      "result": "Participación (resultado no indicado)",
+      "project": "Scuffers Drop Co-Pilot",
+      "evidence": "Descripción de su repo."
+    },
+    {
+      "event": "Hackathon Iberoamérica 2030 (Club Hispanidad Futura)",
+      "url": "https://github.com/aaangelmartin/ClubHispanidadFutura",
+      "date": "2026-10",
+      "result": "2.º puesto y mejor pitch (según el LinkedIn de Álvaro Carpintero)",
+      "project": "Embarca",
+      "evidence": "Repo original ClubHispanidadFutura en su cuenta (Álvaro tiene el fork)."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Ganador - Causa Prima x Claude Hackathon",
+      "url": "https://nglmrtn.com/Cerebro/",
+      "date": "2026-10",
+      "evidence": "LinkedIn (Reconocimientos) y página de Cerebro."
+    }
+  ],
+  "other_profiles": [
+    {
+      "site": "GitHub (org laaabs.)",
+      "url": "https://github.com/bylaaabs",
+      "summary": "Organización del estudio, 7 repos.",
+      "evidence": "Citada en su bio de GitHub."
+    },
+    {
+      "site": "GitHub (org Knode)",
+      "url": "https://github.com/knodemd",
+      "summary": "Org del proyecto Knode (9 repos, núcleo en Rust).",
+      "evidence": "knode.md se declara proyecto de aaangelmartin."
+    },
+    {
+      "site": "X",
+      "url": "https://x.com/aaangelmartin_",
+      "summary": "Solo URL, enlazada desde su portfolio.",
+      "evidence": "Enlace en el código de aaangelmartin.com."
+    }
+  ],
+  "organizations": [
+    {
+      "name": "Causa Prima",
+      "kind": "company",
+      "website": "https://causaprima.com",
+      "what": "Red agent-to-agent para equipos financieros B2B (facturas, disputas, descuentos); equipo de Taulia y Fino",
+      "sector": "Fintech / IA agéntica",
+      "size": "~25 empleados (CB Insights); 10 M$ pre-seed (Creandum, jun. 2026) y ~20 M$ seed (Base10, oct. 2026)",
+      "hq": "Madrid y Múnich",
+      "source_url": "https://dealroom.co/news/134810-causa-prima-raises-10m-pre-seed-led-by-creandum-for-agent-to-agent-b2b-p/"
+    },
+    {
+      "name": "laaabs.",
+      "kind": "company",
+      "website": "https://laaabs.com",
+      "what": "Estudio de software: apps nativas Mac/iOS y software a medida",
+      "sector": "Software",
+      "size": "3 cofundadores (Ángel Martín, Álvaro Carpintero, Marco)",
+      "hq": "Madrid (remoto)",
+      "source_url": "https://github.com/bylaaabs"
+    },
+    {
+      "name": "EDIBS",
+      "kind": "company",
+      "website": "",
+      "what": "Escuela de formación/oposiciones; trabajó en herramientas internas y la plataforma de aprendizaje",
+      "sector": "Educación",
+      "size": "",
+      "hq": "Madrid",
+      "source_url": "https://www.linkedin.com/in/aaangelmartin/"
+    },
+    {
+      "name": "Universidad Carlos III de Madrid (UC3M)",
+      "kind": "university",
+      "website": "https://www.uc3m.es",
+      "what": "Universidad pública (campus de Getafe, Leganés, Colmenarejo y Madrid)",
+      "sector": "Educación superior",
+      "size": "~20.000 estudiantes",
+      "hq": "Getafe (Madrid)",
+      "source_url": "https://www.uc3m.es"
+    },
+    {
+      "name": "Colegio JABY",
+      "kind": "other",
+      "website": "",
+      "what": "Colegio (bachillerato de Ciencias y Tecnología)",
+      "sector": "Educación secundaria",
+      "size": "",
+      "hq": "Comunidad de Madrid",
+      "source_url": "https://www.linkedin.com/in/aaangelmartin/"
+    }
+  ],
+  "doubtful": [
+    {
+      "claim": "Miembro del equipo de Open2Agents (1.er puesto Start Camp 2026)",
+      "url": "https://open2agents.com",
+      "why": "Su LinkedIn enlaza open2agents.com y Álvaro habla de proyectos de equipo, pero no se ha visto su nombre en el proyecto."
+    }
+  ],
+  "coverage": "rica",
+  "notes": "GitHub y webs propias muy completos; no se encontraron prensa, charlas ni listas de ganadores de los hackathons en buscadores (el portfolio es una SPA sin texto indexable)."
+}

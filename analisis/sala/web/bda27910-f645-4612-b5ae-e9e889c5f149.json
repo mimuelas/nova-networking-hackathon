@@ -1,0 +1,107 @@
+{
+  "id": "bda27910-f645-4612-b5ae-e9e889c5f149",
+  "name": "Leticia Ramos",
+  "researched_at": "2026-12-12",
+  "anchors": "LinkedIn «Leticia R.»: «Building Trova | Product & Strategy», fundadora de «Trova: Find Your Vibe» (Madrid, oct. 2025-hoy); antes Analyst en Accenture España (2023-2025) y prácticas en ANOVO; estudios en EDHEC y Northeastern. BuilderBase: «Leticia Ramos», equipo Kenneth Ruiz, sin bio útil.",
+  "personal_site": [],
+  "github": null,
+  "publications": [],
+  "talks": [],
+  "projects": [
+    {
+      "name": "Trova: Find Your Vibe (app iOS)",
+      "url": "https://apps.apple.com/es/app/trova-find-your-vibe/id6760261631",
+      "role": "Fundadora y desarrolladora (vendedora en App Store)",
+      "summary": "App gratuita (Comida y bebida, en inglés) que recomienda restaurantes según el «vibe» del plan (cita, amigos, comida familiar, reunión) con listas temáticas. Publicada el 20/05/2026; versión 1.0.6 del 13/10/2026; 4 valoraciones, media 5.",
+      "evidence": "Mismo nombre exacto que la empresa de su LinkedIn; la vendedora en App Store es «Leticia Esperanza Ramos Sosa» (coinciden nombre y apellido); su LinkedIn dice que llevó el MVP hasta App Store."
+    }
+  ],
+  "press": [],
+  "hackathons": [],
+  "awards": [],
+  "other_profiles": [
+    {
+      "site": "App Store (página de desarrolladora)",
+      "url": "https://apps.apple.com/es/developer/leticia-esperanza-ramos-sosa/id1883511998",
+      "summary": "Una sola app publicada: Trova: Find Your Vibe.",
+      "evidence": "Página de desarrolladora enlazada desde la ficha de Trova."
+    },
+    {
+      "site": "Notion (soporte de Trova)",
+      "url": "https://spangled-apogee-e80.notion.site/Trova-support-360eb5a5278b80cf880ffab84a530134",
+      "summary": "Página de soporte de la app, declarada como web de la vendedora en App Store.",
+      "evidence": "sellerUrl de la ficha de Trova en la API de iTunes."
+    }
+  ],
+  "organizations": [
+    {
+      "name": "Trova: Find Your Vibe",
+      "kind": "company",
+      "website": "https://apps.apple.com/es/app/trova-find-your-vibe/id6760261631",
+      "what": "App iOS de recomendación de restaurantes por ambiente/plan",
+      "sector": "Consumo / restauración",
+      "size": "Proyecto unipersonal (HIPÓTESIS: solo ella figura)",
+      "hq": "Madrid",
+      "source_url": "https://apps.apple.com/es/app/trova-find-your-vibe/id6760261631"
+    },
+    {
+      "name": "Accenture España",
+      "kind": "company",
+      "website": "https://www.accenture.com/es-es",
+      "what": "Consultora global de estrategia, tecnología y outsourcing",
+      "sector": "Consultoría / IT",
+      "size": "~770.000 empleados en el mundo",
+      "hq": "Dublín (Irlanda); oficina en Madrid",
+      "source_url": "https://www.accenture.com/es-es"
+    },
+    {
+      "name": "ANOVO",
+      "kind": "company",
+      "website": "https://www.anovo.es",
+      "what": "Servicio técnico oficial de fabricantes (Apple, HP, Nintendo, Samsung, Sony...)",
+      "sector": "Reparación / postventa de electrónica",
+      "size": "Mediana (HIPÓTESIS)",
+      "hq": "Madrid",
+      "source_url": "https://www.anovo.es"
+    },
+    {
+      "name": "EDHEC Business School",
+      "kind": "university",
+      "website": "https://www.edhec.edu",
+      "what": "Escuela de negocios francesa (Lille, Niza, París...)",
+      "sector": "Educación superior",
+      "size": "~9.000 estudiantes",
+      "hq": "Lille / Niza (Francia)",
+      "source_url": "https://www.edhec.edu"
+    },
+    {
+      "name": "Northeastern University",
+      "kind": "university",
+      "website": "https://www.northeastern.edu",
+      "what": "Universidad privada de investigación, conocida por su programa co-op",
+      "sector": "Educación superior",
+      "size": "~40.000 estudiantes",
+      "hq": "Boston (EE. UU.)",
+      "source_url": "https://www.northeastern.edu"
+    },
+    {
+      "name": "Nova Talent",
+      "kind": "other",
+      "website": "https://www.novatalent.com",
+      "what": "Red de talento (certificación «Nova Member» en su LinkedIn, nov. 2026)",
+      "sector": "Talento / reclutamiento",
+      "size": "",
+      "hq": "Madrid",
+      "source_url": "https://www.novatalent.com"
+    }
+  ],
+  "doubtful": [
+    {
+      "claim": "Cuentas de GitHub llamadas «Leticia Ramos» (p. ej. ramos-leticia, de Río de Janeiro)",
+      "url": "https://github.com/ramos-leticia",
+      "why": "Nombre común; ninguna enlaza a Trova, Accenture ni a su LinkedIn. No se asigna ninguna."
+    }
+  ],
+  "coverage": "pobre",
+  "notes": "Huella pública mínima: solo la app Trova en App Store. No aparecen web propia, GitHub, prensa ni hackathons; los buscadores no indexan la app (se encontró con la API de búsqueda de iTunes)."
+}
