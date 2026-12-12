@@ -511,23 +511,39 @@
     ["grokbot", "GrokBot", "Tus chats y notas con el bot"],
     ["notion", "Notion", "Tus documentos y proyectos"],
     ["gmail", "Gmail", "Con quién te escribes y cada cuánto"],
+    ["gcal", "Google Calendar", "Tus huecos libres para proponer un café"],
   ];
   const EXTRA_TOOLS = [
-    ["gcal", "Google Calendar", "Tus huecos libres para proponer un café"],
     ["linkedin", "LinkedIn", "Tu red y tu trayectoria completas"],
     ["slack", "Slack", "Las comunidades en las que estás"],
   ];
+  // Brand marks from Simple Icons (CC0, simple-icons 16.40.0), one path each in its brand colour.
+  // Grok has no mark there, so GrokBot gets a neutral chat glyph rather than an invented logo.
+  const TOOL_LOGO = {
+    notion: ["#000000", "M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z"],
+    gmail: ["#EA4335", "M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"],
+    gcal: ["#4285F4", "M18.316 5.684H24v12.632h-5.684V5.684zM5.684 24h12.632v-5.684H5.684V24zM18.316 5.684V0H1.895A1.894 1.894 0 0 0 0 1.895v16.421h5.684V5.684h12.632zm-7.207 6.25v-.065c.272-.144.5-.349.687-.617s.279-.595.279-.982c0-.379-.099-.72-.3-1.025a2.05 2.05 0 0 0-.832-.714 2.703 2.703 0 0 0-1.197-.257c-.6 0-1.094.156-1.481.467-.386.311-.65.671-.793 1.078l1.085.452c.086-.249.224-.461.413-.633.189-.172.445-.257.767-.257.33 0 .602.088.816.264a.86.86 0 0 1 .322.703c0 .33-.12.589-.36.778-.24.19-.535.284-.886.284h-.567v1.085h.633c.407 0 .748.109 1.02.327.272.218.407.499.407.843 0 .336-.129.614-.387.832s-.565.327-.924.327c-.351 0-.651-.103-.897-.311-.248-.208-.422-.502-.521-.881l-1.096.452c.178.616.505 1.082.977 1.401.472.319.984.478 1.538.477a2.84 2.84 0 0 0 1.293-.291c.382-.193.684-.458.902-.794.218-.336.327-.72.327-1.149 0-.429-.115-.797-.344-1.105a2.067 2.067 0 0 0-.881-.689zm2.093-1.931l.602.913L15 10.045v5.744h1.187V8.446h-.827l-2.158 1.557zM22.105 0h-3.289v5.184H24V1.895A1.894 1.894 0 0 0 22.105 0zm-3.289 23.5l4.684-4.684h-4.684V23.5zM0 22.105C0 23.152.848 24 1.895 24h3.289v-5.184H0v3.289z"],
+    slack: ["#4A154B", "M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zM18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zM15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"],
+    linkedin: ["#0A66C2", "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"],
+    grokbot: ["#111110", "M4 5h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm4 5.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm4 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm4 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"],
+  };
+  // A plug and a socket: apart when off, pushed together when connected (see .plug in app.css).
+  const PLUG = `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <g class="plug-a"><path d="M0.8 12h2.2M9 10h3.5M9 14h3.5"/><rect x="3" y="7" width="6" height="10" rx="2"/></g>
+      <g class="plug-b"><rect x="14" y="7" width="6" height="10" rx="2"/><path d="M20 12h3.2"/></g>
+    </svg>`;
   function viewTools(pid) {
     const f = feedOf(pid);
     if (!f) return go("#/entrar");
     const o = onb(pid);
     o.tools = o.tools || [];
     const row = ([k, t, d]) => {
-      const on = o.tools.includes(k);
-      return `<div class="tool-row${on ? " ok" : ""}" data-k="${k}">
-        <span class="tool-ic" aria-hidden="true">${esc(t[0])}</span>
+      const on = o.tools.includes(k), [hex, path] = TOOL_LOGO[k] || ["#111110", ""];
+      return `<div class="tool-card${on ? " ok" : ""}" data-k="${k}">
+        <span class="tool-logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="${hex}"><path d="${path}"/></svg></span>
+        <button class="plug" type="button" aria-pressed="${on}" aria-label="${on ? "Desconectar" : "Conectar"} ${esc(t)}">${PLUG}</button>
         <span class="tool-t"><b>${esc(t)}</b><span>${esc(d)}</span></span>
-        <button class="key sm${on ? "" : " dark"}" type="button" aria-pressed="${on}" aria-label="${on ? "Desconectar" : "Conectar"} ${esc(t)}">${on ? `<span class="led-dot"></span>Conectado` : "Conectar"}</button>
+        <span class="tool-st">${on ? "Conectado" : ""}</span>
       </div>`;
     };
     const showExtra = EXTRA_TOOLS.some(([k]) => o.tools.includes(k));
@@ -544,23 +560,19 @@
     const sync = () => { next.textContent = o.tools.length ? "Seguir" : "Seguir sin conectar"; };
     // one delegated listener: rows added by "Ver más" work without being wired twice
     $("#tools").addEventListener("click", (e) => {
-      const b = e.target.closest(".tool-row button");
-      if (!b || b.disabled) return;
-      const r = b.closest(".tool-row"), k = r.dataset.k, name = $(".tool-t b", r).textContent;
-      if (o.tools.includes(k)) {
-        o.tools = o.tools.filter((x) => x !== k);
-        r.classList.remove("ok"); b.classList.add("dark"); b.textContent = "Conectar";
-        b.setAttribute("aria-pressed", "false"); b.setAttribute("aria-label", `Conectar ${name}`);
-        return sync();
-      }
-      b.disabled = true; b.textContent = "Conectando…";
+      const b = e.target.closest(".tool-card .plug");
+      if (!b || b.classList.contains("busy")) return;
+      const c = b.closest(".tool-card"), k = c.dataset.k, name = $(".tool-t b", c).textContent;
+      const set = (on) => {
+        c.classList.toggle("ok", on); b.classList.remove("busy");
+        b.setAttribute("aria-pressed", String(on)); b.setAttribute("aria-label", `${on ? "Desconectar" : "Conectar"} ${name}`);
+        $(".tool-st", c).textContent = on ? "Conectado" : "";
+      };
+      if (o.tools.includes(k)) { o.tools = o.tools.filter((x) => x !== k); set(false); return sync(); }
+      b.classList.add("busy"); $(".tool-st", c).textContent = "Conectando…";
       setTimeout(() => {
         if (!o.tools.includes(k)) o.tools.push(k);
-        vibrate(6);
-        r.classList.add("ok"); b.disabled = false; b.classList.remove("dark");
-        b.innerHTML = '<span class="led-dot"></span>Conectado';
-        b.setAttribute("aria-pressed", "true"); b.setAttribute("aria-label", `Desconectar ${name}`);
-        sync();
+        vibrate(6); set(true); sync();
       }, 600);
     });
     const more = $("#more");
@@ -568,7 +580,7 @@
       const list = $("#tools");
       list.insertAdjacentHTML("beforeend", EXTRA_TOOLS.map(row).join(""));
       more.remove();
-      $$(".tool-row", list).slice(-EXTRA_TOOLS.length).forEach((r) => r.classList.add("in"));
+      $$(".tool-card", list).slice(-EXTRA_TOOLS.length).forEach((r) => r.classList.add("in"));
     });
     sync();
     next.addEventListener("click", () => go(`#/conectar/${pid}`));
@@ -998,10 +1010,10 @@
     const waiting = st === "sent" || st === "yes"; // only a live wait has a step in progress
     const li = steps.map(([t, time], i) => `<li class="${i < doneN ? (i === 4 && st === "double" ? "done yes" : "done") : i === doneN && waiting ? "now" : ""}"><span class="dot"></span><span>${esc(t)}</span><span class="t">${esc(time || "—")}</span></li>`).join("");
     let title = `Esperando a ${via}`, msg = "", cta = `<button class="key dark block" type="button" data-go="#/puente/${pid}/${cardId}">Ver lo que ve ${esc(via)}</button>`;
-    if (st === "double") { title = "Doble sí"; msg = `<p class="body gap-m"><span class="led-dot"></span>${esc(target)} ha dicho que sí. Tienes su contacto y escribes tú.</p>`; cta = `<button class="key primary block" type="button" data-go="#/feed/${pid}/conocer">Volver a tu feed</button>`; }
-    if (st === "later") { title = `${via} puede ${fl.when === "1 mes" ? "en un mes" : "en dos semanas"}`; msg = `<p class="body gap-m">Te lo recuerdo entonces. Mientras, hay más caminos.</p>`; cta = `<button class="key primary block" type="button" data-go="#/feed/${pid}/conocer">Buscar otro camino</button>`; }
-    if (st === "declined") { title = `${target} no puede ahora`; msg = `<p class="body gap-m">${esc(via)} te presentó y ${esc(target)} ha dicho que no. Nadie queda mal. Hay más caminos a ${esc(card.persona.empresa)}.</p>`; cta = `<button class="key primary block" type="button" data-go="#/feed/${pid}/conocer">Buscar otro camino</button>`; }
-    if (st === "no") { title = "Este camino no está disponible ahora"; msg = `<p class="body gap-m">No pasa nada. Busco otro por el que llegar a ${esc(card.persona.empresa)}.</p>`; cta = `<button class="key primary block" type="button" data-go="#/feed/${pid}/conocer">Buscar otro camino</button>`; }
+    if (st === "double") { title = "Doble sí"; msg = `<p class="body mt-4"><span class="led-dot"></span>${esc(target)} ha dicho que sí. Tienes su contacto y escribes tú.</p>`; cta = `<button class="key primary block" type="button" data-go="#/feed/${pid}/conocer">Volver a tu feed</button>`; }
+    if (st === "later") { title = `${via} puede ${fl.when === "1 mes" ? "en un mes" : "en dos semanas"}`; msg = `<p class="body mt-4">Te lo recuerdo entonces. Mientras, hay más caminos.</p>`; cta = `<button class="key primary block" type="button" data-go="#/feed/${pid}/conocer">Buscar otro camino</button>`; }
+    if (st === "declined") { title = `${target} no puede ahora`; msg = `<p class="body mt-4">${esc(via)} te presentó y ${esc(target)} ha dicho que no. Nadie queda mal. Hay más caminos a ${esc(card.persona.empresa)}.</p>`; cta = `<button class="key primary block" type="button" data-go="#/feed/${pid}/conocer">Buscar otro camino</button>`; }
+    if (st === "no") { title = "Este camino no está disponible ahora"; msg = `<p class="body mt-4">No pasa nada. Busco otro por el que llegar a ${esc(card.persona.empresa)}.</p>`; cta = `<button class="key primary block" type="button" data-go="#/feed/${pid}/conocer">Buscar otro camino</button>`; }
     mount(`
       <section class="view">
         <div class="top flush"><button class="back" type="button" data-go="#/feed/${pid}/conocer" aria-label="Volver">${icon.back}</button><span class="grow"></span><span class="logo"><i></i><b>ReiNet</b></span></div>
@@ -1074,8 +1086,8 @@
         <section class="view">
           ${head("Enlace · sin cuenta")}
           <p class="big-yes">Has abierto una puerta.</p>
-          <p class="body gap-m">${esc(first(me.nombre))} se ofreció a cambio a ${esc(lowerFirst(fl.offer))}. Te escribirá para hacerlo.</p>
-          <div class="facts gap-l">
+          <p class="body mt-4">${esc(first(me.nombre))} se ofreció a cambio a ${esc(lowerFirst(fl.offer))}. Te escribirá para hacerlo.</p>
+          <div class="facts mt-6">
             ${factHtml({ v: "Guardamos lo que has dado en este enlace", s: "" })}
             ${factHtml({ v: "Si un día entras en ReiNet, cuenta para ti", s: "" })}
           </div>
@@ -1112,8 +1124,8 @@
           ${head("Enlace · sin cuenta")}
           <span class="label kicker">Ahora no</span>
           <h1 class="title">¿Cuándo te viene bien?</h1>
-          <div class="chips gap-m"><button class="chip" type="button" aria-pressed="true" data-w="2 semanas">En dos semanas</button><button class="chip" type="button" aria-pressed="false" data-w="1 mes">En un mes</button></div>
-          <p class="body gap-m">A ${esc(first(me.nombre))} le diremos cuándo. Nada más.</p>
+          <div class="chips mt-4"><button class="chip" type="button" aria-pressed="true" data-w="2 semanas">En dos semanas</button><button class="chip" type="button" aria-pressed="false" data-w="1 mes">En un mes</button></div>
+          <p class="body mt-4">A ${esc(first(me.nombre))} le diremos cuándo. Nada más.</p>
           <div class="actions one end"><button class="key dark block" type="button" id="ok">Confirmar</button></div>
         </section>`, "bridge");
       let w = "2 semanas";
@@ -1126,8 +1138,8 @@
       mount(`
         <section class="view">
           ${head("Enlace · sin cuenta")}
-          <h1 class="title gap-xl">Gracias por decirlo.</h1>
-          <p class="body gap-s">Presentar a alguien que no conoces bien te compromete. A ${esc(first(me.nombre))} solo le diremos que este camino no está disponible ahora.</p>
+          <h1 class="title mt-10">Gracias por decirlo.</h1>
+          <p class="body mt-3">Presentar a alguien que no conoces bien te compromete. A ${esc(first(me.nombre))} solo le diremos que este camino no está disponible ahora.</p>
           <div class="actions one end"><button class="key block" type="button" data-go="#/espera/${pid}/${cardId}">Ver la vista de ${esc(first(me.nombre))}</button></div>
         </section>`, "bridge");
     }

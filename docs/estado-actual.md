@@ -43,6 +43,7 @@ Actualizado el 12/12/2026 (front antiguo retirado: solo queda `prototypes/app/`)
 - 12/12, noche: se quita el front antiguo (RUTA, PUENTE, RADAR, `shared/` y la portada `prototypes/index.html`); solo queda `prototypes/app/`, que se abre en `http://localhost:4173/app/`. Lo quitado sigue en el historial de git.
 - 12/12, noche: el borrador del café propone tres huecos de tu calendario (simulado) y el botón pasa de «Copiar» a «Enviar»: sale de tu correo si hay, si no de tu LinkedIn (los de Alex y Miguel son reales, de `participantes.md` y `analisis/sala/extra.json`; el resto sin canal, «Simulado»). Ya no se ve «Para —» ni «no_publicado».
 - 12/12, noche: revisión del front (`prototypes/app/`). Arreglados tres fallos: en Herramientas no se podía desconectar tras «Ver más»; la espera iba hacia atrás si la persona presentada decía que no (ahora tiene su propio final); el aviso de «Enviado» se salía de la pantalla. `app.css` reescrito por secciones en el orden del flujo, con variables para colores, tamaños de letra y esquinas, sin estilos muertos y una sola forma de tarjeta (blanca, sin borde). Los estilos escritos dentro de `app.js` pasan a clases. Capturas de antes y después comprobadas a 500×900.
+- 12/12, noche: los espacios del front pasan a la escala de Tailwind (`--sp-4` = 16 px, con medios pasos de 6, 10 y 14 px) y hay clases de margen con sus nombres (`mt-4`, `mb-2`, `mt-auto`…), en `prototypes/app/app.css`, sin instalar Tailwind. Los valores sueltos se redondearon al paso más cercano (18 → 20, 22 → 24, 26 → 24).
 
 ## Pendiente
 
