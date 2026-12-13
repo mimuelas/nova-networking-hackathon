@@ -448,6 +448,8 @@ textarea.field { min-height: 150px; margin-top: var(--sp-3_5); }
 .gen { justify-content: center; }
 .gen-in { padding-bottom: 12vh; text-align: center; }
 .gen .title { animation: genIn 0.7s var(--ease) both; }
+/* the name looked up sits whole on its own line: never split, an ellipsis if it does not fit */
+.gen-name { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* profile loader: title and history share one left-aligned column */
 .gen.reading .gen-in { width: 100%; max-width: 330px; margin: 0 auto; text-align: left; }
 .gen.reading .tl { margin-top: var(--sp-5); }

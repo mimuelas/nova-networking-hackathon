@@ -104,13 +104,13 @@ window.ReiNetVivo = (() => {
   // LinkedIn profiles with that name) and reads nothing; your profile is read, built and kept only after you pick one.
   // While it searches, a full-screen loader like the app's others: title, bar and one changing line, all centred.
   // The wait has no known length, so the bar creeps towards the end and only fills when the answer arrives.
-  const FIND_LINES = ["Mirando si estás en la sala", "Buscando perfiles públicos con tu nombre", "Aún no leemos ni guardamos nada"];
+  const FIND_LINES = ["Buscando perfiles públicos con tu nombre", "Aún no leemos ni guardamos nada"];
   function finding(name) {
     const { $, esc, mount } = H;
     mount(`
       <section class="view gen">
         <div class="gen-in">
-          <h1 class="title">Buscando a «${esc(name)}»</h1>
+          <h1 class="title">Buscando a<span class="gen-name">«${esc(name)}»</span></h1>
           <div class="loader" role="progressbar" aria-label="Buscando perfiles"><i id="bar" style="transition-duration:1600ms"></i></div>
           <p class="gen-line out" id="line" aria-live="polite"></p>
         </div>
