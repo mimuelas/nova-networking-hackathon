@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ReiNet · Alex needs a CTO</title>
+<title>ReiNet · Alex needs a co-founder</title>
+<meta name="claude:search" content="A five-slide pitch deck for ReiNet, an app where your agent asks other people's agents for you. Full-screen 16:9 keynote-style slides advanced with the arrow keys, with an animated two-ring logo reveal, a live typing request and an animated funnel. Also called a keynote, slideshow or presentation.">
 <style>
 @font-face {
   font-family: "Archivo";
@@ -49,7 +50,7 @@ body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: anti
 .pager { font-size: 24px; font-weight: 500; color: var(--grey); }
 
 h1 { font-weight: 800; font-stretch: 88%; letter-spacing: -.035em; line-height: .98; }
-.hero { font-size: 176px; margin-top: 100px; }
+.hero { font-size: 150px; margin-top: 110px; white-space: nowrap; }
 .lead { font-size: 52px; line-height: 1.22; font-weight: 400; color: var(--ink-2); letter-spacing: -.01em; max-width: 1400px; }
 .note { margin-top: auto; font-size: 22px; line-height: 1.4; color: var(--grey); font-weight: 400; }
 b, strong { font-weight: 700; color: var(--ink); }
@@ -190,7 +191,7 @@ b, strong { font-weight: 700; color: var(--ink); }
 <!-- 1 · Problem -->
 <section class="slide problem" data-steps="3">
   <div class="head"><div class="brand"><svg class="mark" viewBox="0 0 220 140" aria-hidden="true"><circle class="ring l" cx="72.5" cy="70" r="60"/><circle class="ring r" cx="147.5" cy="70" r="60"/><circle class="spark" cx="110" cy="70" r="14.5"/></svg><span class="wordmark">ReiNet</span></div><span class="pager">1 / 5 · Problem</span></div>
-  <h1 class="hero">Alex needs a CTO.</h1>
+  <h1 class="hero">Alex needs a co&#8209;founder.</h1>
   <p class="lead" data-s="1">Alex is a founder. Today he searches LinkedIn, writes to strangers and waits. The right person might be in this room, and neither of them knows it.</p>
   <div class="stat" data-s="2">
     <div class="num">91<small> of 200</small></div>
@@ -239,7 +240,7 @@ b, strong { font-weight: 700; color: var(--ink); }
       <div class="ask" data-s="2">
         <div class="who">AA</div>
         <div>
-          <div class="bubble" id="ask" data-text="A CTO with product and AI experience who wants equity, in Madrid.">A CTO with product and AI experience who wants equity, in Madrid.</div>
+          <div class="bubble" id="ask" data-text="A technical co-founder with product and AI experience who wants equity, in Madrid.">A technical co-founder with product and AI experience who wants equity, in Madrid.</div>
           <div class="who-line">Alex, to his agent</div>
         </div>
       </div>
@@ -359,7 +360,7 @@ b, strong { font-weight: 700; color: var(--ink); }
       else funnel.classList.remove("in", "done");
     }
     if (s.classList.contains("next")) close.classList.toggle("on", step >= 3);
-    location.hash = `${cur + 1}.${step}`;
+    try { history.replaceState(null, "", `#s${cur + 1}-${step}`); } catch (e) {}
   }
   function go(d) {
     const max = +slides[cur].dataset.steps - 1;
@@ -375,7 +376,7 @@ b, strong { font-weight: 700; color: var(--ink); }
     else if (e.key === "Home") { cur = 0; step = 0; render(1); }
   });
   addEventListener("click", e => { if (e.clientX > innerWidth / 3) go(1); else go(-1); });
-  const m = /^#(\d)\.(\d)$/.exec(location.hash);
+  const m = /^#s(\d)-(\d)$/.exec(location.hash);
   if (m) { cur = Math.min(+m[1] - 1, slides.length - 1); step = Math.min(+m[2], +slides[cur].dataset.steps - 1); }
   render(1);
 })();

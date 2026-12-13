@@ -1,6 +1,6 @@
 # Pitch de ReiNet con el caso de Alex Aguirre: guion y fuentes
 
-13/12/2026, 11:55 (hora de Madrid). Pedido por Angels. Material interno: este archivo no se enseña.
+13/12/2026, 11:55 (hora de Madrid); 12:45, el caso pasa de CTO a cofundador. Pedido por Angels. Material interno: este archivo no se enseña.
 
 ## Qué hay en esta carpeta
 
@@ -24,7 +24,7 @@
 Cada pulsación de → hace aparecer lo siguiente.
 
 **1 · Problem** (0:00)
-- Paso 0, «Alex needs a CTO.»: *"This is Alex. Alex needs a CTO."*
+- Paso 0, «Alex needs a co-founder.»: *"This is Alex. Alex needs a co-founder."*
 - Paso 1: *"He's a founder. Today he searches LinkedIn, writes to strangers and waits. The right person might be in this room, and neither of them knows it."*
 - Paso 2, la cifra: *"And on the other side, 91 of 200 people in the challenge survey get AI-written messages often or almost always."*
 
@@ -52,13 +52,13 @@ Cada pulsación de → hace aparecer lo siguiente.
 | Dónde | Dato | Fuente | Tipo |
 |---|---|---|---|
 | 1 | Alex Aguirre es fundador | LinkedIn de Alex leído el 12/12 (`analisis/sala/linkedin/perfiles.json`: «Fundador de THEOVERCODE · Presidente de UCM AI») y su ficha web (`analisis/sala/web/84e428d3-….json`: THEOVERCODE.AI, fundador desde agosto de 2025) | Dato público |
-| 1 | Alex busca un CTO | Historia del pitch que eligió el equipo (Miguel, 12/12, `docs/estado-actual.md`; `docs/guion.md` §2). **No hay ninguna fuente de que Alex busque un CTO de verdad.** | **Escenario de demo, pendiente de confirmar con Alex** |
+| 1 | Alex busca un cofundador | Lo dijo Angels el 13/12 a las 12:38 («busca un co founder más bien»); sustituye al CTO del deck de Miguel. Falta saber qué perfil de cofundador: en las diapositivas va como **técnico**, por coherencia con la prueba medida. | Dicho por el equipo; perfil pendiente de confirmar |
 | 1 | 91 de 200 reciben mensajes que suenan a IA a menudo o casi siempre | `kit/csv/respuestas.csv`, columna `p21_mensajes_ia`: «A menudo» 74 + «Casi todos los que recibo» 17 = 91. Recontado hoy con script. | Kit, respuestas simuladas |
 | 1 | No se usa el «≈79 de 200 los ignoran» del deck anterior | Sale de leer respuestas abiertas a mano (`docs/investigacion/datos-soluciones.md`, marcado con ≈). Lo he quitado porque no se puede recontar igual de limpio. | — |
 | 2 | Pagarían 12 de 14 fundadores y 21 de 41 autónomos | `respuestas.csv`: `p01_situacion_laboral` («Fundador/a o socio/a» 14, «Autónomo/a o freelance» 41) cruzada con `p18_pagaria` empezando por «Sí». Recontado hoy. | Kit, respuestas simuladas |
 | Guion | 2 de los 14 fundadores del kit buscan justo un CTO o cofundador técnico (R016 y R122) | `respuestas.csv`, columna `p11_conexiones_que_buscas`. Se puede usar en las preguntas para defender el caso. | Kit, respuestas simuladas |
-| 3 | La petición «A CTO with product and AI experience who wants equity, in Madrid» | La que se probó en producción (`docs/guion.md` §2) | Escenario de demo |
-| 3 | 30 agentes consultados (6 de ReiNet y 24 de listas de Nova), 2 encajan y dicen que sí | Prueba en producción del 13/12 a las 03:26 con el caso de Alex buscando CTO (`docs/estado-actual.md`, entrada «flujos de quien paga»). Sustituye al «Example: 24 · 19 · 5» del deck anterior, que era un ejemplo inventado. | Medido |
+| 3 | La petición «A technical co-founder with product and AI experience who wants equity, in Madrid» | Adaptada de la que se probó en producción («A CTO … who wants equity», `docs/guion.md` §2). | Escenario de demo |
+| 3 | 30 agentes consultados (6 de ReiNet y 24 de listas de Nova), 2 encajan y dicen que sí | Prueba en producción del 13/12 a las 03:26 con el caso de Alex buscando CTO con equity (la redacción era «CTO», no «co-founder»: **conviene repetirla con la frase nueva antes de subir** y cambiar la cifra si sale otra) (`docs/estado-actual.md`, entrada «flujos de quien paga»). Sustituye al «Example: 24 · 19 · 5» del deck anterior, que era un ejemplo inventado. | Medido |
 | 3 | La posición de los 2 puntos naranjas entre los 30 | Elegida para que se vea bien | Dibujo, no dato |
 | 3 | QR | `docs/pitch/qr.svg`, abre https://reinet-blond.vercel.app/app/ | — |
 | 4 | 29 € por conexión aceptada; paquetes de 5 por 119 € y de 25 por 490 € | `docs/modelo-negocio.md` (12/12), **sin validar por el equipo** | **Propuesta**, y la diapositiva lo dice («Proposed pricing») |
@@ -77,6 +77,6 @@ Cada pulsación de → hace aparecer lo siguiente.
 
 ## Pendiente
 
-- **Confirmar con Alex** si de verdad busca un CTO. Si no lo busca, en el escenario se dice como ejemplo («Say Alex needs a CTO»), o se cambia lo que busca.
+- Confirmar qué perfil de cofundador busca Alex (técnico, de negocio, etc.) y repetir la prueba en producción con esa frase.
 - La foto de Alex no va en las diapositivas: el servidor de fotos de BuilderBase no se puede abrir desde aquí. En su lugar van sus iniciales. Se puede añadir si alguien pasa la imagen.
 - Probarlo en la tele de la sala con el mando que haya.
