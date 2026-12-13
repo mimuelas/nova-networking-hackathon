@@ -1,6 +1,6 @@
 # Estado actual
 
-Actualizado el 13/12/2026 a las 12:45.
+Actualizado el 13/12/2026 a las 12:50.
 
 ## Dónde estamos
 
@@ -107,6 +107,7 @@ Actualizado el 13/12/2026 a las 12:45.
 - 13/12, 11:40: **revisión de la rama `angelsgutierrezd/reinet-front` y paso a producción** (pedido por Angels). Revisados los 24 commits del front (menú con la tecla del agente, onboarding en cuatro pasos, primeros pasos con mazo, chat que escribe el saludo, canal de contacto en 2×2, logos de herramientas): sin fallos que rompan pantallas; `node --check` limpio en todos los `.js`. Arreglado: las tarjetas de canal (`match.js`) mezclaban `role="radio"` con `aria-pressed`; quedan como botones con `aria-pressed`, igual que el resto de elecciones. Sin probar en navegador (la extensión de Chrome estaba apagada). Fusionada en `main` con los 4 commits que traía (despliegue por GitHub Actions, la sala primero al buscarte).
 - 13/12, 11:55: **pitch del caso de Alex para la tele** (pedido por Angels): `docs/pitch/alex/pitch.html`, presentación HTML a pantalla completa en 16:9 (1920×1080), con flechas o mando, que funciona sin internet (fuente Archivo, logo y QR dentro), con la animación del logo «Encuentro» al presentar la solución, el embudo animado y un cierre en negro. `pitch.pdf` son las 5 diapositivas para la entrega. Cambios respecto a `deck-alex-cto`: el embudo pasa a ser el medido en producción (30 agentes, 6 de ReiNet y 24 de Nova, 2 dicen sí) en lugar del ejemplo 24 · 19 · 5; logo, tipografía y naranja según el brand book; fuera el «≈79 de 200»; precio marcado como propuesta. Guion paso a paso y fuente de cada dato en `docs/pitch/alex/FUENTES.md`. Pendiente: confirmar con Alex si de verdad busca un CTO (hoy es un escenario de demo).
 - 13/12, 12:45: el pitch de `docs/pitch/alex/` pasa de «Alex needs a CTO» a **«Alex needs a co-founder»** (dicho por Angels); la petición es «A technical co-founder with product and AI experience who wants equity, in Madrid». El embudo (30 agentes, 2 sí) se midió con la frase del CTO: repetir con la nueva antes de subir. Publicado como página privada de Angels en claude.ai: https://claude.ai/artifact/S79cQAHFbM8Qru1ecj83aA.
+- 13/12, 12:50: el pitch de `docs/pitch/alex/` gana una portada («ReiNet», «Meaningful connections in seconds», logo animado y el equipo; no sale en el PDF, que sigue con 5 diapositivas) y la diapositiva 1 pasa a tres cifras del kit: 100 de 200 valoran su red con 1-2 sobre 5 y nadie le da un 5 (P14), 99 de 200 hicieron 2 o menos conexiones útiles en 3 meses (P3) y 91 de 200 reciben a menudo mensajes con IA (P21). Pedido por Angels.
 ## Pendiente
 
 - Prototipo: afinar al coordinador y a los representantes con peticiones de prueba; calcular de antemano con Claude lo que busca y ofrece cada persona de la sala y sus tres personas; búsqueda de Nova Recruiter en la demo; evaluación pequeña; botón de borrar el perfil (necesita guardar algo en servidor).

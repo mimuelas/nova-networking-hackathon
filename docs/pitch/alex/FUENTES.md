@@ -7,7 +7,7 @@
 | Archivo | Para qué |
 |---|---|
 | `pitch.html` | La presentación que se proyecta. Lleva dentro la fuente, el logo y el QR, así que funciona sin internet. |
-| `pitch.pdf` | Las 5 diapositivas en PDF, con la última versión de cada una, para la entrega en BuilderBase y como respaldo. |
+| `pitch.pdf` | Las 5 diapositivas en PDF, sin la portada, con la última versión de cada una, para la entrega en BuilderBase y como respaldo. |
 | `pitch.src.html`, `build.py` | El código fuente y el script que genera los dos archivos de arriba: `python -I docs/pitch/alex/build.py`. Hace falta Chrome. |
 | `archivo-latin.woff2` | Archivo, la única tipografía de la marca (licencia OFL, de Google Fonts). |
 
@@ -15,7 +15,7 @@
 
 1. Conecta el portátil a la tele por HDMI y abre `pitch.html` en Chrome. No hace falta internet para las diapositivas, pero sí para la demo.
 2. Pulsa **F** para la pantalla completa. Se adapta a cualquier pantalla y se ve mejor en 16:9 a 1920×1080.
-3. Avanza con **→**, la barra espaciadora o un mando de presentación (envía Av Pág), y retrocede con **←**. Un clic en la parte derecha de la pantalla avanza y en la izquierda retrocede. Las teclas **1** a **5** saltan a cada diapositiva.
+3. Avanza con **→**, la barra espaciadora o un mando de presentación (envía Av Pág), y retrocede con **←**. Un clic en la parte derecha de la pantalla avanza y en la izquierda retrocede. Las teclas **1** a **5** saltan a cada diapositiva y **0** vuelve a la portada.
 4. Para la demo, cambia a la pestaña de la app (https://reinet-blond.vercel.app/app/) con Cmd+Tab o Alt+Tab. Déjala abierta y con la sesión iniciada antes de subir.
 5. La dirección guarda la posición (`#3.2` es la diapositiva 3, paso 2): si recargas, vuelve al mismo punto.
 
@@ -23,10 +23,14 @@
 
 Cada pulsación de → hace aparecer lo siguiente.
 
+**Portada** (antes de empezar): logo animado, «ReiNet» y «Meaningful connections in seconds», con el equipo abajo. Se queda en pantalla mientras os presentan. No sale en el PDF, para que la entrega siga teniendo 5 diapositivas. La tecla **0** vuelve a ella.
+
 **1 · Problem** (0:00)
 - Paso 0, «Alex needs a co-founder.»: *"This is Alex. Alex needs a co-founder."*
 - Paso 1: *"He's a founder. Today he searches LinkedIn, writes to strangers and waits. The right person might be in this room, and neither of them knows it."*
-- Paso 2, la cifra: *"And on the other side, 91 of 200 people in the challenge survey get AI-written messages often or almost always."*
+- Paso 2: *"In the challenge survey, half of the people rate their network 1 or 2 out of 5. Nobody gives it a 5."*
+- Paso 3: *"Half made two useful connections or fewer in three months."*
+- Paso 4: *"And 91 of 200 get AI-written messages often or almost always."*
 
 **2 · Users** (0:30)
 - Paso 1: *"Who looks pays: founders and freelancers who hire, sell or need a co-founder."*
@@ -53,6 +57,9 @@ Cada pulsación de → hace aparecer lo siguiente.
 |---|---|---|---|
 | 1 | Alex Aguirre es fundador | LinkedIn de Alex leído el 12/12 (`analisis/sala/linkedin/perfiles.json`: «Fundador de THEOVERCODE · Presidente de UCM AI») y su ficha web (`analisis/sala/web/84e428d3-….json`: THEOVERCODE.AI, fundador desde agosto de 2025) | Dato público |
 | 1 | Alex busca un cofundador | Lo dijo Angels el 13/12 a las 12:38 («busca un co founder más bien»); sustituye al CTO del deck de Miguel. Falta saber qué perfil de cofundador: en las diapositivas va como **técnico**, por coherencia con la prueba medida. | Dicho por el equipo; perfil pendiente de confirmar |
+| Portada | «Meaningful connections in seconds» | Subtítulo elegido por Angels (13/12, 12:48) | Lema |
+| 1 | 100 de 200 valoran su red con un 1 o un 2 sobre 5, y nadie le da un 5 | `respuestas.csv`, columna `p14_satisfaccion_red`: 1 → 12, 2 → 88, 3 → 87, 4 → 13 y 5 → 0. Contado hoy. | Kit, respuestas simuladas |
+| 1 | 99 de 200 hicieron 2 o menos conexiones útiles en 3 meses | `respuestas.csv`, columna `p03_conexiones_nuevas_3m`: 0 → 13, 1 → 39 y 2 → 47. Contado hoy. | Kit, respuestas simuladas |
 | 1 | 91 de 200 reciben mensajes que suenan a IA a menudo o casi siempre | `kit/csv/respuestas.csv`, columna `p21_mensajes_ia`: «A menudo» 74 + «Casi todos los que recibo» 17 = 91. Recontado hoy con script. | Kit, respuestas simuladas |
 | 1 | No se usa el «≈79 de 200 los ignoran» del deck anterior | Sale de leer respuestas abiertas a mano (`docs/investigacion/datos-soluciones.md`, marcado con ≈). Lo he quitado porque no se puede recontar igual de limpio. | — |
 | 2 | Pagarían 12 de 14 fundadores y 21 de 41 autónomos | `respuestas.csv`: `p01_situacion_laboral` («Fundador/a o socio/a» 14, «Autónomo/a o freelance» 41) cruzada con `p18_pagaria` empezando por «Sí». Recontado hoy. | Kit, respuestas simuladas |
@@ -80,3 +87,7 @@ Cada pulsación de → hace aparecer lo siguiente.
 - Confirmar qué perfil de cofundador busca Alex (técnico, de negocio, etc.) y repetir la prueba en producción con esa frase.
 - La foto de Alex no va en las diapositivas: el servidor de fotos de BuilderBase no se puede abrir desde aquí. En su lugar van sus iniciales. Se puede añadir si alguien pasa la imagen.
 - Probarlo en la tele de la sala con el mando que haya.
+
+## Otra cifra del kit, por si hace falta
+
+- El canal más útil para hacer contactos es «Antiguos compañeros de trabajo» (63 de 200), y LinkedIn solo lo elige el 20 de 200 (`p06_canal_mas_util`). Sirve para defender en las preguntas que las presentaciones entre conocidos funcionan mejor que las plataformas.
