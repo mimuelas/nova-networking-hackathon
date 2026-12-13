@@ -275,8 +275,11 @@ No puedes comprometer a ${who} a nada, ni inventar opiniones o datos que no estÃ
 // What the person asking looks like to buscar_fuera (the app's own profile, not an id of the engine)
 function askerProfile(ctx) {
   const p = ctx.perfil || {};
-  const busca = [].concat(p.busca || [], p.aspira_a || []).filter(Boolean).map(String);
-  const texto = [p.titular, p.rol, p.empresa, p.area, p.sector, ...(Array.isArray(p.temas) ? p.temas : [])].filter(Boolean).join(" ").slice(0, 1500);
+  const it = p.intencion && typeof p.intencion === "object" ? p.intencion : {};
+  const arr = (v) => (Array.isArray(v) ? v : []);
+  // the intent profile Claude read from their own words (api/intencion.js) goes first: it says what they want now
+  const busca = [...new Set([].concat(it.objetivo || [], arr(it.roles), arr(it.palabras_clave), p.busca || [], p.aspira_a || []).filter(Boolean).map(String))].slice(0, 12);
+  const texto = [it.entiendo, ...arr(it.sectores), ...arr(it.modalidad), p.titular, p.rol, p.empresa, p.area, p.sector, ...(Array.isArray(p.temas) ? p.temas : [])].filter(Boolean).join(" ").slice(0, 1500);
   return { nombre: p.nombre || "ReiNet", rol: p.rol || undefined, empresa: p.empresa || undefined, ciudad: p.ciudad || "Madrid", busca: busca.length ? busca : undefined, texto: texto || undefined };
 }
 const listOf = (r) => (Array.isArray(r) ? r : (r && (r.personas || r.resultados || r.perfiles || r.candidatos)) || []);
