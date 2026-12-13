@@ -876,12 +876,11 @@
     state.firstAt = state.firstAt || {};
     mount(`
       <section class="view first">
-        <div class="top flush first-brand">${MARK}<span class="wordmark sm">ReiNet</span></div>
         <h1 class="title first-h">¡Tenemos tus primeros pasos hacia tu siguiente ${esc(x)}!</h1>
         <div class="stack first-stack" id="stack"></div>
         <div class="first-act">
           <div class="actions first-btns" id="acts"></div>
-          <button class="linkish first-more" type="button" data-go="#/inicio/${esc(pid)}">Ver más</button>
+          <button class="linkish first-more" type="button" data-go="#/inicio/${esc(pid)}">Saltar</button>
         </div>
       </section>`, "done");
     renderFirst(pid, cards);
@@ -901,7 +900,9 @@
     }
     const { deck, card, j } = cards[i];
     const act = actionFor(pid, deck, card, true);
-    const behind = cards.slice(i + 1, i + 3).map((_, k) => `<div class="card behind b${k + 1}" aria-hidden="true"></div>`).reverse().join("");
+    const behind = cards.slice(i + 1, i + 3).map((c, k) => k === 0
+      ? `<div class="card behind b1 peek" aria-hidden="true" inert>${cardHtml(pid, c.deck, c.card, i + 1, cards.length)}<i class="peek-veil"></i></div>`
+      : `<div class="card behind b${k + 1}" aria-hidden="true"></div>`).reverse().join("");
     stack.innerHTML = `${behind}<article class="card in" id="card">
         <span class="stamp yes" aria-hidden="true">${esc(act.kind === "event" ? "Asistir" : act.kind === "cafe" ? "Café" : act.kind === "ask" ? "Pedir" : "Mensaje")}</span>
         <span class="stamp no" aria-hidden="true">Pasar</span>
@@ -915,7 +916,10 @@
     const h = deckHeight(pid, cards, stack);
     el.style.minHeight = `${h}px`;
     $$(".card.behind", stack).forEach((b) => (b.style.height = `${h}px`));
+    const reveal = (p) => stack.style.setProperty("--reveal", String(p));
+    reveal(0);
     const next = (dir) => {
+      reveal(1);
       el.classList.remove("in");
       el.classList.add(dir === "right" ? "out-right" : "out-left");
       vibrate(8);
@@ -932,6 +936,7 @@
     // while dragging, the side it will go to shows as a stamp on the card
     const yes = $(".stamp.yes", el), no = $(".stamp.no", el);
     swipe(el, () => next("left"), doPrimary, (dx) => {
+      reveal(Math.min(1, Math.abs(dx) / 160));
       yes.style.opacity = String(Math.max(0, Math.min(1, dx / 90)));
       no.style.opacity = String(Math.max(0, Math.min(1, -dx / 90)));
     });
@@ -1274,9 +1279,10 @@
     const visible = facts.slice(0, 3);
     const middle = middleHtml(deck, card, isPrep);
     return `
-      <div class="card-top"><span class="why">${esc(card.por_que || card.titular)}</span>${counter}</div>
+      <div class="card-top end">${counter}</div>
       <div class="who">${face(p.id, p.nombre, "avatar face")}<div class="who-t"><h2 class="title">${esc(p.nombre)}</h2><p class="meta">${esc(meta)}</p></div></div>
       ${middle}
+      <p class="why-row"><span class="why">${esc(card.por_que || card.titular)}</span></p>
       <div class="facts">${visible.map(factHtml).join("")}</div>
       ${same ? `<p class="source">Fuente: ${esc(same)}</p>` : ""}
       <a class="more" href="#/ficha/${esc(pid)}/${esc(deck)}/${esc(card.id)}">Ver ficha ${lu("chevron-right", 16)}</a>`;
