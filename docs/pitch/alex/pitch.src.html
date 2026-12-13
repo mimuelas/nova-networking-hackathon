@@ -75,11 +75,13 @@ b, strong { font-weight: 700; color: var(--ink); }
 .st .num { font-size: 120px; font-weight: 800; font-stretch: 80%; letter-spacing: -.04em; line-height: .9; }
 .st .num small { font-size: 48px; font-weight: 600; color: var(--grey); letter-spacing: -.02em; }
 .st p { margin-top: 16px; font-size: 30px; line-height: 1.3; color: var(--ink-2); }
+.problem .hero-row { display: flex; align-items: center; gap: 40px; margin-top: 110px; }
+.problem .hero-row .hero { margin-top: 0; font-size: 136px; }
+.problem .face { width: 150px; height: 150px; flex: none; border-radius: 50%; object-fit: cover; background: var(--alu-1); }
 .problem .face-row { display: flex; align-items: center; gap: 40px; margin-top: 56px; }
-.problem .face { width: 168px; height: 168px; flex: none; border-radius: 50%; object-fit: cover; background: var(--alu-1); }
 .problem .lead { margin: 0; }
-.qr-corner { position: absolute; right: 32px; bottom: 32px; background: var(--surface); border-radius: 18px; padding: 14px; }
-.qr-corner svg { width: 148px; height: 148px; display: block; }
+.problem .qr-mini { flex: none; width: 150px; height: 150px; background: var(--surface); border-radius: 18px; padding: 12px; }
+.problem .qr-mini svg { width: 126px; height: 126px; display: block; }
 .stat { display: flex; align-items: baseline; gap: 40px; margin-top: 72px; margin-bottom: 32px; }
 .stat .num { font-size: 200px; font-weight: 800; font-stretch: 80%; letter-spacing: -.04em; line-height: .9; }
 .stat .num small { font-size: 96px; font-weight: 600; color: var(--grey); letter-spacing: -.02em; }
@@ -220,10 +222,13 @@ b, strong { font-weight: 700; color: var(--ink); }
 <!-- 1 · Problem -->
 <section class="slide problem" data-steps="5">
   <div class="head"><div class="brand">{{MARK}}<span class="wordmark">ReiNet</span></div><span class="pager">1 / 5 · Problem</span></div>
-  <h1 class="hero">Alex needs a co&#8209;founder.</h1>
-  <div class="face-row" data-s="1">
+  <div class="hero-row">
     <img class="face" src="data:image/png;base64,{{ALEX}}" alt="Alex Aguirre">
-    <p class="lead">Alex writes to strangers on LinkedIn, while the right person might be in this room.</p>
+    <h1 class="hero">Alex needs a co&#8209;founder.</h1>
+  </div>
+  <div class="face-row">
+    <div class="qr-mini">{{QR}}</div>
+    <p class="lead" data-s="1">Alex writes to strangers on LinkedIn, while the right person might be in this room.</p>
   </div>
   <div class="stats">
     <div class="st" data-s="2"><div class="num">100<small>/200</small></div><p>rate their network 1 or 2 out of 5.</p></div>
@@ -231,7 +236,6 @@ b, strong { font-weight: 700; color: var(--ink); }
     <div class="st" data-s="4"><div class="num">91<small>/200</small></div><p>often get AI-written messages.</p></div>
   </div>
   <p class="note" data-s="2">Challenge kit: 200 real anonymised profiles with simulated answers (questions 14, 3 and 21). Not market data.</p>
-  <div class="qr-corner">{{QR}}</div>
 </section>
 
 <!-- 2 · Users -->

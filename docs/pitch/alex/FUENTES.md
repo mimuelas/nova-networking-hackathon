@@ -27,7 +27,7 @@ Cada pulsación de → hace aparecer lo siguiente.
 
 **1 · Problem** (0:00)
 - Paso 0, «Alex needs a co-founder.»: *"This is Alex. Alex needs a co-founder."*
-- Paso 1, con la foto de Alex y una sola frase en pantalla («Alex writes to strangers on LinkedIn, while the right person might be in this room.»): *"He's a founder. Today he searches LinkedIn, writes to strangers and waits. The right person might be in this room, and neither of them knows it."*
+- Paso 0, la foto de Alex junto al título y el QR pequeño debajo, a la izquierda. Paso 1, una sola frase en pantalla («Alex writes to strangers on LinkedIn, while the right person might be in this room.»): *"He's a founder. Today he searches LinkedIn, writes to strangers and waits. The right person might be in this room, and neither of them knows it."*
 - Paso 2: *"In the challenge survey, half of the people rate their network 1 or 2 out of 5. Nobody gives it a 5."*
 - Paso 3: *"Half made two useful connections or fewer in three months."*
 - Paso 4: *"And 91 of 200 get AI-written messages often or almost always."*
