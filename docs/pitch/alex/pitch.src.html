@@ -81,6 +81,7 @@ b, strong { font-weight: 700; color: var(--ink); }
 .problem .hero-row .hero { margin-top: 0; font-size: 128px; white-space: normal; line-height: .92; }
 .problem .face { width: 150px; height: 150px; flex: none; border-radius: 50%; object-fit: cover; background: var(--alu-1); }
 .problem .lead { margin-top: 48px; font-size: 46px; }
+.problem .qr-col { display: flex; flex-direction: column; align-items: center; gap: 22px; }
 .problem .qr-big { background: var(--surface); border-radius: var(--r-card); padding: 28px; }
 .problem .qr-big { text-align: center; padding-top: 20px; padding-bottom: 30px; }
 .problem .qr-big svg { width: 320px; height: 320px; display: block; margin: 0 auto; }
@@ -281,7 +282,10 @@ b, strong { font-weight: 700; color: var(--ink); }
       </div>
       <p class="lead" data-s="1">Alex writes to strangers on LinkedIn, while the right person might be in this room.</p>
     </div>
-    <div class="qr-big">{{QR}}<span>And you, what do you need?</span></div>
+    <div class="qr-col">
+      <div class="qr-big">{{QR}}<span>And you, what do you need?</span></div>
+      <a class="demo-link" href="https://reinet-working.vercel.app/app/" target="_blank" rel="noopener">reinet-working.vercel.app/app</a>
+    </div>
   </div>
   <div class="stats">
     <div class="st" data-s="2"><div class="num">100<small>/200</small></div><p>rate their network 1 or 2 out of 5.</p></div>
