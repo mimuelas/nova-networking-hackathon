@@ -361,7 +361,7 @@
           </div>
         </div>` : ""}
         <!-- signed in: who you are is the search field's value; its × is "not me", it signs out and empties the field -->
-        <p class="foot note">${login ? `De Google solo leemos tu nombre, tu correo y tu foto, y los guardamos en tu cuenta de ReiNet. <a class="linkish" href="../privacidad/">Privacidad</a>` : "Perfiles públicos leídos en directo, cada dato con su fuente. Eventos de Luma reales, consultados el 12/12."}</p>
+        <p class="foot note">De Google solo leemos tu nombre, tu correo y tu foto, y los guardamos en tu cuenta de ReiNet. <a class="linkish" href="../privacidad/">Privacidad</a></p>
       </section>`, "start");
     typewriter($("#tw"));
     const q = $("#q"), goBtn = $("#go");
