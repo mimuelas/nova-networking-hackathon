@@ -19,19 +19,29 @@ function liveId(url) {
   try { return "V-" + slug(decodeURIComponent(m[1])); } catch { return "V-" + slug(m[1]); }
 }
 
+// The same person can have several accounts (entering by name makes an anonymous one per browser): the one
+// with Telegram linked wins, so the notice reaches them; otherwise the one used last.
+async function pick(rows) {
+  if (!rows || !rows.length) return null;
+  if (rows.length > 1) {
+    const tg = await db(`agent_state?key=eq.telegram&user_id=in.(${rows.map((r) => q(r.id)).join(",")})&select=user_id&limit=1`);
+    if (tg && tg[0]) return tg[0].user_id;
+  }
+  return rows[0].id;
+}
+
 // The account behind a person of the app, or null when they have not entered ReiNet.
 async function findAccount(ref, url) {
   const refs = [...new Set([ref, liveId(url), liveId(ref)].filter(Boolean))];
   if (!refs.length) return null;
-  const direct = await db(`accounts?app_pid=in.(${refs.map(q).join(",")})&select=id&limit=1`);
-  if (direct && direct[0]) return direct[0].id;
+  const direct = await pick(await db(`accounts?app_pid=in.(${refs.map(q).join(",")})&select=id&order=last_seen_at.desc&limit=10`));
+  if (direct) return direct;
   const ors = refs.flatMap((r) => [`id.eq.${q(r)}`, `aliases.cs.{${q(r)}}`]);
   const link = String(url || "").match(/^https?:\/\/[^\s]+linkedin\.com\/in\/[^/?#\s]+/i);
   if (link) ors.push(`linkedin_url.ilike.${q(link[0].replace(/\/$/, "") + "*")}`);
   const people = await db(`people?or=(${ors.join(",")})&select=id&limit=5`);
   if (!people || !people.length) return null;
-  const acc = await db(`accounts?person_id=in.(${people.map((p) => q(p.id)).join(",")})&select=id&limit=1`);
-  return acc && acc[0] ? acc[0].id : null;
+  return pick(await db(`accounts?person_id=in.(${people.map((p) => q(p.id)).join(",")})&select=id&order=last_seen_at.desc&limit=10`));
 }
 
 // The channel a person chose; without one, their public LinkedIn, said as such.
