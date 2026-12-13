@@ -1773,7 +1773,7 @@
   }
 
   // ---------- chat with your agent (chat.js draws it; these are the helpers it borrows) ----------
-  const chatKit = () => ({ $, $$, esc, lu, first, mount, redirect, toast, vibrate, sheet, closeSheet, session, feedOf, bindProfile, onb, DB, loadGoogle, GOOGLE_CLIENT_ID, GOALS, WAYS });
+  const chatKit = () => ({ $, $$, esc, lu, first, mount, redirect, toast, vibrate, sheet, closeSheet, session, feedOf, bindProfile, onb, DB, loadGoogle, GOOGLE_CLIENT_ID, GOALS, WAYS, swipe });
 
   // ---------- router ----------
   document.addEventListener("click", (e) => {
@@ -1803,6 +1803,7 @@
     if (view === "inicio") return viewHome(a);
     if (view === "ajustes") return viewSettings(a);
     if (view === "chat") return window.ReiNetChat.view(chatKit(), a);
+    if (view === "finalistas") return window.ReiNetChat.finalists(chatKit(), decodeURIComponent(a || ""), b);
     if (view === "vivo") return window.ReiNetVivo.view(chatKit(), decodeURIComponent(a || ""));
     if (view === "ficha") return viewProfile(a, b, c);
     if (view === "generando") return viewGenerating(a);

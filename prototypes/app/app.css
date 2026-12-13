@@ -1197,3 +1197,18 @@ h1[tabindex="-1"]:focus, .sheet:focus { outline: none; }
 .vivo-wait { display: flex; align-items: center; gap: var(--sp-2); margin-top: var(--sp-3); }
 .vivo-spin { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--alu-0); border-top-color: var(--ink); animation: spin 0.9s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .vivo-spin { animation: none; } }
+
+/* ---------- funnel of agents: discarded rows and the finalists deck ---------- */
+.rd-out { margin-top: var(--sp-2); }
+.rd-out summary { cursor: pointer; font-size: var(--fs-2xs); color: var(--ink-2); padding: var(--sp-2) 0; }
+.chat-card.round .cc-act { margin-top: var(--sp-3); }
+.fin .chat-top { margin-bottom: var(--sp-3); }
+.fin-tags { display: flex; flex-wrap: wrap; gap: var(--sp-1); margin: var(--sp-2) 0 0; }
+.fin-tag { font-size: var(--fs-2xs); padding: 2px var(--sp-2); border-radius: 999px; background: var(--alu-2); color: var(--ink-2); }
+.fin-tag.out { background: transparent; border: 1px solid var(--alu-0); }
+.fin-sec { margin-top: var(--sp-3); }
+.fin-sec > span { font-size: var(--fs-2xs); color: var(--grey); text-transform: uppercase; letter-spacing: 0.04em; }
+.fin-sec ul { margin: var(--sp-1) 0 0; padding-left: var(--sp-4); font-size: var(--fs-sm, 0.9rem); }
+.fin-done { display: flex; flex-direction: column; gap: 2px; padding: var(--sp-2) 0; border-top: 1px solid var(--alu-2); text-align: left; }
+.fin-done span { font-size: var(--fs-2xs); color: var(--ink-2); }
+.fin-done-act { display: flex; gap: var(--sp-2); margin-top: var(--sp-1); }

@@ -103,7 +103,9 @@ window.ReiNetChat = (() => {
   }
   function roundHead(it) {
     const n = it.personas.length, got = Object.keys(it.answers).length, yes = it.personas.filter((p) => fitOf(it, p) === "si").length;
-    const title = it.done ? `${n} agentes consultados · ${yes === 1 ? "1 dice que sí" : yes ? `${yes} dicen que sí` : "ninguno dice que sí"}` : `Tu agente está hablando con ${n} agentes`;
+    const fin = it.finalistas ? it.finalistas.length : -1;
+    const title = it.done && fin >= 0 ? `${n} agentes consultados · ${n - fin} descartados · ${fin} finalista${fin === 1 ? "" : "s"}`
+      : it.done ? `${n} agentes consultados · ${yes === 1 ? "1 dice que sí" : yes ? `${yes} dicen que sí` : "ninguno dice que sí"}` : `Tu agente está hablando con ${n} agentes`;
     const sub = it.done ? `A la vez${secs(it.ms || 0)} · toca una fila para ver más` : got ? `${got} de ${n} ya han contestado` : "Cada conversación se resuelve aquí";
     return `<header><span class="rt-ic">${H.lu("users", 16)}</span><span class="cc-t"><b>${H.esc(title)}</b><span>${H.esc(sub)}</span></span></header>`;
   }
@@ -123,12 +125,17 @@ window.ReiNetChat = (() => {
         ${fit === "si" || fit === "quiza" ? `<div class="rd-act"><button class="key sm" type="button" data-act="msg" data-name="${esc(p.nombre)}">Preparar mensaje</button></div>` : ""}
       </li>`;
   }
+  // with finalists (the funnel), only they stay in view; the rest fold under «Descartados» with their reason
   function roundHtml(it) {
-    return `<article class="chat-card round${it.done ? " done" : ""}" data-round="${H.esc(it.id)}">
+    const { esc, lu } = H, fin = it.done && it.finalistas ? new Set(it.finalistas.map((f) => f.persona)) : null;
+    const order = roundOrder(it), keep = fin ? order.filter((p) => fin.has(p.id)) : order, out = fin ? order.filter((p) => !fin.has(p.id)) : [];
+    return `<article class="chat-card round${it.done ? " done" : ""}" data-round="${esc(it.id)}">
       ${roundHead(it)}
-      <div class="cc-q"><span>Les pregunta</span><p class="rd-qt">${H.esc(it.pregunta)}</p></div>
+      <div class="cc-q"><span>Les pregunta</span><p class="rd-qt">${esc(it.pregunta)}</p></div>
       <p class="rd-sim">Simulado · representantes construidos con datos públicos; nadie ha intervenido</p>
-      <ul class="rd-list">${roundOrder(it).map((p) => roundRow(it, p, false)).join("")}</ul>
+      <ul class="rd-list">${keep.map((p) => roundRow(it, p, false)).join("")}</ul>
+      ${out.length ? `<details class="rd-out"><summary>Descartados (${out.length}) · por qué</summary><ul class="rd-list">${out.map((p) => roundRow(it, p, false)).join("")}</ul></details>` : ""}
+      ${fin && fin.size && it.ck ? `<div class="cc-act"><button class="key primary block" type="button" data-go="#/finalistas/${esc(encodeURIComponent(it.ck))}/${esc(it.id)}">${lu("users", 16)} Ver finalistas (${fin.size})</button></div>` : ""}
     </article>`;
   }
 
@@ -304,7 +311,8 @@ window.ReiNetChat = (() => {
           if (owner) { Object.assign(owner.steps.find((s) => s.id === ev.id), { ok: ev.ok, ms: ev.ms }); redrawSteps(owner); }
         } else if (ev.t === "agent") { cur = { k: "peer", persona: ev.persona, pregunta: ev.pregunta, respuesta: ev.respuesta }; curEl = push(cur); waiting(true); }
         else if (ev.t === "draft") { cur = { k: "draft", draft: ev.draft }; curEl = push(cur); waiting(true); }
-        else if (ev.t === "round") { cur = { k: "round", id: ev.id, pregunta: ev.pregunta, personas: ev.personas || [], answers: {}, done: false }; curEl = push(cur); waiting(false); }
+        else if (ev.t === "round") { cur = { k: "round", id: ev.id, ck, pregunta: ev.pregunta, personas: ev.personas || [], answers: {}, done: false }; curEl = push(cur); waiting(false); }
+        else if (ev.t === "round_final") { const it = st.items.find((x) => x.k === "round" && x.id === ev.id); if (it) it.finalistas = ev.finalistas || []; }
         else if (ev.t === "round_answer") {
           const it = st.items.find((x) => x.k === "round" && x.id === ev.id), p = it && it.personas.find((x) => x.id === ev.persona);
           if (!p) return;
@@ -366,7 +374,111 @@ window.ReiNetChat = (() => {
       if (box.isConnected) { box.classList.remove("busy"); if (matchMedia("(hover: hover)").matches) input.focus(); }
     }
     if (matchMedia("(hover: hover)").matches) setTimeout(() => input.isConnected && input.focus(), 400);
+    // «Preparar mensaje» from the finalists deck lands here with its request
+    const asked = sessionStorage.getItem("reinet:chat-ask");
+    if (asked) { sessionStorage.removeItem("reinet:chat-ask"); setTimeout(() => send(asked), 50); }
   }
+
+  // ---------- the funnel's finalists, one card at a time (#/finalistas/<chat key>/<round id>) ----------
+  // Same swipe deck as the first steps: left passes, right is a match. A match asks the other person through
+  // window.ReiNetMatch (match.js, owned by the requests piece); until it exists, the match is only kept here.
+  function finalists(h, ck, rid) {
+    H = h;
+    const { $, esc, lu } = H, st = load(ck), it = st.items.find((x) => x.k === "round" && x.id === rid);
+    const pid = /^vivo:/.test(ck) ? "vivo" : ck;
+    if (!it || !it.finalistas || !it.finalistas.length) return H.redirect(`#/chat/${pid}`);
+    it.decision = it.decision || {};
+    const cards = it.finalistas;
+    const total = it.personas.length;
+    H.mount(`
+      <section class="view first fin">
+        <div class="chat-top">
+          <button class="back" type="button" data-go="#/chat/${esc(pid)}" aria-label="Volver al chat">${lu("chevron-left", 22)}</button>
+          <div class="chat-h"><h1 class="title">Tus finalistas</h1><p class="chat-sub">${total} agentes consultados · ${total - cards.length} descartados · ${cards.length} finalista${cards.length === 1 ? "" : "s"}</p></div>
+        </div>
+        <div class="stack first-stack" id="stack"></div>
+        <div class="first-act"><div class="actions first-btns" id="acts"></div></div>
+      </section>`, "done");
+    const save_ = () => save(ck, st);
+    const at = () => cards.findIndex((f) => !it.decision[f.persona]);
+    function cardOf(f, i) {
+      const a = it.answers[f.persona] || {}, ini = esc(String(f.nombre || "").split(/\s+/).slice(0, 2).map((w) => w[0] || "").join("").toUpperCase());
+      const photo = /^https?:\/\//.test(f.foto || "") ? f.foto : "";
+      return `
+        <div class="card-top"><span class="why">${a.encaja === "si" ? "Su agente dice que sí" : "Su agente dice que quizá"}</span><span class="label num">${i + 1} de ${cards.length}</span></div>
+        <div class="who">${photo ? `<span class="avatar face"><img src="${esc(photo)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='${ini}'"></span>` : `<span class="avatar face">${ini}</span>`}
+          <div class="who-t"><h2 class="title">${esc(f.nombre)}</h2><p class="meta">${esc(f.titular || "")}</p></div></div>
+        <p class="fin-tags"><span class="fin-tag">Simulado</span>${f.fuera ? `<span class="fin-tag out">Aún no está en ReiNet</span>` : ""}</p>
+        ${f.trayectoria && f.trayectoria.length ? `<div class="fin-sec"><span>Trayectoria</span><ul>${f.trayectoria.map((l) => `<li>${esc(l)}</li>`).join("")}</ul></div>` : ""}
+        <div class="facts">
+          <div class="fact"><span class="v"><b>Por qué</b> ${esc(a.motivo || "")}</span><span class="s">su agente</span></div>
+          ${a.le_interesaria ? `<div class="fact"><span class="v"><b>Le interesaría</b> ${esc(a.le_interesaria)}</span><span class="s">su agente</span></div>` : ""}
+          ${a.como_acercarse ? `<div class="fact"><span class="v"><b>Cómo acercarte</b> ${esc(a.como_acercarse)}</span><span class="s">su agente</span></div>` : ""}
+        </div>
+        <p class="source">Fuente: ${esc(f.fuente || "datos públicos")}</p>
+        ${f.url ? `<a class="more" href="${esc(f.url)}" target="_blank" rel="noopener">Ver su perfil público ${lu("chevron-right", 16)}</a>` : ""}`;
+    }
+    function doneHtml() {
+      const yes = cards.filter((f) => it.decision[f.persona] && it.decision[f.persona] !== "pass");
+      return `<div class="empty first-done card in"><h2 class="title">${yes.length ? `Match con ${yes.length}` : "Has pasado a todos"}</h2>
+        ${yes.map((f) => { const d = it.decision[f.persona];
+          const line = d.estado === "pending" ? "Solicitud enviada; te aviso cuando conteste" : d.estado === "invited" ? "Aún no está en ReiNet: invítale a reclamar su agente" : "Guardado en tu chat";
+          return `<div class="fin-done"><b>${esc(f.nombre)}</b><span>${esc(line)}</span>
+            <span class="fin-done-act">${d.invitacion ? `<button class="key sm" type="button" data-inv="${esc(d.invitacion)}">Copiar invitación</button>` : ""}
+            <button class="key sm" type="button" data-msg="${esc(f.nombre)}">Preparar mensaje</button></span></div>`; }).join("")}
+        <p class="body">${yes.some((f) => it.decision[f.persona].estado === "pending") ? `<a href="#/solicitudes/${esc(pid)}">Ver tus solicitudes</a>` : "Tu agente te prepara el primer mensaje; lo envías tú."}</p></div>`;
+    }
+    async function match(f) {
+      const a = it.answers[f.persona] || {};
+      let d = { estado: "local" };
+      if (window.ReiNetMatch && window.ReiNetMatch.ask) {
+        try {
+          const r = await window.ReiNetMatch.ask({ pid, ref: f.persona, nombre: f.nombre, url: f.url || "", motivo: a.motivo || it.pregunta });
+          if (r && r.ok) d = { estado: r.estado, id: r.id || "", invitacion: r.invitacion || "", usuario: !!r.usuario };
+          else H.toast("No se pudo enviar la solicitud", (r && r.error) || "Queda guardado en tu chat");
+        } catch { H.toast("No se pudo enviar la solicitud", "Queda guardado en tu chat"); }
+      }
+      if (d.estado === "pending") H.toast("Solicitud enviada", "Te aviso cuando conteste", "check");
+      else if (d.estado === "invited") H.toast("Aún no está en ReiNet", "Puedes invitarle a reclamar su agente", "check");
+      return d;
+    }
+    function render() {
+      const stack = $("#stack"), acts = $("#acts"); if (!stack) return;
+      const i = at();
+      if (i < 0) {
+        stack.innerHTML = doneHtml();
+        acts.className = "actions first-btns one";
+        acts.innerHTML = `<button class="key primary block" type="button" data-go="#/chat/${esc(pid)}">Volver al chat</button>`;
+        stack.addEventListener("click", async (e) => {
+          const inv = e.target.closest("[data-inv]"), m = e.target.closest("[data-msg]");
+          if (inv) { try { await navigator.clipboard.writeText(inv.dataset.inv); H.toast("Invitación copiada", "Compártela por su canal", "check"); } catch { H.toast("No se pudo copiar"); } }
+          if (m) { sessionStorage.setItem("reinet:chat-ask", `Prepárame un mensaje para ${m.dataset.msg}`); H.redirect(`#/chat/${pid}`); }
+        });
+        return;
+      }
+      const f = cards[i];
+      const behind = cards.slice(i + 1, i + 3).map((_, k) => `<div class="card behind b${k + 1}" aria-hidden="true"></div>`).reverse().join("");
+      stack.innerHTML = `${behind}<article class="card in" id="card"><span class="stamp yes" aria-hidden="true">Match</span><span class="stamp no" aria-hidden="true">Pasar</span>${cardOf(f, i)}</article>`;
+      acts.className = "actions first-btns";
+      acts.innerHTML = `<button class="key" type="button" id="pass">${lu("x", 18, 2)} Pasar</button><button class="key primary" type="button" id="primary">${lu("heart", 18)} Match</button>`;
+      const el = $("#card");
+      stack.querySelectorAll(".card.behind").forEach((b) => (b.style.height = `${el.offsetHeight}px`));
+      let gone = false;
+      const next = async (dir) => {
+        if (gone) return; gone = true;
+        el.classList.remove("in"); el.classList.add(dir === "right" ? "out-right" : "out-left"); H.vibrate(8);
+        it.decision[f.persona] = dir === "right" ? await match(f) : "pass";
+        save_();
+        setTimeout(() => { if (el.isConnected || $("#stack")) render(); }, 220);
+      };
+      $("#pass").addEventListener("click", () => next("left"));
+      $("#primary").addEventListener("click", () => next("right"));
+      const yes = el.querySelector(".stamp.yes"), no = el.querySelector(".stamp.no");
+      if (H.swipe) H.swipe(el, () => next("left"), () => next("right"), (dx) => { yes.style.opacity = String(Math.max(0, Math.min(1, dx / 90))); no.style.opacity = String(Math.max(0, Math.min(1, -dx / 90))); });
+    }
+    render();
+  }
+
 
   // ---------- Settings › Herramientas: the real rows ----------
   // Replaces the mock Gmail row with the real connection and adds Telegram. `host` is #setTools.
@@ -451,5 +563,5 @@ window.ReiNetChat = (() => {
     draw();
   }
 
-  return { view, settings };
+  return { view, settings, finalists };
 })();
