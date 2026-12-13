@@ -489,8 +489,10 @@
     ladder.forEach(add);
     return out.slice(0, 5);
   }
-  const steps3 = (n) => `<div class="onb-steps"><span class="sr">Paso ${n} de 3</span>${[1, 2, 3].map((i) => `<i class="${i <= n ? "on" : ""}" aria-hidden="true"></i>`).join("")}</div>`;
-  const onbTop = (back, n) => `<div class="top flush"><button class="back" type="button" data-go="${back}" aria-label="Volver">${icon.back}</button>${n ? steps3(n) : ""}</div>`;
+  // four steps: Cuéntanos · aspira · cómo conectar · por dónde te escriben (match.js draws the last one with this same header)
+  const ONB_STEPS = 4;
+  const onbSteps = (n) => `<div class="onb-steps"><span class="sr">Paso ${n} de ${ONB_STEPS}</span>${Array.from({ length: ONB_STEPS }, (_, i) => `<i class="${i < n ? "on" : ""}" aria-hidden="true"></i>`).join("")}</div>`;
+  const onbTop = (back, n) => `<div class="top flush"><button class="back" type="button" data-go="${back}" aria-label="Volver">${icon.back}</button>${n ? onbSteps(n) : ""}</div>`;
   const CHECK = lu("check", 14, 2.6);
 
   const SUM_ORDER = ["Rol", "Empresa", "Ciudad", "Experiencia", "Tu red", "Sector", "Empresas que te interesan", "Trayectoria", "Temas", "Publicaciones"];
@@ -2112,7 +2114,7 @@
   }
 
   // ---------- chat with your agent (chat.js draws it; these are the helpers it borrows) ----------
-  const chatKit = () => ({ $, $$, esc, lu, first, mount, go, redirect, back: goBack, toast, vibrate, sheet, closeSheet, session, feedOf, bindProfile, onb, DB, loadGoogle, GOOGLE_CLIENT_ID, GOALS, WAYS, swipe });
+  const chatKit = () => ({ $, $$, esc, lu, icon, onbTop, first, mount, go, redirect, back: goBack, toast, vibrate, sheet, closeSheet, session, feedOf, bindProfile, onb, DB, loadGoogle, GOOGLE_CLIENT_ID, GOALS, WAYS, swipe });
 
   // ---------- router ----------
   document.addEventListener("click", (e) => {

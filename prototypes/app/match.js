@@ -71,6 +71,17 @@ window.ReiNetMatch = (() => {
   const pending = () => (cache ? cache.recibidas.filter((r) => r.estado === "pending").length : 0);
 
   // ---------- #/contacto/<pid>: how you want to be contacted ----------
+  // Onboarding (step 4 of 4): the four channels as 2×2 tiles with the round check; the field only shows when the
+  // picked channel still lacks a value (LinkedIn and email usually come from earlier steps, so there is nothing to type).
+  // From Configuración the field is always there, to change the value.
+  const valid = (canal, v) => {
+    v = String(v || "").trim();
+    if (canal === "email") return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    if (canal === "linkedin") return /linkedin\.com\/(in|company)\//i.test(v);
+    return digits(v).replace("+", "").length >= 8;
+  };
+  const short = (canal, v) => (canal === "linkedin" ? String(v).replace(/^https?:\/\/(www\.)?/i, "").replace(/\/+$/, "") : String(v));
+
   function viewContact(k, pid, after) {
     const { $, $$, esc, lu, mount } = k;
     window.ReiNetMatch._esc = esc; window.ReiNetMatch._lu = lu;
@@ -80,18 +91,22 @@ window.ReiNetMatch = (() => {
     let canal = saved.canal || "linkedin";
     const guess = { linkedin: q.linkedin || (q.redes && q.redes.linkedin) || "", email: acc.email || "" };
     const vals = { ...guess, ...(saved.canal ? { [saved.canal]: saved.valor } : {}) };
+    const known = Object.fromEntries(CANALES.map(([c]) => [c, valid(c, vals[c])]));
     const back = after ? `#/como/${esc(pid)}` : `#/ajustes/${esc(pid)}`;
+    const check = lu("check", 14, 2.6);
+    const top = after && k.onbTop ? k.onbTop(back, 4)
+      : `<div class="top flush"><button class="back" type="button" data-go="${back}" aria-label="Volver">${k.icon ? k.icon.back : lu("chevron-left", 22)}</button></div>`;
     mount(`
       <section class="view onb">
-        <div class="top flush"><button class="back" type="button" data-go="${back}" aria-label="Volver">${k.icon ? k.icon.back : lu("chevron-left", 22)}</button></div>
+        ${top}
         <h1 class="title">¿Por dónde quieres que te escriban?</h1>
         <p class="sub">Solo lo verá quien acepte hablar contigo: primero dicen que sí los dos.</p>
-        <div class="picks tiles stacked" id="canales">${CANALES.map(([c, t, ic, d]) => `
-          <button class="pick" type="button" data-k="${c}" aria-pressed="${c === canal}">
-            <span class="pick-ic">${lu(ic, 22, 1.5)}</span><span class="pick-t">${esc(t)}</span><span class="pick-d">${esc(d)}</span>
+        <div class="picks tiles" id="canales" role="radiogroup" aria-label="Canal">${CANALES.map(([c, t, ic, d]) => `
+          <button class="pick" type="button" role="radio" data-k="${c}" aria-checked="${c === canal}" aria-pressed="${c === canal}">
+            <span class="pick-ic">${lu(ic, 22, 1.5)}</span><span class="pick-c" aria-hidden="true">${check}</span>
+            <span class="pick-t">${esc(t)}</span><span class="pick-d${known[c] ? " mt-val" : ""}">${esc(known[c] ? short(c, vals[c]) : d)}</span>
           </button>`).join("")}</div>
         <input class="field mt-field" id="valor" autocomplete="off">
-        <p class="mt-note" id="valorNote"></p>
         <div class="actions one onb-act">
           <button class="key primary block" type="button" id="save">${after ? "Seguir" : "Guardar"}</button>
           ${after ? `<button class="key quiet block" type="button" id="skipContact">Ahora no</button>` : ""}
@@ -102,19 +117,16 @@ window.ReiNetMatch = (() => {
       const c = CANALES.find((x) => x[0] === canal);
       input.type = c[5]; input.placeholder = c[4]; input.value = vals[canal] || "";
       input.setAttribute("aria-label", c[3]);
-      $("#valorNote").textContent = canal === "linkedin" ? "LinkedIn no deja poner el texto: se abrirá tu perfil." : "";
-      $$("#canales .pick").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === canal)));
-      check();
+      input.hidden = !!after && known[canal];
+      $$("#canales .pick").forEach((b) => { const on = String(b.dataset.k === canal); b.setAttribute("aria-pressed", on); b.setAttribute("aria-checked", on); });
+      upd();
     };
-    const ok = () => {
-      const v = input.value.trim();
-      if (canal === "email") return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-      if (canal === "linkedin") return /linkedin\.com\/(in|company)\//i.test(v);
-      return digits(v).replace("+", "").length >= 8;
-    };
-    const check = () => { save.disabled = !ok(); };
-    $$("#canales .pick").forEach((b) => b.addEventListener("click", () => { vals[canal] = input.value; canal = b.dataset.k; paint(); input.focus(); }));
-    input.addEventListener("input", () => { vals[canal] = input.value; check(); });
+    const upd = () => { save.disabled = !valid(canal, input.value); };
+    $$("#canales .pick").forEach((b) => b.addEventListener("click", () => {
+      vals[canal] = input.value; canal = b.dataset.k; paint();
+      if (!input.hidden) input.focus();
+    }));
+    input.addEventListener("input", () => { vals[canal] = input.value; upd(); });
     const next = () => (after ? after() : k.redirect(`#/ajustes/${pid}`));
     save.addEventListener("click", async () => {
       const contact = { canal, valor: input.value.trim() };
