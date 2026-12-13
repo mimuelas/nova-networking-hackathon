@@ -166,7 +166,8 @@ def call_sala(name, a):
         if not q:
             raise ValueError("Falta el texto")
         hits = [b for b in S.P if q in " ".join([b.get("nombre") or "", b.get("equipo") or "", S.t(b, "titular") or ""]).lower()]
-        return [{"id": sid, "nombre": b["nombre"], "equipo": b.get("equipo"), "rol": S.t(b, "titular"), "jurado": S.es_jurado(b)}
+        return [{"id": sid, "nombre": b["nombre"], "equipo": b.get("equipo"), "rol": S.t(b, "titular"), "jurado": S.es_jurado(b),
+                 "foto": (S.li.get(sid) or {}).get("foto")}
                 for b in hits[:15] for sid in [next(k for k, v in S.by.items() if v is b)]]
     if name == "buscar_persona":
         import abierto
