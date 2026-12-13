@@ -252,8 +252,9 @@ b, strong { font-weight: 700; color: var(--ink); }
   .slide:last-child { break-after: auto; page-break-after: auto; }
   [data-s] { opacity: 1; transform: none; transition: none; }
   .reveal, .live, .caret { display: none !important; }
-  .slide.next { height: 2160px; background-size: 100% 1080px; background-repeat: no-repeat; }
-  .close { inset: 1080px 0 auto 0; height: 1080px; opacity: 1; visibility: visible; transition: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .next .close { display: none; }
+  .print-end { display: block; position: relative; width: 1920px; height: 1080px; break-before: page; page-break-before: always; }
+  .print-end .close { opacity: 1; visibility: visible; transition: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .cover * { animation: none !important; }
   .cover .wordmark .go { display: none; }
   .print-only { display: block; }
@@ -409,6 +410,18 @@ b, strong { font-weight: 700; color: var(--ink); }
   </div>
   <p class="note print-only">Alex Aguirre · Miguel Muelas Tenorio · Angels Gutierrez · reinet-working.vercel.app/app</p>
   <div class="close" id="close">
+    <div>
+      <div class="brand">{{MARK}}<span class="wordmark">ReiNet</span></div>
+      <h1>Don't write to strangers.<br><span>Ask their agent.</span></h1>
+      <p class="team">Alex Aguirre · Miguel Muelas Tenorio · Angels Gutierrez</p>
+    </div>
+    <div class="qr">{{QR}}<b>Try it now</b><span>reinet-working.vercel.app/app</span></div>
+  </div>
+</section>
+
+<!-- PDF only: the closing slide on its own page -->
+<section class="print-end print-only" aria-hidden="true">
+  <div class="close">
     <div>
       <div class="brand">{{MARK}}<span class="wordmark">ReiNet</span></div>
       <h1>Don't write to strangers.<br><span>Ask their agent.</span></h1>
