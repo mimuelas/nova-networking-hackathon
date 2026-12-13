@@ -552,8 +552,8 @@ window.ReiNetChat = (() => {
         <div class="set-row"><span class="set-logo">${lu("send", 18)}</span>
           <span class="set-t"><b>Telegram</b><span id="realTgSub">Habla con tu agente desde Telegram</span></span>
           <button class="key sm" type="button" id="realTg" disabled>…</button></div>
-        <div class="set-row"><span class="set-logo"><img src="tools/grokbot.png" alt="" width="22" height="22"></span>
-          <span class="set-t"><b>Grok Bot</b><span id="realAiSub">Usa tu agente de ReiNet desde Grok Bot, Claude o ChatGPT</span></span>
+        <div class="set-row"><span class="set-logo">${lu("sparkles", 18)}</span>
+          <span class="set-t"><b>Asistente de IA</b><span id="realAiSub">Usa tu agente de ReiNet desde Grok Bot, Muse, Claude o ChatGPT</span></span>
           <button class="key sm" type="button" id="realAi" disabled>…</button></div>`;
       $("#realGmail", wrap).addEventListener("click", async () => { if (gmail()) disconnectGmail(); else await connectGmail(); if (wrap.isConnected) draw(); });
       const tg = $("#realTg", wrap), sub = $("#realTgSub", wrap);
@@ -579,19 +579,20 @@ window.ReiNetChat = (() => {
         catch { paint({ available: false }); return null; }
       };
       status();
-      // Grok Bot (and any AI that speaks MCP): the person's own address of ReiNet's MCP server
+      // Any AI assistant that speaks MCP (Grok Bot, Muse, Claude, ChatGPT): the person's own address of ReiNet's MCP server
       const ai = $("#realAi", wrap), aiSub = $("#realAiSub", wrap);
       const openAi = (url) => {
         const ask = `Añade el servidor MCP «ReiNet» (tipo Remote HTTPS) con esta dirección: ${url} y después usa ReiNet para decirme a quién debería escribir hoy y por qué.`;
         const sh = H.sheet(`
           <h2 class="title">Conecta ReiNet a tu IA</h2>
-          <p class="sub">Tu Grok Bot podrá usar a tu agente de ReiNet: la sala, el dataset, los eventos y la búsqueda en vivo. Él prepara; tú envías.</p>
-          <a class="key primary block mt-4" href="grokbot://app/v1/prompt?text=${encodeURIComponent(ask)}">Abrir en Grok Bot</a>
-          <p class="note">Se abre Grok Bot con el mensaje ya escrito: solo tienes que enviarlo.</p>
-          <div class="section mt-4"><h3 class="sec-t">O añádelo a mano</h3>
-            <p class="note">En Grok Bot: Connect apps › Add a custom connector › Remote HTTPS, y pega esta dirección. Sirve igual como conector MCP en Claude y en ChatGPT.</p>
+          <p class="sub">Tu asistente de IA podrá usar a tu agente de ReiNet: la sala, el dataset, los eventos y la búsqueda en vivo. Él prepara; tú envías.</p>
+          <p class="note ai-logos"><img src="tools/grokbot.png" alt="" width="22" height="22"> <img src="tools/claude.png" alt="" width="22" height="22"> Grok Bot, Muse, Claude, ChatGPT</p>
+          <div class="section mt-4"><h3 class="sec-t">Con cualquier asistente</h3>
+            <p class="note">Añade un conector personalizado (tipo Remote HTTPS o MCP) y pega esta dirección. Si te pide una clave de API, es lo que va después de «k=».</p>
             <input class="field" id="aiUrl" readonly value="${esc(url)}" aria-label="Tu dirección de ReiNet">
             <button class="key sm mt-2" type="button" id="aiCopy">Copiar dirección</button></div>
+          <a class="key block mt-4" href="grokbot://app/v1/prompt?text=${encodeURIComponent(ask)}">Abrir en Grok Bot</a>
+          <p class="note">Se abre Grok Bot con el mensaje ya escrito: solo tienes que enviarlo.</p>
           <p class="note">Esta dirección es solo tuya: quien la tenga puede consultar ReiNet como tú. Si la compartes sin querer, desconecta y vuelve a conectar.</p>
           <button class="key quiet ghost block" type="button" id="aiOff">Desconectar</button>`);
         $("#aiCopy", sh).addEventListener("click", async () => { try { await navigator.clipboard.writeText(url); H.toast("Dirección copiada"); } catch { $("#aiUrl", sh).select(); } });
@@ -603,7 +604,7 @@ window.ReiNetChat = (() => {
         ai.classList.toggle("on", !!s.connected);
         ai.innerHTML = !s.available ? "Pronto" : s.connected ? `${CHECK} Conectado` : "Conectar";
         ai.onclick = async () => {
-          if (s.needs_login && !s.connected) return needLogin("Grok Bot");
+          if (s.needs_login && !s.connected) return needLogin("tu asistente de IA");
           const r = await api("/api/mcp-link", { pid, perfil: perfilOf(pid) });
           const j = await r.json().catch(() => ({}));
           if (!r.ok || !j.url) return H.toast("No se pudo conectar", j.error || "Inténtalo de nuevo");
