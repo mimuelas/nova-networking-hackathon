@@ -1192,13 +1192,13 @@
     const x = (GOALS.find((g) => g[0] === o.busca) || GOALS[3])[3];
     const steps = isCompany
       ? ["Conectando con Claude", "Leyendo las búsquedas", "Mirando perfiles del reto", "Viendo cómo prefiere cada uno que le escriban"]
-      : [o.intencion ? "Entendiendo lo que buscas" : "Repasando tus respuestas", ...(o.cv ? ["Repasando tu trayectoria"] : []),
-         o.aspira ? `Buscando gente que ya llegó a ${o.aspira}` : "Cruzando tu perfil con tu red",
-         o.intencion && o.intencion.a_quien ? `Tu agente busca ${o.intencion.a_quien}` : `Buscando tu siguiente ${x}`, "Encontrando quién te puede presentar",
-         ...((o.como || []).includes("eventos") ? ["Eligiendo eventos de esta semana"] : [])];
+      // three lines, about 1.3 s each (it was up to six at 2 s, ~14 s): the wait says what it does and gets out of the way
+      : [o.intencion ? "Entendiendo lo que buscas" : "Repasando tus respuestas",
+         o.aspira ? `Buscando gente que ya llegó a ${o.aspira}` : o.intencion && o.intencion.a_quien ? `Tu agente busca ${o.intencion.a_quien}` : `Buscando tu siguiente ${x}`,
+         "Encontrando quién te puede presentar"];
     if (!isCompany && o.intencion && !(o.gente || []).length) findPeople(pid);
     loader(isCompany ? "Estamos preparando tu búsqueda" : "Conectándote con tu gente", steps,
-      isCompany ? `#/feed/${pid}/${Object.keys(f.barajas)[0]}` : o.intencion ? `#/inicio/${pid}` : `#/primero/${pid}`);
+      isCompany ? `#/feed/${pid}/${Object.keys(f.barajas)[0]}` : o.intencion ? `#/inicio/${pid}` : `#/primero/${pid}`, isCompany ? 2000 : 1300);
   }
 
   // ---------- 04 · feed ----------
