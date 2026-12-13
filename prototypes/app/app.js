@@ -603,7 +603,8 @@
       const [g1, ...rest] = nuevos.filter((g) => g.url);
       if (!g1) return nuevos.length;
       if (rest.length) pics(rest);
-      return pics([g1]).then(() => nuevos.length);
+      // never more than 6 s for the first face: if the provider is slow the card shows initials and the photo lands later
+      return Promise.race([pics([g1]), new Promise((ok) => setTimeout(ok, 6000))]).then(() => nuevos.length);
     }).catch(() => 0).finally(() => { o.buscando = false; delete searching[pid]; sync(); });
     return searching[pid];
   }
