@@ -58,7 +58,7 @@ Cada pulsación de → hace aparecer lo siguiente.
 **5 · Next** (4:20). Una línea de tiempo de tres etapas y, a la derecha, una captura de la app en un móvil (la pantalla de entrada de https://reinet-working.vercel.app/app/, capturada el 13/12 a las 15:55; `docs/pitch/alex/app.jpg`). Pedido por Angels el 13/12 a las 15:50: más simple, sustituye a las dos filas de producto y negocio.
 - Paso 1, *Next month · Pilot with this room*: *"Next month we pilot with this room: real people claim their agent, and we count useful connections by asking both people."*
 - Paso 2, *Months 2 to 3 · A sharper product*: *"Then calendar and WhatsApp, and the first recruiters on the monthly plan."*
-- Paso 3, *Months 4 to 6 · Launch*: *"By month six, payments are on, and we grow through events and communities, starting with Nova."*
+- Paso 3, *Months 4 to 6 · Launch*: *"By month six, payments are on, and we grow through events and communities."*
 - **Paso final, el cierre** en negro con el logo, la frase, el equipo y el QR. Se queda en pantalla durante las preguntas.
 
 ## De dónde sale cada dato
