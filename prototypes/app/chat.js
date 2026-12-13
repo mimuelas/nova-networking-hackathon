@@ -459,7 +459,7 @@ window.ReiNetChat = (() => {
       if (i < 0) {
         stack.innerHTML = doneHtml();
         acts.className = "actions first-btns one";
-        acts.innerHTML = `<button class="key primary block" type="button" data-go="#/chat/${esc(pid)}">Volver al chat</button>`;
+        acts.innerHTML = `<button class="key primary block" type="button" data-back data-go="#/chat/${esc(pid)}">Volver al chat</button>`;
         stack.addEventListener("click", async (e) => {
           const inv = e.target.closest("[data-inv]"), m = e.target.closest("[data-msg]");
           if (inv) { try { await navigator.clipboard.writeText(inv.dataset.inv); H.toast("Invitación copiada", "Compártela por su canal", "check"); } catch { H.toast("No se pudo copiar"); } }

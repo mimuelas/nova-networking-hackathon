@@ -62,8 +62,14 @@ window.ReiNetVivo = (() => {
   }
   async function tool(name, args) {
     const t = await token();
-    const r = await fetch("/api/tool", { method: "POST", headers: { "Content-Type": "application/json", ...(t ? { Authorization: `Bearer ${t}` } : {}) },
-      body: JSON.stringify({ name, arguments: args }) });
+    let r;
+    // a live read takes 5-15 s; past a minute something is stuck and the screen offers to try again
+    try {
+      r = await fetch("/api/tool", { method: "POST", headers: { "Content-Type": "application/json", ...(t ? { Authorization: `Bearer ${t}` } : {}) },
+        body: JSON.stringify({ name, arguments: args }), signal: AbortSignal.timeout(60000) });
+    } catch (e) {
+      throw new Error(e && e.name === "TimeoutError" ? "Está tardando demasiado. Vuelve a intentarlo." : "No hay conexión con el servidor. Comprueba la red y vuelve a intentarlo.");
+    }
     const d = await r.json().catch(() => ({}));
     if (r.status === 401) throw new Error("No hemos podido abrir tu sesión. Vuelve atrás y entra otra vez.");
     if (!r.ok) throw new Error(d.error || `El servidor contestó ${r.status}`);
@@ -146,7 +152,7 @@ window.ReiNetVivo = (() => {
     const root = $("#app .vivo"), box = $("#vivoPick", root);
     let r;
     try { r = await tool("buscar_persona", { nombre: name, ...(hint ? { pista: hint } : {}) }); }
-    catch (e) { if (mine === run) box.innerHTML = `<p class="label">${esc(e.message)}</p>${HINT}`; }
+    catch (e) { if (mine === run) { box.innerHTML = `<p class="label">${esc(e.message)} <button class="linkish" type="button" id="vivoRetry">Reintentar</button></p>${HINT}`; $("#vivoRetry", box).addEventListener("click", () => choose(kit, name, hint)); } }
     if (mine !== run || !document.contains(root)) return;
     const list = (r && r.elegir) || [];
     if (r) box.innerHTML = (list.length
@@ -158,8 +164,7 @@ window.ReiNetVivo = (() => {
       + `<p class="label">¿No sales${list.length ? " o no estás seguro" : ""}? Escribe tu empresa o tu ciudad, o pega el enlace de tu LinkedIn.</p>${HINT}`;
     $$("[data-pick]", box).forEach((b) => b.addEventListener("click", () => {
       const c = list[+b.dataset.pick];
-      if (c.pid) view(kit, c.nombre, null, false, null, c.pid);
-      else view(kit, c.nombre, c.url);
+      H.go(`#/vivo/${encodeURIComponent(c.nombre)}/${encodeURIComponent(c.pid || c.url)}`);
     }));
     hinted(kit, name, box);
   }
@@ -170,7 +175,7 @@ window.ReiNetVivo = (() => {
       e.preventDefault();
       const v = H.$("#vivoPista", f).value.trim();
       if (!v) return;
-      if (/linkedin\.com\/in\//i.test(v)) view(kit, name, v);
+      if (/linkedin\.com\/in\//i.test(v)) H.go(`#/vivo/${encodeURIComponent(name)}/${encodeURIComponent(v)}`);
       else choose(kit, name, v);
     });
   }
@@ -208,7 +213,7 @@ window.ReiNetVivo = (() => {
     // Step 1: who you are (search engine, LinkedIn and posts, open web), shown as soon as it is read
     let r;
     try { r = await tool("buscar_persona", pid ? { pid } : { nombre: name, linkedin, ...(fresh ? { refrescar: true } : {}) }); }
-    catch (e) { if (alive()) { $$(".tl-row", root).forEach((x) => x.classList.remove("now", "next")); body.innerHTML = `<p class="label">${esc(e.message)}</p>`; } return; }
+    catch (e) { if (alive()) { $$(".tl-row", root).forEach((x) => x.classList.remove("now", "next")); body.innerHTML = `<p class="label">${esc(e.message)} <button class="linkish" type="button" id="vivoRetry">Reintentar</button></p>`; $("#vivoRetry", body).addEventListener("click", () => view(kit, name, linkedin, fresh, hint, pid)); } return; }
     if (!alive()) return;
     tick(r.fuentes, ROWS.map((x) => x[0]).filter((k) => !FEED_ROWS.includes(k)));
     const room = String(r.modo).startsWith("room"), kept = String(r.modo).startsWith("stored");
@@ -232,7 +237,7 @@ window.ReiNetVivo = (() => {
       // the chat screen (chat.js) reads this to talk as this person's agent
       try { sessionStorage.setItem("reinet:vivo", JSON.stringify({ nombre: (r.perfil && r.perfil.nombre) || name, ficha: r.ficha })); } catch { /* private mode: the chat opens without the profile */ }
       body.insertAdjacentHTML("beforeend", `<p class="vivo-agent"><button class="key block" type="button" data-go="#/chat/vivo">${lu("sparkles", 18)} Hablar con mi agente</button></p>`);
-      $("#vivoNotMe", body).addEventListener("click", () => choose(kit, name));
+      $("#vivoNotMe", body).addEventListener("click", () => H.go(`#/vivo/${encodeURIComponent(name)}`));
       again();
       outside(root, { ficha: r.ficha });
     }
@@ -243,7 +248,7 @@ window.ReiNetVivo = (() => {
     const args = room ? { pid: r.persona, feed: true } : saved ? { linkedin: li, feed: true } : { nombre: name, feed: true, linkedin: li };
     let b;
     try { b = await tool("buscar_persona", args); }
-    catch (e) { if (alive()) { FEED_ROWS.forEach((k) => { $(`[data-src="${k}"]`, root).hidden = true; }); goBox.innerHTML = `<p class="label">No hemos podido calcular tus tarjetas: ${esc(e.message)}</p>`; } return; }
+    catch (e) { if (alive()) { FEED_ROWS.forEach((k) => { $(`[data-src="${k}"]`, root).hidden = true; }); goBox.innerHTML = `<p class="label">No hemos podido calcular tus tarjetas: ${esc(e.message)} <button class="linkish" type="button" id="vivoRetry">Reintentar</button></p>`; $("#vivoRetry", goBox).addEventListener("click", () => view(kit, name, linkedin, fresh, hint, pid)); } return; }
     if (!alive()) return;
     const steps = (b.fuentes || []).filter((f) => FEED_ROWS.includes(f.fuente));
     if (steps.length) tick(steps, FEED_ROWS);

@@ -132,9 +132,23 @@
     if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
   }
 
-  function go(hash) { location.hash = hash; }
+  // Every history entry remembers the screen it came from (history.state.from), so "Volver" is the
+  // browser's back: it never adds an entry, and a loader or redirect hands its own origin on.
+  let move = "push", here = null;
+  function go(hash) { move = "push"; location.hash = hash; }
   // for moves the person didn't ask for (splash, loaders, redirects): no new history entry
-  function redirect(hash) { location.replace(hash); }
+  function redirect(hash) { move = "replace"; location.replace(hash); }
+  // "Volver": the previous screen if this one was opened from inside the app, else the given parent
+  function goBack(fallback) { const st = history.state; if (st && st.from) history.back(); else redirect(fallback); }
+  function stamp() {
+    const st = history.state;
+    if (st && "from" in st) here = { hash: location.hash, from: st.from };
+    else {
+      here = { hash: location.hash, from: move === "replace" ? (here && here.from) || null : (here && here.hash) || null };
+      history.replaceState({ from: here.from }, "");
+    }
+    move = "push";
+  }
 
   // ---------- account ----------
   // You sign in with Google and the account lives in Supabase (db.js, table accounts): email, name, photo,
@@ -272,6 +286,8 @@
     // The account is opened in Supabase with Google's token; if that fails, the session stays in this browser.
     const snap = await DB.google(response.credential, gsiNonce && gsiNonce.raw).catch(() => null);
     const pid = restore(snap) ? session().pid : signIn({ email: String(who.email).toLowerCase(), name: who.name || who.given_name, picture: who.picture });
+    // someone found live (V-… or S-…): their cards come back from the server before deciding where to go
+    await window.ReiNetVivo.restore(session());
     vibrate(8);
     const wanted = sessionStorage.getItem(WANTED);
     sessionStorage.removeItem(WANTED);
@@ -1070,7 +1086,7 @@
     const facts = factsFor(card), social = socialRows(p);
     const url = photoOf(p.id, 720), stock = !FOTOS[p.id] && !!url;
     const act = actionFor(pid, deck, card, true);
-    const back = () => (state.hops > 1 ? history.back() : redirect(`#/feed/${pid}/${deck}`));
+    const back = () => goBack(`#/feed/${pid}/${deck}`);
     mount(`
       <section class="view ficha">
         <div class="ficha-top"><button class="back" type="button" id="back" aria-label="Volver">${icon.back}</button></div>
@@ -1772,18 +1788,21 @@
   }
 
   // ---------- chat with your agent (chat.js draws it; these are the helpers it borrows) ----------
-  const chatKit = () => ({ $, $$, esc, lu, first, mount, redirect, toast, vibrate, sheet, closeSheet, session, feedOf, bindProfile, onb, DB, loadGoogle, GOOGLE_CLIENT_ID, GOALS, WAYS, swipe });
+  const chatKit = () => ({ $, $$, esc, lu, first, mount, go, redirect, back: goBack, toast, vibrate, sheet, closeSheet, session, feedOf, bindProfile, onb, DB, loadGoogle, GOOGLE_CLIENT_ID, GOALS, WAYS, swipe });
 
   // ---------- router ----------
   document.addEventListener("click", (e) => {
     const g = e.target.closest("[data-go]");
-    if (g) { e.preventDefault(); go(g.dataset.go); }
+    if (!g) return;
+    e.preventDefault();
+    if (g.classList.contains("back") || g.hasAttribute("data-back")) goBack(g.dataset.go);
+    else go(g.dataset.go);
   });
   function route() {
+    stamp();
     closeSheet(true);
     const c0 = $(".coach"); if (c0) { c0.remove(); app.inert = false; }
     const [, view, a, b, c] = location.hash.split("/");
-    state.hops = (state.hops || 0) + 1;
     // Nothing in the app opens without a signed-in account. Only the splash and the sign-in screen are public.
     if (view && view !== "acceso" && view !== "salir" && !session()) {
       sessionStorage.setItem(WANTED, location.hash);
@@ -1805,7 +1824,7 @@
     if (view === "solicitudes") return window.ReiNetMatch.viewRequests(chatKit(), a);
     if (view === "chat") return window.ReiNetChat.view(chatKit(), a);
     if (view === "finalistas") return window.ReiNetChat.finalists(chatKit(), decodeURIComponent(a || ""), b);
-    if (view === "vivo") return window.ReiNetVivo.view(chatKit(), decodeURIComponent(a || ""));
+    if (view === "vivo") { const sel = b ? decodeURIComponent(b) : null, room = /^S-/.test(sel || ""); return window.ReiNetVivo.view(chatKit(), decodeURIComponent(a || ""), room ? null : sel, false, null, room ? sel : null); }
     if (view === "ficha") return viewProfile(a, b, c);
     if (view === "generando") return viewGenerating(a);
     if (view === "feed") return viewFeed(a, b);
