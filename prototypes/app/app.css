@@ -143,9 +143,9 @@ main#app { flex: 1; display: flex; flex-direction: column; }
 /* between Home and the modules the menu is carried over: only the rest of the screen fades,
    the new menu sits above the fading copy and its pill slides to the new entry */
 .view.enter.carry { animation: none; }
-.view.enter.carry > :not(.tabbar, .agent-fab) { animation: viewIn 0.3s ease 0.16s backwards; }
-.view.enter.carry > :is(.tabbar, .agent-fab) { z-index: 21; }
-.view.ghost :is(.tabbar, .agent-fab) { visibility: hidden; }
+.view.enter.carry > :not(.navrow) { animation: viewIn 0.3s ease 0.16s backwards; }
+.view.enter.carry > .navrow { z-index: 21; }
+.view.ghost .navrow { visibility: hidden; }
 .deck-head.swap, .card.in.fade { animation: viewIn 0.34s ease backwards; }
 
 /* =========================================================== Type */
@@ -767,11 +767,17 @@ textarea.field.why-text { margin-top: var(--sp-3); min-height: 0; height: 84px; 
 /* floating bottom menu: a white pill over the screen; icons only, the current entry opens to show its name */
 /* It sits at the same spot on every screen: pushed to the bottom when the screen is short, the view adds no padding
    under it, and it ends as far from the bottom as its sticky offset, so changing screens never moves it up or down. */
-.view:has(> .tabbar) { padding-bottom: 0; }
-.tabbar {
+/* The row holds the menu and, right next to it, the agent key; the pair is centred on the screen. */
+.view:has(> .navrow) { padding-bottom: 0; }
+.navrow {
   position: sticky; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 6;
-  align-self: center; display: flex; gap: var(--sp-0_5);
-  margin: auto auto calc(var(--sp-4) + env(safe-area-inset-bottom));
+  display: flex; align-items: center; justify-content: center; gap: var(--sp-2);
+  margin: auto 0 calc(var(--sp-4) + env(safe-area-inset-bottom));
+  pointer-events: none; /* the empty sides of the row let taps through to the content under it */
+}
+.navrow > * { pointer-events: auto; }
+.tabbar {
+  display: flex; gap: var(--sp-0_5);
   padding: var(--sp-1_5); border-radius: var(--r-pill);
   background: var(--surface); box-shadow: var(--float);
 }
@@ -787,12 +793,9 @@ textarea.field.why-text { margin-top: var(--sp-3); min-height: 0; height: 84px; 
 .tabbar button[aria-current="page"] { background: var(--ink); color: var(--alu-3); padding: 0 var(--sp-5) 0 var(--sp-3_5); }
 .tabbar button[aria-current="page"] .t { max-width: 120px; opacity: 1; margin-left: var(--sp-2); transition: max-width 0.6s var(--ease-glide), opacity 0.4s ease 0.22s, margin 0.6s var(--ease-glide); }
 @media (hover: hover) { .tabbar button:not([aria-current]):hover { color: var(--ink); } }
-/* your agent: a round white key with the ReiNet mark, on the menu's row at the right edge. It follows the menu
-   (sticky, same offset); the negative top margin lifts it onto the menu's row (menu height 58 + its bottom margin) */
+/* your agent: a round white key with the ReiNet mark, as tall as the menu, right next to it */
 .agent-fab {
-  position: sticky; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 6;
-  align-self: flex-end; width: 58px; height: 58px; flex: none;
-  margin: calc(-58px - var(--sp-4) - env(safe-area-inset-bottom)) var(--pad) calc(var(--sp-4) + env(safe-area-inset-bottom)) 0;
+  width: 58px; height: 58px; flex: none;
   display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%;
   background: var(--surface); box-shadow: var(--float); cursor: pointer;
   transition: transform 0.2s var(--ease);
@@ -800,7 +803,6 @@ textarea.field.why-text { margin-top: var(--sp-3); min-height: 0; height: 84px; 
 .agent-fab:active { transform: scale(0.94); }
 .agent-fab .mark { width: 34px; height: auto; }
 .agent-fab .mark .ring { stroke-width: 12; }
-.view.home .agent-fab { margin-right: 0; }
 
 .stack { position: relative; flex: 1; padding: var(--sp-3) var(--pad) 0; display: flex; flex-direction: column; }
 .empty { padding: var(--sp-10) var(--sp-1_5); text-align: left; }
@@ -1008,7 +1010,7 @@ h1[tabindex="-1"]:focus, .sheet:focus { outline: none; }
 .cal.sm .d { padding: 1px 0 3px; font-size: var(--fs-base); }
 .home-empty { margin: var(--sp-3) 0 0; padding: var(--sp-4); border-radius: var(--r-lg); border: 1px dashed var(--line); font-size: var(--fs-sm); color: var(--grey); }
 /* the menu goes to the bottom (margin-top: auto); the last section keeps a gap above it */
-.home > :has(+ .tabbar) { margin-bottom: var(--sp-6); }
+.home > :has(+ .navrow) { margin-bottom: var(--sp-6); }
 
 /* ---------- settings ---------- */
 .settings .title { margin-top: var(--sp-2); }
@@ -1126,14 +1128,14 @@ h1[tabindex="-1"]:focus, .sheet:focus { outline: none; }
 .mini-gear { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; color: var(--ink); background: var(--orange-pale); }
 .mini-line { display: block; margin-top: var(--sp-3); height: 34px; border-radius: 14px; background: var(--surface); }
 .mini-line.short { height: 20px; width: 70%; margin-top: var(--sp-2); }
-/* the menu as the app draws it: a compact pill in the middle, the agent key round at the right */
-.mini-nav { position: relative; margin-top: var(--sp-4); display: flex; justify-content: center; align-items: center; }
+/* the menu as the app draws it: a compact pill with the round agent key right next to it, the pair centred */
+.mini-nav { margin-top: var(--sp-4); display: flex; justify-content: center; align-items: center; gap: 5px; }
 .mini-bar {
   display: flex; align-items: center; gap: 2px;
   padding: 4px; border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--soft); color: var(--grey);
 }
 .mini-bar span { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 30px; height: 30px; border-radius: var(--r-pill); }
-.mini-fab { position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); box-shadow: var(--soft); }
+.mini-fab { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); box-shadow: var(--soft); }
 .mini-fab .mark { width: 22px; height: auto; }
 .mini-fab .mark .ring { stroke-width: 13; }
 .mini-bar span.on { padding: 0 10px; background: var(--ink); color: var(--alu-3); }

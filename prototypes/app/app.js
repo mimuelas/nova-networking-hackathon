@@ -72,10 +72,10 @@
   function navHtml(pid, cur, decks, label) {
     const items = (pid === "EMPRESA" ? [] : [["home", "Inicio", "house", `#/inicio/${pid}`]])
       .concat(decks.map((k) => [k, label(k), DECK_ICON[k] || "users", `#/feed/${pid}/${k}`]));
-    return `<nav class="tabbar" aria-label="Menú">${items.map(([k, t, ic, href]) =>
+    return `<div class="navrow"><nav class="tabbar" aria-label="Menú">${items.map(([k, t, ic, href]) =>
       `<button type="button" data-k="${k}" data-go="${esc(href)}" aria-label="${esc(t)}"${k === cur ? ' aria-current="page"' : ""}>${lu(ic, 22)}<span class="t" aria-hidden="true">${esc(t)}</span></button>`).join("")}</nav>` +
-      // your agent: a round floating key with the ReiNet mark, on the menu's row at the right (it used to be a sparkles icon up top)
-      (pid === "EMPRESA" ? "" : `<button class="agent-fab" type="button" data-go="#/chat/${esc(pid)}" aria-label="Tu agente">${MARK}</button>`);
+      // your agent: a round floating key with the ReiNet mark, right next to the menu, the two centred together (it used to be a sparkles icon up top)
+      (pid === "EMPRESA" ? "" : `<button class="agent-fab" type="button" data-go="#/chat/${esc(pid)}" aria-label="Tu agente">${MARK}</button>`) + "</div>";
   }
   // In-app header: the module's name and the settings key (no back arrow, no profile)
   const appTop = (pid, title, cls = "") => `<div class="app-top"><h1 class="title ${cls}">${esc(title)}</h1><span class="top-keys">${pid === "EMPRESA" ? "" : `<button class="icon-btn" type="button" data-go="#/solicitudes/${esc(pid)}" aria-label="Solicitudes">${lu("inbox", 22)}</button>`}<button class="icon-btn" type="button" data-go="#/ajustes/${esc(pid)}" aria-label="Configuración">${lu("settings", 22)}</button></span></div>`;
