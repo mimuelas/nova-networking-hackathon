@@ -288,13 +288,17 @@ main#app { flex: 1; display: flex; flex-direction: column; }
 .actions {
   position: sticky; bottom: 0;
   display: grid; grid-template-columns: 1fr 2fr; gap: var(--sp-2_5);
-  padding: var(--sp-4) var(--pad) calc(var(--sp-5) + env(safe-area-inset-bottom));
+  padding: var(--sp-4) var(--pad) calc(var(--pad) + env(safe-area-inset-bottom));
   margin-top: auto;
   background: linear-gradient(180deg, rgba(241, 240, 236, 0), rgba(241, 240, 236, 0.82) 38%);
 }
 .actions.one { grid-template-columns: 1fr; }
 .actions.pair, .actions-in { grid-template-columns: 1fr 1.6fr; }
-.actions.end { margin: auto calc(-1 * var(--pad)) calc(-1 * var(--sp-6)); } /* full-bleed, flush with the view's bottom */
+.actions.end { margin: auto calc(-1 * var(--pad)) 0; } /* full-bleed */
+/* Every bottom action bar, on every screen: its last key ends as far from the bottom as from the sides (--pad).
+   The bar is sticky, and sticky never moves into the view's bottom padding, so a view that ends in a bar drops it.
+   A key's 3D edge sits in its margin-bottom, so the gap is measured from the edge, as the eye reads it. */
+.view:has(.actions:last-child) { padding-bottom: 0; }
 
 /* ---------- Fields ---------- */
 /* pill field, like a machined slot; the icon sits in a round knob.
@@ -698,6 +702,7 @@ textarea.field { min-height: 150px; margin-top: var(--sp-3_5); }
 .first-act { display: flex; flex-direction: column; align-items: stretch; gap: var(--sp-1); margin: 0 calc(-1 * var(--pad)); }
 .first-act .first-more { align-self: center; }
 .first-btns { position: static; background: none; padding-bottom: var(--sp-2); }
+.first-btns:last-child { padding-bottom: calc(var(--pad) + env(safe-area-inset-bottom)); } /* bottom of the screen (finalists): same rule as every bottom bar */
 .first-btns .key svg { width: 18px; height: 18px; }
 .empty.first-done { text-align: center; padding: var(--sp-8) var(--sp-6); }
 /* all passed: a friendly "what was off?" with quick reasons and a free line */
@@ -1264,12 +1269,6 @@ h1[tabindex="-1"]:focus, .sheet:focus { outline: none; }
 .vivo-pick { flex: 1; display: flex; flex-direction: column; }
 .vivo-foot { margin-top: auto; padding-top: var(--sp-6); }
 .vivo-foot + .onb-act { margin-top: 0; }
-/* picker: «Seguir» and "not you?" sit low; the text of the last one ends as far from the bottom as the sides.
-   The actions are sticky, and sticky keeps them clear of the view's bottom padding (40px in .view.vivo), so a
-   negative margin never moved them: the view drops that padding here instead. The quiet key is 48px tall around
-   ~20px of text, so 14px of it already counts */
-.view.vivo:has(.vivo-pick) { padding-bottom: 0; }
-.vivo-pick .onb-act { margin-bottom: 0; padding-bottom: calc(var(--pad) - 14px + env(safe-area-inset-bottom)); }
 /* the search could not run: centred, in the product's terms */
 .vivo-err { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: var(--sp-2); padding: var(--sp-6) 0; }
 .vivo-err-ic { display: grid; place-items: center; width: 64px; height: 64px; margin-bottom: var(--sp-2); border-radius: 50%; background: var(--alu-1); color: var(--ink-2); }
