@@ -618,7 +618,8 @@ button.search-box.other { width: 100%; text-align: left; cursor: pointer; font-s
 .pick[aria-pressed="true"] { background: var(--surface); border-color: var(--orange); }
 .pick[aria-pressed="true"] .pick-c { background: var(--orange); border-color: var(--orange); color: var(--surface); }
 /* tiles: two even columns, a light outline icon (no box), the name and one short line; quiet until picked */
-.picks.tiles { grid-template-columns: 1fr 1fr; gap: var(--sp-2); }
+.picks.tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); } /* always 50/50: a long line ends in … instead of widening its column */
+.picks.tiles .pick { min-width: 0; }
 .picks.tiles .pick {
   display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end;
   min-height: 112px; padding: var(--sp-3_5) var(--sp-3_5) var(--sp-3);

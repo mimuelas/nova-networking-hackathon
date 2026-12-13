@@ -80,7 +80,12 @@ window.ReiNetMatch = (() => {
     if (canal === "linkedin") return /linkedin\.com\/(in|company)\//i.test(v);
     return digits(v).replace("+", "").length >= 8;
   };
-  const short = (canal, v) => (canal === "linkedin" ? String(v).replace(/^https?:\/\/(www\.)?/i, "").replace(/\/+$/, "") : String(v));
+  // LinkedIn shows only "/handle" (the part after /in/ or /company/), so it fits the tile
+  const short = (canal, v) => {
+    if (canal !== "linkedin") return String(v);
+    const m = String(v).match(/linkedin\.com\/(?:in|company)\/([^/?#]+)/i);
+    return m ? `/${decodeURIComponent(m[1])}` : String(v);
+  };
 
   function viewContact(k, pid, after) {
     const { $, $$, esc, lu, mount } = k;
