@@ -1,6 +1,6 @@
 # Estado actual
 
-Actualizado el 13/12/2026 a las 15:25.
+Actualizado el 13/12/2026 a las 15:30.
 
 ## Dónde estamos
 
@@ -130,6 +130,7 @@ Actualizado el 13/12/2026 a las 15:25.
 - 13/12, 15:20: diapositiva 3 · Product del pitch (`docs/pitch/alex/`), pedido por Angels: el badge «Live demo» ya no solo aparece; entra como una pastilla naranja suave que crece desde el punto (salta con rebote, el punto se enciende y el texto se despliega) y el punto sigue latiendo. Sigue en el mismo clic (paso 3).
 - 13/12, 15:08: formato del deck confirmado en BuilderBase (Hand in › Pitch deck): PDF de 5 diapositivas como máximo, en el orden problema, usuario, producto, negocio, siguientes pasos; reemplazable hasta las 15:30. Anotado en `docs/informe.md` §0. Se sube `docs/pitch/alex/pitch.pdf` (5 páginas).
 - 13/12, 15:25: diapositiva 5 · Next del pitch (`docs/pitch/alex/`), pedido por Angels: los siguientes pasos se separan en dos filas, producto y técnica (puntos naranjas) y negocio y marketing (puntos negros), con las mismas tres etapas en columnas. Cada fila sale en un clic. Guion de `FUENTES.md` al día.
+- 13/12, 15:30: el PDF del pitch (`docs/pitch/alex/pitch.pdf`) lleva la portada, pedido por Angels: ahora tiene 6 páginas (portada más las 5 diapositivas). La portada sale fija, sin animación y con «ReiNet» junto. Ojo: BuilderBase pide 5 diapositivas como máximo.
 
 ## Pendiente
 
