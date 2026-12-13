@@ -1,0 +1,16 @@
+# Only the app (prototypes/), the functions (api/) and the engine with its data (reinet/motor, reinet/data) are deployed.
+/docs
+/kit
+/analisis
+/web
+/local
+/reinet/web
+/reinet/docs
+/reinet/tests
+/reinet/capturas
+/reinet/archivo
+/reinet/out
+/prototypes/bocetos
+.impeccable
+.claude
+.env*

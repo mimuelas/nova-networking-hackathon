@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "",
+  "installCommand": "npm install",
+  "outputDirectory": "prototypes",
+  "functions": {
+    "api/*.js": { "maxDuration": 120 },
+    "api/*.py": {
+      "maxDuration": 120,
+      "includeFiles": "reinet/{motor,data}/**",
+      "excludeFiles": "{docs,kit,analisis,web,prototypes,local}/**"
+    }
+  },
+  "redirects": [{ "source": "/", "destination": "/app/", "permanent": false }],
+  "headers": [{ "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }]
+}

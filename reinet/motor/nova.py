@@ -43,6 +43,28 @@ class Nova:
         pasado = bool(re.search(rf"(experiencia|experience|ex-?|former|antes)\s+(?:en|at|in)\s+{re.escape(n)}\b", titular, re.I))
         return dict(self.emp[n], nombre=n, pasado=pasado)
 
+    def _clave(self, nombre):
+        """El nombre con el que Nova o LinkedIn llaman al empleador -> la clave de empresas.json. «Karumi (YC F25)» es «Karumi»."""
+        nombre = (nombre or "").strip()
+        for n in sorted(self.emp, key=len, reverse=True):
+            if not self.emp[n].get("solo_titular") and (nombre == n or nombre.startswith(n + " (")):
+                return n
+        return None
+
+    def empresa_de(self, k, titular, org=None):
+        """La empresa de la persona: la que nombra en su titular; si no nombra ninguna (o solo una pasada), su empleador actual
+        según la trayectoria de Nova o según su LinkedIn ya leído. Las marcadas «solo_titular» (Nova: muchos miembros la ponen
+        como organización sin trabajar allí) solo valen si la persona las nombra."""
+        e = self.empresa(titular)
+        if e and not e["pasado"]:
+            return e
+        actual = next((x.get("empresa") for x in (self.gente.get(k) or {}).get("experiencia") or [] if not x.get("hasta")), None)
+        for nombre in (actual, org):
+            n = self._clave(nombre)
+            if n:
+                return dict(self.emp[n], nombre=n, pasado=False)
+        return e
+
     @staticmethod
     def resumen(e):
         """Una línea legible: «Shakers · Series A · 51-200 employees · founded 2021 · B2B/B2C»."""

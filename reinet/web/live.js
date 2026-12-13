@@ -193,7 +193,8 @@
   }
   function renderRecs() {
     if (!st.recs.length) {
-      $('#b3').innerHTML = `<div class="empty">Nobody in the room fits that today. We don't fill the list to look busy: try another reason, or let ReiNet keep looking and it will tell you when someone does.</div>`;
+      $('#b3').innerHTML = `<div class="empty">Nobody in the room fits that today. We don't fill the list to look busy: try another reason, or let ReiNet keep looking and it will tell you when someone does.</div><div id="out"></div>`;
+      renderOutside();
       return;
     }
     $('#b3').innerHTML = `<div class="cards">${st.recs.map((c, i) => {
@@ -208,7 +209,8 @@
         <div class="acts"><button class="key sm" data-a="read">Read their posts</button><button class="key sm" data-a="copy">Copy draft</button></div>
         <p class="fine">It goes out from you, not from ReiNet. Nothing is sent from here.</p>
       </article>`;
-    }).join('')}</div>`;
+    }).join('')}</div><div id="out"></div>`;
+    renderOutside();
     $('#b3').onclick = async (e) => {
       const b = e.target.closest('button[data-a]'); if (!b) return;
       const card = b.closest('.card'), c = st.recs[+card.dataset.i];
@@ -236,6 +238,73 @@
         b.textContent = 'Draft updated';
       } catch { b.disabled = false; b.textContent = 'Read their posts'; }
     };
+  }
+
+  // ---------- 3b · fuera de la sala: buscador público + borrador de Claude, solo si la persona lo pide ----------
+  function renderOutside() {
+    const el = $('#out'); if (!el) return;
+    el.innerHTML = `<div class="sheet watch" style="margin-top:18px"><h3>Beyond this room</h3>
+      <p>The room is ${st.stats.personas} people. On request, ReiNet searches the public web for people outside it who fit what you came for. Read on demand, nothing stored.</p>
+      <div class="wacts"><button class="key primary" data-o="find">Look outside the room</button></div><div id="outlist"></div></div>`;
+    el.onclick = async (e) => {
+      const b = e.target.closest('button[data-o]'); if (!b) return;
+      if (b.dataset.o === 'find') return findOutside(b);
+      const card = b.closest('.card');
+      if (b.dataset.o === 'copy') {
+        try { await navigator.clipboard.writeText($('.msg', card).textContent); b.textContent = 'Copied'; } catch { b.textContent = 'Select and copy'; }
+        return;
+      }
+      draftOutside(b, card);
+    };
+  }
+  async function findOutside(b) {
+    const list = $('#outlist');
+    b.disabled = true; b.textContent = 'Searching…';
+    const args = { persona: st.me.id, limite: 5 }; if (st.goal) args.objetivo = st.goal;
+    try {
+      const r = await tool('buscar_fuera', args, (x) => `${(x.gente || []).length} people · ${x.modo}`);
+      const gente = r.gente || [];
+      if (!gente.length) {
+        list.innerHTML = `<div class="empty" style="margin-top:14px">${esc(r.nota || 'Nobody outside the room came back with a reason we can show.')}</div>`;
+      } else {
+        list.innerHTML = `<div class="cards" style="margin-top:14px">${gente.map((g, i) => `<article class="card" style="animation-delay:${i * 180}ms" data-u="${esc(g.url)}">
+          <header><div><b>${esc(g.nombre)}</b><small>${esc(g.titular || '')}</small></div></header>
+          <p class="why">${esc(g.por_que)}</p>
+          <div class="facts">${g.motivos.slice(0, 3).map((m) => `<div class="fact"><span>${esc(m.dato)}</span><span class="s">${esc(m.fuente)}</span></div>`).join('')}</div>
+          <div class="hookbox"></div>
+          <div class="acts"><button class="key sm" data-o="draft">Write a first message</button><a class="key sm" href="${esc(g.url)}" target="_blank" rel="noopener">Public profile</a></div>
+        </article>`).join('')}</div><p class="fine">${esc(r.aviso || '')}</p>`;
+      }
+      b.textContent = 'Search again';
+    } catch (err) {
+      list.innerHTML = `<p class="err" style="margin-top:10px">${esc(err.message)}</p>`;
+      b.textContent = 'Look outside the room';
+    }
+    b.disabled = false;
+  }
+  async function draftOutside(b, card) {
+    const box = $('.hookbox', card);
+    b.disabled = true; b.textContent = 'Reading and writing…';
+    const args = { persona: st.me.id, url: card.dataset.u, idioma: 'en' }; if (st.goal) args.objetivo = st.goal;
+    try {
+      const r = await tool('redactar_mensaje', args, (x) => `${x.modo} · profile ${x.leido_con || 'not read'}`);
+      if (!r.mensaje) {
+        box.innerHTML = `<div class="hook"><b>No draft.</b> ${esc(r.nota || r.modo)}</div>`;
+        b.disabled = false; b.textContent = 'Write a first message';
+        return;
+      }
+      const cost = r.meta ? ` · ${(r.meta.ms / 1000).toFixed(1)} s · $${r.meta.coste_est_usd}` : '';
+      box.innerHTML = `<span class="label msg-l">A draft by Claude, from these facts only. Change it until it sounds like you.</span>
+        <p class="msg">${esc(r.mensaje)}</p>
+        <div class="facts">${(r.datos_usados || []).map((d) => `<div class="fact"><span>${esc(d)}</span><span class="s">used</span></div>`).join('')}</div>
+        ${r.aviso ? `<div class="hook"><b>Check before you send.</b> ${esc(r.aviso)}</div>` : ''}
+        <div class="acts"><button class="key sm" data-o="copy">Copy draft</button></div>
+        <p class="fine">${esc(r.modelo || 'Claude')}${cost}. It goes out from you, not from ReiNet. Nothing is sent from here.</p>`;
+      b.textContent = 'Write it again'; b.disabled = false;
+    } catch (err) {
+      box.innerHTML = `<p class="err">${esc(err.message)}</p>`;
+      b.disabled = false; b.textContent = 'Write a first message';
+    }
   }
 
   // ---------- 4 · que siga mirando ----------

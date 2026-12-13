@@ -7,6 +7,7 @@ Hackathon Claude Community × Nova «Reinventing Networking in the AI Era» (Mad
 - **Entrega**: domingo 13/12 a las 15:30 en BuilderBase › Hand in. Repo, deck de 5 diapositivas en PDF y vídeo de 1 minuto.
 - **Demo en directo**: 5 minutos + 3 de preguntas.
 - **Nota**: MVP 50 %, negocio 25 %, pitch 25 %.
+- **Despliegue**: push a `main` → producción en https://reinet-blond.vercel.app (Vercel conectado a GitHub); `npm run deploy` solo para urgencias.
 - **Equipo**: de 2 a 4; sin equipo creado en BuilderBase no se puede entregar.
 
 ## Qué hay
@@ -14,9 +15,11 @@ Hackathon Claude Community × Nova «Reinventing Networking in the AI Era» (Mad
 | Ruta | Qué es |
 |---|---|
 | `docs/informe.md` | Logística, horario, reto, entrega, criterios, jurado, premios, con quién hablar y qué pasó en octubre |
-| `docs/guion.md` | **Borrador del producto, el pitch y la demo**: la frase, quién paga, la historia con nombres, las 5 diapositivas, la demo minuto a minuto, lo mínimo que tiene que funcionar y lo que preguntará cada juez |
+| `docs/guion.md` | **Pitch y demo** alrededor del caso de Alex (busca CTO): quién paga, las 5 diapositivas, la demo de 5 min con el QR, Nova sin prometer de más y lo que preguntará cada juez. Dos versiones para elegir: A, el agente como historia (`reinet/docs/PITCH_EN.md`), y B, el waterfall enrichment como titular (`reinet/docs/PITCH_EN_B.md`) |
+| `docs/pitch/` | **Deck de entrega**, 5 diapositivas en inglés con el QR a la app, una versión por ejemplo contada como historia (`deck-alex-cto.pdf`, `deck-karumi-fde.pdf`, `deck-freelance-cliente.pdf`, generadas con `build_decks.py` y `deck.css`) y la versión B con el waterfall enrichment como titular (`deck-b.pdf`); `qr.svg` apunta a https://reinet-blond.vercel.app/app/ |
+| `docs/modelo-negocio.md` | **El modelo de negocio propuesto, contado de corrido**: tener agente es gratis y paga quien saca dinero de la conexión, solo cuando la otra persona acepta (29 € como hipótesis); ejemplos, quién paga y quién no, las cuentas, cómo se consigue a la gente, qué gana Nova y, al final, los otros modelos posibles y por qué no |
 | `docs/negocio.md` | **Borrador del plan de negocio, para elegir**: quién puede pagar, cinco modelos de cobro comparados, opciones para el papel de la comunidad y para el precio, cuánto cuesta servir una petición (medido), cómo arranca, tamaño del mercado, competidores, qué gana Nova, qué hay que demostrar el primer año, riesgos y respuestas de negocio para el jurado |
-| `docs/arquitectura.html` | **Esquemas del diseño de ReiNet con agentes representantes** (se abre en el navegador): el backend (entrada, alta con scrapers y entrevista, red de agentes, eventos en tiempo real y datos), un caso de uso por tipo de usuario (quien busca trabajo, quien contrata, quien busca inversores o clientes) y qué funciona hoy y qué falta |
+| `docs/arquitectura.html` | **Esquemas del diseño de ReiNet con agentes representantes** (se abre en el navegador): el backend (entrada, alta con scrapers y entrevista, red de agentes, eventos en tiempo real y datos) y los casos de uso paso a paso, cada uno el primer día y un día cualquiera, diez días o un mes después (quien busca trabajo, quien contrata, quien busca inversores y quien no busca nada), con qué funciona hoy y qué falta |
 | `docs/informe-ideas.md` | **Para decidir qué construir.** Informe del brainstorming del 12/12: las 10 candidatas, las tres finalistas con ejemplo, pegas y preguntas del jurado, y lo que no hay que decir en el pitch |
 | `docs/investigacion/sintesis.md` | **Empezar por aquí.** Una página con lo esencial de toda la investigación y lo que falta por comprobar |
 | `docs/investigacion/datos-cuantitativo.md` | El dataset en números: quién hay, qué quieren, quién paga, el otro lado del mercado, y el grafo de relaciones con los caminos hasta la empresa objetivo |
@@ -25,17 +28,20 @@ Hackathon Claude Community × Nova «Reinventing Networking in the AI Era» (Mad
 | `docs/investigacion/jurado.md` | Quién es cada juez, qué ha dicho en público y qué valora; patrocinadores y organización |
 | `docs/investigacion/nova.md` | Nova y Nova Recruiter: negocio, precios, lo que publican de su MCP y su tesis sobre networking |
 | `docs/investigacion/nova-mcp.md` | El MCP de Nova Recruiter comprobado al conectarlo: cómo se entra, las 165 herramientas, qué devuelve una búsqueda y un perfil, tiempos, límites y qué no llamar |
+| `docs/investigacion/nova-api.md` | La API pública de Nova Recruiter (36 operaciones, con clave): no busca perfiles, da listas, candidatos y ofertas; cómo la usa ReiNet en el modo «fuera» y en el match |
 | `docs/investigacion/charlas.md` | Lo que se dice en las charlas y presentaciones del fin de semana, con quién lo cuenta y cuándo |
 | `docs/charlas/` | Material en bruto de cada charla, una carpeta por charla con su `LEEME.md`. Hay una: `2026-12-12-karumi-agent-to-agent/`, con la transcripción y el resumen que mandó Angels |
 | `docs/investigacion/builderbase.md` | Lo que dice el panel de BuilderBase campo a campo: plazos, check-ins, entrega, criterios, jurado, premios, recursos y ayuda |
 | `docs/investigacion/mercado.md` | Productos que ya existen por área, huecos y datos con fuente |
 | `docs/investigacion/participantes.md` | Equipos y participantes según BuilderBase el viernes por la noche (la hora está en el archivo) |
+| `docs/investigacion/scrapers-en-directo.md` | Los scrapers de Alex probados en directo el 13/12 con personas de fuera de la sala: qué devuelve cada fuente, cuánto tarda, qué falla y cuánto dura lo gratis |
 | `docs/investigacion/personas-sala.md` | Información pública profesional de las 47 personas de la sala (LinkedIn entero, perfil estructurado y búsqueda web con agentes): qué hay, cobertura por dato, quién queda pobre, coincidencias entre personas y límites para comparar con el scraper |
 | `docs/investigacion/lecciones-hackiamm.md` | Qué funcionó y qué no en el hackathon anterior, y piezas reutilizables |
 | `docs/investigacion/ideas.md` | Brainstorming del 12/12: las 10 ideas candidatas, votos de los ideadores, notas y preguntas del jurado simulado, lo que ya existe para cada una y las tres finalistas |
 | `docs/investigacion/propuesta-equipo.md` | La propuesta de valor que el equipo está perfilando (correo de Angels del 12/12): qué dice, qué problemas ataca con su dato, con qué candidatas coincide y qué le falta |
 | `docs/producto/brand-book-v1.pdf` | **Brand book v1 de ReiNet** (12/12): claim, creencias, personalidad, posicionamiento, logotipo, color y contraste, tipografía (solo Archivo), los tres controles, voz, tono, vocabulario, microcopy, deck, vídeo y post. Lo marcado «Propuesta» está sin validar; los tokens en código están en `prototypes/app/app.css` (`:root`) |
 | `docs/producto/brief-marca.md` | Encargo con el que se hizo el brand book. Su sección 8 está superada: IBM Plex Mono se retiró, manda el brand book |
+| `docs/producto/plan-agente.md` | **Cómo queda el producto y qué falta** (13/12, acordado con Miguel): el norte, el recorrido de principio a fin, las decisiones (fuera el dataset, funcionar con pocos usuarios), el embudo de agentes con finalistas para deslizar, el estado y las piezas que faltan, por orden |
 | `docs/producto/flujos.md` | ReiNet: decisiones de producto, usuarios, flujos numerados, caso de demo (Claudia G., R097) y las tres variantes de prototipo |
 | `docs/producto/encargo-noche-stack.md` | Encargo para un agente nocturno (sin lanzar): Vite sin React, `app.js` partido por pantallas, servidor Node con Claude escribiendo los borradores (con plan B) y README de instalación, en una rama aparte y sin push |
 | `docs/post-linkedin.md` | Borradores del post de LinkedIn (sin publicar) |
@@ -65,4 +71,4 @@ Hackathon Claude Community × Nova «Reinventing Networking in the AI Era» (Mad
 
 ## Antes de hacerlo público
 
-Este repo es privado. `docs/investigacion/jurado.md`, `ideas.md`, `participantes.md`, `nova.md`, `nova-mcp.md`, `builderbase.md`, `analisis/builderbase/`, `analisis/sala/`, `web/data/room.json`, `analisis/nova-mcp/`, `docs/guion.md`, `docs/negocio.md`, `docs/informe-ideas.md`, `docs/investigacion/propuesta-equipo.md`, `docs/charlas/` y `docs/post-linkedin.md` son material interno y con datos de personas: no deben quedar a la vista del jurado ni en internet, y cambiar la visibilidad del repo publicaría también todo su historial. Para la entrega se publica el código desde un historial limpio (repo nuevo o historial reescrito sin esas rutas).
+Este repo es privado. `docs/investigacion/jurado.md`, `ideas.md`, `participantes.md`, `nova.md`, `nova-mcp.md`, `builderbase.md`, `analisis/builderbase/`, `analisis/sala/`, `web/data/room.json`, `analisis/nova-mcp/`, `docs/guion.md`, `docs/negocio.md`, `docs/modelo-negocio.md`, `docs/informe-ideas.md`, `docs/investigacion/propuesta-equipo.md`, `docs/charlas/` y `docs/post-linkedin.md` son material interno y con datos de personas: no deben quedar a la vista del jurado ni en internet, y cambiar la visibilidad del repo publicaría también todo su historial. Para la entrega se publica el código desde un historial limpio (repo nuevo o historial reescrito sin esas rutas).

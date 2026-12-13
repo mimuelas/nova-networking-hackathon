@@ -197,10 +197,6 @@ def analizar_url(url):
                   "seguidores": p.get("followersCount"), "siguiendo": p.get("followsCount"), "publicaciones": p.get("postsCount"),
                   "verificado": p.get("verified"), "web": p.get("externalUrl")}  # cuántos, nunca quiénes
         return dict(base, modo="live (Apify)", perfil=perfil, **analizar_textos(posts, p.get("fullName") or user))
-    actor = os.environ.get("APIFY_LINKEDIN_ACTOR")
-    if not actor:
-        return dict(base, modo="not connected", nota="Set APIFY_LINKEDIN_ACTOR (a LinkedIn posts actor) to read LinkedIn posts.")
-    rows = _apify(actor, {"targetUrls": [url], "maxPosts": 12}, token)
-    posts = [{"texto": x.get("content") or x.get("text") or "", "dias": None, "cuando": (x.get("postedAt") or {}).get("date") if isinstance(x.get("postedAt"), dict) else x.get("postedAt"),
-              "fuente": "LinkedIn post", "url": x.get("linkedinUrl") or x.get("url")} for x in rows[:12]]
+    import enriquecer  # mismo actor y misma lectura que la cascada: fecha real de cada post, para que haya gancho
+    posts = enriquecer._apify_posts(url)
     return dict(base, modo="live (Apify)", **analizar_textos(posts, ""))

@@ -1,0 +1,223 @@
+{
+ "fuente": "Página pública de empleo de cada empresa, leída con Firecrawl",
+ "consultado": "2026-12-12",
+ "nota": "Solo empresas del jurado o de alguien de la sala. Título, área, lugar y enlace tal como los publica la empresa; sin salario. Una lista vacía significa que la página se leyó y no tenía vacantes.",
+ "empresas": {
+  "Nova": {
+   "url": "https://www.novatalent.com/careers/",
+   "vacantes": [],
+   "nota": "La página dice que no hay puestos abiertos y que los nuevos salen primero en su LinkedIn."
+  },
+  "Shakers": {
+   "url": "https://careers.shakersworks.com/jobs",
+   "vacantes": [
+    {
+     "titulo": "AI Sales Developer - UK Market",
+     "area": "UK team",
+     "lugar": "Shakers House Madrid",
+     "modo": "Hybrid",
+     "url": "https://careers.shakersworks.com/jobs/8837024-ai-sales-developer-uk-market"
+    },
+    {
+     "titulo": "AI Sales Executive - Portuguese Speaker",
+     "area": "Portugal team",
+     "lugar": "Shakers House Madrid",
+     "modo": "Hybrid",
+     "url": "https://careers.shakersworks.com/jobs/8819949-ai-sales-executive-portuguese-speaker"
+    },
+    {
+     "titulo": "AI Sales Developer - Portuguese Speaker",
+     "area": "Portugal team",
+     "lugar": "Shakers House Madrid",
+     "modo": "Hybrid",
+     "url": "https://careers.shakersworks.com/jobs/8819936-ai-sales-developer-portuguese-speaker"
+    },
+    {
+     "titulo": "Account Executive - Portuguese Speaker",
+     "area": "Portugal team",
+     "lugar": "Shakers House Madrid",
+     "modo": "Hybrid",
+     "url": "https://careers.shakersworks.com/jobs/8680808-account-executive-portuguese-speaker"
+    },
+    {
+     "titulo": "Account Executive - Italian Speaker",
+     "area": "Italian team",
+     "lugar": "Shakers House Madrid",
+     "modo": "Hybrid",
+     "url": "https://careers.shakersworks.com/jobs/8674440-account-executive-italian-speaker"
+    },
+    {
+     "titulo": "AI Sales Executive",
+     "area": "Sales",
+     "lugar": "Shakers House Madrid",
+     "modo": "Hybrid",
+     "url": "https://careers.shakersworks.com/jobs/8459538-ai-sales-executive"
+    },
+    {
+     "titulo": "Business Developer - UK Market",
+     "area": "UK team",
+     "lugar": "Shakers House Madrid",
+     "modo": "Hybrid",
+     "url": "https://careers.shakersworks.com/jobs/8183768-business-developer-uk-market"
+    },
+    {
+     "titulo": "Business Developer - Portuguese Speaker",
+     "area": "Portugal team",
+     "lugar": "Shakers House Madrid",
+     "modo": "Hybrid",
+     "url": "https://careers.shakersworks.com/jobs/8183649-business-developer-portuguese-speaker"
+    },
+    {
+     "titulo": "Account Executive",
+     "area": "Sales",
+     "lugar": "Shakers House Madrid",
+     "modo": "Hybrid",
+     "url": "https://careers.shakersworks.com/jobs/8169719-account-executive"
+    }
+   ]
+  },
+  "Karumi": {
+   "url": "https://www.ycombinator.com/companies/karumi/jobs",
+   "vacantes": [
+    {
+     "titulo": "AI/ML Harness Engineer",
+     "area": "Engineering",
+     "lugar": "New York / Madrid",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/Ht5Bs00-ai-ml-harness-engineer",
+     "nivel": "Any (new grads ok)"
+    },
+    {
+     "titulo": "Product Engineer (Full-Stack)",
+     "area": "Engineering",
+     "lugar": "New York / Madrid",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/ISjUPEb-product-engineer-full-stack",
+     "nivel": "3+ years"
+    },
+    {
+     "titulo": "Forward Deployed Engineer (FDE)",
+     "area": "Engineering",
+     "lugar": "New York / San Francisco",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/mzQuJ9K-forward-deployed-engineer-fde",
+     "nivel": "1+ years"
+    },
+    {
+     "titulo": "Account Executive",
+     "area": "Sales",
+     "lugar": "New York",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/DGBA3tj-account-executive",
+     "nivel": "3+ years"
+    },
+    {
+     "titulo": "Growth",
+     "area": "Marketing",
+     "lugar": "New York",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/GzM0fwO-growth",
+     "nivel": "3+ years"
+    },
+    {
+     "titulo": "Customer Success",
+     "area": "Customer Success",
+     "lugar": "New York",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/GVmMw8S-customer-success",
+     "nivel": "1+ years"
+    },
+    {
+     "titulo": "Marketing",
+     "area": "Marketing",
+     "lugar": "New York",
+     "modo": null,
+     "url": "https://www.ycombinator.com/companies/karumi/jobs/y543CfF-marketing",
+     "nivel": "3+ years"
+    }
+   ]
+  },
+  "Causa Prima": {
+   "url": "https://jobs.ashbyhq.com/causaprima",
+   "vacantes": [
+    {
+     "titulo": "Engineering Lead",
+     "area": "Engineering",
+     "lugar": "Madrid",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/b36db785-b1b1-48bb-b413-3a9cf75bf2e1"
+    },
+    {
+     "titulo": "Agentic Security Engineer",
+     "area": "Engineering",
+     "lugar": "Munich",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/30ca8d0b-d204-4cd6-8659-14235385119e"
+    },
+    {
+     "titulo": "Senior SAP / ABAP Engineer",
+     "area": "Engineering",
+     "lugar": "Munich",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/0f411cc8-3bcf-492c-8425-e7505a55add7"
+    },
+    {
+     "titulo": "Staff Engineer",
+     "area": "Engineering",
+     "lugar": "Munich",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/931ea133-158d-409e-8a25-d26c4999df10"
+    },
+    {
+     "titulo": "Content Engineer (Brand & Communications)",
+     "area": "GTM",
+     "lugar": "Madrid",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/71cce354-e282-4ab7-9bf6-cd083dd9d7c4"
+    },
+    {
+     "titulo": "Partnerships Lead",
+     "area": "GTM",
+     "lugar": "Madrid",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/5bc3451e-b29d-4901-b30e-649c99e55811"
+    },
+    {
+     "titulo": "Forward Deployed Engineer, SAP",
+     "area": "Operations",
+     "lugar": "Madrid",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/ee786fde-55eb-42da-b9f2-09a1fc2619a5"
+    },
+    {
+     "titulo": "Executive Assistant",
+     "area": "People",
+     "lugar": "Madrid",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/e547f117-a090-49ee-998a-2b9e643e8ff9"
+    },
+    {
+     "titulo": "Talent Engineer",
+     "area": "People",
+     "lugar": "Madrid; Munich",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/b6a7ca86-c0d4-468b-aef4-7cbed3f13cfb"
+    },
+    {
+     "titulo": "Product Engineer, Accounts Receivable",
+     "area": "Product",
+     "lugar": "Madrid",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/7369fdd9-01a3-47cf-884a-17c3b0bd02f3"
+    },
+    {
+     "titulo": "Product Engineer, Treasury & Working Capital",
+     "area": "Product",
+     "lugar": "Madrid; Munich",
+     "modo": "On-site",
+     "url": "https://jobs.ashbyhq.com/causaprima/da95bcac-462f-4780-8151-3b7b41fe6bf8"
+    }
+   ]
+  }
+ }
+}

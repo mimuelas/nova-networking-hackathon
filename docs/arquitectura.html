@@ -85,7 +85,8 @@ figcaption { font-size: 0.9rem; color: var(--muted); max-width: 78ch; }
 /* Diagram marks */
 .d text { font-family: var(--font-body); fill: var(--ink); font-size: 12px; }
 .d .t { font-family: var(--font-display); font-weight: 650; font-size: 12.5px; }
-.d.lanes .t { font-size: 11.5px; }
+.d.lanes .t { font-size: 11px; }
+.d .tm { font-size: 10px; fill: var(--muted); }
 .d .s { font-size: 10.5px; fill: var(--muted); }
 .d .ct { font-size: 10px; font-weight: 600; letter-spacing: 0.09em; fill: var(--muted); }
 .d .lb { font-size: 10.5px; }
@@ -101,6 +102,18 @@ figcaption { font-size: 0.9rem; color: var(--muted); max-width: 78ch; }
 .d .ar-b { stroke: var(--brand); stroke-width: 1.5; fill: none; }
 .d .mk { fill: var(--ink); }
 .d .mk-b { fill: var(--brand); }
+
+/* Sequence flows: time runs down, one column per actor */
+.prose { max-width: 68ch; }
+.small { font-size: 0.84rem; }
+.who { color: var(--muted); max-width: 68ch; }
+h4 { font-family: var(--font-display); font-weight: 650; font-size: 1rem; margin: 0; }
+.case { scroll-margin-top: 1rem; gap: 1.1rem; }
+.jump { display: flex; flex-wrap: wrap; gap: 0.5rem 0.6rem; font-size: 0.88rem; }
+.jump a { color: var(--ink); text-decoration: none; border: 1.2px solid var(--ink); border-radius: 999px; padding: 0.25rem 0.8rem; }
+.jump a:hover { background: var(--ink); color: var(--paper); }
+.jump a:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.parts.three { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 
 .parts { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.2rem 2rem; font-size: 0.92rem; }
 .parts li { display: flex; flex-direction: column; gap: 0.25rem; border-top: 2px solid var(--ink); padding-top: 0.55rem; min-width: 0; }
@@ -120,11 +133,87 @@ footer { font-size: 0.84rem; color: var(--muted); border-top: 1px solid var(--li
 <div class="page">
 
 <header>
-  <p class="eyebrow">ReiNet · hackathon Claude × Nova · 12/12/2026</p>
+  <p class="eyebrow">ReiNet · hackathon Claude × Nova · 13/12/2026</p>
   <h1>ReiNet por dentro</h1>
   <p class="lede">Entras, dices quién eres y tu agente representante se monta solo. Desde ese momento trabaja por ti: habla con los agentes de los demás hasta conseguir lo que buscas, sea lo que sea, y te lo va contando.</p>
-  <p class="note">Esta página dibuja el diseño al que vamos: primero el backend y después un caso de uso por tipo de usuario. Lo que ya funciona en el prototipo y lo que falta está al final.</p>
+  <p class="note">Esta página dibuja el diseño al que vamos: primero el caso de la demo, después el backend y después los casos de uso, cada uno el primer día y un día cualquiera, diez días o un mes después. Lo que ya funciona y lo que falta está al final.</p>
 </header>
+
+<section id="caso-alex">
+  <h2>El caso de la demo: Alex busca CTO</h2>
+  <p class="prose">Alex es fundador y necesita un CTO que encaje y quiera entrar. Su agente busca de dos maneras a la vez: <strong>en la app</strong>, entre quien ya está en ReiNet (también la gente de la sala que entra por el QR, con su perfil completo), y <strong>fuera</strong>, con las listas de Nova y la web, dando a cada uno un agente provisional con sus datos públicos hasta que entre.</p>
+  <figure>
+    <div class="scroll">
+          <svg class="d lanes" viewBox="0 0 1200 342" role="img" aria-label="Caso de la demo: Alex pide un CTO; su agente busca en la app, entre quien ha entrado por el QR, y fuera, con las listas de Nova y la web; el motor filtra, los agentes contestan en paralelo, quedan cinco finalistas, Alex hace match y, si la otra persona acepta, doble sí y botón a su canal.">
+            <defs><marker id="uc0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker></defs>
+            <rect class="band" x="16" y="24" width="1168" height="98" rx="8"/>
+            <rect class="band" x="16" y="128" width="1168" height="98" rx="8"/>
+            <rect class="band" x="16" y="232" width="1168" height="98" rx="8"/>
+            <text x="28" y="77" class="ct">ALEX</text>
+            <text x="28" y="181" class="ct">SU AGENTE</text>
+            <text x="28" y="285" class="ct">LA RED</text>
+            <rect class="bx" x="96" y="32" width="120" height="82" rx="8"/>
+            <text x="156" y="57.5" class="t c">«Busco CTO»</text>
+            <text x="156" y="71.5" class="s c">Producto e IA, que</text>
+            <text x="156" y="84.0" class="s c">quiera equity, en</text>
+            <text x="156" y="96.5" class="s c">Madrid.</text>
+            <text x="156" y="15" class="tm c">0:00</text>
+            <rect class="ag" x="232" y="136" width="120" height="82" rx="8"/>
+            <text x="292" y="155.0" class="t c">En la app</text>
+            <text x="292" y="169.0" class="s c">Quien está en ReiNet,</text>
+            <text x="292" y="181.5" class="s c">también la sala que</text>
+            <text x="292" y="194.0" class="s c">entró por el QR.</text>
+            <text x="292" y="206.5" class="s c">Perfil completo.</text>
+            <text x="292" y="15" class="tm c">0:01</text>
+            <rect class="ag" x="368" y="240" width="120" height="82" rx="8"/>
+            <text x="428" y="259.0" class="t c">Fuera</text>
+            <text x="428" y="273.0" class="s c">Listas de Nova por su</text>
+            <text x="428" y="285.5" class="s c">API; la web, de</text>
+            <text x="428" y="298.0" class="s c">respaldo. Agente</text>
+            <text x="428" y="310.5" class="s c">provisional.</text>
+            <text x="428" y="15" class="tm c">0:01</text>
+            <rect class="ag" x="504" y="136" width="120" height="82" rx="8"/>
+            <text x="564" y="161.5" class="t c">Filtro del motor</text>
+            <text x="564" y="175.5" class="s c">Sin modelo: deja de</text>
+            <text x="564" y="188.0" class="s c">20 a 30 que encajan</text>
+            <text x="564" y="200.5" class="s c">por sus reglas.</text>
+            <text x="564" y="15" class="tm c">0:02</text>
+            <rect class="ag" x="640" y="240" width="120" height="82" rx="8"/>
+            <text x="700" y="265.5" class="t c">Ronda de agentes</text>
+            <text x="700" y="279.5" class="s c">En paralelo: sí,</text>
+            <text x="700" y="292.0" class="s c">quizá o no, cada uno</text>
+            <text x="700" y="304.5" class="s c">con su motivo.</text>
+            <text x="700" y="15" class="tm c">0:03</text>
+            <rect class="ag" x="776" y="136" width="120" height="82" rx="8"/>
+            <text x="836" y="161.5" class="t c">5 finalistas</text>
+            <text x="836" y="175.5" class="s c">24 consultados, 19</text>
+            <text x="836" y="188.0" class="s c">descartados. Tarjetas</text>
+            <text x="836" y="200.5" class="s c">para deslizar.</text>
+            <text x="836" y="15" class="tm c">0:04</text>
+            <rect class="bx" x="912" y="32" width="120" height="82" rx="8"/>
+            <text x="972" y="57.5" class="t c">Alex hace match</text>
+            <text x="972" y="71.5" class="s c">Elige a quien</text>
+            <text x="972" y="84.0" class="s c">encaja y cuyo</text>
+            <text x="972" y="96.5" class="s c">agente dijo sí.</text>
+            <text x="972" y="15" class="tm c">0:05</text>
+            <rect class="yes" x="1048" y="240" width="120" height="82" rx="8"/>
+            <text x="1108" y="265.5" class="t c on-yes">Doble sí</text>
+            <text x="1108" y="279.5" class="lb c on-yes">La otra persona</text>
+            <text x="1108" y="292.0" class="lb c on-yes">acepta desde Telegram:</text>
+            <text x="1108" y="304.5" class="lb c on-yes">botón a su canal.</text>
+            <text x="1108" y="15" class="tm c">0:05</text>
+            <path class="ar" d="M216 73 H224 V177 H232" marker-end="url(#uc0)"/>
+            <path class="ar" d="M352 177 H360 V281 H368" marker-end="url(#uc0)"/>
+            <path class="ar" d="M488 281 H496 V177 H504" marker-end="url(#uc0)"/>
+            <path class="ar" d="M624 177 H632 V281 H640" marker-end="url(#uc0)"/>
+            <path class="ar" d="M760 281 H768 V177 H776" marker-end="url(#uc0)"/>
+            <path class="ar" d="M896 177 H904 V73 H912" marker-end="url(#uc0)"/>
+            <path class="ar" d="M1032 73 H1040 V281 H1048" marker-end="url(#uc0)"/>
+            </svg>
+    </div>
+    <figcaption>Los finalistas pueden ser de la sala o de fuera: depende solo de quién encaje. Nada sale sin doble sí, y ReiNet no envía nada solo: el botón abre el canal que la otra persona prefiere. Las cifras son de ejemplo; en la app se ve el recuento real.</figcaption>
+  </figure>
+</section>
 
 <section>
   <h2>El backend</h2>
@@ -152,7 +241,7 @@ footer { font-size: 0.84rem; color: var(--muted); border-top: 1px solid var(--li
         <rect class="bx" x="16" y="223" width="160" height="70" rx="8"/>
         <text x="28" y="246" class="t">LinkedIn</text>
         <text x="28" y="264" class="s">InfoJobs, Shakers…</text>
-        <text x="28" y="279" class="s">Nova Recruiter (API)</text>
+        <text x="28" y="279" class="s">Nova (listas por API)</text>
         <text x="206" y="250" class="lb c">lee</text>
 
         <!-- backend -->
@@ -268,206 +357,548 @@ footer { font-size: 0.84rem; color: var(--muted); border-top: 1px solid var(--li
     <li><strong>Alta</strong><span>Dices quién eres y se activan los scrapers. Con lo que encuentran se monta tu perfil de fondo; el agente te pregunta qué eres y qué buscas, y con tus respuestas queda creado, con un roadmap hacia tu objetivo.</span></li>
     <li><strong>Red de agentes</strong><span>Tu representante busca en el directorio a quién preguntar y conversa con sus agentes. Si busco trabajo, habla con los de recruiters que tienen ofertas para mí; si soy recruiter, con los de la gente que encaja.</span></li>
     <li><strong>Eventos en tiempo real</strong><span>Un perfil nuevo, una oferta nueva, una respuesta o un veredicto son eventos. Cada uno despierta a los agentes a los que afecta, sin que nadie tenga que entrar a mirar.</span></li>
+    <li><strong>Dos modos</strong><span>En la app, perfiles completos de quien ha entrado (por ejemplo, con el QR). Fuera, las listas de Nova y la web, con un agente provisional hasta que la persona entra.</span></li>
     <li><strong>Datos</strong><span>Perfiles con la fuente de cada dato, objetivos y roadmap, conversaciones y veredictos con su motivo, y el índice que usa el directorio.</span></li>
   </ul>
 </section>
 
 <section>
   <h2>Casos de uso</h2>
+  <p class="prose">Cada caso se cuenta dos veces: el primer día, cuando la persona entra, y un día cualquiera, cuando el agente ya trabaja solo. Arriba de cada paso va la hora.</p>
+
+  <ul class="parts three">
+    <li><strong>Día 1: te conoce</strong><span>Alta, entrevista, roadmap y las primeras conversaciones con otros agentes, en unos diez minutos.</span></li>
+    <li><strong>Día 10: trabaja sin ti</strong><span>Los eventos de la red despiertan a tu agente. Tú solo contestas a lo que te avisa, desde el canal que conectaste.</span></li>
+    <li><strong>Un mes: aprende</strong><span>Los motivos de cada sí y de cada no cambian tu roadmap y a quién pregunta. Ya no hay que repetirle nada.</span></li>
+  </ul>
+
+  <nav class="jump" aria-label="Casos">
+    <a href="#busca-trabajo">Quien busca trabajo</a>
+    <a href="#contrata">Quien contrata</a>
+    <a href="#busca-inversores">Quien busca inversores</a>
+    <a href="#no-busca-nada">Quien no busca nada</a>
+  </nav>
+
   <div class="cases">
 
-    <div class="case">
+    <div class="case" id="busca-trabajo">
       <h3>Quien busca trabajo</h3>
+      <p class="who">Lucía es analista de datos y quiere cambiar de empresa.</p>
       <figure>
+        <h4>Día 1 · el alta, unos diez minutos</h4>
         <div class="scroll">
-          <svg class="d lanes" viewBox="0 0 1200 302" role="img" aria-label="Caso de quien busca trabajo: dice quién es, su agente reúne su historial, le pregunta qué busca, traza el roadmap, habla con los agentes de recruiters con ofertas que encajan, recoge el sí o el no de cada una y se lo cuenta cuando vuelve.">
-            <defs>
-              <marker id="f2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker>
-            </defs>
-            <rect class="band" x="16" y="16" width="1168" height="86" rx="8"/>
-            <rect class="band" x="16" y="108" width="1168" height="86" rx="8"/>
-            <rect class="band" x="16" y="200" width="1168" height="86" rx="8"/>
-            <text x="28" y="63" class="ct">PERSONA</text>
-            <text x="28" y="155" class="ct">SU AGENTE</text>
-            <text x="28" y="247" class="ct">LA RED</text>
-
-            <rect class="bx" x="108" y="24" width="136" height="70" rx="8"/>
-            <text x="176" y="45" class="t c">Dice quién es</text>
-            <text x="176" y="62" class="s c">se registra con su nombre</text>
-            <text x="176" y="75" class="s c">y su LinkedIn</text>
-
-            <rect class="ag" x="264" y="116" width="136" height="70" rx="8"/>
-            <text x="332" y="137" class="t c">Reúne su historial</text>
-            <text x="332" y="154" class="s c">scrapers sobre LinkedIn,</text>
-            <text x="332" y="167" class="s c">InfoJobs, Shakers…</text>
-
-            <rect class="bx" x="420" y="24" width="136" height="70" rx="8"/>
-            <text x="488" y="45" class="t c">Contesta al agente</text>
-            <text x="488" y="62" class="s c">qué es, qué busca</text>
-            <text x="488" y="75" class="s c">y qué no quiere</text>
-
-            <rect class="ag" x="576" y="116" width="136" height="70" rx="8"/>
-            <text x="644" y="137" class="t c">Traza el roadmap</text>
-            <text x="644" y="154" class="s c">pasos hasta su objetivo;</text>
-            <text x="644" y="167" class="s c">ofrece conectar Telegram,</text>
-            <text x="644" y="180" class="s c">Slack o Google</text>
-
-            <rect class="ag" x="732" y="208" width="136" height="70" rx="8"/>
-            <text x="800" y="229" class="t c">Agentes de recruiters</text>
-            <text x="800" y="246" class="s c">su agente pregunta a los</text>
-            <text x="800" y="259" class="s c">que tienen ofertas que</text>
-            <text x="800" y="272" class="s c">encajan con él</text>
-
-            <rect class="ag" x="888" y="116" width="136" height="70" rx="8"/>
-            <text x="956" y="137" class="t c">Recoge las respuestas</text>
-            <text x="956" y="154" class="s c">sí o no de cada oferta,</text>
-            <text x="956" y="167" class="s c">con el motivo</text>
-
-            <rect class="yes" x="1044" y="24" width="136" height="70" rx="8"/>
-            <text x="1112" y="45" class="t c on-yes">Se entera al volver</text>
-            <text x="1112" y="62" class="lb c on-yes">«te descartaron por esto,</text>
-            <text x="1112" y="75" class="lb c on-yes">encajas más aquí»;</text>
-            <text x="1112" y="88" class="lb c on-yes">roadmap actualizado</text>
-
-            <path class="ar" d="M244 59 H254 V151 H264" marker-end="url(#f2)"/>
-            <path class="ar" d="M400 151 H410 V59 H420" marker-end="url(#f2)"/>
-            <path class="ar" d="M556 59 H566 V151 H576" marker-end="url(#f2)"/>
-            <path class="ar" d="M712 151 H722 V243 H732" marker-end="url(#f2)"/>
-            <path class="ar" d="M868 243 H878 V151 H888" marker-end="url(#f2)"/>
-            <path class="ar" d="M1024 151 H1034 V59 H1044" marker-end="url(#f2)"/>
+          <svg class="d lanes" viewBox="0 0 1200 342" role="img" aria-label="Primer día de quien busca trabajo: entra con Google, su agente lanza los scrapers, ella revisa su perfil, el agente la entrevista, queda creado con su roadmap, conversa con nueve agentes de recruiters y le da el primer resultado.">
+            <defs><marker id="uc1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker></defs>
+            <rect class="band" x="16" y="24" width="1168" height="98" rx="8"/>
+            <rect class="band" x="16" y="128" width="1168" height="98" rx="8"/>
+            <rect class="band" x="16" y="232" width="1168" height="98" rx="8"/>
+            <text x="28" y="77" class="ct">PERSONA</text>
+            <text x="28" y="181" class="ct">SU AGENTE</text>
+            <text x="28" y="285" class="ct">LA RED</text>
+            <rect class="bx" x="96" y="32" width="120" height="82" rx="8"/>
+            <text x="156" y="64.0" class="t c">Entra con Google</text>
+            <text x="156" y="77.5" class="s c">Dice quién es: su</text>
+            <text x="156" y="90.0" class="s c">nombre y su LinkedIn.</text>
+            <text x="156" y="15" class="tm c">0:00</text>
+            <rect class="ag" x="234" y="136" width="120" height="82" rx="8"/>
+            <text x="294" y="155.5" class="t c">Lanza los scrapers</text>
+            <text x="294" y="169.0" class="s c">LinkedIn, InfoJobs,</text>
+            <text x="294" y="181.5" class="s c">Shakers y Nova</text>
+            <text x="294" y="194.0" class="s c">Recruiter. Cada dato,</text>
+            <text x="294" y="206.5" class="s c">con su fuente.</text>
+            <text x="294" y="15" class="tm c">0:00</text>
+            <rect class="bx" x="372" y="32" width="120" height="82" rx="8"/>
+            <text x="432" y="57.8" class="t c">Revisa su perfil</text>
+            <text x="432" y="71.2" class="s c">Corrige un dato: ya no</text>
+            <text x="432" y="83.8" class="s c">trabaja en esa</text>
+            <text x="432" y="96.2" class="s c">empresa.</text>
+            <text x="432" y="15" class="tm c">0:03</text>
+            <rect class="ag" x="510" y="136" width="120" height="82" rx="8"/>
+            <text x="570" y="155.5" class="t c">La entrevista</text>
+            <text x="570" y="169.0" class="s c">Qué es, qué busca, qué</text>
+            <text x="570" y="181.5" class="s c">no quiere y cómo</text>
+            <text x="570" y="194.0" class="s c">prefiere que la</text>
+            <text x="570" y="206.5" class="s c">contacten.</text>
+            <text x="570" y="15" class="tm c">0:04</text>
+            <rect class="bx" x="648" y="32" width="120" height="82" rx="8"/>
+            <text x="708" y="57.8" class="t c">Contesta</text>
+            <text x="708" y="71.2" class="s c">«Analista sénior.</text>
+            <text x="708" y="83.8" class="s c">Remoto o Madrid. Nada</text>
+            <text x="708" y="96.2" class="s c">de consultoras.»</text>
+            <text x="708" y="15" class="tm c">0:07</text>
+            <rect class="ag" x="786" y="136" width="120" height="82" rx="8"/>
+            <text x="846" y="155.5" class="t c">Queda creado</text>
+            <text x="846" y="169.0" class="s c">Objetivo, reglas y</text>
+            <text x="846" y="181.5" class="s c">roadmap. Ofrece</text>
+            <text x="846" y="194.0" class="s c">conectar Telegram,</text>
+            <text x="846" y="206.5" class="s c">Slack o Google.</text>
+            <text x="846" y="15" class="tm c">0:08</text>
+            <rect class="ag" x="924" y="240" width="120" height="82" rx="8"/>
+            <text x="984" y="258.8" class="t c">9 agentes de</text>
+            <text x="984" y="272.8" class="t c">recruiters</text>
+            <text x="984" y="286.2" class="s c">Conversan a la vez: 2</text>
+            <text x="984" y="298.8" class="s c">sí y 7 no, cada uno</text>
+            <text x="984" y="311.2" class="s c">con su motivo.</text>
+            <text x="984" y="15" class="tm c">0:10</text>
+            <rect class="yes" x="1062" y="32" width="120" height="82" rx="8"/>
+            <text x="1122" y="51.5" class="t c on-yes">Primer resultado</text>
+            <text x="1122" y="65.0" class="lb c on-yes">Dos conversaciones</text>
+            <text x="1122" y="77.5" class="lb c on-yes">abiertas, siete</text>
+            <text x="1122" y="90.0" class="lb c on-yes">motivos y su siguiente</text>
+            <text x="1122" y="102.5" class="lb c on-yes">paso.</text>
+            <text x="1122" y="15" class="tm c">0:11</text>
+            <path class="ar" d="M216 73 H225 V177 H234" marker-end="url(#uc1)"/>
+            <path class="ar" d="M354 177 H363 V73 H372" marker-end="url(#uc1)"/>
+            <path class="ar" d="M492 73 H501 V177 H510" marker-end="url(#uc1)"/>
+            <path class="ar" d="M630 177 H639 V73 H648" marker-end="url(#uc1)"/>
+            <path class="ar" d="M768 73 H777 V177 H786" marker-end="url(#uc1)"/>
+            <path class="ar" d="M906 177 H915 V281 H924" marker-end="url(#uc1)"/>
+            <path class="ar" d="M1044 281 H1053 V73 H1062" marker-end="url(#uc1)"/>
           </svg>
         </div>
-        <figcaption>Si un recruiter le elige, el aviso le llega por el canal que haya conectado y se cuadra la llamada. Si no, al volver su agente le cuenta en cuántas ofertas encajaba, por qué le descartaron y dónde encaja más, y actualiza el roadmap.</figcaption>
+        <figcaption>En diez minutos Lucía pasa de no tener nada a tener un agente que ya ha hablado con nueve recruiters por ella.</figcaption>
+      </figure>
+      <figure>
+        <h4>Día 10 · un día cualquiera, sin abrir la app</h4>
+        <div class="scroll">
+          <svg class="d lanes" viewBox="0 0 1200 342" role="img" aria-label="Día diez de quien busca trabajo: una oferta nueva despierta a su agente, conversa con el agente del recruiter, el recruiter la elige, su agente le avisa por Telegram, ella contesta, se cuadra la llamada, recibe el resumen del día y al día siguiente cambia su objetivo.">
+            <defs><marker id="uc2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker></defs>
+            <rect class="band" x="16" y="24" width="1168" height="98" rx="8"/>
+            <rect class="band" x="16" y="128" width="1168" height="98" rx="8"/>
+            <rect class="band" x="16" y="232" width="1168" height="98" rx="8"/>
+            <text x="28" y="77" class="ct">PERSONA</text>
+            <text x="28" y="181" class="ct">SU AGENTE</text>
+            <text x="28" y="285" class="ct">LA RED</text>
+            <rect class="ag" x="96" y="240" width="120" height="82" rx="8"/>
+            <text x="156" y="259.5" class="t c">Oferta nueva</text>
+            <text x="156" y="273.0" class="s c">Un recruiter la</text>
+            <text x="156" y="285.5" class="s c">publica. El evento</text>
+            <text x="156" y="298.0" class="s c">despierta al agente de</text>
+            <text x="156" y="310.5" class="s c">Lucía.</text>
+            <text x="156" y="15" class="tm c">07:40</text>
+            <rect class="ag" x="234" y="136" width="120" height="82" rx="8"/>
+            <text x="294" y="161.0" class="t c">Conversa con ese</text>
+            <text x="294" y="175.0" class="t c">agente</text>
+            <text x="294" y="188.5" class="s c">Lucía cumple 4 de los</text>
+            <text x="294" y="201.0" class="s c">5 requisitos.</text>
+            <text x="294" y="15" class="tm c">07:41</text>
+            <rect class="ag" x="372" y="240" width="120" height="82" rx="8"/>
+            <text x="432" y="258.8" class="t c">El recruiter la</text>
+            <text x="432" y="272.8" class="t c">elige</text>
+            <text x="432" y="286.2" class="s c">La ve en su lista con</text>
+            <text x="432" y="298.8" class="s c">el motivo. Su agente</text>
+            <text x="432" y="311.2" class="s c">pide huecos.</text>
+            <text x="432" y="15" class="tm c">09:30</text>
+            <rect class="ag" x="510" y="136" width="120" height="82" rx="8"/>
+            <text x="570" y="161.8" class="t c">Avisa por Telegram</text>
+            <text x="570" y="175.2" class="s c">Mira su calendario:</text>
+            <text x="570" y="187.8" class="s c">«¿Jueves 16:00 o</text>
+            <text x="570" y="200.2" class="s c">viernes 10:00?»</text>
+            <text x="570" y="15" class="tm c">09:32</text>
+            <rect class="yes" x="648" y="32" width="120" height="82" rx="8"/>
+            <text x="708" y="64.0" class="t c on-yes">Contesta «jueves»</text>
+            <text x="708" y="77.5" class="lb c on-yes">Desde Telegram, sin</text>
+            <text x="708" y="90.0" class="lb c on-yes">abrir la app.</text>
+            <text x="708" y="15" class="tm c">11:05</text>
+            <rect class="ag" x="786" y="240" width="120" height="82" rx="8"/>
+            <text x="846" y="265.8" class="t c">Llamada cuadrada</text>
+            <text x="846" y="279.2" class="s c">Los dos agentes la</text>
+            <text x="846" y="291.8" class="s c">apuntan en los dos</text>
+            <text x="846" y="304.2" class="s c">calendarios.</text>
+            <text x="846" y="15" class="tm c">11:05</text>
+            <rect class="ag" x="924" y="136" width="120" height="82" rx="8"/>
+            <text x="984" y="155.5" class="t c">Resumen y roadmap</text>
+            <text x="984" y="169.0" class="s c">«14 agentes: 3 sí, 11</text>
+            <text x="984" y="181.5" class="s c">no. Piden inglés C1.»</text>
+            <text x="984" y="194.0" class="s c">Añade: certificar el</text>
+            <text x="984" y="206.5" class="s c">inglés.</text>
+            <text x="984" y="15" class="tm c">18:00</text>
+            <rect class="bx" x="1062" y="32" width="120" height="82" rx="8"/>
+            <text x="1122" y="57.8" class="t c">Cambia su objetivo</text>
+            <text x="1122" y="71.2" class="s c">«También híbrido en</text>
+            <text x="1122" y="83.8" class="s c">Barcelona.» Su agente</text>
+            <text x="1122" y="96.2" class="s c">vuelve a preguntar.</text>
+            <text x="1122" y="15" class="tm c">día 11</text>
+            <path class="ar" d="M216 281 H225 V177 H234" marker-end="url(#uc2)"/>
+            <path class="ar" d="M354 177 H363 V281 H372" marker-end="url(#uc2)"/>
+            <path class="ar" d="M492 281 H501 V177 H510" marker-end="url(#uc2)"/>
+            <path class="ar" d="M630 177 H639 V73 H648" marker-end="url(#uc2)"/>
+            <path class="ar" d="M768 73 H777 V281 H786" marker-end="url(#uc2)"/>
+            <path class="ar" d="M906 281 H915 V177 H924" marker-end="url(#uc2)"/>
+            <path class="ar" d="M1044 177 H1053 V73 H1062" marker-end="url(#uc2)"/>
+          </svg>
+        </div>
+        <figcaption>Lucía no ha abierto la app en todo el día: contestó una vez desde Telegram. La oferta, la conversación, la elección del recruiter y el cuadre de la llamada pasaron entre agentes.</figcaption>
       </figure>
     </div>
 
-    <div class="case">
+    <div class="case" id="contrata">
       <h3>Quien contrata</h3>
+      <p class="who">Marc es recruiter en una empresa que crece y tiene tres ofertas abiertas.</p>
       <figure>
+        <h4>Día 1 · de entrar a tener finalistas</h4>
         <div class="scroll">
-          <svg class="d lanes" viewBox="0 0 1200 302" role="img" aria-label="Caso del recruiter: dice quién es y para quién contrata, su agente reúne el contexto y las ofertas, le pregunta qué perfil busca, traza el roadmap de la contratación, habla con los agentes de candidatos, ordena a los mejores con el porqué y el recruiter los recibe de golpe.">
-            <defs>
-              <marker id="f3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker>
-            </defs>
-            <rect class="band" x="16" y="16" width="1168" height="86" rx="8"/>
-            <rect class="band" x="16" y="108" width="1168" height="86" rx="8"/>
-            <rect class="band" x="16" y="200" width="1168" height="86" rx="8"/>
-            <text x="28" y="63" class="ct">PERSONA</text>
-            <text x="28" y="155" class="ct">SU AGENTE</text>
-            <text x="28" y="247" class="ct">LA RED</text>
-
-            <rect class="bx" x="108" y="24" width="136" height="70" rx="8"/>
-            <text x="176" y="45" class="t c">Dice quién es</text>
-            <text x="176" y="62" class="s c">y para qué empresa</text>
-            <text x="176" y="75" class="s c">contrata</text>
-
-            <rect class="ag" x="264" y="116" width="136" height="70" rx="8"/>
-            <text x="332" y="137" class="t c">Reúne el contexto</text>
-            <text x="332" y="154" class="s c">la empresa y sus ofertas</text>
-            <text x="332" y="167" class="s c">(Nova Recruiter, portales)</text>
-
-            <rect class="bx" x="420" y="24" width="136" height="70" rx="8"/>
-            <text x="488" y="45" class="t c">Contesta al agente</text>
-            <text x="488" y="62" class="s c">qué perfil busca</text>
-            <text x="488" y="75" class="s c">y qué no negocia</text>
-
-            <rect class="ag" x="576" y="116" width="136" height="70" rx="8"/>
-            <text x="644" y="137" class="t c">Traza el roadmap</text>
-            <text x="644" y="154" class="s c">de la contratación:</text>
-            <text x="644" y="167" class="s c">perfil, plazos y pasos</text>
-
-            <rect class="ag" x="732" y="208" width="136" height="70" rx="8"/>
-            <text x="800" y="229" class="t c">Agentes de candidatos</text>
-            <text x="800" y="246" class="s c">su agente pregunta a los</text>
-            <text x="800" y="259" class="s c">de la gente que encaja</text>
-            <text x="800" y="272" class="s c">y está buscando</text>
-
-            <rect class="ag" x="888" y="116" width="136" height="70" rx="8"/>
-            <text x="956" y="137" class="t c">Ordena a los mejores</text>
-            <text x="956" y="154" class="s c">cada uno con el porqué</text>
-            <text x="956" y="167" class="s c">y todo su historial</text>
-
-            <rect class="yes" x="1044" y="24" width="136" height="70" rx="8"/>
-            <text x="1112" y="45" class="t c on-yes">Los recibe de golpe</text>
-            <text x="1112" y="62" class="lb c on-yes">elige; a los elegidos</text>
-            <text x="1112" y="75" class="lb c on-yes">se les avisa y se cuadra</text>
-            <text x="1112" y="88" class="lb c on-yes">la llamada</text>
-
-            <path class="ar" d="M244 59 H254 V151 H264" marker-end="url(#f3)"/>
-            <path class="ar" d="M400 151 H410 V59 H420" marker-end="url(#f3)"/>
-            <path class="ar" d="M556 59 H566 V151 H576" marker-end="url(#f3)"/>
-            <path class="ar" d="M712 151 H722 V243 H732" marker-end="url(#f3)"/>
-            <path class="ar" d="M868 243 H878 V151 H888" marker-end="url(#f3)"/>
-            <path class="ar" d="M1024 151 H1034 V59 H1044" marker-end="url(#f3)"/>
+          <svg class="d lanes" viewBox="0 0 1200 342" role="img" aria-label="Primer día del recruiter: entra con Google, su agente lee la empresa y sus ofertas, le propone por cuál empezar, él dice lo imprescindible, el agente queda creado, conversa con cuarenta agentes de candidatos, le entrega seis finalistas y avisa a los elegidos.">
+            <defs><marker id="uc3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker></defs>
+            <rect class="band" x="16" y="24" width="1168" height="98" rx="8"/>
+            <rect class="band" x="16" y="128" width="1168" height="98" rx="8"/>
+            <rect class="band" x="16" y="232" width="1168" height="98" rx="8"/>
+            <text x="28" y="77" class="ct">PERSONA</text>
+            <text x="28" y="181" class="ct">SU AGENTE</text>
+            <text x="28" y="285" class="ct">LA RED</text>
+            <rect class="bx" x="96" y="32" width="120" height="82" rx="8"/>
+            <text x="156" y="64.0" class="t c">Entra con Google</text>
+            <text x="156" y="77.5" class="s c">Dice para qué empresa</text>
+            <text x="156" y="90.0" class="s c">contrata.</text>
+            <text x="156" y="15" class="tm c">0:00</text>
+            <rect class="ag" x="234" y="136" width="120" height="82" rx="8"/>
+            <text x="294" y="155.5" class="t c">Lanza los scrapers</text>
+            <text x="294" y="169.0" class="s c">La empresa y sus</text>
+            <text x="294" y="181.5" class="s c">ofertas, en Nova</text>
+            <text x="294" y="194.0" class="s c">Recruiter y en los</text>
+            <text x="294" y="206.5" class="s c">portales.</text>
+            <text x="294" y="15" class="tm c">0:00</text>
+            <rect class="ag" x="372" y="136" width="120" height="82" rx="8"/>
+            <text x="432" y="161.8" class="t c">Propone empezar</text>
+            <text x="432" y="175.2" class="s c">«Tienes tres ofertas</text>
+            <text x="432" y="187.8" class="s c">abiertas. ¿Empiezo por</text>
+            <text x="432" y="200.2" class="s c">la de analista?»</text>
+            <text x="432" y="15" class="tm c">0:02</text>
+            <rect class="bx" x="510" y="32" width="120" height="82" rx="8"/>
+            <text x="570" y="57.8" class="t c">Contesta</text>
+            <text x="570" y="71.2" class="s c">«SQL y dbt. Híbrido en</text>
+            <text x="570" y="83.8" class="s c">Madrid. El inglés C1</text>
+            <text x="570" y="96.2" class="s c">no se negocia.»</text>
+            <text x="570" y="15" class="tm c">0:04</text>
+            <rect class="ag" x="648" y="136" width="120" height="82" rx="8"/>
+            <text x="708" y="161.8" class="t c">Queda creado</text>
+            <text x="708" y="175.2" class="s c">Oferta, reglas y</text>
+            <text x="708" y="187.8" class="s c">roadmap. Marc conecta</text>
+            <text x="708" y="200.2" class="s c">Slack y su calendario.</text>
+            <text x="708" y="15" class="tm c">0:05</text>
+            <rect class="ag" x="786" y="240" width="120" height="82" rx="8"/>
+            <text x="846" y="258.8" class="t c">40 agentes de</text>
+            <text x="846" y="272.8" class="t c">candidatos</text>
+            <text x="846" y="286.2" class="s c">Conversan a la vez: 6</text>
+            <text x="846" y="298.8" class="s c">sí y 34 no, cada uno</text>
+            <text x="846" y="311.2" class="s c">con su motivo.</text>
+            <text x="846" y="15" class="tm c">0:06</text>
+            <rect class="yes" x="924" y="32" width="120" height="82" rx="8"/>
+            <text x="984" y="50.8" class="t c on-yes">Finalistas, de</text>
+            <text x="984" y="64.8" class="t c on-yes">golpe</text>
+            <text x="984" y="78.2" class="lb c on-yes">Seis que encajan, con</text>
+            <text x="984" y="90.8" class="lb c on-yes">el porqué y su</text>
+            <text x="984" y="103.2" class="lb c on-yes">historial. Elige tres.</text>
+            <text x="984" y="15" class="tm c">0:08</text>
+            <rect class="ag" x="1062" y="240" width="120" height="82" rx="8"/>
+            <text x="1122" y="259.5" class="t c">Avisos</text>
+            <text x="1122" y="273.0" class="s c">A los tres elegidos se</text>
+            <text x="1122" y="285.5" class="s c">les avisa y se cuadra</text>
+            <text x="1122" y="298.0" class="s c">la llamada. El resto</text>
+            <text x="1122" y="310.5" class="s c">recibe el motivo.</text>
+            <text x="1122" y="15" class="tm c">0:15</text>
+            <path class="ar" d="M216 73 H225 V177 H234" marker-end="url(#uc3)"/>
+            <line class="ar" x1="354" y1="177" x2="372" y2="177" marker-end="url(#uc3)"/>
+            <path class="ar" d="M492 177 H501 V73 H510" marker-end="url(#uc3)"/>
+            <path class="ar" d="M630 73 H639 V177 H648" marker-end="url(#uc3)"/>
+            <path class="ar" d="M768 177 H777 V281 H786" marker-end="url(#uc3)"/>
+            <path class="ar" d="M906 281 H915 V73 H924" marker-end="url(#uc3)"/>
+            <path class="ar" d="M1044 73 H1053 V281 H1062" marker-end="url(#uc3)"/>
           </svg>
         </div>
-        <figcaption>El recruiter no busca ni filtra: recibe a los mejores candidatos de golpe, cada uno con el motivo y con todo lo que su agente sabe de él. Los que no pasan no se quedan sin respuesta: su agente se lleva el porqué.</figcaption>
+        <figcaption>El recruiter no busca ni filtra: recibe de golpe a los que encajan y cuyo agente dice sí, cada uno con el motivo y con todo lo que su agente sabe de él.</figcaption>
+      </figure>
+      <figure>
+        <h4>Un mes después · un día cualquiera</h4>
+        <div class="scroll">
+          <svg class="d lanes" viewBox="0 0 1200 342" role="img" aria-label="Un mes después para el recruiter: entra una candidata nueva y el evento despierta a su agente, que le avisa por Slack; él la añade; el agente pregunta por una entrevista, el descarte viaja con su motivo al agente del candidato, y una oferta nueva tiene lista en minutos.">
+            <defs><marker id="uc4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker></defs>
+            <rect class="band" x="16" y="24" width="1168" height="98" rx="8"/>
+            <rect class="band" x="16" y="128" width="1168" height="98" rx="8"/>
+            <rect class="band" x="16" y="232" width="1168" height="98" rx="8"/>
+            <text x="28" y="77" class="ct">PERSONA</text>
+            <text x="28" y="181" class="ct">SU AGENTE</text>
+            <text x="28" y="285" class="ct">LA RED</text>
+            <rect class="ag" x="96" y="240" width="120" height="82" rx="8"/>
+            <text x="156" y="259.5" class="t c">Candidata nueva</text>
+            <text x="156" y="273.0" class="s c">Entra en la red con</text>
+            <text x="156" y="285.5" class="s c">SQL, dbt e inglés C1.</text>
+            <text x="156" y="298.0" class="s c">El evento despierta al</text>
+            <text x="156" y="310.5" class="s c">agente de Marc.</text>
+            <text x="156" y="15" class="tm c">08:50</text>
+            <rect class="ag" x="234" y="136" width="120" height="82" rx="8"/>
+            <text x="294" y="155.5" class="t c">Avisa por Slack</text>
+            <text x="294" y="169.0" class="s c">Han conversado:</text>
+            <text x="294" y="181.5" class="s c">encaja. «Mejor que tu</text>
+            <text x="294" y="194.0" class="s c">número 3. Te cuento</text>
+            <text x="294" y="206.5" class="s c">por qué.»</text>
+            <text x="294" y="15" class="tm c">08:52</text>
+            <rect class="yes" x="372" y="32" width="120" height="82" rx="8"/>
+            <text x="432" y="57.8" class="t c on-yes">«Añádela»</text>
+            <text x="432" y="71.2" class="lb c on-yes">Contesta desde Slack.</text>
+            <text x="432" y="83.8" class="lb c on-yes">Los agentes cuadran la</text>
+            <text x="432" y="96.2" class="lb c on-yes">llamada.</text>
+            <text x="432" y="15" class="tm c">09:10</text>
+            <rect class="ag" x="510" y="136" width="120" height="82" rx="8"/>
+            <text x="570" y="168.0" class="t c">Pregunta</text>
+            <text x="570" y="181.5" class="s c">«¿Cómo fue la</text>
+            <text x="570" y="194.0" class="s c">entrevista con Dani?»</text>
+            <text x="570" y="15" class="tm c">12:30</text>
+            <rect class="bx" x="648" y="32" width="120" height="82" rx="8"/>
+            <text x="708" y="64.0" class="t c">«No sigue»</text>
+            <text x="708" y="77.5" class="s c">«Le falta experiencia</text>
+            <text x="708" y="90.0" class="s c">real con dbt.»</text>
+            <text x="708" y="15" class="tm c">12:32</text>
+            <rect class="ag" x="786" y="240" width="120" height="82" rx="8"/>
+            <text x="846" y="265.8" class="t c">El motivo viaja</text>
+            <text x="846" y="279.2" class="s c">Al agente de Dani, que</text>
+            <text x="846" y="291.8" class="s c">se lo contará y</text>
+            <text x="846" y="304.2" class="s c">ajustará su roadmap.</text>
+            <text x="846" y="15" class="tm c">12:32</text>
+            <rect class="bx" x="924" y="32" width="120" height="82" rx="8"/>
+            <text x="984" y="64.0" class="t c">Abre otra oferta</text>
+            <text x="984" y="77.5" class="s c">«Ingeniero de datos.»</text>
+            <text x="984" y="90.0" class="s c">No repite el contexto.</text>
+            <text x="984" y="15" class="tm c">16:00</text>
+            <rect class="ag" x="1062" y="136" width="120" height="82" rx="8"/>
+            <text x="1122" y="155.5" class="t c">Lista en minutos</text>
+            <text x="1122" y="169.0" class="s c">Ya conoce la empresa.</text>
+            <text x="1122" y="181.5" class="s c">Incluye a dos que</text>
+            <text x="1122" y="194.0" class="s c">dijeron no a la</text>
+            <text x="1122" y="206.5" class="s c">anterior.</text>
+            <text x="1122" y="15" class="tm c">16:05</text>
+            <path class="ar" d="M216 281 H225 V177 H234" marker-end="url(#uc4)"/>
+            <path class="ar" d="M354 177 H363 V73 H372" marker-end="url(#uc4)"/>
+            <path class="ar" d="M492 73 H501 V177 H510" marker-end="url(#uc4)"/>
+            <path class="ar" d="M630 177 H639 V73 H648" marker-end="url(#uc4)"/>
+            <path class="ar" d="M768 73 H777 V281 H786" marker-end="url(#uc4)"/>
+            <path class="ar" d="M906 281 H915 V73 H924" marker-end="url(#uc4)"/>
+            <path class="ar" d="M1044 73 H1053 V177 H1062" marker-end="url(#uc4)"/>
+          </svg>
+        </div>
+        <figcaption>Al mes, Marc ya no busca: le llega lo que cambia. Cada «no» que da vuelve al agente del candidato con su motivo, que es lo que ese candidato leerá cuando se conecte.</figcaption>
       </figure>
     </div>
 
-    <div class="case">
-      <h3>Quien busca inversores o clientes</h3>
+    <div class="case" id="busca-inversores">
+      <h3>Quien busca inversores</h3>
+      <p class="who">Natalia es fundadora y prepara una serie A. Vale igual para quien busca clientes o socios.</p>
       <figure>
+        <h4>Día 1 · el alta y las primeras puertas</h4>
         <div class="scroll">
-          <svg class="d lanes" viewBox="0 0 1200 302" role="img" aria-label="Caso de un fundador o autónomo: dice quién es y qué empresa tiene, su agente reúne su historial, le pregunta si busca inversores, clientes o socios, traza el roadmap, habla con los agentes de inversores o clientes, trae a los que dicen que sí y la persona elige con quién habla.">
-            <defs>
-              <marker id="f4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker>
-            </defs>
-            <rect class="band" x="16" y="16" width="1168" height="86" rx="8"/>
-            <rect class="band" x="16" y="108" width="1168" height="86" rx="8"/>
-            <rect class="band" x="16" y="200" width="1168" height="86" rx="8"/>
-            <text x="28" y="63" class="ct">PERSONA</text>
-            <text x="28" y="155" class="ct">SU AGENTE</text>
-            <text x="28" y="247" class="ct">LA RED</text>
-
-            <rect class="bx" x="108" y="24" width="136" height="70" rx="8"/>
-            <text x="176" y="45" class="t c">Dice quién es</text>
-            <text x="176" y="62" class="s c">y qué empresa tiene</text>
-
-            <rect class="ag" x="264" y="116" width="136" height="70" rx="8"/>
-            <text x="332" y="137" class="t c">Reúne su historial</text>
-            <text x="332" y="154" class="s c">el de la persona</text>
-            <text x="332" y="167" class="s c">y el de la empresa</text>
-
-            <rect class="bx" x="420" y="24" width="136" height="70" rx="8"/>
-            <text x="488" y="45" class="t c">Contesta al agente</text>
-            <text x="488" y="62" class="s c">busca inversores,</text>
-            <text x="488" y="75" class="s c">clientes o socios</text>
-
-            <rect class="ag" x="576" y="116" width="136" height="70" rx="8"/>
-            <text x="644" y="137" class="t c">Traza el roadmap</text>
-            <text x="644" y="154" class="s c">a quién llegar primero</text>
-            <text x="644" y="167" class="s c">y con qué mensaje</text>
-
-            <rect class="ag" x="732" y="208" width="136" height="70" rx="8"/>
-            <text x="800" y="229" class="t c">Agentes de inversores</text>
-            <text x="800" y="246" class="s c">o de clientes: su agente</text>
-            <text x="800" y="259" class="s c">pregunta a los que</text>
-            <text x="800" y="272" class="s c">encajan</text>
-
-            <rect class="ag" x="888" y="116" width="136" height="70" rx="8"/>
-            <text x="956" y="137" class="t c">Trae los que dicen sí</text>
-            <text x="956" y="154" class="s c">con el motivo y qué</text>
-            <text x="956" y="167" class="s c">quieren a cambio</text>
-
-            <rect class="yes" x="1044" y="24" width="136" height="70" rx="8"/>
-            <text x="1112" y="45" class="t c on-yes">Elige con quién habla</text>
-            <text x="1112" y="62" class="lb c on-yes">presentación aceptada</text>
-            <text x="1112" y="75" class="lb c on-yes">por las dos partes</text>
-
-            <path class="ar" d="M244 59 H254 V151 H264" marker-end="url(#f4)"/>
-            <path class="ar" d="M400 151 H410 V59 H420" marker-end="url(#f4)"/>
-            <path class="ar" d="M556 59 H566 V151 H576" marker-end="url(#f4)"/>
-            <path class="ar" d="M712 151 H722 V243 H732" marker-end="url(#f4)"/>
-            <path class="ar" d="M868 243 H878 V151 H888" marker-end="url(#f4)"/>
-            <path class="ar" d="M1024 151 H1034 V59 H1044" marker-end="url(#f4)"/>
+          <svg class="d lanes" viewBox="0 0 1200 342" role="img" aria-label="Primer día de una fundadora: entra con Google, su agente lee su historial y el de la empresa, le pregunta qué busca, queda creado con su roadmap, conversa con dieciocho agentes de inversores, prepara tres presentaciones y ella decide cuáles salen.">
+            <defs><marker id="uc5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker></defs>
+            <rect class="band" x="16" y="24" width="1168" height="98" rx="8"/>
+            <rect class="band" x="16" y="128" width="1168" height="98" rx="8"/>
+            <rect class="band" x="16" y="232" width="1168" height="98" rx="8"/>
+            <text x="28" y="77" class="ct">PERSONA</text>
+            <text x="28" y="181" class="ct">SU AGENTE</text>
+            <text x="28" y="285" class="ct">LA RED</text>
+            <rect class="bx" x="96" y="32" width="120" height="82" rx="8"/>
+            <text x="156" y="64.0" class="t c">Entra con Google</text>
+            <text x="156" y="77.5" class="s c">Dice quién es y qué</text>
+            <text x="156" y="90.0" class="s c">empresa tiene.</text>
+            <text x="156" y="15" class="tm c">0:00</text>
+            <rect class="ag" x="234" y="136" width="120" height="82" rx="8"/>
+            <text x="294" y="161.8" class="t c">Lanza los scrapers</text>
+            <text x="294" y="175.2" class="s c">Su historial y el de</text>
+            <text x="294" y="187.8" class="s c">la empresa, cada dato</text>
+            <text x="294" y="200.2" class="s c">con su fuente.</text>
+            <text x="294" y="15" class="tm c">0:00</text>
+            <rect class="ag" x="372" y="136" width="120" height="82" rx="8"/>
+            <text x="432" y="161.8" class="t c">Pregunta qué busca</text>
+            <text x="432" y="175.2" class="s c">Le enseña lo que sabe</text>
+            <text x="432" y="187.8" class="s c">de ella y de la</text>
+            <text x="432" y="200.2" class="s c">empresa.</text>
+            <text x="432" y="15" class="tm c">0:02</text>
+            <rect class="bx" x="510" y="32" width="120" height="82" rx="8"/>
+            <text x="570" y="51.5" class="t c">Contesta</text>
+            <text x="570" y="65.0" class="s c">«Fondos europeos de</text>
+            <text x="570" y="77.5" class="s c">serie A, presentada</text>
+            <text x="570" y="90.0" class="s c">por alguien que me</text>
+            <text x="570" y="102.5" class="s c">conozca.»</text>
+            <text x="570" y="15" class="tm c">0:04</text>
+            <rect class="ag" x="648" y="136" width="120" height="82" rx="8"/>
+            <text x="708" y="155.5" class="t c">Queda creado</text>
+            <text x="708" y="169.0" class="s c">Objetivo, reglas y</text>
+            <text x="708" y="181.5" class="s c">roadmap: qué fondos,</text>
+            <text x="708" y="194.0" class="s c">por quién y con qué</text>
+            <text x="708" y="206.5" class="s c">mensaje.</text>
+            <text x="708" y="15" class="tm c">0:05</text>
+            <rect class="ag" x="786" y="240" width="120" height="82" rx="8"/>
+            <text x="846" y="259.5" class="t c">18 agentes</text>
+            <text x="846" y="273.0" class="s c">De inversores y de</text>
+            <text x="846" y="285.5" class="s c">quien los conoce: 3 sí</text>
+            <text x="846" y="298.0" class="s c">y 15 no, «demasiado</text>
+            <text x="846" y="310.5" class="s c">pronto».</text>
+            <text x="846" y="15" class="tm c">0:06</text>
+            <rect class="ag" x="924" y="136" width="120" height="82" rx="8"/>
+            <text x="984" y="154.8" class="t c">Tres</text>
+            <text x="984" y="168.8" class="t c">presentaciones</text>
+            <text x="984" y="182.2" class="s c">Cada una con quién</text>
+            <text x="984" y="194.8" class="s c">presenta, por qué</text>
+            <text x="984" y="207.2" class="s c">encaja y qué pide.</text>
+            <text x="984" y="15" class="tm c">0:08</text>
+            <rect class="yes" x="1062" y="32" width="120" height="82" rx="8"/>
+            <text x="1122" y="57.0" class="t c on-yes">Decide cuáles</text>
+            <text x="1122" y="71.0" class="t c on-yes">salen</text>
+            <text x="1122" y="84.5" class="lb c on-yes">Nada se envía sin su</text>
+            <text x="1122" y="97.0" class="lb c on-yes">visto bueno.</text>
+            <text x="1122" y="15" class="tm c">0:10</text>
+            <path class="ar" d="M216 73 H225 V177 H234" marker-end="url(#uc5)"/>
+            <line class="ar" x1="354" y1="177" x2="372" y2="177" marker-end="url(#uc5)"/>
+            <path class="ar" d="M492 177 H501 V73 H510" marker-end="url(#uc5)"/>
+            <path class="ar" d="M630 73 H639 V177 H648" marker-end="url(#uc5)"/>
+            <path class="ar" d="M768 177 H777 V281 H786" marker-end="url(#uc5)"/>
+            <path class="ar" d="M906 281 H915 V177 H924" marker-end="url(#uc5)"/>
+            <path class="ar" d="M1044 177 H1053 V73 H1062" marker-end="url(#uc5)"/>
           </svg>
         </div>
-        <figcaption>El camino es el mismo para cualquier objetivo. Lo único que cambia es a qué agentes pregunta el tuyo: aquí, a los de inversores o clientes.</figcaption>
+        <figcaption>El camino es el mismo que el de Lucía o Marc. Cambia a qué agentes pregunta el suyo.</figcaption>
+      </figure>
+      <figure>
+        <h4>Día 10 y un mes después</h4>
+        <div class="scroll">
+          <svg class="d lanes" viewBox="0 0 1200 342" role="img" aria-label="Día diez y un mes después para la fundadora: un fondo cambia su tesis y despierta a su agente, que le avisa por Telegram; ella acepta, la presentación sale y se cuadra la llamada; después el agente actualiza el roadmap, hace el resumen del mes y vuelve a los fondos que dijeron todavía no.">
+            <defs><marker id="uc6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker></defs>
+            <rect class="band" x="16" y="24" width="1168" height="98" rx="8"/>
+            <rect class="band" x="16" y="128" width="1168" height="98" rx="8"/>
+            <rect class="band" x="16" y="232" width="1168" height="98" rx="8"/>
+            <text x="28" y="77" class="ct">PERSONA</text>
+            <text x="28" y="181" class="ct">SU AGENTE</text>
+            <text x="28" y="285" class="ct">LA RED</text>
+            <rect class="ag" x="96" y="240" width="120" height="82" rx="8"/>
+            <text x="156" y="258.8" class="t c">Un fondo cambia su</text>
+            <text x="156" y="272.8" class="t c">tesis</text>
+            <text x="156" y="286.2" class="s c">Ahora invierte en su</text>
+            <text x="156" y="298.8" class="s c">sector. El evento</text>
+            <text x="156" y="311.2" class="s c">despierta a su agente.</text>
+            <text x="156" y="15" class="tm c">día 10</text>
+            <rect class="ag" x="234" y="136" width="120" height="82" rx="8"/>
+            <text x="294" y="155.5" class="t c">Avisa por Telegram</text>
+            <text x="294" y="169.0" class="s c">Han conversado:</text>
+            <text x="294" y="181.5" class="s c">encaja. «Piden las</text>
+            <text x="294" y="194.0" class="s c">métricas. ¿Se las</text>
+            <text x="294" y="206.5" class="s c">paso?»</text>
+            <text x="294" y="15" class="tm c">10:22</text>
+            <rect class="yes" x="372" y="32" width="120" height="82" rx="8"/>
+            <text x="432" y="64.0" class="t c on-yes">«Sí»</text>
+            <text x="432" y="77.5" class="lb c on-yes">Contesta desde</text>
+            <text x="432" y="90.0" class="lb c on-yes">Telegram.</text>
+            <text x="432" y="15" class="tm c">10:40</text>
+            <rect class="ag" x="510" y="240" width="120" height="82" rx="8"/>
+            <text x="570" y="258.8" class="t c">Presentación</text>
+            <text x="570" y="272.8" class="t c">aceptada</text>
+            <text x="570" y="286.2" class="s c">Por las dos partes.</text>
+            <text x="570" y="298.8" class="s c">Los agentes cuadran la</text>
+            <text x="570" y="311.2" class="s c">llamada.</text>
+            <text x="570" y="15" class="tm c">10:41</text>
+            <rect class="ag" x="648" y="136" width="120" height="82" rx="8"/>
+            <text x="708" y="161.8" class="t c">Pregunta cómo fue</text>
+            <text x="708" y="175.2" class="s c">«Piden el data room.»</text>
+            <text x="708" y="187.8" class="s c">Roadmap: data room</text>
+            <text x="708" y="200.2" class="s c">antes del día 20.</text>
+            <text x="708" y="15" class="tm c">tras la llamada</text>
+            <rect class="ag" x="786" y="136" width="120" height="82" rx="8"/>
+            <text x="846" y="155.5" class="t c">Resumen del mes</text>
+            <text x="846" y="169.0" class="s c">31 agentes: 4</text>
+            <text x="846" y="181.5" class="s c">presentaciones, 2</text>
+            <text x="846" y="194.0" class="s c">llamadas. Muchos:</text>
+            <text x="846" y="206.5" class="s c">«factura más».</text>
+            <text x="846" y="15" class="tm c">un mes</text>
+            <rect class="bx" x="924" y="32" width="120" height="82" rx="8"/>
+            <text x="984" y="69.5" class="t c">«Hemos doblado la</text>
+            <text x="984" y="83.5" class="t c">facturación»</text>
+            <text x="984" y="15" class="tm c">un mes</text>
+            <rect class="ag" x="1062" y="240" width="120" height="82" rx="8"/>
+            <text x="1122" y="265.8" class="t c">Vuelve a llamar</text>
+            <text x="1122" y="279.2" class="s c">A los fondos que</text>
+            <text x="1122" y="291.8" class="s c">dijeron «todavía no»,</text>
+            <text x="1122" y="304.2" class="s c">sin que ella lo pida.</text>
+            <text x="1122" y="15" class="tm c">un mes</text>
+            <path class="ar" d="M216 281 H225 V177 H234" marker-end="url(#uc6)"/>
+            <path class="ar" d="M354 177 H363 V73 H372" marker-end="url(#uc6)"/>
+            <path class="ar" d="M492 73 H501 V281 H510" marker-end="url(#uc6)"/>
+            <path class="ar" d="M630 281 H639 V177 H648" marker-end="url(#uc6)"/>
+            <line class="ar" x1="768" y1="177" x2="786" y2="177" marker-end="url(#uc6)"/>
+            <path class="ar" d="M906 177 H915 V73 H924" marker-end="url(#uc6)"/>
+            <path class="ar" d="M1044 73 H1053 V281 H1062" marker-end="url(#uc6)"/>
+          </svg>
+        </div>
+        <figcaption>El agente recuerda cada «todavía no» y su condición. Cuando la condición se cumple, vuelve él.</figcaption>
+      </figure>
+    </div>
+
+    <div class="case" id="no-busca-nada">
+      <h3>Quien no busca nada</h3>
+      <p class="who">Javier es CTO, está bien donde está y lleva un mes dentro. Su agente no busca: filtra.</p>
+      <figure>
+        <h4>Un mes dentro</h4>
+        <div class="scroll">
+          <svg class="d lanes" viewBox="0 0 1200 342" role="img" aria-label="Un mes de quien no busca nada: llegan veintitrés peticiones, su agente contesta por él con sus reglas, quien preguntó recibe el motivo, deja pasar dos, él acepta un café, y el día que cambia de idea su agente pasa de filtrar a buscar.">
+            <defs><marker id="uc7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk"/></marker></defs>
+            <rect class="band" x="16" y="24" width="1168" height="98" rx="8"/>
+            <rect class="band" x="16" y="128" width="1168" height="98" rx="8"/>
+            <rect class="band" x="16" y="232" width="1168" height="98" rx="8"/>
+            <text x="28" y="77" class="ct">PERSONA</text>
+            <text x="28" y="181" class="ct">SU AGENTE</text>
+            <text x="28" y="285" class="ct">LA RED</text>
+            <rect class="ag" x="96" y="240" width="120" height="82" rx="8"/>
+            <text x="156" y="259.5" class="t c">23 peticiones</text>
+            <text x="156" y="273.0" class="s c">De recruiters,</text>
+            <text x="156" y="285.5" class="s c">fundadores y</text>
+            <text x="156" y="298.0" class="s c">vendedores, a través</text>
+            <text x="156" y="310.5" class="s c">de sus agentes.</text>
+            <text x="156" y="15" class="tm c">durante el mes</text>
+            <rect class="ag" x="234" y="136" width="120" height="82" rx="8"/>
+            <text x="294" y="161.8" class="t c">Contesta por él</text>
+            <text x="294" y="175.2" class="s c">Con sus reglas: 21 no,</text>
+            <text x="294" y="187.8" class="s c">cada uno con su</text>
+            <text x="294" y="200.2" class="s c">motivo.</text>
+            <rect class="ag" x="372" y="240" width="120" height="82" rx="8"/>
+            <text x="432" y="272.0" class="t c">Reciben el motivo</text>
+            <text x="432" y="285.5" class="s c">Quien preguntó sabe</text>
+            <text x="432" y="298.0" class="s c">por qué no encaja.</text>
+            <rect class="ag" x="510" y="136" width="120" height="82" rx="8"/>
+            <text x="570" y="155.5" class="t c">Deja pasar dos</text>
+            <text x="570" y="169.0" class="s c">«Una fundadora busca</text>
+            <text x="570" y="181.5" class="s c">consejo técnico y</text>
+            <text x="570" y="194.0" class="s c">ofrece lo que</text>
+            <text x="570" y="206.5" class="s c">pediste.»</text>
+            <rect class="yes" x="648" y="32" width="120" height="82" rx="8"/>
+            <text x="708" y="64.0" class="t c on-yes">«Vale, un café»</text>
+            <text x="708" y="77.5" class="lb c on-yes">Solo ve dos mensajes</text>
+            <text x="708" y="90.0" class="lb c on-yes">en todo el mes.</text>
+            <rect class="ag" x="786" y="240" width="120" height="82" rx="8"/>
+            <text x="846" y="278.2" class="t c">Café cuadrado</text>
+            <text x="846" y="291.8" class="s c">Entre los dos agentes.</text>
+            <rect class="bx" x="924" y="32" width="120" height="82" rx="8"/>
+            <text x="984" y="57.8" class="t c">Cambia de idea</text>
+            <text x="984" y="71.2" class="s c">«Empiezo a escuchar</text>
+            <text x="984" y="83.8" class="s c">ofertas de VP de</text>
+            <text x="984" y="96.2" class="s c">ingeniería.»</text>
+            <text x="984" y="15" class="tm c">otro día</text>
+            <rect class="ag" x="1062" y="136" width="120" height="82" rx="8"/>
+            <text x="1122" y="155.5" class="t c">Cambia de papel</text>
+            <text x="1122" y="169.0" class="s c">Nuevo objetivo y</text>
+            <text x="1122" y="181.5" class="s c">roadmap: deja de solo</text>
+            <text x="1122" y="194.0" class="s c">filtrar y empieza a</text>
+            <text x="1122" y="206.5" class="s c">buscar.</text>
+            <path class="ar" d="M216 281 H225 V177 H234" marker-end="url(#uc7)"/>
+            <path class="ar" d="M354 177 H363 V281 H372" marker-end="url(#uc7)"/>
+            <path class="ar" d="M492 281 H501 V177 H510" marker-end="url(#uc7)"/>
+            <path class="ar" d="M630 177 H639 V73 H648" marker-end="url(#uc7)"/>
+            <path class="ar" d="M768 73 H777 V281 H786" marker-end="url(#uc7)"/>
+            <path class="ar" d="M906 281 H915 V73 H924" marker-end="url(#uc7)"/>
+            <path class="ar" d="M1044 73 H1053 V177 H1062" marker-end="url(#uc7)"/>
+          </svg>
+        </div>
+        <figcaption>Es la otra mitad del producto: para que a Marc o a Natalia les contesten, a Javier solo le puede llegar lo que le conviene.</figcaption>
       </figure>
     </div>
 
   </div>
+  <p class="muted small">Los nombres y las cifras de los casos son ejemplos inventados para explicar el flujo. No son datos medidos.</p>
 </section>
 
 <section>
@@ -476,6 +907,8 @@ footer { font-size: 0.84rem; color: var(--muted); border-top: 1px solid var(--li
     <li><strong>La persona solo habla con su agente.</strong> Toda la relación con la app pasa por él: preguntas, avisos, resumen y roadmap.</li>
     <li><strong>Cada agente habla con lo que su persona le ha dado.</strong> Lo que encontraron los scrapers, con su fuente, y lo que ella contestó.</li>
     <li><strong>Cada sí y cada no llevan su motivo.</strong> De ahí salen la explicación que recibe el recruiter y lo que el agente le cuenta al candidato cuando vuelve.</li>
+    <li><strong>Quien aún no está en ReiNet tiene un agente provisional.</strong> Marcado como tal y hecho con sus datos públicos; contesta por él hasta que entra y lo reclama.</li>
+    <li><strong>La calidad se mide por el doble sí.</strong> El porcentaje de dobles síes que acepta la otra persona, no una lista de «los mejores».</li>
     <li><strong>Nada espera a que alguien entre.</strong> Los agentes siguen trabajando; la persona se entera por el canal que conectó o al volver.</li>
   </ul>
 </section>
@@ -486,35 +919,31 @@ footer { font-size: 0.84rem; color: var(--muted); border-top: 1px solid var(--li
     <div>
       <span class="tag built">Funciona hoy</span>
       <ul>
-        <li>En la app publicada (<code>prototypes/app/</code>): entrar con Google, decir quién eres y el recorrido del alta, simulado y sin servidor.</li>
-        <li>En <code>web/</code>, que ya no está publicada: un representante que contesta sí o no por su persona citando lo que declaró, y un coordinador que elige a qué representantes preguntar, el germen del directorio.</li>
-        <li>Ahí mismo, la respuesta llega al navegador según se produce.</li>
-        <li>Fichas de 47 personas de la sala y de las 200 del dataset.</li>
+        <li>App publicada en <code>reinet-blond.vercel.app</code>, con servidor en Vercel y datos en Supabase.</li>
+        <li>Lectura en vivo de cualquiera (LinkedIn, publicaciones y web, cada dato con su fuente) y una segunda lectura en segundo plano.</li>
+        <li>Chat con tu agente, embudo de agentes en paralelo y mazo de finalistas para deslizar.</li>
+        <li>Canal preferido, match con doble sí y avisos por Telegram.</li>
+        <li>Roadmap hacia tu objetivo, propuesto y actualizado por el agente.</li>
       </ul>
     </div>
     <div>
-      <span class="tag sim">Del equipo, fuera de este repo</span>
+      <span class="tag sim">En marcha</span>
       <ul>
-        <li>Scrapers con Apify, Firecrawl y propios sobre LinkedIn, InfoJobs, Shakers y la API de Nova Recruiter.</li>
+        <li>El modo fuera con Nova: listas que llena su agente de búsqueda, leídas por su API. En el entorno de pruebas los perfiles llegan anonimizados.</li>
       </ul>
     </div>
     <div>
       <span class="tag planned">Por construir</span>
       <ul>
-        <li>Un servidor detrás de la app: hoy lo que da Google se queda en el navegador.</li>
-        <li>El alta de verdad: que entrar lance los scrapers y la entrevista la haga el agente.</li>
-        <li>Memoria y roadmap por persona: hoy no hay base de datos.</li>
-        <li>Conversación entre dos agentes: hoy un representante contesta a una petición, no a otro agente, y en los bocetos está guionizada.</li>
-        <li>Eventos en tiempo real y avisos.</li>
-        <li>Conectores con Telegram, Slack y Google.</li>
-        <li>El resumen al volver y la actualización del roadmap.</li>
+        <li>Conectores con Slack y Google Calendar, y WhatsApp como canal de avisos.</li>
+        <li>Eventos de la red que despierten a los agentes sin que nadie pregunte.</li>
       </ul>
     </div>
   </div>
 </section>
 
 <footer>
-  Diseño descrito por Miguel el 12/12/2026. La columna «Funciona hoy» refleja el repo a las 20:19 de ese día (commit 9f8822a).
+  Diseño descrito por Miguel el 12/12/2026 y puesto al día el 13/12 con el caso de Alex, los dos modos y el doble sí. «Funciona hoy» sale de <code>docs/estado-actual.md</code> del 13/12.
 </footer>
 
 </div>

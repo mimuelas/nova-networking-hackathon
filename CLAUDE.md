@@ -13,4 +13,5 @@ Repo (código, commits, comentarios) en inglés; UI en español y mobile-first s
 - **`kit/` no se edita.** Los análisis leen de ahí y escriben en `analisis/salidas/`. Los scripts reciben la carpeta del kit como argumento y usan solo la librería estándar.
 - **`local/` no se sube** (PDF de créditos con enlace personal, zip original). Tampoco claves: las de la API de Claude y de Nova Recruiter van en `.env`, que está ignorado.
 - **Este repo no se hace público tal cual**: contiene material interno (dossier del jurado, lista de participantes, borradores) y cambiar la visibilidad publica todo el historial. La entrega del domingo sale de un historial limpio; ver «Antes de hacerlo público» en `README.md`. Si alguien pide «hazlo público», avisar de esto antes de tocar nada.
+- **Despliegue**: cada push a `main` despliega solo a producción (https://reinet-blond.vercel.app; proyecto de Vercel `reinet` conectado al repo de GitHub; otras ramas, a preview). `npm run deploy` solo para urgencias: sube la carpeta tal cual, con lo que no esté commiteado.
 - **Entrega**: domingo 13/12 a las 15:30. Lo que pide el jurado está en `docs/informe.md`, sección 0.

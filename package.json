@@ -1,0 +1,21 @@
+{
+  "name": "reinet",
+  "private": true,
+  "version": "0.3.0",
+  "description": "ReiNet: static front (prototypes/app) plus serverless functions (api/) on Vercel",
+  "type": "module",
+  "scripts": {
+    "dev": "npx vercel@69.1.0 dev --listen 4173",
+    "dev:local": "node scripts/dev-local.mjs",
+    "deploy:preview": "npx vercel@69.1.0 deploy",
+    "deploy": "npx vercel@69.1.0 deploy --prod",
+    "doctor": "python -I reinet/scripts/doctor.py",
+    "test:engine": "python -I reinet/tests/test_reinet.py"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.20.0"
+  }
+}

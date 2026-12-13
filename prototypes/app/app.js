@@ -76,7 +76,7 @@
       `<button type="button" data-k="${k}" data-go="${esc(href)}" aria-label="${esc(t)}"${k === cur ? ' aria-current="page"' : ""}>${lu(ic, 22)}<span class="t" aria-hidden="true">${esc(t)}</span></button>`).join("")}</nav>`;
   }
   // In-app header: the module's name and the settings key (no back arrow, no profile)
-  const appTop = (pid, title, cls = "") => `<div class="app-top"><h1 class="title ${cls}">${esc(title)}</h1><button class="icon-btn" type="button" data-go="#/ajustes/${esc(pid)}" aria-label="Configuración">${lu("settings", 22)}</button></div>`;
+  const appTop = (pid, title, cls = "") => `<div class="app-top"><h1 class="title ${cls}">${esc(title)}</h1><span class="top-keys">${pid === "EMPRESA" ? "" : `<button class="icon-btn" type="button" data-go="#/solicitudes/${esc(pid)}" aria-label="Solicitudes">${lu("inbox", 22)}</button><button class="icon-btn" type="button" data-go="#/chat/${esc(pid)}" aria-label="Tu agente">${lu("sparkles", 22)}</button>`}<button class="icon-btn" type="button" data-go="#/ajustes/${esc(pid)}" aria-label="Configuración">${lu("settings", 22)}</button></span></div>`;
 
   const state = { onb: {}, idx: {}, flows: {}, sent: [], toastT: 0 };
 
@@ -132,14 +132,29 @@
     if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
   }
 
-  function go(hash) { location.hash = hash; }
+  // Every history entry remembers the screen it came from (history.state.from), so "Volver" is the
+  // browser's back: it never adds an entry, and a loader or redirect hands its own origin on.
+  let move = "push", here = null;
+  function go(hash) { move = "push"; location.hash = hash; }
   // for moves the person didn't ask for (splash, loaders, redirects): no new history entry
-  function redirect(hash) { location.replace(hash); }
+  function redirect(hash) { move = "replace"; location.replace(hash); }
+  // "Volver": the previous screen if this one was opened from inside the app, else the given parent
+  function goBack(fallback) { const st = history.state; if (st && st.from) history.back(); else redirect(fallback); }
+  function stamp() {
+    const st = history.state;
+    if (st && "from" in st) here = { hash: location.hash, from: st.from };
+    else {
+      here = { hash: location.hash, from: move === "replace" ? (here && here.from) || null : (here && here.hash) || null };
+      history.replaceState({ from: here.from }, "");
+    }
+    move = "push";
+  }
 
-  // ---------- account (prototype) ----------
-  // You sign in with Google; the Google email is the account. There is no server: what Google returns
-  // (email, name, photo) stays in this browser's localStorage and is never sent anywhere.
-  // "reinet:cuentas" maps email -> profile id, "reinet:sesion" is who is signed in now.
+  // ---------- account ----------
+  // You sign in with Google and the account lives in Supabase (db.js, table accounts): email, name, photo,
+  // the profile you chose, onboarding, progress and sent messages. localStorage only keeps a copy so the
+  // screens can read it at once: "reinet:cuentas" maps email -> profile id, "reinet:sesion" is who is signed in.
+  const DB = window.ReiNetDB;
   const ACC = "reinet:cuentas", SES = "reinet:sesion";
   // Page someone asked for before signing in; opened once they are in (this tab only).
   const WANTED = "reinet:destino";
@@ -158,13 +173,42 @@
     if (!s || pid === "EMPRESA" || s.pid === pid) return;
     if (s.email) { const a = accounts(); a[s.email] = pid; localStorage.setItem(ACC, JSON.stringify(a)); }
     localStorage.setItem(SES, JSON.stringify({ ...s, pid }));
+    DB.bind(pid);
   }
-  // Entering by picking your name (no Google): a session without email, kept in this browser only.
+  // Entering by picking your name (no Google): a session without email, on an anonymous account.
+  // Picking another name before finishing onboarding (back to the start, a different person) makes the
+  // anonymous session that person: new name, no profile until they choose one, same account.
   function ensureSession(name) {
-    if (!session()) localStorage.setItem(SES, JSON.stringify({ email: "", name: name || "", picture: "", pid: null }));
+    const s = session();
+    if (s && s.email) return;
+    if (s) {
+      if (s.name !== name) { localStorage.setItem(SES, JSON.stringify({ ...s, name: name || "", pid: null })); DB.rename(name); }
+      if (DB.account()) return;
+    } else localStorage.setItem(SES, JSON.stringify({ email: "", name: name || "", picture: "", pid: null }));
+    DB.anonymous(name).then(() => { const now = session(); if (now && now.pid) DB.bind(now.pid); });
+  }
+  // What the database holds for the signed-in account replaces what this browser remembered.
+  function restore(snap) {
+    if (!snap || !snap.account) return false;
+    const a = snap.account, progress = a.progress || {};
+    localStorage.setItem(SES, JSON.stringify({ email: a.email || "", name: a.name || "", picture: a.picture || "", pid: a.app_pid || null }));
+    if (a.email && a.app_pid) { const m = accounts(); m[a.email] = a.app_pid; localStorage.setItem(ACC, JSON.stringify(m)); }
+    state.onb = a.onboarding || {};
+    state.idx = progress.idx || {};
+    state.flows = progress.flows || {};
+    state.sent = snap.messages || [];
+    localStorage.setItem(TIPS, JSON.stringify(a.tips || {}));
+    return true;
+  }
+  // Keeps the account in the database up to date: db.js writes only what changed.
+  function sync() {
+    if (session()) DB.save({ onboarding: state.onb, progress: { idx: state.idx, flows: state.flows }, tips: readJson(TIPS, {}) }, state.sent);
   }
   function signOut() {
+    sync();
+    DB.signOut();
     localStorage.removeItem(SES);
+    Object.assign(state, { onb: {}, idx: {}, flows: {}, sent: [] });
     // Otherwise Google would sign the same account back in without asking.
     if (window.google && google.accounts) google.accounts.id.disableAutoSelect();
   }
@@ -212,7 +256,7 @@
       done = true;
       s.classList.add("out");
       const me = session();
-      setTimeout(() => redirect(me && me.pid && feedOf(me.pid) ? `#/inicio/${me.pid}` : me ? "#/entrar" : "#/acceso"), 220);
+      setTimeout(() => redirect(me && onboarded(me.pid) ? `#/inicio/${me.pid}` : me ? "#/entrar" : "#/acceso"), 220);
     };
     s.addEventListener("click", leave);
     setTimeout(leave, 2000);
@@ -239,11 +283,17 @@
     const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
     return JSON.parse(new TextDecoder().decode(bytes));
   }
-  function onGoogle(response) {
+  let gsiNonce = null;
+  async function onGoogle(response) {
     let who;
     try { who = readIdToken(response.credential); } catch { who = null; }
     if (!who || !who.email) return toast("Google no ha devuelto tu cuenta. Prueba otra vez.");
-    const pid = signIn({ email: String(who.email).toLowerCase(), name: who.name || who.given_name, picture: who.picture });
+    toast("Entrando…");
+    // The account is opened in Supabase with Google's token; if that fails, the session stays in this browser.
+    const snap = await DB.google(response.credential, gsiNonce && gsiNonce.raw).catch(() => null);
+    const pid = restore(snap) ? session().pid : signIn({ email: String(who.email).toLowerCase(), name: who.name || who.given_name, picture: who.picture });
+    // someone found live (V-… or S-…): their cards come back from the server before deciding where to go
+    await window.ReiNetVivo.restore(session());
     vibrate(8);
     const wanted = sessionStorage.getItem(WANTED);
     sessionStorage.removeItem(WANTED);
@@ -286,6 +336,8 @@
 
   function viewStart(login) {
     const acct = session() || {};
+    // someone halfway through onboarding (profile already read) can carry on from here
+    const mine = acct.pid && feedOf(acct.pid) && feedOf(acct.pid).quien ? feedOf(acct.pid) : null;
     const all = people();
     mount(`
       <section class="view start">
@@ -313,9 +365,8 @@
             <button class="key soc" type="button" data-soc="LinkedIn" aria-label="Continuar con LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" fill="${TOOL_LOGO.linkedin[0]}" aria-hidden="true"><path d="${TOOL_LOGO.linkedin[1]}"/></svg><span>LinkedIn</span></button>
           </div>
         </div>` : ""}
-        <p class="foot"><button class="linkish" type="button" id="company">Buscar perfiles como empresa</button></p>
-        ${login ? "" : `<p class="foot acct">${acct.picture ? `<img class="acct-pic" src="${esc(acct.picture)}" alt="" referrerpolicy="no-referrer">` : ""}<b>${esc(acct.email || acct.name || "")}</b> <button class="linkish" type="button" data-go="#/salir">Cambiar</button></p>`}
-        <p class="foot note">${login ? `De Google solo leemos tu nombre, tu correo y tu foto, y se quedan en este dispositivo. <a class="linkish" href="../privacidad/">Privacidad</a>` : "Datos del reto con respuestas simuladas. Eventos de Luma reales, consultados el 12/12."}</p>
+        ${login ? "" : `<p class="foot acct">${acct.picture ? `<img class="acct-pic" src="${esc(acct.picture)}" alt="" referrerpolicy="no-referrer">` : ""}<b>${esc(acct.email || (mine ? mine.quien.nombre : acct.name) || "")}</b>${mine ? ` <button class="linkish" type="button" data-go="#/herramientas/${esc(acct.pid)}">Seguir</button> ·` : ""} <button class="linkish" type="button" data-go="#/salir">Cambiar</button></p>`}
+        <p class="foot note">${login ? `De Google solo leemos tu nombre, tu correo y tu foto, y los guardamos en tu cuenta de ReiNet. <a class="linkish" href="../privacidad/">Privacidad</a>` : "Perfiles públicos leídos en directo, cada dato con su fuente. Eventos de Luma reales, consultados el 12/12."}</p>
       </section>`, "start");
     typewriter($("#tw"));
     const q = $("#q"), res = $("#res"), clear = $("#clear");
@@ -339,14 +390,20 @@
             <span class="dd-txt"><span class="dd-name">${esc(p.nombre)}</span><span class="dd-sub">${esc(p.sub)}</span></span>
             ${tag(p)}
           </button>`).join("")
-        : `<p class="dd-none" role="option" aria-disabled="true">Nadie con ese nombre en el reto.</p>`;
+        : `<p class="dd-none" role="option" aria-disabled="true">Escribe tu nombre y apellido para buscarte.</p>`;
+      // not in the list: with a first name and a surname, the engine's real tools look them up live (vivo.js)
+      const typed = q.value.trim().replace(/\s+/g, " ");
+      if (typed.split(" ").length >= 2 && !hits.some((p) => norm(p.nombre) === norm(typed))) res.innerHTML += `
+          <button class="dd-item live" type="button" role="option" data-go="#/vivo/${encodeURIComponent(typed)}">
+            <span class="dd-av live-av">${lu("search", 18)}</span>
+            <span class="dd-txt"><span class="dd-name">${esc(typed)}</span><span class="dd-sub">Buscarme en directo fuera de la sala</span></span>
+          </button>`;
       q.setAttribute("aria-expanded", "true");
       if (res.hidden) { res.hidden = false; res.classList.remove("in"); void res.offsetWidth; res.classList.add("in"); }
     };
     q.addEventListener("input", render);
     // picking yourself is enough to enter the demo: it opens a session without Google if there is none
     res.addEventListener("click", (e) => { const b = e.target.closest(".dd-item"); if (b) ensureSession($(".dd-name", b).textContent); });
-    $("#company").addEventListener("click", () => { ensureSession("Empresa"); go("#/generando/EMPRESA"); });
     if (login) {
       $$(".soc[data-soc]").forEach((b) => b.addEventListener("click", () =>
         toast(`Entrar con ${b.dataset.soc} llegará pronto`, "De momento, busca tu nombre o entra con Google.", "clock")));
@@ -355,9 +412,10 @@
       $("#gsiFallback").addEventListener("click", () => toast(gsi === "error" ? "No se ha podido cargar Google. Comprueba la conexión." : "Cargando el acceso con Google…"));
       // Google's own button (it handles the sign-in) sits invisibly over our Google key, same size,
       // so the key keeps the project's look and the click still goes to Google; until it loads, our key toasts
-      loadGoogle().then(() => {
+      Promise.all([loadGoogle(), DB.nonce()]).then(([, nonce]) => {
         if (!app.contains(slot)) return;
-        google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: onGoogle, auto_select: false, ux_mode: "popup" });
+        gsiNonce = nonce;
+        google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: onGoogle, nonce: nonce.hashed, auto_select: false, ux_mode: "popup" });
         slot.innerHTML = "";
         google.accounts.id.renderButton(slot, { type: "standard", shape: "pill", theme: "outline", size: "large", text: "continue_with", locale: "es", width: Math.round(slot.getBoundingClientRect().width) || 120 });
         slot.classList.add("on");
@@ -384,6 +442,9 @@
   // summary of what we know → profile you aim for → what you look for → how you like to connect
   // → thinking → "we have your first next X" with one card
   const onb = (pid) => (state.onb[pid] ||= { cv: false });
+  // Inicio is home only once onboarding is over; before that the start screen lets you pick another person.
+  // Accounts from before the `hecho` mark count as done if they already moved through a deck.
+  const onboarded = (pid) => !!(pid && feedOf(pid) && ((state.onb[pid] || {}).hecho || Object.keys(state.idx).some((k) => k.startsWith(`${pid}/`))));
   const GOALS = [
     ["trabajo", "Trabajo", "Un puesto nuevo o un cambio de rumbo", "trabajo"],
     ["clientes", "Clientes", "Proyectos o gente que te contrate", "cliente"],
@@ -428,7 +489,8 @@
     setTimeout(() => { l.textContent = line; l.classList.remove("swap"); }, 160);
   }
   const lineFor = (picked, fallback) => (picked.length ? ART_LINE[picked[0]] : fallback);
-  const isPrepId = (pid) => pid.startsWith("J-") || pid.startsWith("T-");
+  // J- jury and T- team (prepared), V- someone read live and S- someone of the room (feed built on the spot, vivo.js): real people
+  const isPrepId = (pid) => /^(J|T|V|S)-/.test(pid);
   function suggestGoal(pid) {
     if (pid === "EMPRESA") return "clientes";
     if (isPrepId(pid)) return "network";
@@ -482,13 +544,13 @@
       // a verification card, not a CV: the five most telling facts, in this order
       .sort((x, y) => SUM_ORDER.indexOf(x[0]) - SUM_ORDER.indexOf(y[0])).slice(0, 5);
     const missingCv = !isPrepId(pid) && pid !== "EMPRESA" && (imp.experiencias || 0) < 3;
-    const srcLine = isPrepId(pid) ? "Perfil público y lo que conectaste" : "Datos del reto (simulado) y lo que conectaste";
+    const srcLine = (imp.en_vivo ? "Leído ahora de tu perfil público" : isPrepId(pid) ? "Perfil público y lo que conectaste" : "Datos del reto (simulado) y lo que conectaste");
     mount(`
       <section class="view onb">
         ${onbTop(`#/herramientas/${esc(pid)}`, 0)}
         <div class="sum-card">
           <div class="sum-id">${face(pid, q.nombre, "avatar xl")}<h1 class="title">Hola, ${esc(first(q.nombre))}</h1>
-            ${missingCv ? `<p class="muted">Esto es lo que ya sabemos de ti</p>` : `<div class="sum-ok">Tenemos tu información completa</div>`}</div>
+            <p class="muted">Esto es lo que hemos leído de ti. Lo que buscas nos lo cuentas tú en el paso siguiente.</p></div>
           <div class="sum-list">${rows.map(([k, v]) => Array.isArray(v)
             // topics as pills under their label: a list of tags reads better than one long line
             ? `<div class="sum-row tags"><span class="k">${esc(k)}</span><span class="v">${v.map((t) => `<span class="sum-tag" title="${esc(t)}">${esc(t.replace(/\s*\([A-Z0-9]{2,6}\)$/, ""))}</span>`).join("")}</span></div>`
@@ -502,7 +564,7 @@
           <p class="sum-src">${esc(srcLine)}</p>
         </div>
         <div class="actions one onb-act">
-          <button class="key primary block" type="button" data-go="#/aspira/${esc(pid)}">${missingCv && !o.cv ? "Seguir sin CV" : "Seguir"}</button>
+          <button class="key primary block" type="button" data-go="#/cuentanos/${esc(pid)}">${missingCv && !o.cv ? "Seguir sin CV" : "Seguir"}</button>
         </div>
       </section>`, "connect");
     const cv = $("#cv");
@@ -512,18 +574,152 @@
     });
   }
 
+  // ---------- Claude reads what you write (POST /api/intencion) ----------
+  // Your own words ("Cuéntanos", the answer to Claude's question, any "Otro") become an intent profile that is kept in
+  // the account (onboarding[pid].intencion, Supabase) and read by the chat, the round of agents and the search outside.
+  const STEPS = ["aspira", "busca", "como"];
+  const secs = (ms) => `${(ms / 1000).toFixed(1).replace(".", ",")} s`;
+  const todo = (o) => (o.intencion ? STEPS.filter((s) => (o.intencion.falta || []).includes(s)) : STEPS);
+  const nextStep = (pid, cur) => { const t = todo(onb(pid)), i = cur ? t.indexOf(cur) : -1; return t[i + 1] ? `#/${t[i + 1]}/${pid}` : `#/contacto/${pid}/onb`; };
+  const prevStep = (pid, cur) => { const t = todo(onb(pid)), i = t.indexOf(cur); return i > 0 ? `#/${t[i - 1]}/${pid}` : `#/entendido/${pid}`; };
+  function profileFor(pid) {
+    const q = feedOf(pid).quien || {};
+    return { nombre: q.nombre, titular: q.titular, rol: q.rol || q.cargo, empresa: q.empresa, sector: q.sector || q.area, seniority: q.seniority, ciudad: q.ciudad, temas: (q.temas || []).slice(0, 8) };
+  }
+  async function readIntent(pid, textos) {
+    const o = onb(pid), t = await DB.token();
+    const r = await fetch("/api/intencion", { method: "POST", headers: { "Content-Type": "application/json", ...(t ? { Authorization: `Bearer ${t}` } : {}) },
+      body: JSON.stringify({ perfil: profileFor(pid), textos, ...(o.intencion ? { previo: o.intencion } : {}) }), signal: AbortSignal.timeout(60000) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.intencion) throw new Error(d.error || `El servidor contestó ${r.status}`);
+    o.intencion = { ...d.intencion, ms: d.ms };
+    // what Claude understood pre-fills the questions that follow, so none of them starts from zero
+    if (o.intencion.busca.length) { o.buscas = o.intencion.busca.slice(); o.busca = o.buscas[0]; }
+    if (o.intencion.roles.length && !o.aspiraMano) o.aspira = o.intencion.roles[0];
+    if (o.intencion.como.length) o.como = o.intencion.como.slice();
+    sync();
+    return o.intencion;
+  }
+  const said = (o, pregunta, respuesta) => { o.textos = (o.textos || []).concat({ pregunta, respuesta }); return o.textos; };
+  const thinking = (btn, text) => { btn.disabled = true; btn.classList.add("busy"); btn.innerHTML = `<i class="vivo-spin"></i> ${esc(text)}`; };
+
+  // ---------- people for your goal: your agent searches with what Claude understood ----------
+  // The engine's own decks only find people who share a sector it reads in your headline, so many people got events
+  // only. Here the search uses Claude's reading of your words (a_quien, busqueda) through buscar_fuera; what comes back
+  // is kept in the account (onboarding[pid].gente) and shown in Inicio with "Pasar" / "Match".
+  const GOAL_OBJ = { clientes: "vender", trabajo: "vender", inversor: "inversion", network: null };
+  const DECIDERS = '("founder" OR "CEO" OR "CTO" OR "head of" OR "director")';
+  const searching = {};
+  function findPeople(pid) {
+    if (searching[pid]) return searching[pid];
+    const o = onb(pid), it = o.intencion || {}, q = feedOf(pid).quien || {};
+    const objetivo = GOAL_OBJ[(o.buscas || [])[0]] ?? null;
+    const words = it.busqueda || [].concat(it.roles || [], it.sectores || []).slice(0, 3).join(" ") || o.aspira || q.cargo || "";
+    const consulta = words ? (objetivo === "vender" ? `${DECIDERS} ${words}` : objetivo === "inversion" ? `("investor" OR "business angel") ${words}` : words) : undefined;
+    const vistos = (o.gente || []).map((g) => g.url);
+    const args = { objetivo, limite: 8, pais: "es", ...(consulta ? { consulta } : {}),
+      perfil: { nombre: q.nombre, rol: q.cargo || q.rol, empresa: q.empresa, ciudad: q.ciudad || "Madrid", busca: [].concat(it.roles || [], it.palabras_clave || []).slice(0, 8), texto: [it.entiendo, q.titular].filter(Boolean).join(" ") } };
+    o.buscando = true;
+    searching[pid] = window.ReiNetVivo.tool("buscar_fuera", args).then((r) => {
+      const why = { vender: "puede contratar lo que ofreces", inversion: "invierte en proyectos como el tuyo" }[objetivo] || "encaja con lo que buscas";
+      const nuevos = (r.gente || []).filter((g) => !vistos.includes(g.url)).map((g) => ({ nombre: g.nombre, titular: g.titular || "", url: g.url, motivo: `${first(g.nombre)} ${why}: ${g.titular || "su perfil público lo dice"}` }));
+      o.gente = (o.gente || []).filter((g) => g.estado).concat(nuevos);
+      o.buscadoCon = it.a_quien || words;
+      return nuevos.length;
+    }).catch(() => 0).finally(() => { o.buscando = false; delete searching[pid]; sync(); });
+    return searching[pid];
+  }
+
+  function viewTell(pid) {
+    const f = feedOf(pid);
+    if (!f) return redirect("#/entrar");
+    const o = onb(pid), first_ = (o.textos || [])[0];
+    mount(`
+      <section class="view onb">
+        ${onbTop(`#/conectar/${esc(pid)}`, 1)}
+        <h1 class="title">Cuéntanos qué buscas</h1>
+        <p class="sub">A qué te dedicas y qué quieres ahora, a tu manera. Claude lo lee para buscarte a la gente adecuada.</p>
+        <label class="sr" for="tell">Qué haces y qué buscas</label>
+        <textarea class="tell-box" id="tell" rows="6" placeholder="Por ejemplo: soy ingeniero de datos, quiero hacerme autónomo y busco mis primeros clientes de proyectos cloud">${esc(first_ ? first_.respuesta : "")}</textarea>
+        <div class="actions one onb-act"><button class="key primary block" type="button" id="next">Seguir</button>
+          <button class="key quiet ghost block" type="button" id="skip">Prefiero elegir de una lista</button></div>
+      </section>`, "connect");
+    const box = $("#tell"), next = $("#next");
+    const upd = () => { next.disabled = box.value.trim().length < 8; };
+    box.addEventListener("input", upd); upd();
+    $("#skip").addEventListener("click", () => { delete o.intencion; o.textos = []; go(`#/aspira/${pid}`); });
+    next.addEventListener("click", async () => {
+      const text = box.value.trim();
+      if (first_ && first_.respuesta === text && o.intencion) return go(`#/entendido/${pid}`);
+      thinking(next, "Claude está leyendo lo que has escrito…");
+      delete o.intencion;
+      o.textos = [{ pregunta: "Qué haces y qué buscas", respuesta: text }];
+      try { await readIntent(pid, o.textos); if (app.contains(next)) go(`#/entendido/${pid}`); }
+      catch (e) { toast("No hemos podido leerlo ahora", `${e.message}. Seguimos con las preguntas.`, "alert-triangle"); go(`#/aspira/${pid}`); }
+    });
+  }
+
+  // What Claude understood, editable: tap a chip to drop it; its one question refines the profile.
+  const INTENT_ROWS = [["roles", "Perfiles"], ["busca", "Buscas"], ["modalidad", "Cómo quieres trabajar"], ["sectores", "Sectores"], ["palabras_clave", "Palabras clave"]];
+  function viewUnderstood(pid) {
+    const f = feedOf(pid);
+    if (!f) return redirect("#/entrar");
+    const o = onb(pid), it = o.intencion;
+    if (!it) return redirect(`#/cuentanos/${pid}`);
+    const label = (k, v) => (k === "busca" ? (GOALS.find((g) => g[0] === v) || [, v])[1] : v);
+    mount(`
+      <section class="view onb">
+        ${onbTop(`#/cuentanos/${esc(pid)}`, 2)}
+        <h1 class="title">Esto es lo que hemos entendido de ti</h1>
+        <p class="intent-says">${lu("sparkles", 18)}<span>${esc(it.entiendo)}</span></p>
+        <div class="intent-q">
+          <p class="body"><b>${esc(it.pregunta.texto)}</b></p>
+          <div class="chips" id="opts">${it.pregunta.opciones.map((v) => `<button class="chip" type="button" data-v="${esc(v)}" aria-pressed="false">${esc(v)}</button>`).join("")}</div>
+          <label class="sr" for="ans">Tu respuesta o algo que corregir</label>
+          <input class="tell-line" id="ans" type="text" autocomplete="off" placeholder="O contesta a tu manera, o corrige algo">
+        </div>
+        <div class="intent-rows" id="rows">${INTENT_ROWS.filter(([k]) => (it[k] || []).length).map(([k, t]) => `
+          <div class="intent-row"><span class="k">${esc(t)}</span><span class="chips">${it[k].map((v, i) => `<button class="chip intent-chip" type="button" data-k="${k}" data-i="${i}" aria-label="Quitar ${esc(label(k, v))}">${esc(label(k, v))} ${lu("x", 14)}</button>`).join("")}</span></div>`).join("")}</div>
+        <p class="sum-src">Leído por Claude en ${secs(it.ms || 0)} · se guarda en tu cuenta y lo usa tu agente</p>
+        <div class="actions one onb-act"><button class="key primary block" type="button" id="next">Así es, seguir</button></div>
+      </section>`, "connect");
+    const ans = $("#ans"), next = $("#next");
+    let pick = "";
+    $$("#rows .intent-chip").forEach((b) => b.addEventListener("click", () => {
+      it[b.dataset.k].splice(+b.dataset.i, 1);
+      if (b.dataset.k === "busca") { o.buscas = it.busca.slice(); o.busca = o.buscas[0] || ""; if (!it.busca.length && !it.falta.includes("busca")) it.falta.push("busca"); }
+      if (b.dataset.k === "roles" && !it.roles.length && !it.falta.includes("aspira")) it.falta.push("aspira");
+      vibrate(6); sync(); viewUnderstood(pid);
+    }));
+    $$("#opts .chip").forEach((b) => b.addEventListener("click", () => {
+      pick = b.getAttribute("aria-pressed") === "true" ? "" : b.dataset.v;
+      $$("#opts .chip").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.v === pick)));
+      next.textContent = pick || ans.value.trim() ? "Seguir" : "Así es, seguir";
+    }));
+    ans.addEventListener("input", () => { next.textContent = pick || ans.value.trim() ? "Seguir" : "Así es, seguir"; });
+    next.addEventListener("click", async () => {
+      const reply = [pick, ans.value.trim()].filter(Boolean).join(". ");
+      if (!reply) return go(nextStep(pid));
+      thinking(next, "Claude está afinando tu perfil…");
+      try { await readIntent(pid, said(o, it.pregunta.texto, reply)); }
+      catch (e) { toast("No hemos podido afinarlo", e.message, "alert-triangle"); }
+      if (app.contains(next)) go(nextStep(pid));
+    });
+  }
+
   function viewAim(pid) {
     const f = feedOf(pid);
     if (!f) return redirect("#/entrar");
-    const o = onb(pid), sugg = suggestAims(pid);
+    const o = onb(pid), roles = (o.intencion && o.intencion.roles) || [];
+    const sugg = [...new Set(roles.concat(suggestAims(pid)))].slice(0, 6);
     if (o.aspira == null) o.aspira = sugg[0] || "";
     const aimOn = () => (o.aspira.trim() ? ["user", "route", "aim"] : ["user", "route"]);
     const aimLine = () => (o.aspira.trim() ? `Gente que ya llegó a ${o.aspira.trim()}` : "Gente que ya hizo ese camino");
     mount(`
       <section class="view onb">
-        ${onbTop(`#/conectar/${esc(pid)}`, 1)}
+        ${onbTop(o.intencion ? prevStep(pid, "aspira") : `#/cuentanos/${esc(pid)}`, 3)}
         <h1 class="title">¿A qué perfil aspiras?</h1>
-        <p class="sub">Lo que te gustaría ser en uno o dos años. Buscamos gente que ya hizo ese camino.</p>
+        <p class="sub">${roles.length ? "Los primeros salen de lo que nos contaste. Elige uno o escríbelo." : "Lo que te gustaría ser en uno o dos años. Buscamos gente que ya hizo ese camino."}</p>
         <label class="sr" for="aim">Escribe el perfil al que aspiras</label>
         <div class="search-box aim-box"><input id="aim" type="text" autocomplete="off" placeholder="Escríbelo a tu manera" value="${esc(sugg.includes(o.aspira) ? "" : o.aspira)}"></div>
         ${sugg.length ? `<div class="chips aim-pills" id="aims">${sugg.map((s) => `<button class="chip" type="button" data-v="${esc(s)}" aria-pressed="${s === o.aspira}">${esc(s)}</button>`).join("")}</div>` : ""}
@@ -536,12 +732,12 @@
       $$("#aims .chip").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); sync();
     }));
     input.addEventListener("input", () => {
-      o.aspira = input.value || ($("#aims .chip[aria-pressed=true]") || {}).dataset?.v || "";
+      o.aspira = input.value || ($("#aims .chip[aria-pressed=true]") || {}).dataset?.v || ""; o.aspiraMano = !!input.value;
       if (input.value) $$("#aims .chip").forEach((x) => x.setAttribute("aria-pressed", "false"));
       sync();
     });
     sync();
-    next.addEventListener("click", () => go(`#/busca/${pid}`));
+    next.addEventListener("click", () => go(nextStep(pid, "aspira")));
   }
 
   const choice = (k, t, d, on, sug, ic) => `
@@ -555,22 +751,33 @@
   function viewGoal(pid) {
     const f = feedOf(pid);
     if (!f) return redirect("#/entrar");
-    const o = onb(pid), sug = suggestGoal(pid);
+    const o = onb(pid), told = !!(o.intencion && o.intencion.busca.length), sug = told ? "" : suggestGoal(pid);
     // several goals can be picked; o.busca keeps the first one for the screens that name a single goal
     if (!Array.isArray(o.buscas)) o.buscas = [o.busca || sug];
     const syncGoals = () => { o.busca = o.buscas[0] || ""; };
     syncGoals();
     mount(`
       <section class="view onb">
-        ${onbTop(`#/aspira/${esc(pid)}`, 2)}
+        ${onbTop(o.intencion ? prevStep(pid, "busca") : `#/aspira/${esc(pid)}`, 3)}
         <h1 class="title">¿Qué buscas?</h1>
-        <p class="sub">Te marcamos lo que encaja con tu perfil. Puedes elegir más de una.</p>
+        <p class="sub">${told ? "Lo hemos marcado por lo que nos contaste. Cambia lo que quieras." : "Te marcamos lo que encaja con tu perfil. Puedes elegir más de una."}</p>
         <div class="picks tiles" id="picks">${GOALS.filter(([k]) => k !== "otro").map(([k, t, d]) => choice(k, t, d, o.buscas.includes(k), k === sug, GOAL_ICON[k])).join("")}</div>
         <div class="search-box other${(o.otro || "").trim() ? " on" : ""}" id="otherBox"><input id="other" type="text" autocomplete="off" aria-label="Otra cosa que buscas" placeholder="Otro: cuéntanos qué buscas" value="${esc(o.otro || "")}"><span class="pick-c" aria-hidden="true">${CHECK}</span></div>
-        <div class="actions one onb-act"><button class="key primary block" type="button" id="goalNext" data-go="#/como/${esc(pid)}">Seguir</button></div>
+        <div class="actions one onb-act"><button class="key primary block" type="button" id="goalNext">Seguir</button></div>
       </section>`, "connect");
     const next = $("#goalNext");
     next.disabled = !o.buscas.length;
+    // "Otro" goes back to Claude too, in the background: the tiles you picked stay as you left them
+    next.addEventListener("click", () => {
+      const other = (o.otro || "").trim(), to = nextStep(pid, "busca");
+      if (other && other !== o.otroLeido) {
+        o.otroLeido = other;
+        const picked = o.buscas.slice(), dest = to;
+        readIntent(pid, said(o, "Qué buscas (otro)", other)).then(() => { o.buscas = picked; o.busca = picked[0] || ""; sync(); }, () => {});
+        return go(dest);
+      }
+      go(to);
+    });
     $$("#picks .pick").forEach((b) => b.addEventListener("click", () => {
       const k = b.dataset.k, on = !o.buscas.includes(k);
       o.buscas = on ? o.buscas.concat(k) : o.buscas.filter((x) => x !== k);
@@ -597,7 +804,7 @@
     if (!o.como) o.como = ["cafe", "mensajes"];
     mount(`
       <section class="view onb">
-        ${onbTop(`#/busca/${esc(pid)}`, 3)}
+        ${onbTop(o.intencion ? prevStep(pid, "como") : `#/busca/${esc(pid)}`, 3)}
         <h1 class="title">¿Cómo te gusta conectar?</h1>
         <p class="sub">Elige una o varias. Así te proponemos el primer paso que más te va.</p>
         <div class="picks tiles stacked" id="picks">${WAYS.map(([k, t, d]) => choice(k, t, d, o.como.includes(k), false, WAY_ICON[k])).join("")}</div>
@@ -611,7 +818,7 @@
       b.setAttribute("aria-pressed", String(o.como.includes(k))); sync();
     }));
     sync();
-    next.addEventListener("click", () => go(`#/generando/${pid}`));
+    next.addEventListener("click", () => go(nextStep(pid, "como")));
   }
 
   // the first card: from the deck that fits what you look for and how you like to connect
@@ -960,15 +1167,17 @@
     if (!f) return redirect("#/entrar");
     const isCompany = pid === "EMPRESA";
     const o = onb(pid);
+    o.hecho = true;
     const x = (GOALS.find((g) => g[0] === o.busca) || GOALS[3])[3];
     const steps = isCompany
       ? ["Conectando con Claude", "Leyendo las búsquedas", "Mirando perfiles del reto", "Viendo cómo prefiere cada uno que le escriban"]
-      : ["Leyendo tus respuestas", ...(o.cv ? ["Leyendo tu CV"] : []),
+      : [o.intencion ? "Leyendo lo que nos contaste" : "Leyendo tus respuestas", ...(o.cv ? ["Leyendo tu CV"] : []),
          o.aspira ? `Buscando gente que ya llegó a ${o.aspira}` : "Sacando tus intereses",
-         `Buscando tu siguiente ${x}`, "Viendo quién te puede presentar",
+         o.intencion && o.intencion.a_quien ? `Tu agente busca ${o.intencion.a_quien}` : `Buscando tu siguiente ${x}`, "Viendo quién te puede presentar",
          ...((o.como || []).includes("eventos") ? ["Cruzando eventos de Luma"] : [])];
+    if (!isCompany && o.intencion && !(o.gente || []).length) findPeople(pid);
     loader(isCompany ? "Estamos preparando tu búsqueda" : "Pensando…", steps,
-      isCompany ? `#/feed/${pid}/${Object.keys(f.barajas)[0]}` : `#/primero/${pid}`);
+      isCompany ? `#/feed/${pid}/${Object.keys(f.barajas)[0]}` : o.intencion ? `#/inicio/${pid}` : `#/primero/${pid}`);
   }
 
   // ---------- 04 · feed ----------
@@ -1090,7 +1299,7 @@
     const facts = factsFor(card), social = socialRows(p);
     const url = photoOf(p.id, 720), stock = !FOTOS[p.id] && !!url;
     const act = actionFor(pid, deck, card, true);
-    const back = () => (state.hops > 1 ? history.back() : redirect(`#/feed/${pid}/${deck}`));
+    const back = () => goBack(`#/feed/${pid}/${deck}`);
     mount(`
       <section class="view ficha">
         <div class="ficha-top"><button class="back" type="button" id="back" aria-label="Volver">${icon.back}</button></div>
@@ -1680,23 +1889,98 @@
       ? `<ul class="rows">${sent.map((m) => `<li><div class="row static"><span class="row-ic">${lu(SENT_ICON[m.kind] || "send", 18)}</span><span class="row-t"><b>${esc(SENT_TITLE[m.kind] || "")} ${esc(m.kind === "evento" ? m.name : first(m.name))}</b><span>${esc(m.sub)} · ${esc(m.at)}</span></span><span class="row-st">${m.kind === "evento" ? "Apuntado" : "Esperando"}</span></div></li>`).join("")}</ul>`
       : `<p class="home-empty">Cuando escribas a alguien o te apuntes a un evento, lo verás aquí con su estado.</p>`);
     const evFirst = (o.como || [])[0] === "eventos";
+    const it = o.intencion, gente = (o.gente || []).filter((g) => !g.estado), g0 = gente[0];
+    const nReq = window.ReiNetMatch.pending ? window.ReiNetMatch.pending() : 0;
+    const goalSec = it ? sec("Gente para tu objetivo", o.buscando && !g0
+      ? `<div class="next-card"><p class="label vivo-wait"><i class="vivo-spin"></i>Tu agente está buscando ${esc(it.a_quien || "gente para ti")}…</p></div>`
+      : g0 ? `<div class="next-card match-one" id="g0">
+          <p class="label">${lu("sparkles", 14)} Tu agente buscó ${esc(o.buscadoCon || it.a_quien || "")} · ${gente.length} por ver</p>
+          <div class="next-who static">${face("F-" + g0.url, g0.nombre, "avatar")}<span class="row-t"><b>${esc(g0.nombre)}</b><span>${esc(g0.titular)}</span></span></div>
+          <p class="body g-why">${esc(g0.motivo)}</p>
+          <p><a class="linkish" href="${esc(g0.url)}" target="_blank" rel="noopener">Ver su LinkedIn</a></p>
+          <div class="actions-in pair"><button class="key block" type="button" id="gPass">Pasar</button><button class="key primary block" type="button" id="gMatch">Match</button></div>
+          <div id="gWhy"></div>
+        </div>`
+      : `<div class="next-card"><p class="body"><b>${esc(it.pregunta && it.pregunta.texto || "¿A quién te gustaría conocer?")}</b></p>
+          <p class="label">${(o.gente || []).length ? "Ya has visto a todos. " : "Tu agente no ha encontrado a nadie claro todavía. "}Cuéntale más y vuelve a buscar.</p>
+          <div class="chips" id="gOpts">${((it.pregunta && it.pregunta.opciones) || []).map((v) => `<button class="chip" type="button" data-v="${esc(v)}">${esc(v)}</button>`).join("")}</div>
+          <input class="tell-line" id="gMore" type="text" autocomplete="off" placeholder="Por ejemplo: CTOs de startups de logística">
+          <div class="actions-in"><button class="key primary block" type="button" id="gAgain">Buscar de nuevo</button></div></div>`) : "";
+    const meSec = it ? sec("Tú en ReiNet", `<ul class="rows">
+        <li><button class="row" type="button" data-go="#/solicitudes/${esc(pid)}"><span class="row-ic">${lu("inbox", 18)}</span><span class="row-t"><b>Tus solicitudes${nReq ? ` · ${nReq} nuevas` : ""}</b><span>Matches enviados y quién quiere conocerte</span></span></button></li>
+        <li><button class="row" type="button" data-go="#/entendido/${esc(pid)}"><span class="row-ic">${lu("sparkles", 18)}</span><span class="row-t"><b>Lo que buscas</b><span>${esc(it.objetivo || it.entiendo)}</span></span></button></li>
+        <li><button class="row" type="button" id="askMore"><span class="row-ic">${lu("message-circle", 18)}</span><span class="row-t"><b>Pide a tu agente que busque más</b><span>Habla con él y lanza la ronda de agentes</span></span></button></li>
+      </ul>`) : "";
     mount(`
       <section class="view home">
         ${appTop(pid, "Inicio")}
         <p class="home-hi">Hola, ${esc(first(q.nombre))}. Esto es lo que tienes hoy.</p>
-        ${nx ? sec("Tu siguiente paso", `<div class="next-card">
+        <button class="ask-row" type="button" data-go="#/chat/${esc(pid)}"><span>Pregunta a tu agente…</span><i>${lu("sparkles", 18)}</i></button>
+        ${goalSec}
+        ${it ? "" : nx ? sec("Tu siguiente paso", `<div class="next-card">
             <button class="next-who" type="button" data-deck="${nx.d}" data-i="${nx.i}">${face(nx.c.persona.id, nx.c.persona.nombre, "avatar")}<span class="row-t"><b>${esc(nx.c.persona.nombre)}</b><span>${esc(why(nx.c))}</span></span></button>
             <button class="key primary block" type="button" id="homeAct">${esc(act.label)}</button>
           </div>`) : ""}
         ${evFirst ? eventsSec + peopleSec : peopleSec + eventsSec}
+        ${meSec}
         ${sentSec}
         ${navHtml(pid, "home", decks, label)}
       </section>`, "done");
     // a row opens its deck at that card
     $$("[data-deck]", app).forEach((b) => b.addEventListener("click", () => { state.idx[`${pid}/${b.dataset.deck}`] = +b.dataset.i; go(`#/feed/${pid}/${b.dataset.deck}`); }));
+    if (it) wireGoal(pid);
     const ha = $("#homeAct");
     if (ha) ha.addEventListener("click", () => runAction(pid, nx.d, nx.c, act, () => { state.idx[`${pid}/${nx.d}`] = nx.i + 1; if (app.contains(ha)) viewHome(pid); }));
     setTimeout(() => navIntro(pid, decks, label), 650);
+  }
+
+  // Match sends the double-yes request (ReiNetMatch.ask, as the finalists deck does); Pasar asks what does not fit,
+  // and that answer goes back to Claude, which changes who to look for, and the agent searches again.
+  function wireGoal(pid) {
+    const o = onb(pid), it = o.intencion, g0 = (o.gente || []).find((g) => !g.estado);
+    const again = (text) => {
+      const done = () => { if (location.hash.startsWith(`#/inicio/${pid}`)) viewHome(pid); };
+      const run = text ? readIntent(pid, said(o, "Lo que no encajaba o a quién buscar", text)).catch(() => {}) : Promise.resolve();
+      run.then(() => { const p = findPeople(pid); done(); return p; }).then(done);
+    };
+    if (o.buscando && searching[pid]) searching[pid].then(() => { if (location.hash.startsWith(`#/inicio/${pid}`)) viewHome(pid); });
+    if (g0) {
+      $("#gMatch").addEventListener("click", async (e) => {
+        e.target.disabled = true; vibrate(10);
+        const r = await window.ReiNetMatch.ask({ pid, ref: g0.url, nombre: g0.nombre, url: g0.url, motivo: g0.motivo });
+        if (!r || !r.ok) { e.target.disabled = false; return toast("No se pudo enviar", (r && r.error) || "Prueba otra vez", "alert-triangle"); }
+        g0.estado = "match"; sync();
+        toast("Match enviado", `Si ${first(g0.nombre)} dice que sí, tenéis doble sí y os ponemos en contacto`, "check");
+        viewHome(pid);
+      });
+      $("#gPass").addEventListener("click", () => {
+        $("#gWhy").innerHTML = `<p class="body mt-4"><b>¿Qué no encaja?</b> Tu agente lo tiene en cuenta para buscar mejor.</p>
+          <div class="chips" id="whyOpts">${["Otro sector", "No es quien decide", "Empresa demasiado grande", "No busco este perfil"].map((v) => `<button class="chip" type="button" data-v="${esc(v)}">${esc(v)}</button>`).join("")}</div>
+          <input class="tell-line" id="whyText" type="text" autocomplete="off" placeholder="O dilo a tu manera">
+          <div class="actions-in pair"><button class="key block" type="button" id="whySkip">Solo pasar</button><button class="key primary block" type="button" id="whyGo">Buscar mejor</button></div>`;
+        let why = "";
+        $$("#whyOpts .chip").forEach((b) => b.addEventListener("click", () => { why = b.dataset.v; $$("#whyOpts .chip").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); }));
+        $("#whySkip").addEventListener("click", () => { g0.estado = "pasado"; sync(); viewHome(pid); });
+        $("#whyGo").addEventListener("click", (e) => {
+          const text = [why, $("#whyText").value.trim()].filter(Boolean).join(". ");
+          g0.estado = "pasado";
+          if (!text) { sync(); return viewHome(pid); }
+          thinking(e.target, "Claude está ajustando la búsqueda…");
+          o.gente = o.gente.filter((g) => g.estado === "match" || g === g0);
+          again(`Descarté a ${g0.nombre} (${g0.titular}) porque: ${text}`);
+        });
+      });
+    } else if ($("#gAgain")) {
+      let pick = "";
+      $$("#gOpts .chip").forEach((b) => b.addEventListener("click", () => { pick = b.dataset.v; $$("#gOpts .chip").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); }));
+      $("#gAgain").addEventListener("click", (e) => {
+        const text = [pick, $("#gMore").value.trim()].filter(Boolean).join(". ");
+        thinking(e.target, text ? "Claude está ajustando la búsqueda…" : "Buscando…");
+        again(text ? `${(it.pregunta && it.pregunta.texto) || "A quién buscar"}: ${text}` : "");
+      });
+    }
+    const am = $("#askMore");
+    if (am) am.addEventListener("click", () => { sessionStorage.setItem("reinet:chat-ask", `Busca ${it.a_quien || "gente para lo que busco"} y pregunta a sus agentes si encaja`); go(`#/chat/${pid}`); });
   }
 
   // ---------- settings ----------
@@ -1727,9 +2011,11 @@
           ${MORE_TOOLS.concat(EXTRA_TOOLS).map(toolRow).join("")}
         </div></section>
         ${pid === "EMPRESA" ? "" : `<section class="set-sec"><h2 class="sec-t">Lo que buscas</h2><div class="set-card">
+          ${pref("Lo que hemos entendido de ti", o.intencion && o.intencion.objetivo, o.intencion ? `#/entendido/${esc(pid)}` : `#/cuentanos/${esc(pid)}`)}
           ${pref("Perfil al que aspiras", o.aspira, `#/aspira/${esc(pid)}`)}
           ${pref("Qué buscas", goalNames, `#/busca/${esc(pid)}`)}
           ${pref("Cómo te gusta conectar", wayNames, `#/como/${esc(pid)}`)}
+          ${pref("Por dónde te escriben", (() => { const c = (DB.account() || {}).contact || {}; return c.canal ? `${{ linkedin: "LinkedIn", email: "Correo", telefono: "Teléfono", whatsapp: "WhatsApp" }[c.canal] || c.canal} · ${c.valor}` : ""; })(), `#/contacto/${esc(pid)}`)}
         </div></section>`}
         <section class="set-sec"><h2 class="sec-t">Avisos</h2><div class="set-card">
           <label class="set-row"><span class="set-t"><b>Cuando alguien conteste</b><span>Te avisamos en el móvil</span></span><input class="switch" type="checkbox" id="notify" ${o.notify === false ? "" : "checked"}></label>
@@ -1748,6 +2034,7 @@
     });
     $("#notify").addEventListener("change", (e) => (o.notify = e.target.checked));
     $("#resetDemo").addEventListener("click", resetDemo);
+    if (pid !== "EMPRESA") window.ReiNetChat.settings(chatKit(), pid, $("#setTools"));
   }
 
   // ---------- mini onboarding: coach marks, each shown once ----------
@@ -1798,15 +2085,22 @@
       const t = steps[i], el = $(t.sel, app);
       if (!el) return done();
       const r = el.getBoundingClientRect(), ph = phone.getBoundingClientRect(), pad = 8;
-      const above = r.top + r.height / 2 > innerHeight / 2;
-      const place = above ? `bottom:${Math.round(innerHeight - r.top + pad + 12)}px` : `top:${Math.round(r.bottom + pad + 12)}px`;
       wrap.innerHTML = `
         <div class="coach-hole" style="left:${r.left - pad}px;top:${r.top - pad}px;width:${r.width + pad * 2}px;height:${r.height + pad * 2}px;border-radius:${t.radius}px"></div>
-        <div class="coach-tip" style="${place};left:${Math.round(ph.left + 16)}px;width:${Math.round(ph.width - 32)}px">
+        <div class="coach-tip" style="visibility:hidden;top:0;left:${Math.round(ph.left + 16)}px;width:${Math.round(ph.width - 32)}px">
           ${t.hand ? `<span class="coach-hand">${lu("hand", 26)}</span>` : ""}
           <b>${esc(t.title)}</b><p>${esc(t.text)}</p>
           <div class="coach-foot"><span class="coach-n">${i + 1} de ${steps.length}</span><button class="key sm dark" type="button" id="coachNext">${i < steps.length - 1 ? "Siguiente" : "Entendido"}</button></div>
         </div>`;
+      // The tip goes where it fits whole: below or above the element, the roomier side first; if neither
+      // fits (a card that fills the screen), inside the element's lower edge, never past the screen.
+      const tip = $(".coach-tip", wrap), h = tip.offsetHeight, gap = pad + 12, edge = 12;
+      const below = innerHeight - r.bottom - gap - edge, above = r.top - gap - edge;
+      const order = above > below ? ["above", "below"] : ["below", "above"];
+      const side = order.find((k) => (k === "above" ? above : below) >= h);
+      let top = side === "above" ? r.top - gap - h : side === "below" ? r.bottom + gap : Math.min(r.bottom, innerHeight) - h - 16;
+      top = Math.max(edge, Math.min(top, innerHeight - h - edge));
+      tip.style.top = `${Math.round(top)}px`; tip.style.visibility = "";
       const nb = $("#coachNext", wrap);
       nb.focus({ preventScroll: true });
       nb.addEventListener("click", () => { markTip(t.k); i++; if (i < steps.length) show(); else done(); });
@@ -1814,33 +2108,46 @@
     requestAnimationFrame(show);
   }
 
+  // ---------- chat with your agent (chat.js draws it; these are the helpers it borrows) ----------
+  const chatKit = () => ({ $, $$, esc, lu, first, mount, go, redirect, back: goBack, toast, vibrate, sheet, closeSheet, session, feedOf, bindProfile, onb, DB, loadGoogle, GOOGLE_CLIENT_ID, GOALS, WAYS, swipe });
+
   // ---------- router ----------
   document.addEventListener("click", (e) => {
     const g = e.target.closest("[data-go]");
-    if (g) { e.preventDefault(); go(g.dataset.go); }
+    if (!g) return;
+    e.preventDefault();
+    if (g.classList.contains("back") || g.hasAttribute("data-back")) goBack(g.dataset.go);
+    else go(g.dataset.go);
   });
   function route() {
+    stamp();
     closeSheet(true);
     const c0 = $(".coach"); if (c0) { c0.remove(); app.inert = false; }
     const [, view, a, b, c] = location.hash.split("/");
-    state.hops = (state.hops || 0) + 1;
     // Nothing in the app opens without a signed-in account. Only the splash and the sign-in screen are public.
     if (view && view !== "acceso" && view !== "salir" && !session()) {
       sessionStorage.setItem(WANTED, location.hash);
       return redirect("#/acceso");
     }
-    if (view === "acceso") return session() ? redirect(session().pid && feedOf(session().pid) ? `#/inicio/${session().pid}` : "#/entrar") : viewLogin();
+    if (view === "acceso") return session() ? redirect(onboarded(session().pid) ? `#/inicio/${session().pid}` : "#/entrar") : viewLogin();
     if (view === "salir") { signOut(); return redirect("#/acceso"); }
     if (view === "entrar") return viewStart();
     if (view === "leyendo") { bindProfile(a); return viewReading(a); }
     if (view === "herramientas") return viewTools(a);
     if (view === "conectar") return viewSummary(a);
+    if (view === "cuentanos") return viewTell(a);
+    if (view === "entendido") return viewUnderstood(a);
     if (view === "aspira") return viewAim(a);
     if (view === "busca") return viewGoal(a);
     if (view === "como") return viewWays(a);
     if (view === "primero") return viewFirst(a);
     if (view === "inicio") return viewHome(a);
     if (view === "ajustes") return viewSettings(a);
+    if (view === "contacto") return window.ReiNetMatch.viewContact(chatKit(), a, b === "onb" ? () => go(`#/generando/${a}`) : null);
+    if (view === "solicitudes") return window.ReiNetMatch.viewRequests(chatKit(), a);
+    if (view === "chat") return window.ReiNetChat.view(chatKit(), a);
+    if (view === "finalistas") return window.ReiNetChat.finalists(chatKit(), decodeURIComponent(a || ""), b);
+    if (view === "vivo") { const sel = b ? decodeURIComponent(b) : null, room = /^S-/.test(sel || ""); return window.ReiNetVivo.view(chatKit(), decodeURIComponent(a || ""), room ? null : sel, false, null, room ? sel : null); }
     if (view === "ficha") return viewProfile(a, b, c);
     if (view === "generando") return viewGenerating(a);
     if (view === "feed") return viewFeed(a, b);
@@ -1853,12 +2160,25 @@
   reset.className = "reset"; reset.type = "button"; reset.setAttribute("aria-label", "Reiniciar la demo");
   reset.innerHTML = `${lu("rotate-ccw", 16)}<span>Reiniciar</span>`;
   function resetDemo() {
-    Object.keys(localStorage).filter((k) => k.startsWith("reinet")).forEach((k) => localStorage.removeItem(k));
-    history.replaceState(null, "", location.pathname);
-    location.reload();
+    clearInterval(syncT);
+    DB.reset().finally(() => {
+      Object.keys(localStorage).filter((k) => k.startsWith("reinet")).forEach((k) => localStorage.removeItem(k));
+      history.replaceState(null, "", location.pathname);
+      location.reload();
+    });
   }
   reset.addEventListener("click", resetDemo);
   document.body.appendChild(reset);
   window.addEventListener("hashchange", route);
-  route();
+  // Start: the account comes from the database. A session this browser remembers but Supabase does not know
+  // is from before the database: with a Google email it signs in again, without one it becomes anonymous.
+  const syncT = setInterval(sync, 1500);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) sync(); });
+  DB.ready.then((snap) => {
+    const old = session();
+    if (!restore(snap) && old) {
+      if (old.email) localStorage.removeItem(SES);
+      else DB.anonymous(old.name).then(() => { if (old.pid) DB.bind(old.pid); });
+    }
+  }).then(() => window.ReiNetVivo.restore(session())).finally(route);
 })();

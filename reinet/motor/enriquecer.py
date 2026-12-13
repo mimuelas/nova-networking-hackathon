@@ -11,6 +11,7 @@ Y para una marca: sus anuncios activos en la biblioteca de anuncios de Meta (Api
 
 Todo bajo demanda y sin guardar. La respuesta dice qué proveedores se probaron y cuál contestó. Sin email ni teléfono.
 """
+import datetime
 import json
 import os
 import re
@@ -18,17 +19,32 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+import concurrent.futures
+import threading
+import time
+
 import fuera
+import medir
 from social import analizar_textos
 
 fuera.PROVEEDORES.update({
     "unipile": ("UNIPILE_API_KEY", "LinkedIn experience and posts, through your own connected account"),
 })
 MAX_POSTS = 8
+_CUENTA = []
+_CACHE = {}      # slug → (cuándo, respuesta). Solo en memoria: se pierde al parar el proceso, nada va a disco
+CACHE_TTL = 1800
+HILOS_LINKEDIN = 3  # lecturas a la vez con la cuenta del usuario: pocas, para no parecer un robot
+MAX_LINKEDIN = int(os.environ.get("REINET_MAX_LINKEDIN") or 40)  # perfiles leídos por arranque del servidor
+_LEIDOS = {"n": 0}
+_CANDADO = threading.Lock()
+_COLA = threading.Semaphore(HILOS_LINKEDIN)
 
 
 def _slug(url):
-    m = re.search(r"linkedin\.com/in/([^/?#]+)", url or "")
+    u = urllib.parse.urlparse(url if "://" in (url or "") else "https://" + (url or ""))
+    host = (u.hostname or "").lower()
+    m = re.match(r"/in/([^/?#]+)", u.path or "") if u.scheme in ("http", "https") and (host == "linkedin.com" or host.endswith(".linkedin.com")) else None
     if not m:
         raise ValueError("Pasa el enlace de un perfil: linkedin.com/in/…")
     return urllib.parse.unquote(m.group(1))
@@ -39,6 +55,7 @@ UNIPILE = "https://api.unipile.com/v2"
 
 
 def _unipile(path):
+    medir.llamada("unipile")
     req = urllib.request.Request(UNIPILE + path, headers={"X-API-KEY": os.environ["UNIPILE_API_KEY"], "accept": "application/json",
                                                           "User-Agent": "reinet/0.1"})
     try:
@@ -53,10 +70,13 @@ def _unipile(path):
 def _cuenta():
     if os.environ.get("UNIPILE_ACCOUNT_ID"):
         return os.environ["UNIPILE_ACCOUNT_ID"]
+    if _CUENTA:
+        return _CUENTA[0]  # en memoria, para no preguntarlo en cada perfil
     cuentas = _unipile("/accounts").get("data") or []
     li = next((c for c in cuentas if "linkedin" in json.dumps(c).lower()), None)
     if not li:
         raise ValueError("no LinkedIn account is connected in Unipile yet (dashboard → Accounts → connect LinkedIn)")
+    _CUENTA.append(li["id"])
     return li["id"]
 
 
@@ -64,35 +84,100 @@ def _f(d, *claves):
     return next((d[c] for c in claves if d.get(c)), None)
 
 
-def por_unipile(url):
-    """Experiencia, estudios y posts con la cuenta de LinkedIn del usuario. Rutas de la documentación v2; los nombres de
-    los campos de la respuesta se leen con tolerancia porque no se ha visto una respuesta real (no hay cuenta conectada)."""
+def _dias(iso):
+    try:
+        t = datetime.datetime.fromisoformat(str(iso).replace("Z", "+00:00"))
+        return max(0, (datetime.datetime.now(datetime.timezone.utc) - t).days)
+    except ValueError:
+        return None
+
+
+def _nom(x):
+    return x.get("name") if isinstance(x, dict) else x
+
+
+def _leer_unipile(url):
+    """Experiencia, estudios y posts con la cuenta de LinkedIn del usuario (API v2). Campos comprobados contra una respuesta
+    real el 12/12/2026. No se leen teléfonos ni webs personales aunque la API los devuelva."""
     cuenta = urllib.parse.quote(_cuenta())
-    p = _unipile(f"/{cuenta}/users/{urllib.parse.quote(_slug(url))}?with_sections=linkedin_*_preview")
-    nombre = _f(p, "name", "full_name") or " ".join(x for x in (p.get("first_name"), p.get("last_name")) if x)
-    exp = [{"puesto": _f(e, "position", "title"), "empresa": _f(e, "company", "company_name"), "desde": _f(e, "start", "start_date"),
-            "hasta": _f(e, "end", "end_date")} for e in (_f(p, "work_experience", "experience") or [])[:4] if isinstance(e, dict)]
-    est = [{"centro": _f(e, "school", "school_name"), "titulo": _f(e, "degree", "field_of_study")}
-           for e in (p.get("education") or [])[:3] if isinstance(e, dict)]
-    posts, uid = [], _f(p, "id", "provider_id", "user_id")
-    if uid:
-        r = _unipile(f"/{cuenta}/users/{urllib.parse.quote(str(uid))}/posts?limit={MAX_POSTS}")
-        posts = [{"texto": _f(x, "text", "content") or "", "dias": None, "cuando": _f(x, "date", "created_at", "parsed_datetime"),
-                  "fuente": "LinkedIn post", "url": _f(x, "share_url", "url")} for x in (_f(r, "data", "items") or []) if isinstance(x, dict)]
-    return {"nombre": nombre or None, "titular": p.get("headline"), "ciudad": p.get("location") if isinstance(p.get("location"), str) else None,
-            "experiencia": exp, "estudios": est, "posts": posts}
+    p = _unipile(f"/{cuenta}/users/{urllib.parse.quote(_slug(url))}?with_sections=linkedin_experience_preview&with_sections=linkedin_education_preview")
+    sp = p.get("specifics") or {}
+    exp = [{"puesto": e.get("job_title"), "empresa": _nom(e.get("company")), "desde": e.get("started_on"), "hasta": e.get("ended_on")}
+           for e in (sp.get("experience") or [])[:4] if isinstance(e, dict)]
+    est = [{"centro": _nom(e.get("school")), "titulo": e.get("degree")} for e in (sp.get("education") or [])[:3] if isinstance(e, dict)]
+    posts = []
+    if p.get("id"):
+        r = _unipile(f"/{cuenta}/users/{urllib.parse.quote(p['id'])}/posts?limit={MAX_POSTS}")
+        posts = [{"texto": x.get("text") or "", "dias": _dias(x.get("created_at")), "cuando": (x.get("created_at") or "")[:10],
+                  "fuente": "LinkedIn post", "url": (x.get("share_url") or "").split("?")[0] or None}  # sin el rastro de quién lo abrió
+                 for x in r.get("data") or [] if isinstance(x, dict) and not x.get("is_repost")]
+    return {"nombre": p.get("display_name"), "titular": p.get("description"), "ciudad": p.get("location"), "experiencia": exp, "estudios": est,
+            "seguidores": p.get("followers_count"), "posts": posts}
 
 
-# ---------- 2. Apify (posts) ----------
+# ---------- 2. Apify (perfil público y posts, sin la cuenta de LinkedIn de nadie) ----------
+APIFY_PERFIL = "harvestapi~linkedin-profile-scraper"  # perfil público sin cookies; 0,004 $ por perfil (leído el 12/12/2026)
+APIFY_POSTS = "harvestapi~linkedin-profile-posts"     # posts públicos sin cookies; 0,002 $ por post
+
+
+def _apify(actor, payload):
+    return fuera._post(f"https://api.apify.com/v2/acts/{actor}/run-sync-get-dataset-items?timeout=60", payload, os.environ["APIFY_TOKEN"], timeout=90)
+
+
+def _txt(d):
+    return d.get("text") if isinstance(d, dict) else d
+
+
+def _apify_perfil(url):
+    """Titular, ciudad, experiencia y estudios del perfil público. Campos comprobados contra una respuesta real el 12/12/2026.
+    El actor también puede devolver correos: no se piden (modo sin email) ni se leen."""
+    rows = _apify(os.environ.get("APIFY_PROFILE_ACTOR") or APIFY_PERFIL,
+                  {"profileScraperMode": "Profile details no email ($4 per 1k)", "queries": [url]})
+    r = next((x for x in rows if isinstance(x, dict) and (x.get("firstName") or x.get("headline"))), None) if isinstance(rows, list) else None
+    if not r:
+        raise ValueError("The profile actor returned nothing for that link")
+    medir._E["usd"] += medir.TARIFAS["apify_perfil"]
+    loc = r.get("location") if isinstance(r.get("location"), dict) else {}
+    fin = lambda e: None if "present" in str(_txt(e.get("endDate")) or "present").lower() else _txt(e.get("endDate"))  # noqa: E731
+    exp = [{"puesto": e.get("position"), "empresa": e.get("companyName"), "desde": _txt(e.get("startDate")), "hasta": fin(e)}
+           for e in (r.get("experience") or [])[:4] if isinstance(e, dict)]
+    est = [{"centro": e.get("schoolName"), "titulo": " ".join(x for x in (e.get("degree"), e.get("fieldOfStudy")) if x) or None}
+           for e in (r.get("education") or [])[:3] if isinstance(e, dict)]
+    foto = r.get("photo") if isinstance(r.get("photo"), str) else None
+    return {"nombre": " ".join(x for x in (r.get("firstName"), r.get("lastName")) if x) or None, "titular": r.get("headline"),
+            "ciudad": (loc.get("parsed") or {}).get("text") or loc.get("linkedinText"), "experiencia": exp, "estudios": est,
+            "seguidores": r.get("followerCount"), "acerca": (r.get("about") or "")[:600] or None, "foto": foto}
+
+
+def _apify_posts(url):
+    rows = _apify(os.environ.get("APIFY_LINKEDIN_ACTOR") or APIFY_POSTS, {"targetUrls": [url], "maxPosts": MAX_POSTS})
+    posts = []
+    for x in (rows if isinstance(rows, list) else [])[:MAX_POSTS]:
+        if not isinstance(x, dict) or not (x.get("content") or x.get("text")):
+            continue
+        pa = x.get("postedAt")
+        fecha = pa.get("date") if isinstance(pa, dict) else pa if isinstance(pa, str) else None  # el actor da {date, timestamp…}
+        posts.append({"texto": x.get("content") or x.get("text") or "", "dias": _dias(fecha) if fecha else None, "cuando": (fecha or "")[:10] or None,
+                      "fuente": "LinkedIn post", "url": (x.get("linkedinUrl") or x.get("url") or "").split("?")[0] or None})
+    medir._E["usd"] += len(posts) * medir.TARIFAS["apify_post"]
+    return posts
+
+
 def por_apify(url):
-    actor = os.environ["APIFY_LINKEDIN_ACTOR"]
-    rows = fuera._post(f"https://api.apify.com/v2/acts/{actor}/run-sync-get-dataset-items?timeout=60",
-                       {"targetUrls": [url], "maxPosts": MAX_POSTS}, os.environ["APIFY_TOKEN"], timeout=90)
-    posts = [{"texto": x.get("content") or x.get("text") or "", "dias": None, "cuando": x.get("postedAt") if isinstance(x.get("postedAt"), str) else None,
-              "fuente": "LinkedIn post", "url": x.get("linkedinUrl") or x.get("url")} for x in (rows if isinstance(rows, list) else [])[:MAX_POSTS]]
-    if not posts:
-        raise ValueError("The actor returned no posts")
-    return {"nombre": None, "titular": None, "ciudad": None, "experiencia": [], "estudios": [], "posts": posts}
+    """Perfil y posts a la vez, por el perfil público: no usa la sesión de LinkedIn de nadie. Vale con que conteste uno de los dos."""
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as ex:
+        fp, fq = ex.submit(_apify_perfil, url), ex.submit(_apify_posts, url)
+        try:
+            datos = fp.result()
+        except ValueError:
+            datos = None
+        try:
+            posts = fq.result()
+        except ValueError:
+            posts = []
+    if not datos and not posts:
+        raise ValueError("The actors returned neither a profile nor posts")
+    return dict(datos or {"nombre": None, "titular": None, "ciudad": None, "experiencia": [], "estudios": []}, posts=posts)
 
 
 # ---------- 3. Buscador ----------
@@ -105,15 +190,34 @@ def por_buscador(url):
     return {"nombre": p["nombre"], "titular": p["titular"], "ciudad": None, "experiencia": [], "estudios": [], "posts": [], "extracto": p["extracto"]}
 
 
+def por_unipile(url):
+    """Puerta única a LinkedIn: como mucho HILOS_LINKEDIN lecturas a la vez entre todas las peticiones, y un tope por
+    arranque del servidor. Pasado el tope no se lee más: la cascada sigue con lo que enseña el buscador."""
+    with _CANDADO:
+        if _LEIDOS["n"] >= MAX_LINKEDIN:
+            raise ValueError(f"LinkedIn read budget for this run is used up ({MAX_LINKEDIN}); showing search results only")
+        _LEIDOS["n"] += 1
+    with _COLA:
+        return _leer_unipile(url)
+
+
+def linkedin_restantes():
+    return max(0, MAX_LINKEDIN - _LEIDOS["n"])
+
+
 CASCADA = [("unipile", ("UNIPILE_API_KEY",), por_unipile),
-           ("apify", ("APIFY_TOKEN", "APIFY_LINKEDIN_ACTOR"), por_apify),
+           ("apify", ("APIFY_TOKEN",), por_apify),
            ("firecrawl", ("FIRECRAWL_API_KEY",), por_buscador)]
 
 
 def perfil(url, cascada=None):
     """Enriquece un perfil de fuera probando proveedores por orden. Devuelve lo encontrado y la traza de quién contestó."""
     fuera.cargar_env()
-    _slug(url)
+    clave = _slug(url).lower()
+    if cascada is None and clave in _CACHE and time.time() - _CACHE[clave][0] < CACHE_TTL:
+        medir.cache()
+        r = _CACHE[clave][1]
+        return dict(r, modo=r["modo"].replace("live", "cached", 1))
     traza, datos = [], None
     for nombre, claves, fn in cascada or CASCADA:
         faltan = [c for c in claves if not os.environ.get(c)]
@@ -131,7 +235,10 @@ def perfil(url, cascada=None):
         return dict(out, modo="not connected" if all("not connected" in t["nota"] for t in traza) else "nothing found")
     lectura = analizar_textos(datos.pop("posts"), datos.get("nombre") or "") if datos.get("posts") else {}
     datos.pop("posts", None)
-    return dict(out, modo=f"live ({traza[-1]['proveedor']})", perfil=datos, **lectura)
+    r = dict(out, modo=f"live ({traza[-1]['proveedor']})", perfil=datos, **lectura)
+    if cascada is None:
+        _CACHE[clave] = (time.time(), r)
+    return r
 
 
 # ---------- anuncios de una marca ----------
@@ -151,8 +258,9 @@ def anuncios(marca, pais="ES", limite=5, fetch=None):
     limite = max(1, min(int(limite or 5), 10))
     u = ("https://www.facebook.com/ads/library/?active_status=active&ad_type=all&media_type=all&search_type=keyword_unordered"
          f"&country={urllib.parse.quote(pais)}&q={urllib.parse.quote(marca)}")
-    out = []
-    for r in fetch(u, limite) or []:
+    out, filas = [], fetch(u, limite) or []
+    medir._E["usd"] += len(filas) * medir.TARIFAS["apify_anuncio"]
+    for r in filas:
         s = r.get("snapshot") or {}
         texto = (s.get("body") or {}).get("text") if isinstance(s.get("body"), dict) else None
         out.append({"pagina": r.get("pageName") or s.get("pageName"), "texto": (texto or "")[:280], "desde": (r.get("startDateFormatted") or "")[:10],
@@ -161,3 +269,31 @@ def anuncios(marca, pais="ES", limite=5, fetch=None):
     propias = [a for a in out if marca.lower() in (a["pagina"] or "").lower()]
     return dict(base, modo="live (apify)", anuncios=out, de_su_pagina=len(propias),
                 gancho=(f"{propias[0]['pagina']} is running ads right now, the latest since {propias[0]['desde']}" if propias else None))
+
+
+# ---------- filtro por ciudad comprobada ----------
+MAX_VERIFICAR = 6  # cada perfil leído es una visita desde el LinkedIn del usuario: tope bajo a propósito
+
+
+def en_ciudad(resultado, ciudad, leer=None):
+    """Sobre una respuesta de fuera.buscar: lee los primeros perfiles y deja solo los que LinkedIn sitúa en esa ciudad.
+    Los que no se pueden comprobar salen aparte, no se dan por buenos."""
+    c = fuera._norm(ciudad or "")
+    if not c:
+        raise ValueError("Falta la ciudad")
+    leer = leer or perfil
+    dentro, fuera_, sin, porque = [], [], [], []
+    candidatos = resultado.get("gente", [])[:MAX_VERIFICAR]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=HILOS_LINKEDIN) as ex:
+        leidos = list(ex.map(lambda g: leer(g["url"]), candidatos))
+    for g, r in zip(candidatos, leidos):
+        donde = (r.get("perfil") or {}).get("ciudad")
+        if not donde or not any(x in r["modo"] for x in ("(unipile", "(apify")):  # solo vale la ciudad que da el propio perfil
+            sin.append(g["nombre"])
+            porque.append({"nombre": g["nombre"], "motivo": "; ".join(f"{t['proveedor']}: {t['nota']}" for t in r.get("probados") or [] if not t.get("ok")) or "LinkedIn shows no location"})
+        elif c in fuera._norm(donde):
+            dentro.append(dict(g, ciudad=donde, experiencia=(r["perfil"].get("experiencia") or [])[:2], gancho=r.get("gancho")))
+        else:
+            fuera_.append({"nombre": g["nombre"], "ciudad": donde})
+    return dict(resultado, gente=dentro, ciudad_comprobada=ciudad, en_otra_ciudad=fuera_, sin_comprobar=sin, sin_comprobar_por=porque,
+                nota_ciudad=f"Checked {len(dentro) + len(fuera_) + len(sin)} profiles (cap {MAX_VERIFICAR}) against their LinkedIn location.")
