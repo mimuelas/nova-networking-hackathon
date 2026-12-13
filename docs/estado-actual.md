@@ -94,6 +94,8 @@ Actualizado el 13/12/2026 a las 01:05.
 
 - 13/12, 11:35: **chat del móvil arreglado** (sesión `hackathon · chat y flujos de pago`, fallo visto por Miguel en su móvil): la pantalla del chat crecía con la conversación (`flex: 1` de `.view` anulaba su `height: 100dvh`), la lista no tenía nada que desplazar y, con `overscroll-behavior: contain`, el dedo tampoco movía la página: la tarjeta del embudo quedaba cortada, sin poder bajar a los candidatos ni a «Ver finalistas». `.view.chat` pasa a `flex: none` (`app.css`). Comprobado a 390×800 con un embudo de 13 agentes: la vista mide una pantalla, la lista hace scroll, las filas se despliegan y «Ver finalistas» abre el mazo.
 
+- 13/12, 11:55: **flujos de quien paga** (misma sesión): probados en producción desde el chat (sesión anónima, 390 px) founder que busca inversores, recruiter de Karumi que busca un Forward Deployed Engineer y Alex buscando CTO. Fallaba: el agente elegía el modo «app» para el CTO y el FDE (6-7 agentes, todos de ReiNet, sin las listas de Nova) y entraban como finalistas personas con «quizá» (en el CTO, los 5, entre ellos un divulgador y un inversor; en el FDE, alguien que ya trabaja en Karumi). Ahora (`api/_agent.js`): contratar, socio e inversión van siempre en «fuera» (el motor lo fuerza; primero hasta 6 usuarios de ReiNet, luego Nova y la web) y los finalistas son solo quienes dicen sí; si nadie dice sí, hasta 3 «quizá», con la tarjeta diciéndolo.
+
 ## Pendiente
 
 - Prototipo: afinar al coordinador y a los representantes con peticiones de prueba; calcular de antemano con Claude lo que busca y ofrece cada persona de la sala y sus tres personas; búsqueda de Nova Recruiter en la demo; evaluación pequeña; botón de borrar el perfil (necesita guardar algo en servidor).
