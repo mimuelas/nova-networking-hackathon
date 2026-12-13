@@ -882,7 +882,7 @@
         <p class="first-count num" id="firstCount" aria-live="polite"></p>
         <div class="first-act">
           <div class="actions first-btns" id="acts"></div>
-          <button class="linkish first-more" type="button" data-go="#/inicio/${esc(pid)}">Saltar por ahora</button>
+          <button class="key quiet first-more" type="button" data-go="#/inicio/${esc(pid)}">Saltar por ahora</button>
         </div>
       </section>`, "done");
     renderFirst(pid, cards);
