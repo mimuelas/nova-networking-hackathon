@@ -902,7 +902,7 @@ h1[tabindex="-1"]:focus, .sheet:focus { outline: none; }
 .gsi-over { position: absolute; inset: 0; overflow: hidden; border-radius: 50%; opacity: 0; pointer-events: none; }
 .gsi-over.on { opacity: 0.01; pointer-events: auto; }
 .gsi-over > div, .gsi-over iframe { width: 100% !important; height: 100% !important; margin: 0 !important; }
-.start .social + .foot { margin-top: var(--sp-5); }
+/* the privacy note under the social keys sits at the bottom of the screen (margin-top: auto from .start .foot.note) */
 
 /* ---------- in-app header: module name and the settings key ---------- */
 .app-top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding-top: var(--sp-5); }
