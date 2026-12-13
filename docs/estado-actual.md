@@ -1,6 +1,6 @@
 # Estado actual
 
-Actualizado el 13/12/2026 a las 15:00.
+Actualizado el 13/12/2026 a las 15:10.
 
 ## Dónde estamos
 
@@ -125,6 +125,7 @@ Actualizado el 13/12/2026 a las 15:00.
 - 13/12, 15:00: diapositiva 1 · Problem del pitch (`docs/pitch/alex/`), pedido por Angels: debajo del QR, en la misma tarjeta blanca, «And you, / what do you need?» (el QR baja a 320 px para que quepa).
 - 13/12, 15:05: cierre del pitch (`docs/pitch/alex/`), pedido por Angels: el QR queda centrado en su tarjeta blanca (estaba pegado a la izquierda y arriba); el blanco de arriba iguala al de los lados.
 - 13/12, 15:00: diapositiva de negocio del pitch (`docs/pitch/alex/`) con precios, pedido por Angels tras repasarla contra el dossier del jurado: fundadores y freelancers 19 € al mes (más límite, o pago por match extra), recruiters 99 € al mes por puesto, y debajo de cada uno quién pagaría según el kit (12 de 14 fundadores, 21 de 41 autónomos, 18 de 32 de los que contratan; nota: respuestas simuladas). En `FUENTES.md`, el guion recupera el por qué ahora, el coste por match y cómo se llega a la gente, y hay respuestas preparadas para Ramón (LinkedIn y Gravity), Eduardo (AI Act; pendiente de comprobar con Miguel que el recruiter no ve un ranking) y Cristian (coste). Republicada en https://claude.ai/artifact/DEYYo7E5fQQoXrMxZFhmFk.
+- 13/12, 15:10: diapositiva 1 · Problem del pitch (`docs/pitch/alex/`), pedido por Angels: «And you, what do you need?» bajo el QR, más minimalista: una sola línea, gris, 26 px y peso normal (antes negrita en dos líneas).
 
 ## Pendiente
 
