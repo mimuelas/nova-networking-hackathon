@@ -37,8 +37,8 @@ Cada pulsación de → hace aparecer lo siguiente.
 
 **3 · Product** (0:45)
 - Paso 0, **la animación del logo** en fondo negro (los dos aros entran desde los lados, sale el punto naranja con una onda, luego «ReiNet» y la frase). Espera unos 4 segundos sin hablar. Después: *"Don't write to strangers. Ask their agent."*
-- Paso 1, el QR: *"Scan it now. Look yourself up by name."*
-- Paso 2, Alex escribe su petición, letra a letra.
+- Paso 1, el móvil con el QR en la pantalla: *"Scan it now. Look yourself up by name."*
+- Paso 2, Alex escribe su petición, letra a letra; el mensaje se monta sobre el móvil.
 - Paso 3, los 30 puntos: cuentan hasta 30, se apagan 28 y quedan 2 en naranja. *"His agent checked 30 profiles. The code decides who fits. Two fit, and both said yes."* (en pantalla, «30 profiles checked»: el dossier del jurado pide no vender «agents talking to agents»)
 - Paso 4: *"Match, double yes, and a button to their channel. Let me show you."* Aquí se pasa a la app (demo de 1:30 a 4:00, según `docs/guion.md` §5).
 
