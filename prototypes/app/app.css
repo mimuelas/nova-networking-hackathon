@@ -1458,5 +1458,23 @@ h1[tabindex="-1"]:focus, .sheet:focus { outline: none; }
 .next-card .tell-line + .actions-in { margin-top: var(--sp-3); }
 
 /* ---------- language: «English / Español» on the start screen and the Idioma row in Settings (i18n.js) ---------- */
-.lang-swap { padding: 0; border: 0; background: none; font: inherit; font-weight: 500; color: inherit; cursor: pointer; }
+/* the globe key: top right of the start screen, quiet (grey, no border), the current language next to it */
+.view.start { position: relative; }
+.lang-key {
+  position: absolute; z-index: 3; top: calc(var(--sp-3) + env(safe-area-inset-top)); right: calc(var(--pad) - 10px);
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px;
+  border: 0; border-radius: var(--r-pill); background: none; color: var(--grey); font: inherit; font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.02em; cursor: pointer;
+}
+.lang-key svg { width: 20px; height: 20px; }
+@media (hover: hover) { .lang-key:hover { color: var(--ink); } }
+.lang-key:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+.lang-opts { display: grid; gap: var(--sp-2); margin-top: var(--sp-4); }
+.lang-opt {
+  display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0 var(--sp-4);
+  border: 1.5px solid var(--line); border-radius: var(--r-md); background: var(--surface); color: var(--ink); font: inherit; font-size: var(--fs-md); font-weight: 600; text-align: left; cursor: pointer;
+}
+.lang-opt[aria-pressed="true"] { border-color: var(--orange); }
+.lang-opt svg { width: 18px; height: 18px; color: var(--orange); }
+/* on this computer the reset key also shows: on the start screen it moves to the left corner, the globe has the right */
+@media (max-width: 559px) { body:has(.view.start) .reset { right: auto; left: 12px; } }
 .lang-pick { margin-left: auto; display: flex; flex: none; }

@@ -53,6 +53,7 @@
   const src = (s) => SRC[s] || s || "";
   // Lucide icons (icons.js) everywhere; only brand logos, the ReiNet mark and the card path are drawn here
   const LU = window.LUCIDE || {};
+  const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname); // working on the app on this computer
   const lu = (n, size = 20, w = 1.75) => `<svg class="lu" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LU[n] || ""}</svg>`;
   const icon = { back: lu("chevron-left", 22), down: lu("chevron-down", 16), out: lu("arrow-up-right", 16) };
 
@@ -339,6 +340,7 @@
     const mine = acct.pid && feedOf(acct.pid) && feedOf(acct.pid).quien ? feedOf(acct.pid) : null;
     mount(`
       <section class="view start">
+        <button class="lang-key" type="button" id="langKey" aria-haspopup="dialog" aria-label="${window.ReiNetI18n.lang === "en" ? "Language: English" : "Idioma: español"}" data-no-i18n>${lu("globe", 20)}<span>${window.ReiNetI18n.lang.toUpperCase()}</span></button>
         <div class="start-c">
         ${MARK}
         <span class="wordmark">ReiNet</span>
@@ -364,10 +366,10 @@
           </div>
         </div>` : ""}
         <!-- signed in: who you are is the search field's value; erase it with backspace to look someone else up -->
-        <p class="foot note">De Google solo leemos tu nombre, tu correo y tu foto, y los guardamos en tu cuenta de ReiNet. <a class="linkish" href="../privacidad/">Privacidad</a> · <button class="linkish lang-swap" type="button" id="langSwap" data-no-i18n lang="${window.ReiNetI18n.lang === "en" ? "es" : "en"}">${window.ReiNetI18n.lang === "en" ? "Español" : "English"}</button></p>
+        <p class="foot note">De Google solo leemos tu nombre, tu correo y tu foto, y los guardamos en tu cuenta de ReiNet. <a class="linkish" href="../privacidad/">Privacidad</a></p>
       </section>`, "start");
     typewriter($("#tw"));
-    $("#langSwap").addEventListener("click", () => window.ReiNetI18n.set(window.ReiNetI18n.lang === "en" ? "es" : "en"));
+    $("#langKey").addEventListener("click", langSheet);
     const q = $("#q"), goBtn = $("#go");
     // no list to pick from: with a first name and a surname the engine's real tools look the person up live (vivo.js)
     const typed = () => q.value.trim().replace(/\s+/g, " ");
@@ -416,6 +418,15 @@
       // a short wait on blur, so a tap on the arrow lands before the layout moves back
       q.addEventListener("blur", () => { off = setTimeout(() => view.classList.remove("typing"), 180); });
     }
+  }
+
+  // Language sheet (globe key on the start screen): Español / English, each in its own language, the current one checked
+  function langSheet() {
+    const cur = window.ReiNetI18n.lang;
+    const sh = sheet(`<h2 class="title" data-no-i18n>${cur === "en" ? "Language" : "Idioma"}</h2>
+      <div class="lang-opts" data-no-i18n>${[["es", "Español"], ["en", "English"]].map(([k, t]) =>
+        `<button class="lang-opt" type="button" lang="${k}" data-l="${k}" aria-pressed="${k === cur}"><span>${t}</span>${k === cur ? CHECK : ""}</button>`).join("")}</div>`);
+    $$(".lang-opt", sh).forEach((b) => b.addEventListener("click", () => (b.dataset.l === cur ? closeSheet() : window.ReiNetI18n.set(b.dataset.l))));
   }
 
   // ---------- 02 · onboarding after picking yourself ----------
@@ -2071,7 +2082,7 @@
         <section class="set-sec"><div class="set-card">
           <div class="set-row"><span class="set-ic">${lu("globe", 18)}</span><span class="set-t">Idioma</span><span class="chips sm lang-pick" id="langPick" data-no-i18n>${[["es", "Español"], ["en", "English"]].map(([k, t]) => `<button class="chip" type="button" lang="${k}" data-l="${k}" aria-pressed="${window.ReiNetI18n.lang === k}">${t}</button>`).join("")}</span></div>
           <a class="set-row link" href="../privacidad/"><span class="set-ic">${lu("shield", 18)}</span><span class="set-t">Privacidad</span>${lu("chevron-right", 18)}</a>
-          <button class="set-row link" type="button" id="resetDemo"><span class="set-ic">${lu("rotate-ccw", 18)}</span><span class="set-t">Reiniciar la demo</span></button>
+          ${LOCAL ? `<button class="set-row link" type="button" id="resetDemo"><span class="set-ic">${lu("rotate-ccw", 18)}</span><span class="set-t">Reiniciar la demo</span></button>` : ""}
         </div></section>
       </section>`, "connect");
     $("#setTools").addEventListener("click", (e) => {
@@ -2082,7 +2093,7 @@
       b.innerHTML = on ? `${CHECK} Conectado` : "Conectar"; vibrate(6);
     });
     $("#notify").addEventListener("change", (e) => (o.notify = e.target.checked));
-    $("#resetDemo").addEventListener("click", resetDemo);
+    if ($("#resetDemo")) $("#resetDemo").addEventListener("click", resetDemo);
     $$("#langPick .chip").forEach((b) => b.addEventListener("click", () => { if (b.dataset.l !== window.ReiNetI18n.lang) window.ReiNetI18n.set(b.dataset.l); }));
     if (pid !== "EMPRESA") window.ReiNetChat.settings(chatKit(), pid, $("#setTools"));
   }
@@ -2219,10 +2230,8 @@
     });
   }
   reset.addEventListener("click", resetDemo);
-  // the floating key is for presenting the demo only (Angels, 13/12): it shows on localhost or after opening the app
-  // with ?demo once in this tab; everyone else can still start over from Configuración › Reiniciar la demo
-  if (/[?&]demo\b/.test(location.search)) sessionStorage.setItem("reinetDemoKey", "1");
-  if (sessionStorage.getItem("reinetDemoKey") || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) document.body.appendChild(reset);
+  // resetting the demo is for working on it locally only (Angels, 13/12: it never shows in production)
+  if (LOCAL) document.body.appendChild(reset);
   window.addEventListener("hashchange", route);
   // Start: the account comes from the database. A session this browser remembers but Supabase does not know
   // is from before the database: with a Google email it signs in again, without one it becomes anonymous.
