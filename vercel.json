@@ -13,6 +13,7 @@
       "excludeFiles": "{docs,kit,analisis,web,prototypes,local}/**"
     }
   },
+  "crons": [{ "path": "/api/requests?tick=1", "schedule": "0 8 * * *" }],
   "redirects": [{ "source": "/", "destination": "/app/", "permanent": false }],
   "headers": [{ "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }]
 }
