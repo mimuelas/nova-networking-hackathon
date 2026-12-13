@@ -1,0 +1,82 @@
+# Pitch de ReiNet con el caso de Alex Aguirre: guion y fuentes
+
+13/12/2026, 11:55 (hora de Madrid). Pedido por Angels. Material interno: este archivo no se enseña.
+
+## Qué hay en esta carpeta
+
+| Archivo | Para qué |
+|---|---|
+| `pitch.html` | La presentación que se proyecta. Lleva dentro la fuente, el logo y el QR, así que funciona sin internet. |
+| `pitch.pdf` | Las 5 diapositivas en PDF, con la última versión de cada una, para la entrega en BuilderBase y como respaldo. |
+| `pitch.src.html`, `build.py` | El código fuente y el script que genera los dos archivos de arriba: `python -I docs/pitch/alex/build.py`. Hace falta Chrome. |
+| `archivo-latin.woff2` | Archivo, la única tipografía de la marca (licencia OFL, de Google Fonts). |
+
+## Cómo proyectarla en la tele
+
+1. Conecta el portátil a la tele por HDMI y abre `pitch.html` en Chrome. No hace falta internet para las diapositivas, pero sí para la demo.
+2. Pulsa **F** para la pantalla completa. Se adapta a cualquier pantalla y se ve mejor en 16:9 a 1920×1080.
+3. Avanza con **→**, la barra espaciadora o un mando de presentación (envía Av Pág), y retrocede con **←**. Un clic en la parte derecha de la pantalla avanza y en la izquierda retrocede. Las teclas **1** a **5** saltan a cada diapositiva.
+4. Para la demo, cambia a la pestaña de la app (https://reinet-blond.vercel.app/app/) con Cmd+Tab o Alt+Tab. Déjala abierta y con la sesión iniciada antes de subir.
+5. La dirección guarda la posición (`#3.2` es la diapositiva 3, paso 2): si recargas, vuelve al mismo punto.
+
+## Guion paso a paso (en inglés en el escenario, unos 5 minutos con la demo)
+
+Cada pulsación de → hace aparecer lo siguiente.
+
+**1 · Problem** (0:00)
+- Paso 0, «Alex needs a CTO.»: *"This is Alex. Alex needs a CTO."*
+- Paso 1: *"He's a founder. Today he searches LinkedIn, writes to strangers and waits. The right person might be in this room, and neither of them knows it."*
+- Paso 2, la cifra: *"And on the other side, 91 of 200 people in the challenge survey get AI-written messages often or almost always."*
+
+**2 · Users** (0:30)
+- Paso 1: *"Who looks pays: founders and freelancers who hire, sell or need a co-founder."*
+- Paso 2: *"Who is found is free. Their agent only lets through what fits."*
+
+**3 · Product** (0:45)
+- Paso 0, **la animación del logo** en fondo negro (los dos aros entran desde los lados, sale el punto naranja con una onda, luego «ReiNet» y la frase). Espera unos 4 segundos sin hablar. Después: *"Don't write to strangers. Ask their agent."*
+- Paso 1, el QR: *"Scan it now. Look yourself up by name."*
+- Paso 2, Alex escribe su petición, letra a letra.
+- Paso 3, los 30 puntos: cuentan hasta 30, se apagan 28 y quedan 2 en naranja. *"His agent asked 30 agents in parallel. Two fit and said yes."*
+- Paso 4: *"Match, double yes, and a button to their channel. Let me show you."* Aquí se pasa a la app (demo de 1:30 a 4:00, según `docs/guion.md` §5).
+
+**4 · Business** (4:00)
+- *"Having an agent is free. You pay when they say yes: 29 euros per accepted connection."*
+
+**5 · Next** (4:20)
+- Pasos 1 y 2: Nova como fuente de fuera y los avisos por Telegram.
+- Paso 3: la cifra que se mide desde hoy.
+- **Paso final, el cierre** en negro con el logo, la frase, el equipo y el QR. Se queda en pantalla durante las preguntas.
+
+## De dónde sale cada dato
+
+| Dónde | Dato | Fuente | Tipo |
+|---|---|---|---|
+| 1 | Alex Aguirre es fundador | LinkedIn de Alex leído el 12/12 (`analisis/sala/linkedin/perfiles.json`: «Fundador de THEOVERCODE · Presidente de UCM AI») y su ficha web (`analisis/sala/web/84e428d3-….json`: THEOVERCODE.AI, fundador desde agosto de 2025) | Dato público |
+| 1 | Alex busca un CTO | Historia del pitch que eligió el equipo (Miguel, 12/12, `docs/estado-actual.md`; `docs/guion.md` §2). **No hay ninguna fuente de que Alex busque un CTO de verdad.** | **Escenario de demo, pendiente de confirmar con Alex** |
+| 1 | 91 de 200 reciben mensajes que suenan a IA a menudo o casi siempre | `kit/csv/respuestas.csv`, columna `p21_mensajes_ia`: «A menudo» 74 + «Casi todos los que recibo» 17 = 91. Recontado hoy con script. | Kit, respuestas simuladas |
+| 1 | No se usa el «≈79 de 200 los ignoran» del deck anterior | Sale de leer respuestas abiertas a mano (`docs/investigacion/datos-soluciones.md`, marcado con ≈). Lo he quitado porque no se puede recontar igual de limpio. | — |
+| 2 | Pagarían 12 de 14 fundadores y 21 de 41 autónomos | `respuestas.csv`: `p01_situacion_laboral` («Fundador/a o socio/a» 14, «Autónomo/a o freelance» 41) cruzada con `p18_pagaria` empezando por «Sí». Recontado hoy. | Kit, respuestas simuladas |
+| Guion | 2 de los 14 fundadores del kit buscan justo un CTO o cofundador técnico (R016 y R122) | `respuestas.csv`, columna `p11_conexiones_que_buscas`. Se puede usar en las preguntas para defender el caso. | Kit, respuestas simuladas |
+| 3 | La petición «A CTO with product and AI experience who wants equity, in Madrid» | La que se probó en producción (`docs/guion.md` §2) | Escenario de demo |
+| 3 | 30 agentes consultados (6 de ReiNet y 24 de listas de Nova), 2 encajan y dicen que sí | Prueba en producción del 13/12 a las 03:26 con el caso de Alex buscando CTO (`docs/estado-actual.md`, entrada «flujos de quien paga»). Sustituye al «Example: 24 · 19 · 5» del deck anterior, que era un ejemplo inventado. | Medido |
+| 3 | La posición de los 2 puntos naranjas entre los 30 | Elegida para que se vea bien | Dibujo, no dato |
+| 3 | QR | `docs/pitch/qr.svg`, abre https://reinet-blond.vercel.app/app/ | — |
+| 4 | 29 € por conexión aceptada; paquetes de 5 por 119 € y de 25 por 490 € | `docs/modelo-negocio.md` (12/12), **sin validar por el equipo** | **Propuesta**, y la diapositiva lo dice («Proposed pricing») |
+| 4 | En Nova Recruiter un crédito es un candidato contactado | `docs/investigacion/nova-mcp.md`, tabla de planes: «Créditos de contacto» (50, 300 o a medida según el plan) | Dato del producto de Nova |
+| 5 | Seis listas de Nova de unos 500 perfiles, leídas por su API, en el entorno de pruebas | `docs/estado-actual.md`, 13/12 03:05 (`api/_nova.js`, `api/_nova_data.js`) | Construido |
+| 5 | Avisos por Telegram | `api/telegram.js`, `api/_notify.js`; `docs/estado-actual.md`, 13/12 10:30 | Construido |
+| 5 | % de dobles síes aceptados | Métrica propuesta. **Aún no hay ninguna cifra real** y no se dice ninguna. | Propuesta |
+
+## Lo que he cambiado respecto al deck de Miguel (`docs/pitch/deck-alex-cto.*`)
+
+- El embudo usa la medición real de producción (30 consultados, 2 sí) en lugar del ejemplo inventado (24 · 19 · 5).
+- Marca según las reglas de Angels: el logo «Encuentro, dos círculos» (antes era un punto), solo la tipografía Archivo, el naranja solo como relleno (antes había palabras en naranja) y etiquetas sin mayúsculas forzadas ni espaciado entre letras.
+- Quitado el «≈79 de 200»; el precio va marcado como propuesta.
+- Añadidas la animación del logo al presentar la solución y el cierre en negro.
+- El deck anterior se queda donde estaba, sin tocarlo.
+
+## Pendiente
+
+- **Confirmar con Alex** si de verdad busca un CTO. Si no lo busca, en el escenario se dice como ejemplo («Say Alex needs a CTO»), o se cambia lo que busca.
+- La foto de Alex no va en las diapositivas: el servidor de fotos de BuilderBase no se puede abrir desde aquí. En su lugar van sus iniciales. Se puede añadir si alguien pasa la imagen.
+- Probarlo en la tele de la sala con el mando que haya.
