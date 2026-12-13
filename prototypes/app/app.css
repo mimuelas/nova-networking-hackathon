@@ -694,7 +694,7 @@ button.search-box.other { width: 100%; text-align: left; cursor: pointer; font-s
 .first-count { margin: 0 0 auto; text-align: center; font-size: var(--fs-xs); color: var(--grey); min-height: 1.4em; }
 .first-stack .card.in { animation-delay: 0.15s; }
 /* the deck: room under the top card for the two behind it to peek out */
-.first .first-stack { padding-bottom: calc(var(--sp-5) + 24px); }
+.first .first-stack { padding-bottom: calc(var(--sp-5) + 36px); }
 .first-stack .card.behind { left: 0; right: 0; top: var(--sp-6); }
 /* one height for the whole deck (set from JS): the link to the full profile sits at the bottom */
 .first-stack .card:not(.first-done) { display: flex; flex-direction: column; }
@@ -962,7 +962,11 @@ h1[tabindex="-1"]:focus, .sheet:focus { outline: none; }
 .first-stack .card.behind { transition: transform 0.42s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.42s ease; }
 .first-stack .card.behind.peek { transition: transform 0.42s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.42s ease, filter 0.42s ease; }
 .first-stack .peek-veil { transition: opacity 0.42s ease; }
-.first-stack.advancing .card.behind.b2 { transform: translateY(12px) scale(0.95); opacity: 0.9; }
+/* three cards you can see: each one behind sticks out 18 px further down and is a bit narrower, with its own edge and shadow */
+.first-stack .card.behind { box-shadow: 0 1px 0 var(--line), var(--soft); }
+.first-stack .card.behind.b2 { transform: translateY(36px) scale(0.88); opacity: 1; }
+.first-stack .card.behind.peek { transform: translateY(calc(18px * (1 - var(--reveal, 0)))) scale(calc(0.94 + 0.06 * var(--reveal, 0))); }
+.first-stack.advancing .card.behind.b2 { transform: translateY(18px) scale(0.94); opacity: 1; }
 .first-stack .card.behind.peek.arrive .peek-veil { animation: veilLift 0.6s ease backwards; }
 .first-stack .card.behind.b2.arrive { animation: behindIn 0.5s ease backwards; }
 @keyframes veilLift { from { opacity: 1; } }
