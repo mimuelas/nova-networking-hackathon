@@ -74,7 +74,9 @@ export default async function handler(req, res) {
   try {
     const msg = await new Anthropic().messages.create({
       model: MODEL, max_tokens: 3000, output_config: { effort: "low", format: FORMAT },
-      system: SYSTEM, messages: [{ role: "user", content: user }],
+      // the app in English: every text field in English, whatever the schema says (the busca/como/falta keys stay as they are)
+      system: body.lang === "en" ? `${SYSTEM}\n- IDIOMA: la app está en inglés. Escribe en inglés todos los textos (entiendo empieza por «So you…» o «You want…», objetivo, roles, modalidad, sectores, palabras_clave, a_quien, pregunta y sus opciones), aunque el esquema diga Spanish. Los valores de busca, como y falta no se traducen.` : SYSTEM,
+      messages: [{ role: "user", content: user }],
     });
     if (msg.stop_reason === "refusal" || msg.stop_reason === "max_tokens") return res.status(502).json({ error: `Claude stopped: ${msg.stop_reason}` });
     const intencion = JSON.parse(msg.content.filter((b) => b.type === "text").map((b) => b.text).join(""));

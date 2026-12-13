@@ -1456,3 +1456,7 @@ h1[tabindex="-1"]:focus, .sheet:focus { outline: none; }
 .match-one .g-why { color: var(--grey); }
 .actions-in.pair { grid-template-columns: 1fr 1fr; margin-top: var(--sp-4); }
 .next-card .tell-line + .actions-in { margin-top: var(--sp-3); }
+
+/* ---------- language: «English / Español» on the start screen and the Idioma row in Settings (i18n.js) ---------- */
+.lang-swap { padding: 0; border: 0; background: none; font: inherit; font-weight: 500; color: inherit; cursor: pointer; }
+.lang-pick { margin-left: auto; display: flex; flex: none; }

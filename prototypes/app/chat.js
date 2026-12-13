@@ -88,7 +88,7 @@ window.ReiNetChat = (() => {
     close();
     return out.join("");
   }
-  const secs = (ms) => (ms < 950 ? "" : ` · ${(ms / 1000).toLocaleString("es-ES", { maximumFractionDigits: 1 })} s`);
+  const secs = (ms) => (ms < 950 ? "" : ` · ${(ms / 1000).toLocaleString(REINET_LOCALE, { maximumFractionDigits: 1 })} s`);
 
   // ---------- a round of agents: one row per person, resolving live ----------
   const FIT = { si: "Sí", quiza: "Quizá", no: "No", error: "Sin respuesta" };
@@ -217,7 +217,8 @@ window.ReiNetChat = (() => {
     const { $, $$, esc, lu } = H;
     const ck = lv ? `vivo:${lv.nombre}` : pid; // one conversation per person
     const st = load(ck);
-    const hello = `Hola, ${H.first(f.quien.nombre)}. Soy tu agente: conozco a la gente de la sala y puedo buscar a quien sea fuera. Dime qué necesitas y te preparo el paso; enviarlo es cosa tuya.`;
+    // typed letter by letter, so translated before it is typed
+    const hello = T(`Hola, ${H.first(f.quien.nombre)}. Soy tu agente: conozco a la gente de la sala y puedo buscar a quien sea fuera. Dime qué necesitas y te preparo el paso; enviarlo es cosa tuya.`);
     H.mount(`
       <section class="view chat">
         <div class="chat-top">
@@ -389,7 +390,7 @@ window.ReiNetChat = (() => {
         const tarjetas = ["reactivar", "conocer", "rutas"].flatMap((d) => ((f.barajas && f.barajas[d]) || []).filter((c) => c.persona).slice(0, 4).map((c) => ({
           baraja: d, nombre: c.persona.nombre, rol: c.persona.rol || undefined, empresa: c.persona.empresa || undefined, por_que: c.por_que || c.titular || undefined,
           simulado: c.persona.fuente === "dataset" ? true : undefined })));
-        const r = await api("/api/chat", { message: text, transcript: st.transcript, pid, perfil: perfilOf(pid), eventos, tarjetas, roadmap: st.roadmap || undefined, connectors: g ? { gmail: { access_token: g.access_token, email: g.email } } : {} });
+        const r = await api("/api/chat", { lang: window.ReiNetI18n.lang, message: text, transcript: st.transcript, pid, perfil: perfilOf(pid), eventos, tarjetas, roadmap: st.roadmap || undefined, connectors: g ? { gmail: { access_token: g.access_token, email: g.email } } : {} });
         if (!r.ok || !r.body) {
           const j = await r.json().catch(() => ({}));
           handle({ t: "error", message: r.status === 401 ? "Tu sesión ha caducado. Vuelve a entrar para hablar con tu agente." : j.error || "El agente no está disponible ahora mismo." });

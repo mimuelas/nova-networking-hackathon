@@ -1,5 +1,6 @@
 // Lucide icons 0.575.0 (ISC licence, https://lucide.dev), only the ones the app uses. Generated; do not edit by hand.
-window.LUCIDE = {"chevron-left":"<path d=\"m15 18-6-6 6-6\"/>",
+window.LUCIDE = {"globe":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/><path d=\"M2 12h20\"/>",
+"chevron-left":"<path d=\"m15 18-6-6 6-6\"/>",
 "chevron-down":"<path d=\"m6 9 6 6 6-6\"/>",
 "chevron-right":"<path d=\"m9 18 6-6-6-6\"/>",
 "arrow-right":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>",

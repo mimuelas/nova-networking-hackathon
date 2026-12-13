@@ -149,7 +149,7 @@ window.ReiNetMatch = (() => {
   }
 
   // ---------- #/solicitudes/<pid> ----------
-  const when = (iso) => { try { return new Date(iso).toLocaleString("es-ES", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); } catch { return ""; } };
+  const when = (iso) => { try { return new Date(iso).toLocaleString(REINET_LOCALE, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); } catch { return ""; } };
   const STATE = { pending: "Esperando respuesta", accepted: "Doble sí", declined: "Ahora no", invited: "Aún no está en ReiNet" };
 
   function row(k, pid, r) {

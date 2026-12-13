@@ -4,7 +4,7 @@ Hackathon Claude Community × Nova «Reinventing Networking in the AI Era» (Mad
 
 Leer `docs/estado-actual.md` al empezar la sesión y actualizarlo en el mismo commit que cada cambio. El índice de lo que hay está en `README.md`; la investigación se empieza por `docs/investigacion/sintesis.md`.
 
-Repo (código, commits, comentarios) en inglés; UI en español y mobile-first si hay interfaz. Los documentos de `docs/` están en español: son para el equipo.
+Repo (código, commits, comentarios) en inglés; UI mobile-first, en español y en inglés (el pitch es en inglés): la app se escribe en español y `prototypes/app/i18n.js` la pasa a inglés con el diccionario `prototypes/app/en.js`; todo texto nuevo que salga en pantalla lleva su línea en `en.js`. Los documentos de `docs/` están en español: son para el equipo.
 
 ## Reglas de este repo
 

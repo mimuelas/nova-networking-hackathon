@@ -44,7 +44,7 @@ export default async function handler(req, res) {
   const messages = [...transcript, { role: "user", content: body.message.trim().slice(0, 8000) }];
   try {
     const usage = await runAgent({
-      origin: `${proto}://${req.headers.host}`, auth: who.auth, pid: String(body.pid || ""), channel: "web",
+      origin: `${proto}://${req.headers.host}`, auth: who.auth, pid: String(body.pid || ""), channel: "web", lang: body.lang === "en" ? "en" : "es",
       perfil: body.perfil && typeof body.perfil === "object" ? body.perfil : {}, connectors, emit,
       eventos: Array.isArray(body.eventos) ? body.eventos.slice(0, 6) : [],
       tarjetas: Array.isArray(body.tarjetas) ? body.tarjetas.slice(0, 12) : [],

@@ -48,7 +48,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const vibrate = (ms) => navigator.vibrate && navigator.vibrate(ms);
-  const now = () => new Date().toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
+  const now = () => new Date().toLocaleTimeString(REINET_LOCALE, { hour: "2-digit", minute: "2-digit" });
   const SRC = { dataset: "Dataset · simulado", luma: "Luma", "perfil público": "Perfil público", preparado: "Preparado", ficticio: "Ficticio" };
   const src = (s) => SRC[s] || s || "";
   // Lucide icons (icons.js) everywhere; only brand logos, the ReiNet mark and the card path are drawn here
@@ -313,7 +313,8 @@
   // ---------- 01 · start: type your name and surname, the engine looks you up live ----------
   const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   // Start headline: the end of the sentence types itself, erases and changes
-  const NEXT = ["tu próximo cofounder", "tu próxima compañera de trabajo", "tu próximo empleado", "tu próxima mentora", "tu próximo cliente", "tu próxima socia", "tu próximo compañero de trabajo"];
+  // typed letter by letter, so translated here and not on screen (in English some come out the same: kept once)
+  const NEXT = [...new Set(["tu próximo cofounder", "tu próxima compañera de trabajo", "tu próximo empleado", "tu próxima mentora", "tu próximo cliente", "tu próxima socia", "tu próximo compañero de trabajo"].map(T))];
   function typewriter(el) {
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let w = 0, n = NEXT[0].length, dir = 0;
@@ -363,9 +364,10 @@
           </div>
         </div>` : ""}
         <!-- signed in: who you are is the search field's value; erase it with backspace to look someone else up -->
-        <p class="foot note">De Google solo leemos tu nombre, tu correo y tu foto, y los guardamos en tu cuenta de ReiNet. <a class="linkish" href="../privacidad/">Privacidad</a></p>
+        <p class="foot note">De Google solo leemos tu nombre, tu correo y tu foto, y los guardamos en tu cuenta de ReiNet. <a class="linkish" href="../privacidad/">Privacidad</a> · <button class="linkish lang-swap" type="button" id="langSwap" data-no-i18n lang="${window.ReiNetI18n.lang === "en" ? "es" : "en"}">${window.ReiNetI18n.lang === "en" ? "Español" : "English"}</button></p>
       </section>`, "start");
     typewriter($("#tw"));
+    $("#langSwap").addEventListener("click", () => window.ReiNetI18n.set(window.ReiNetI18n.lang === "en" ? "es" : "en"));
     const q = $("#q"), goBtn = $("#go");
     // no list to pick from: with a first name and a surname the engine's real tools look the person up live (vivo.js)
     const typed = () => q.value.trim().replace(/\s+/g, " ");
@@ -397,7 +399,7 @@
         gsiNonce = nonce;
         google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: onGoogle, nonce: nonce.hashed, auto_select: false, ux_mode: "popup" });
         slot.innerHTML = "";
-        google.accounts.id.renderButton(slot, { type: "standard", shape: "pill", theme: "outline", size: "large", text: "continue_with", locale: "es", width: Math.round(slot.getBoundingClientRect().width) || 120 });
+        google.accounts.id.renderButton(slot, { type: "standard", shape: "pill", theme: "outline", size: "large", text: "continue_with", locale: window.ReiNetI18n.lang, width: Math.round(slot.getBoundingClientRect().width) || 120 });
         slot.classList.add("on");
       }).catch(() => { gsi = "error"; });
     }
@@ -462,7 +464,7 @@
   function setArt(on, line) {
     $$(".art-ics [data-k]", app).forEach((s) => s.classList.toggle("on", on.includes(s.dataset.k)));
     const l = $("#artLine", app);
-    if (!l || l.textContent === line) return;
+    if (!l || l.textContent === line || l.textContent === T(line)) return; // on screen it may already be in English
     l.classList.add("swap");
     setTimeout(() => { l.textContent = line; l.classList.remove("swap"); }, 160);
   }
@@ -570,7 +572,7 @@
   async function readIntent(pid, textos) {
     const o = onb(pid), t = await DB.token();
     const r = await fetch("/api/intencion", { method: "POST", headers: { "Content-Type": "application/json", ...(t ? { Authorization: `Bearer ${t}` } : {}) },
-      body: JSON.stringify({ perfil: profileFor(pid), textos, ...(o.intencion ? { previo: o.intencion } : {}) }), signal: AbortSignal.timeout(60000) });
+      body: JSON.stringify({ perfil: profileFor(pid), textos, lang: window.ReiNetI18n.lang, ...(o.intencion ? { previo: o.intencion } : {}) }), signal: AbortSignal.timeout(60000) });
     const d = await r.json().catch(() => ({}));
     if (!r.ok || !d.intencion) throw new Error(d.error || `El servidor contestó ${r.status}`);
     o.intencion = { ...d.intencion, ms: d.ms };
@@ -1293,9 +1295,9 @@
     if (deck === "eventos") {
       const e = card.evento;
       const d = new Date(e.inicio);
-      const mon = d.toLocaleDateString("es-ES", { month: "short", timeZone: "Europe/Madrid" }).replace(".", "");
-      const day = d.toLocaleDateString("es-ES", { day: "numeric", timeZone: "Europe/Madrid" });
-      const when = d.toLocaleDateString("es-ES", { weekday: "long", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" });
+      const mon = d.toLocaleDateString(REINET_LOCALE, { month: "short", timeZone: "Europe/Madrid" }).replace(".", "");
+      const day = d.toLocaleDateString(REINET_LOCALE, { day: "numeric", timeZone: "Europe/Madrid" });
+      const when = d.toLocaleDateString(REINET_LOCALE, { weekday: "long", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" });
       return `
         <div class="card-top"><span class="label">${esc(card.por_que)}</span>${counter}</div>
         <h2 class="title">${esc(e.nombre)}</h2>
@@ -1555,10 +1557,10 @@
       d.setDate(d.getDate() + 1);
       if (d.getDay() === 0 || d.getDay() === 6) continue;
       const [h, says] = hours[out.length];
-      const wd = d.toLocaleDateString("es-ES", { weekday: "long" });
-      const mon = d.toLocaleDateString("es-ES", { month: "short" }).replace(".", "");
-      const month = d.toLocaleDateString("es-ES", { month: "long" });
-      out.push({ chip: `${d.toLocaleDateString("es-ES", { weekday: "short" }).replace(".", "")} ${d.getDate()} ${mon} · ${h}`, says: `el ${wd} ${d.getDate()} de ${month} ${says}` });
+      const wd = d.toLocaleDateString(REINET_LOCALE, { weekday: "long" });
+      const mon = d.toLocaleDateString(REINET_LOCALE, { month: "short" }).replace(".", "");
+      const month = d.toLocaleDateString(REINET_LOCALE, { month: "long" });
+      out.push({ chip: `${d.toLocaleDateString(REINET_LOCALE, { weekday: "short" }).replace(".", "")} ${d.getDate()} ${mon} · ${h}`, says: `el ${wd} ${d.getDate()} de ${month} ${says}` });
     }
     return out;
   }
@@ -1657,7 +1659,7 @@
   // An event: when, where, how many; sign up in Luma
   function openEvent(pid, card, after) {
     const e = card.evento, url = safeUrl(e.url);
-    const when = new Date(e.inicio).toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" });
+    const when = new Date(e.inicio).toLocaleDateString(REINET_LOCALE, { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" });
     const sh = sheet(`
       <h2 class="title">${esc(e.nombre)}</h2>
       <p class="label">Te apuntas en Luma, con tu cuenta.</p>
@@ -1923,9 +1925,9 @@
     const row = ({ d, c, i }) => `<li><button class="row" type="button" data-deck="${d}" data-i="${i}">${face(c.persona.id, c.persona.nombre, "avatar sm")}<span class="row-t"><b>${esc(c.persona.nombre)}</b><span>${esc(why(c))}</span></span>${lu("chevron-right", 18)}</button></li>`;
     const evRow = (c, k) => {
       const d = new Date(c.evento.inicio);
-      const mon = d.toLocaleDateString("es-ES", { month: "short", timeZone: "Europe/Madrid" }).replace(".", "");
-      const when = d.toLocaleDateString("es-ES", { weekday: "long", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" });
-      return `<li><button class="row" type="button" data-deck="eventos" data-i="${(state.idx[`${pid}/eventos`] || 0) + k}"><span class="cal sm"><span class="m">${esc(mon)}</span><span class="d num">${d.toLocaleDateString("es-ES", { day: "numeric", timeZone: "Europe/Madrid" })}</span></span><span class="row-t"><b>${esc(c.evento.nombre)}</b><span class="cap">${esc(when)}</span></span>${lu("chevron-right", 18)}</button></li>`;
+      const mon = d.toLocaleDateString(REINET_LOCALE, { month: "short", timeZone: "Europe/Madrid" }).replace(".", "");
+      const when = d.toLocaleDateString(REINET_LOCALE, { weekday: "long", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" });
+      return `<li><button class="row" type="button" data-deck="eventos" data-i="${(state.idx[`${pid}/eventos`] || 0) + k}"><span class="cal sm"><span class="m">${esc(mon)}</span><span class="d num">${d.toLocaleDateString(REINET_LOCALE, { day: "numeric", timeZone: "Europe/Madrid" })}</span></span><span class="row-t"><b>${esc(c.evento.nombre)}</b><span class="cap">${esc(when)}</span></span>${lu("chevron-right", 18)}</button></li>`;
     };
     const sec = (title, body, more) => `<section class="home-sec"><div class="sec-h"><h2 class="sec-t">${title}</h2>${more || ""}</div>${body}</section>`;
     const peopleSec = people.length > 1 ? sec(`Gente para tu siguiente ${esc(x)}`, `<ul class="rows">${people.slice(1).map(row).join("")}</ul>`,
@@ -2067,6 +2069,7 @@
           <label class="set-row"><span class="set-t"><b>Cuando alguien conteste</b><span>Te avisamos en el móvil</span></span><input class="switch" type="checkbox" id="notify" ${o.notify === false ? "" : "checked"}></label>
         </div></section>
         <section class="set-sec"><div class="set-card">
+          <div class="set-row"><span class="set-ic">${lu("globe", 18)}</span><span class="set-t">Idioma</span><span class="chips sm lang-pick" id="langPick" data-no-i18n>${[["es", "Español"], ["en", "English"]].map(([k, t]) => `<button class="chip" type="button" lang="${k}" data-l="${k}" aria-pressed="${window.ReiNetI18n.lang === k}">${t}</button>`).join("")}</span></div>
           <a class="set-row link" href="../privacidad/"><span class="set-ic">${lu("shield", 18)}</span><span class="set-t">Privacidad</span>${lu("chevron-right", 18)}</a>
           <button class="set-row link" type="button" id="resetDemo"><span class="set-ic">${lu("rotate-ccw", 18)}</span><span class="set-t">Reiniciar la demo</span></button>
         </div></section>
@@ -2080,6 +2083,7 @@
     });
     $("#notify").addEventListener("change", (e) => (o.notify = e.target.checked));
     $("#resetDemo").addEventListener("click", resetDemo);
+    $$("#langPick .chip").forEach((b) => b.addEventListener("click", () => { if (b.dataset.l !== window.ReiNetI18n.lang) window.ReiNetI18n.set(b.dataset.l); }));
     if (pid !== "EMPRESA") window.ReiNetChat.settings(chatKit(), pid, $("#setTools"));
   }
 
