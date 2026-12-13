@@ -19,7 +19,7 @@ Sin correos, teléfonos ni direcciones de personas reales (`reinet/CLAUDE.md`, r
 
 ## Acceso (Auth)
 
-- **Google**: activado con el cliente OAuth «ReiNet web» (proyecto de Google Cloud `reinet`). La app usa el botón de Google (Google Identity Services) y entrega el token a Supabase con `signInWithIdToken`, con nonce. No hay redirección ni secreto de cliente: basta con que el origen esté dado de alta en el cliente de Google (`https://reinet-blond.vercel.app`, `http://localhost:4173`, `http://localhost`).
+- **Google**: activado con el cliente OAuth «ReiNet web» (proyecto de Google Cloud `reinet`). La app usa el botón de Google (Google Identity Services) y entrega el token a Supabase con `signInWithIdToken`, con nonce. No hay redirección ni secreto de cliente: basta con que el origen esté dado de alta en el cliente de Google (`https://reinet-working.vercel.app`, `https://reinet-blond.vercel.app`, `https://reinet-app.vercel.app`, `http://localhost:4173`, `http://localhost`).
 - **Anónimo**: activado. Quien entra eligiendo su nombre, sin Google, recibe una cuenta anónima para que su onboarding y sus mensajes también se guarden. Límite subido a 300 altas por hora y dirección IP (toda la sala sale por la misma wifi).
 
 ## Variables

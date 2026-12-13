@@ -621,7 +621,29 @@
       const nuevos = (r.gente || []).filter((g) => !vistos.includes(g.url)).map((g) => ({ nombre: g.nombre, titular: g.titular || "", url: g.url, motivo: `${first(g.nombre)} ${why}: ${g.titular || "su perfil público lo dice"}` }));
       o.gente = (o.gente || []).filter((g) => g.estado).concat(nuevos);
       o.buscadoCon = it.a_quien || words;
-      return nuevos.length;
+      // the search engine gives no photos: the first card waits for its face (one read, ~4-5 s, under "Tu agente está
+      // buscando…"); the rest are read together in the background and are ready before they come up
+      const pics = (gs) => window.ReiNetVivo.tool("fotos_perfil", { urls: gs.map((g) => g.url) })
+        .then((f) => {
+          gs.forEach((g) => {
+            const u = (f.fotos || {})[g.url];
+            if (!u) return;
+            g.foto = u;
+            // the card is already on screen with initials (the photo came after the 6 s cap): put the face in place
+            const card = document.getElementById("g0"), av = card && card.dataset.url === g.url && card.querySelector(".avatar:not(.has-photo)");
+            if (!av) return;
+            const img = new Image();
+            img.referrerPolicy = "no-referrer"; img.alt = "";
+            img.onload = () => { av.textContent = ""; av.classList.add("has-photo"); av.appendChild(img); };
+            img.src = u;
+          });
+          sync();
+        }).catch(() => {});
+      const [g1, ...rest] = nuevos.filter((g) => g.url);
+      if (!g1) return nuevos.length;
+      if (rest.length) pics(rest);
+      // never more than 6 s for the first face: if the provider is slow the card shows initials and the photo lands later
+      return Promise.race([pics([g1]), new Promise((ok) => setTimeout(ok, 6000))]).then(() => nuevos.length);
     }).catch(() => 0).finally(() => { o.buscando = false; delete searching[pid]; sync(); });
     return searching[pid];
   }
@@ -1955,9 +1977,9 @@
     const nReq = window.ReiNetMatch.pending ? window.ReiNetMatch.pending() : 0;
     const goalSec = it ? sec("Gente para tu objetivo", o.buscando && !g0
       ? `<div class="next-card"><p class="label vivo-wait"><i class="vivo-spin"></i>Tu agente está buscando ${esc(it.a_quien || "gente para ti")}…</p></div>`
-      : g0 ? `<div class="next-card match-one" id="g0">
+      : g0 ? `<div class="next-card match-one" id="g0" data-url="${esc(g0.url)}">
           <p class="label">${lu("sparkles", 14)} Tu agente buscó ${esc(o.buscadoCon || it.a_quien || "")} · ${gente.length} por ver</p>
-          <div class="next-who static">${face("F-" + g0.url, g0.nombre, "avatar")}<span class="row-t"><b>${esc(g0.nombre)}</b><span>${esc(g0.titular)}</span></span></div>
+          <div class="next-who static">${(g0.foto && (FOTOS["F-" + g0.url] = g0.foto), face("F-" + g0.url, g0.nombre, "avatar"))}<span class="row-t"><b>${esc(g0.nombre)}</b><span>${esc(g0.titular)}</span></span></div>
           <p class="body g-why">${esc(g0.motivo)}</p>
           <p><a class="linkish" href="${esc(g0.url)}" target="_blank" rel="noopener">Ver su LinkedIn</a></p>
           <div class="actions-in pair"><button class="key block" type="button" id="gPass">Pasar</button><button class="key primary block" type="button" id="gMatch">Match</button></div>

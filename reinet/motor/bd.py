@@ -121,7 +121,10 @@ def _find(ref):
         return None
     slug = linkedin_slug(ref)
     if slug:
-        rows = _rest("GET", "people", {"linkedin_url": f"ilike.*linkedin.com/in/{slug}*", "limit": "5"})
+        # URLs are stored as found, percent-encoded or not ('i%C3%B1igo-…' or 'iñigo-…'): look for both spellings
+        forms = {slug, urllib.parse.quote(slug, safe="-_.~")}
+        likes = ",".join(f"linkedin_url.ilike.{_quoted(f'*linkedin.com/in/{f}*')}" for f in sorted(forms))
+        rows = _rest("GET", "people", {"or": f"({likes})", "limit": "5"})
         rows = [r for r in rows if linkedin_slug(r.get("linkedin_url")) == slug]
     else:
         v = _quoted(ref)

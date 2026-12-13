@@ -192,6 +192,20 @@ window.ReiNetVivo = (() => {
       : "")
       + `<div class="actions one onb-act">${list.length ? `<button class="key primary block" type="button" id="vivoSeguir"${list.length === 1 ? "" : " disabled"}>Seguir</button>` : ""}
           <button class="key quiet ghost block" type="button" id="vivoNotMe">${list.length ? "¿No sales o no estás seguro?" : "¿No sales?"}</button></div>`;
+    // the search engine gives no photos: the cards show initials and one read fills in the faces a few seconds later
+    const sinFoto = list.map((c, i) => [c, i]).filter(([c]) => !c.foto && c.url);
+    if (sinFoto.length) tool("fotos_perfil", { urls: sinFoto.map(([c]) => c.url) }).then((f) => {
+      if (!here()) return;
+      sinFoto.forEach(([c, i]) => {
+        const src = (f.fotos || {})[c.url], av = box.querySelector(`input[value="${i}"]`)?.parentNode.querySelector(".vivo-av");
+        if (!src || !av) return;
+        c.foto = src;
+        const img = new Image();
+        img.referrerPolicy = "no-referrer"; img.alt = "";
+        img.onload = () => { av.textContent = ""; av.classList.add("has-photo"); av.appendChild(img); };
+        img.src = src;
+      });
+    }).catch(() => {});
     const next = $("#vivoSeguir", box), picked = () => $("input[name=vivoWho]:checked", box);
     $$("input[name=vivoWho]", box).forEach((x) => x.addEventListener("change", () => { next.disabled = !picked(); }));
     if (next) next.addEventListener("click", () => {
