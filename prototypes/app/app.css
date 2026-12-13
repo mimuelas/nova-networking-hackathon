@@ -1247,3 +1247,10 @@ h1[tabindex="-1"]:focus, .sheet:focus { outline: none; }
 .intent-q { margin-top: var(--sp-4); }
 .intent-q + .intent-rows { margin-top: var(--sp-5); }
 .key.busy { display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2); }
+
+/* Inicio: people for your goal, one at a time, with Pasar / Match */
+.match-one .label svg { vertical-align: -2px; color: var(--orange); }
+.match-one .next-who.static { margin: var(--sp-3) 0 var(--sp-2); cursor: default; }
+.match-one .g-why { color: var(--grey); }
+.actions-in.pair { grid-template-columns: 1fr 1fr; margin-top: var(--sp-4); }
+.next-card .tell-line + .actions-in { margin-top: var(--sp-3); }

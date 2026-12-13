@@ -603,6 +603,33 @@
   const said = (o, pregunta, respuesta) => { o.textos = (o.textos || []).concat({ pregunta, respuesta }); return o.textos; };
   const thinking = (btn, text) => { btn.disabled = true; btn.classList.add("busy"); btn.innerHTML = `<i class="vivo-spin"></i> ${esc(text)}`; };
 
+  // ---------- people for your goal: your agent searches with what Claude understood ----------
+  // The engine's own decks only find people who share a sector it reads in your headline, so many people got events
+  // only. Here the search uses Claude's reading of your words (a_quien, busqueda) through buscar_fuera; what comes back
+  // is kept in the account (onboarding[pid].gente) and shown in Inicio with "Pasar" / "Match".
+  const GOAL_OBJ = { clientes: "vender", trabajo: "vender", inversor: "inversion", network: null };
+  const DECIDERS = '("founder" OR "CEO" OR "CTO" OR "head of" OR "director")';
+  const searching = {};
+  function findPeople(pid) {
+    if (searching[pid]) return searching[pid];
+    const o = onb(pid), it = o.intencion || {}, q = feedOf(pid).quien || {};
+    const objetivo = GOAL_OBJ[(o.buscas || [])[0]] ?? null;
+    const words = it.busqueda || [].concat(it.roles || [], it.sectores || []).slice(0, 3).join(" ") || o.aspira || q.cargo || "";
+    const consulta = words ? (objetivo === "vender" ? `${DECIDERS} ${words}` : objetivo === "inversion" ? `("investor" OR "business angel") ${words}` : words) : undefined;
+    const vistos = (o.gente || []).map((g) => g.url);
+    const args = { objetivo, limite: 8, pais: "es", ...(consulta ? { consulta } : {}),
+      perfil: { nombre: q.nombre, rol: q.cargo || q.rol, empresa: q.empresa, ciudad: q.ciudad || "Madrid", busca: [].concat(it.roles || [], it.palabras_clave || []).slice(0, 8), texto: [it.entiendo, q.titular].filter(Boolean).join(" ") } };
+    o.buscando = true;
+    searching[pid] = window.ReiNetVivo.tool("buscar_fuera", args).then((r) => {
+      const why = { vender: "puede contratar lo que ofreces", inversion: "invierte en proyectos como el tuyo" }[objetivo] || "encaja con lo que buscas";
+      const nuevos = (r.gente || []).filter((g) => !vistos.includes(g.url)).map((g) => ({ nombre: g.nombre, titular: g.titular || "", url: g.url, motivo: `${first(g.nombre)} ${why}: ${g.titular || "su perfil público lo dice"}` }));
+      o.gente = (o.gente || []).filter((g) => g.estado).concat(nuevos);
+      o.buscadoCon = it.a_quien || words;
+      return nuevos.length;
+    }).catch(() => 0).finally(() => { o.buscando = false; delete searching[pid]; sync(); });
+    return searching[pid];
+  }
+
   function viewTell(pid) {
     const f = feedOf(pid);
     if (!f) return redirect("#/entrar");
@@ -1091,10 +1118,11 @@
       ? ["Conectando con Claude", "Leyendo las búsquedas", "Mirando perfiles del reto", "Viendo cómo prefiere cada uno que le escriban"]
       : [o.intencion ? "Leyendo lo que nos contaste" : "Leyendo tus respuestas", ...(o.cv ? ["Leyendo tu CV"] : []),
          o.aspira ? `Buscando gente que ya llegó a ${o.aspira}` : "Sacando tus intereses",
-         `Buscando tu siguiente ${x}`, "Viendo quién te puede presentar",
+         o.intencion && o.intencion.a_quien ? `Tu agente busca ${o.intencion.a_quien}` : `Buscando tu siguiente ${x}`, "Viendo quién te puede presentar",
          ...((o.como || []).includes("eventos") ? ["Cruzando eventos de Luma"] : [])];
+    if (!isCompany && o.intencion && !(o.gente || []).length) findPeople(pid);
     loader(isCompany ? "Estamos preparando tu búsqueda" : "Pensando…", steps,
-      isCompany ? `#/feed/${pid}/${Object.keys(f.barajas)[0]}` : `#/primero/${pid}`);
+      isCompany ? `#/feed/${pid}/${Object.keys(f.barajas)[0]}` : o.intencion ? `#/inicio/${pid}` : `#/primero/${pid}`);
   }
 
   // ---------- 04 · feed ----------
@@ -1806,24 +1834,98 @@
       ? `<ul class="rows">${sent.map((m) => `<li><div class="row static"><span class="row-ic">${lu(SENT_ICON[m.kind] || "send", 18)}</span><span class="row-t"><b>${esc(SENT_TITLE[m.kind] || "")} ${esc(m.kind === "evento" ? m.name : first(m.name))}</b><span>${esc(m.sub)} · ${esc(m.at)}</span></span><span class="row-st">${m.kind === "evento" ? "Apuntado" : "Esperando"}</span></div></li>`).join("")}</ul>`
       : `<p class="home-empty">Cuando escribas a alguien o te apuntes a un evento, lo verás aquí con su estado.</p>`);
     const evFirst = (o.como || [])[0] === "eventos";
+    const it = o.intencion, gente = (o.gente || []).filter((g) => !g.estado), g0 = gente[0];
+    const nReq = window.ReiNetMatch.pending ? window.ReiNetMatch.pending() : 0;
+    const goalSec = it ? sec("Gente para tu objetivo", o.buscando && !g0
+      ? `<div class="next-card"><p class="label vivo-wait"><i class="vivo-spin"></i>Tu agente está buscando ${esc(it.a_quien || "gente para ti")}…</p></div>`
+      : g0 ? `<div class="next-card match-one" id="g0">
+          <p class="label">${lu("sparkles", 14)} Tu agente buscó ${esc(o.buscadoCon || it.a_quien || "")} · ${gente.length} por ver</p>
+          <div class="next-who static">${face("F-" + g0.url, g0.nombre, "avatar")}<span class="row-t"><b>${esc(g0.nombre)}</b><span>${esc(g0.titular)}</span></span></div>
+          <p class="body g-why">${esc(g0.motivo)}</p>
+          <p><a class="linkish" href="${esc(g0.url)}" target="_blank" rel="noopener">Ver su LinkedIn</a></p>
+          <div class="actions-in pair"><button class="key block" type="button" id="gPass">Pasar</button><button class="key primary block" type="button" id="gMatch">Match</button></div>
+          <div id="gWhy"></div>
+        </div>`
+      : `<div class="next-card"><p class="body"><b>${esc(it.pregunta && it.pregunta.texto || "¿A quién te gustaría conocer?")}</b></p>
+          <p class="label">${(o.gente || []).length ? "Ya has visto a todos. " : "Tu agente no ha encontrado a nadie claro todavía. "}Cuéntale más y vuelve a buscar.</p>
+          <div class="chips" id="gOpts">${((it.pregunta && it.pregunta.opciones) || []).map((v) => `<button class="chip" type="button" data-v="${esc(v)}">${esc(v)}</button>`).join("")}</div>
+          <input class="tell-line" id="gMore" type="text" autocomplete="off" placeholder="Por ejemplo: CTOs de startups de logística">
+          <div class="actions-in"><button class="key primary block" type="button" id="gAgain">Buscar de nuevo</button></div></div>`) : "";
+    const meSec = it ? sec("Tú en ReiNet", `<ul class="rows">
+        <li><button class="row" type="button" data-go="#/solicitudes/${esc(pid)}"><span class="row-ic">${lu("inbox", 18)}</span><span class="row-t"><b>Tus solicitudes${nReq ? ` · ${nReq} nuevas` : ""}</b><span>Matches enviados y quién quiere conocerte</span></span></button></li>
+        <li><button class="row" type="button" data-go="#/entendido/${esc(pid)}"><span class="row-ic">${lu("sparkles", 18)}</span><span class="row-t"><b>Lo que buscas</b><span>${esc(it.objetivo || it.entiendo)}</span></span></button></li>
+        <li><button class="row" type="button" id="askMore"><span class="row-ic">${lu("message-circle", 18)}</span><span class="row-t"><b>Pide a tu agente que busque más</b><span>Habla con él y lanza la ronda de agentes</span></span></button></li>
+      </ul>`) : "";
     mount(`
       <section class="view home">
         ${appTop(pid, "Inicio")}
         <p class="home-hi">Hola, ${esc(first(q.nombre))}. Esto es lo que tienes hoy.</p>
         <button class="ask-row" type="button" data-go="#/chat/${esc(pid)}"><span>Pregunta a tu agente…</span><i>${lu("sparkles", 18)}</i></button>
-        ${nx ? sec("Tu siguiente paso", `<div class="next-card">
+        ${goalSec}
+        ${it ? "" : nx ? sec("Tu siguiente paso", `<div class="next-card">
             <button class="next-who" type="button" data-deck="${nx.d}" data-i="${nx.i}">${face(nx.c.persona.id, nx.c.persona.nombre, "avatar")}<span class="row-t"><b>${esc(nx.c.persona.nombre)}</b><span>${esc(why(nx.c))}</span></span></button>
             <button class="key primary block" type="button" id="homeAct">${esc(act.label)}</button>
           </div>`) : ""}
         ${evFirst ? eventsSec + peopleSec : peopleSec + eventsSec}
+        ${meSec}
         ${sentSec}
         ${navHtml(pid, "home", decks, label)}
       </section>`, "done");
     // a row opens its deck at that card
     $$("[data-deck]", app).forEach((b) => b.addEventListener("click", () => { state.idx[`${pid}/${b.dataset.deck}`] = +b.dataset.i; go(`#/feed/${pid}/${b.dataset.deck}`); }));
+    if (it) wireGoal(pid);
     const ha = $("#homeAct");
     if (ha) ha.addEventListener("click", () => runAction(pid, nx.d, nx.c, act, () => { state.idx[`${pid}/${nx.d}`] = nx.i + 1; if (app.contains(ha)) viewHome(pid); }));
     setTimeout(() => coach(navTips(pid, decks, label)), 650);
+  }
+
+  // Match sends the double-yes request (ReiNetMatch.ask, as the finalists deck does); Pasar asks what does not fit,
+  // and that answer goes back to Claude, which changes who to look for, and the agent searches again.
+  function wireGoal(pid) {
+    const o = onb(pid), it = o.intencion, g0 = (o.gente || []).find((g) => !g.estado);
+    const again = (text) => {
+      const done = () => { if (location.hash.startsWith(`#/inicio/${pid}`)) viewHome(pid); };
+      const run = text ? readIntent(pid, said(o, "Lo que no encajaba o a quién buscar", text)).catch(() => {}) : Promise.resolve();
+      run.then(() => { const p = findPeople(pid); done(); return p; }).then(done);
+    };
+    if (o.buscando && searching[pid]) searching[pid].then(() => { if (location.hash.startsWith(`#/inicio/${pid}`)) viewHome(pid); });
+    if (g0) {
+      $("#gMatch").addEventListener("click", async (e) => {
+        e.target.disabled = true; vibrate(10);
+        const r = await window.ReiNetMatch.ask({ pid, ref: g0.url, nombre: g0.nombre, url: g0.url, motivo: g0.motivo });
+        if (!r || !r.ok) { e.target.disabled = false; return toast("No se pudo enviar", (r && r.error) || "Prueba otra vez", "alert-triangle"); }
+        g0.estado = "match"; sync();
+        toast("Match enviado", `Si ${first(g0.nombre)} dice que sí, tenéis doble sí y os ponemos en contacto`, "check");
+        viewHome(pid);
+      });
+      $("#gPass").addEventListener("click", () => {
+        $("#gWhy").innerHTML = `<p class="body mt-4"><b>¿Qué no encaja?</b> Tu agente lo tiene en cuenta para buscar mejor.</p>
+          <div class="chips" id="whyOpts">${["Otro sector", "No es quien decide", "Empresa demasiado grande", "No busco este perfil"].map((v) => `<button class="chip" type="button" data-v="${esc(v)}">${esc(v)}</button>`).join("")}</div>
+          <input class="tell-line" id="whyText" type="text" autocomplete="off" placeholder="O dilo a tu manera">
+          <div class="actions-in pair"><button class="key block" type="button" id="whySkip">Solo pasar</button><button class="key primary block" type="button" id="whyGo">Buscar mejor</button></div>`;
+        let why = "";
+        $$("#whyOpts .chip").forEach((b) => b.addEventListener("click", () => { why = b.dataset.v; $$("#whyOpts .chip").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); }));
+        $("#whySkip").addEventListener("click", () => { g0.estado = "pasado"; sync(); viewHome(pid); });
+        $("#whyGo").addEventListener("click", (e) => {
+          const text = [why, $("#whyText").value.trim()].filter(Boolean).join(". ");
+          g0.estado = "pasado";
+          if (!text) { sync(); return viewHome(pid); }
+          thinking(e.target, "Claude está ajustando la búsqueda…");
+          o.gente = o.gente.filter((g) => g.estado === "match" || g === g0);
+          again(`Descarté a ${g0.nombre} (${g0.titular}) porque: ${text}`);
+        });
+      });
+    } else if ($("#gAgain")) {
+      let pick = "";
+      $$("#gOpts .chip").forEach((b) => b.addEventListener("click", () => { pick = b.dataset.v; $$("#gOpts .chip").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); }));
+      $("#gAgain").addEventListener("click", (e) => {
+        const text = [pick, $("#gMore").value.trim()].filter(Boolean).join(". ");
+        thinking(e.target, text ? "Claude está ajustando la búsqueda…" : "Buscando…");
+        again(text ? `${(it.pregunta && it.pregunta.texto) || "A quién buscar"}: ${text}` : "");
+      });
+    }
+    const am = $("#askMore");
+    if (am) am.addEventListener("click", () => { sessionStorage.setItem("reinet:chat-ask", `Busca ${it.a_quien || "gente para lo que busco"} y pregunta a sus agentes si encaja`); go(`#/chat/${pid}`); });
   }
 
   // ---------- settings ----------

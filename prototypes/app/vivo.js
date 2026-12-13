@@ -239,5 +239,5 @@ window.ReiNetVivo = (() => {
     } catch { /* the first read is enough to go on: this one only adds */ }
   }
 
-  return { view, restore };
+  return { view, restore, tool };
 })();
