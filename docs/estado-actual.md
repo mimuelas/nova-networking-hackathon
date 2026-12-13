@@ -101,6 +101,8 @@ Actualizado el 13/12/2026 a las 01:05.
 - Post de LinkedIn: borradores en `docs/post-linkedin.md`, sin publicar.
 - Antes del domingo: decidir de qué repo o historial sale la entrega (este no se hace público tal cual; ver README).
 
+- 13/12, 02:30: **pitch y deck rehechos alrededor del caso de Alex** (fundador que busca CTO; pedido por Miguel en el repaso). `docs/pitch/deck.pdf`: 5 diapositivas en inglés (problema, usuarios, producto con QR, negocio a 29 € por conexión aceptada, siguientes pasos con QR), marca de Angels, impreso con Edge desde `deck.html`; el QR (`qr.svg`, generado con `npx qrcode@1.5.4` fuera del repo) abre https://reinet-blond.vercel.app/app/. `docs/guion.md` y `reinet/docs/PITCH_EN.md` reescritos: sale Natalia del dataset, entra la demo de 5 min con el QR en el minuto 0:45, la métrica de calidad (% de dobles síes aceptados) y lo que no se promete de Nova (según `hackathon · nova y dos modos`: listas por su API, no búsqueda en directo entre 800 M de perfiles).
+
 ## Origen
 
 Todo lo anterior al 11/12 a las 20:16 se recabó en el repo `varios` (carpeta `hackathon-madrid-2026/`, commits 7ae6557 a fa776e6) y se movió aquí.
