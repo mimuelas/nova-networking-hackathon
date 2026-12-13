@@ -89,6 +89,13 @@
     if (!t) { t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
     t.innerHTML = `${ic ? `<span class="toast-ic">${lu(ic, 16, 2.4)}</span>` : ""}<span class="toast-t"><b>${esc(text)}</b>${sub ? `<span>${esc(sub)}</span>` : ""}</span>`;
     t.classList.toggle("rich", !!ic);
+    // toasts come up from the bottom (Angels, 13/12): just above the keys or the tab bar of the screen, never over them
+    // (the keys in the lower part of the visible screen, the tab bar or an open sheet: the toast rises above the highest one)
+    const ph = ($(".phone") || document.body).getBoundingClientRect(), floor = Math.min(innerHeight, ph.bottom), from = floor - 0.4 * (floor - Math.max(0, ph.top));
+    const bars = $$("main#app .view:not([inert]) .key, main#app .view:not([inert]) .tabbar").map((b) => b.getBoundingClientRect())
+      .filter((r) => r.height && r.top >= from && r.bottom <= floor + 1);
+    const sh = $(".sheet.on"); if (sh) bars.push(sh.getBoundingClientRect());
+    t.style.bottom = bars.length ? `${innerHeight - Math.min(...bars.map((r) => r.top)) + 12}px` : "calc(24px + env(safe-area-inset-bottom))";
     t.classList.remove("on"); void t.offsetWidth; t.classList.add("on");
     clearTimeout(state.toastT);
     state.toastT = setTimeout(() => t.classList.remove("on"), ic ? 3200 : 2400);
