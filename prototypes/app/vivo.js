@@ -179,7 +179,7 @@ window.ReiNetVivo = (() => {
     const list = (r && r.elegir) || [];
     // same header as the onboarding steps (class onb): title and one grey line
     mount(`
-      <section class="view vivo onb">
+      <section class="view vivo onb${list.length ? " fit" : ""}">
         ${back}
         <h1 class="title">¿Cuál eres tú?</h1>
         <p class="sub">${list.length ? "Elige tu perfil para crearlo. Abre su LinkedIn si dudas." : "No hemos encontrado un perfil público con ese nombre."}</p>

@@ -130,6 +130,12 @@ p { margin: 0; }
 }
 
 main#app { flex: 1; display: flex; flex-direction: column; }
+/* Screens that fit the screen and never scroll (first steps, «¿Cuál eres tú?»): the phone is exactly as tall as the
+   viewport, so the bottom keys always sit above Safari's bar instead of under it, and nothing scrolls under them */
+.phone:has(.view.fit) { height: 100dvh; min-height: 0; }
+@media (min-width: 560px) { .phone:has(.view.fit) { height: calc(100dvh - 64px); } }
+.phone:has(.view.fit) main#app { min-height: 0; }
+.view.fit { min-height: 0; overflow: hidden; }
 .view { flex: 1; display: flex; flex-direction: column; padding: 0 var(--pad) var(--sp-6); }
 /* backwards, not both: a kept final keyframe would override drags, exits and the splash fade-out */
 /* screen changes fade out, then in: the old view (.ghost, from mount()) fades out on top, then the new one fades in */
@@ -227,8 +233,9 @@ main#app { flex: 1; display: flex; flex-direction: column; }
 @media (max-width: 559px) {
   .reset { left: auto; right: 12px; bottom: auto; top: calc(14px + env(safe-area-inset-top)); width: 38px; height: 38px; padding: 0; justify-content: center; }
   .reset span { display: none; }
-  .top { padding-right: 60px; }
-  .top.flush { padding-right: var(--sp-10); }
+  /* room for the corner key, only where it shows (demo mode) */
+  body:has(> .reset) .top { padding-right: 60px; }
+  body:has(> .reset) .top.flush { padding-right: var(--sp-10); }
 }
 
 /* ---------- Who: avatar, name, role ---------- */
@@ -450,6 +457,13 @@ textarea.field { min-height: 150px; margin-top: var(--sp-3_5); }
 .typer .caret { display: inline-block; width: 2px; height: 1.05em; margin-left: var(--sp-0_5); vertical-align: -0.15em; background: var(--orange); animation: caret 1s steps(1) infinite; }
 @keyframes caret { 50% { opacity: 0; } }
 .search { position: relative; margin-top: calc(var(--sp-5) + 9vh); text-align: left; }
+/* typing your name on a phone (class from JS): the typing line folds away and the field rises right under the
+   headline, so the keyboard doesn't cover it and Safari doesn't push the whole screen up */
+.start .typer { max-height: 8em; }
+.start .typer, .start .search { transition: margin 0.3s var(--ease), max-height 0.3s var(--ease), opacity 0.2s ease; }
+.start.typing .typer { max-height: 0; min-height: 0; margin-top: 0; opacity: 0; overflow: hidden; }
+.start.typing .search { margin-top: var(--sp-5); }
+@media (prefers-reduced-motion: reduce) { .start .typer, .start .search { transition: none; } }
 .start .foot { margin-top: var(--sp-6); text-align: center; font-size: var(--fs-xs); color: var(--grey); }
 .start .foot.note { margin-top: auto; padding-top: var(--sp-6); font-size: var(--fs-3xs); }
 /* ---------- 02 · Loaders: profile reading (rail history) and connections (one changing line) ---------- */
@@ -691,6 +705,11 @@ button.search-box.other { width: 100%; text-align: left; cursor: pointer; font-s
 /* headline and card travel together, centred above the action: the headline sits right over the card */
 .first .first-h { margin-top: auto; }
 .first .first-stack { flex: none; margin: 0; padding: var(--sp-6) 0 var(--sp-5); }
+/* the deck gives way when the screen is short (JS caps the card at the room left); the card clips, never the keys */
+.first.fit .first-stack { flex: 0 1 auto; min-height: 0; }
+.first-stack .card:not(.first-done):not(.behind):not(.measure) { overflow: hidden; }
+/* «Afinemos tus próximos pasos» on a short phone: its card scrolls inside rather than pushing the keys off */
+.first.fit .first-stack:has(.first-done) { overflow-y: auto; overscroll-behavior: contain; }
 .first-count { margin: 0 0 auto; text-align: center; font-size: var(--fs-xs); color: var(--grey); min-height: 1.4em; }
 .first-stack .card.in { animation-delay: 0.15s; }
 /* the deck: room under the top card for the two behind it to peek out */
@@ -1362,6 +1381,10 @@ h1[tabindex="-1"]:focus, .sheet:focus { outline: none; }
 .vivo-hint .vivo-q { margin-top: 0; min-height: 60px; padding: 0 var(--sp-6); font-size: var(--fs-base); }
 /* picker: cards up top, the hint and «Seguir» pushed to the bottom */
 .vivo-pick { flex: 1; display: flex; flex-direction: column; }
+/* «¿Cuál eres tú?»: the list scrolls between the header and the keys; Seguir stays fixed at the bottom, above Safari's bar */
+.view.vivo.fit { overflow: hidden; }
+.vivo.fit .vivo-pick { min-height: 0; }
+.vivo.fit .vivo-cards { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: calc(var(--sp-5) - 4px) calc(-1 * var(--pad)) 0; padding: 4px var(--pad) var(--sp-4); }
 .vivo-foot { margin-top: auto; padding-top: var(--sp-6); }
 .vivo-foot + .onb-act { margin-top: 0; }
 /* the search could not run: centred, in the product's terms */

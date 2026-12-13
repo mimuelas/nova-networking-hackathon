@@ -404,6 +404,16 @@
     // Signed in: your name is already typed (the one Google gave, or the person you were reading), so you only
     // tap the arrow. Not you: erase it with backspace and type yours (no clear button, decided by Angels).
     if (!login && me) { q.value = me; render(); }
+    // On a phone, typing (keyboard up): the typing line folds away and the field rises right under the headline, so
+    // it is already in sight and Safari doesn't push the whole screen up. Done on touchstart, before the keyboard opens.
+    if (matchMedia("(pointer: coarse)").matches) {
+      const view = $(".view.start"); let off = 0;
+      const lift = () => { clearTimeout(off); view.classList.add("typing"); };
+      q.addEventListener("touchstart", lift, { passive: true });
+      q.addEventListener("focus", () => { lift(); requestAnimationFrame(() => window.scrollTo(0, 0)); });
+      // a short wait on blur, so a tap on the arrow lands before the layout moves back
+      q.addEventListener("blur", () => { off = setTimeout(() => view.classList.remove("typing"), 180); });
+    }
   }
 
   // ---------- 02 · onboarding after picking yourself ----------
@@ -878,7 +888,7 @@
     const x = (GOALS.find((g) => g[0] === o.busca) || GOALS[3])[3];
     state.firstAt = state.firstAt || {};
     mount(`
-      <section class="view first">
+      <section class="view first fit">
         <h1 class="title first-h">¡Tenemos tus primeros pasos hacia tu siguiente ${esc(x)}!</h1>
         <div class="stack first-stack" id="stack"></div>
         <p class="first-count num" id="firstCount" aria-live="polite"></p>
@@ -923,9 +933,17 @@
     const el = $("#card");
     // every card in the deck gets the height of the tallest of the five, so passing one
     // doesn't make the stack (and the headline centred with it) jump up and down
-    const h = deckHeight(pid, cards, stack);
-    el.style.minHeight = `${h}px`;
+    // ...but never taller than the room the screen leaves (the page doesn't scroll, so the keys stay above Safari's bar):
+    // a card that doesn't fit drops its last facts, whole lines, and «Ver ficha» has the rest
+    // (the room is measured with the stack stretched over all the free height for a moment)
+    const cs = getComputedStyle(stack);
+    stack.style.flex = "1 1 0px";
+    const room = Math.floor(stack.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom));
+    stack.style.flex = "";
+    const h = Math.min(deckHeight(pid, cards, stack), room > 160 ? room : Infinity);
+    el.style.height = `${h}px`;
     $$(".card.behind", stack).forEach((b) => (b.style.height = `${h}px`));
+    [el, $(".card.behind.peek", stack)].forEach(fitCard);
     const reveal = (p) => stack.style.setProperty("--reveal", String(p));
     reveal(0);
     const next = (dir) => {
@@ -955,6 +973,12 @@
     if (i === 0) swipeDemo(el);
   }
 
+  // A first-step card cut to its height: its last facts go, one at a time, until the rest fits
+  function fitCard(c) {
+    if (!c) return;
+    const facts = $$(".facts .fact", c);
+    while (facts.length > 1 && c.scrollHeight > c.clientHeight + 1) facts.pop().remove();
+  }
   // Measures the cards off-screen at the stack's width and returns the tallest
   function deckHeight(pid, rest, stack) {
     const m = document.createElement("article");
@@ -2191,7 +2215,10 @@
     });
   }
   reset.addEventListener("click", resetDemo);
-  document.body.appendChild(reset);
+  // the floating key is for presenting the demo only (Angels, 13/12): it shows on localhost or after opening the app
+  // with ?demo once in this tab; everyone else can still start over from Configuración › Reiniciar la demo
+  if (/[?&]demo\b/.test(location.search)) sessionStorage.setItem("reinetDemoKey", "1");
+  if (sessionStorage.getItem("reinetDemoKey") || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) document.body.appendChild(reset);
   window.addEventListener("hashchange", route);
   // Start: the account comes from the database. A session this browser remembers but Supabase does not know
   // is from before the database: with a Google email it signs in again, without one it becomes anonymous.
