@@ -159,6 +159,7 @@ window.REINET_EN = {
 "Cuéntanos qué ha fallado y afinamos los siguientes.": "Tell us what was off and we'll fine-tune the next ones.",
 "Otra cosa": "Something else",
 "Enviar y afinar": "Send and fine-tune",
+"Tu agente está leyendo lo que buscas…": "Your agent is reading what you're after…",
 "Ahora no": "Not now",
 "Afinemos tus próximos pasos": "Let's fine-tune your next steps",
 "Gracias, nos lo apuntamos": "Thanks, we've noted it",

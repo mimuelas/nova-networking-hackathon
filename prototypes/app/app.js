@@ -648,6 +648,32 @@
     return searching[pid];
   }
 
+  // Goal tiles alone still get Claude's reading. Since the tiles-first onboarding (13/12) the text box only opens with
+  // «Otro»: without a reading there was no search outside, so people only got the engine's decks (often just events).
+  // Here what they picked becomes the text Claude reads, then the agent searches; Inicio shows it while it works.
+  const reading = {}, readOnce = {};
+  function tilesText(pid) {
+    const o = onb(pid), goal = (k) => GOALS.find((g) => g[0] === k), way = (k) => (WAYS.find((w) => w[0] === k) || [k, k])[1];
+    const busca = (o.buscas || []).filter((k) => k !== "otro" && goal(k)).map((k) => `${goal(k)[1]} (${goal(k)[2]})`);
+    return [
+      busca.length && { pregunta: "Qué busco", respuesta: busca.join(", ") },
+      (o.aspira || "").trim() && { pregunta: "Perfil al que aspiro", respuesta: o.aspira.trim() },
+      (o.como || []).length && { pregunta: "Cómo me gusta conectar", respuesta: o.como.map(way).join(", ") },
+    ].filter(Boolean);
+  }
+  // keepPicks: the tiles, aim and ways they chose stay as they are (Claude's reading only adds who to look for)
+  function refine(pid, textos, keepPicks) {
+    if (reading[pid]) return reading[pid];
+    const o = onb(pid), keep = { buscas: o.buscas, busca: o.busca, aspira: o.aspira, como: o.como };
+    const home = () => { if (location.hash.startsWith(`#/inicio/${pid}`)) viewHome(pid); };
+    reading[pid] = readIntent(pid, textos).then((it) => {
+      if (keepPicks) { Object.assign(o, keep); if (!it.busca.length) it.busca = (o.buscas || []).filter((k) => GOAL_OBJ[k] !== undefined); sync(); }
+      delete reading[pid];
+      const p = findPeople(pid); home(); return p;
+    }).catch(() => {}).finally(() => { delete reading[pid]; home(); });
+    return reading[pid];
+  }
+
   // Step 1, "Cuéntanos qué buscas" (Angels, 13/12, option B): the goal tiles of "¿Qué buscas?" with Cuéntanos' copy,
   // "Otro", and under them the text box Claude reads. With text, Claude reads it and what it understood shows up on this
   // same screen; the tiles you picked stay yours. Step 2 is «¿A qué perfil aspiras?», step 3 «¿Cómo te gusta conectar?».
@@ -1076,6 +1102,10 @@
     txt.addEventListener("input", sync);
     send.addEventListener("click", () => {
       (state.feedback ||= []).push({ pid, at: now(), seen: n, reasons: [...picked], text: txt.value.trim() });
+      // Claude reads the reasons and their words, changes who to look for, and the agent searches again
+      const o = onb(pid), why = [picked.size ? `No me encajaban: ${[...picked].join(", ")}` : "", txt.value.trim()].filter(Boolean).join(". ");
+      if (!o.intencion) o.textos = tilesText(pid);
+      refine(pid, said(o, "Lo que no encajaba de los primeros pasos (todos eran eventos o gente de las listas)", why), false);
       vibrate(12);
       toast("Gracias, nos lo apuntamos", "Tus próximas propuestas irán por ahí", "check");
       go(`#/inicio/${pid}`);
@@ -1215,8 +1245,9 @@
          o.aspira ? `Buscando gente que ya llegó a ${o.aspira}` : o.intencion && o.intencion.a_quien ? `Tu agente busca ${o.intencion.a_quien}` : `Buscando tu siguiente ${x}`,
          "Encontrando quién te puede presentar"];
     if (!isCompany && o.intencion && !(o.gente || []).length) findPeople(pid);
+    if (!isCompany && !o.intencion) { const t = tilesText(pid); if (t.length) { readOnce[pid] = true; refine(pid, t, true); } }
     loader(isCompany ? "Estamos preparando tu búsqueda" : "Conectándote con tu gente", steps,
-      isCompany ? `#/feed/${pid}/${Object.keys(f.barajas)[0]}` : o.intencion ? `#/inicio/${pid}` : `#/primero/${pid}`, isCompany ? 2000 : 1300);
+      isCompany ? `#/feed/${pid}/${Object.keys(f.barajas)[0]}` : o.intencion || reading[pid] ? `#/inicio/${pid}` : `#/primero/${pid}`, isCompany ? 2000 : 1300);
   }
 
   // ---------- 04 · feed ----------
@@ -1903,6 +1934,8 @@
     if (!f) return redirect("#/entrar");
     if (pid === "EMPRESA") return redirect(`#/feed/${pid}/${Object.keys(f.barajas)[0]}`);
     const o = onb(pid), q = f.quien, B = f.barajas, decks = Object.keys(B);
+    // an account that finished onboarding with tiles only (before this fix) gets its reading and search once, here
+    if (!o.intencion && !reading[pid] && !readOnce[pid]) { readOnce[pid] = true; const t = tilesText(pid); if (t.length) refine(pid, t, true); }
     const label = (k) => DECKS[k].name;
     const x = (GOALS.find((g) => g[0] === o.busca) || GOALS[3])[3];
     const pick = pickFirst(pid);
@@ -1952,7 +1985,8 @@
           <p class="label">${(o.gente || []).length ? "Ya has visto a todos. " : "Tu agente no ha encontrado a nadie claro todavía. "}Cuéntale más y vuelve a buscar.</p>
           <div class="chips" id="gOpts">${((it.pregunta && it.pregunta.opciones) || []).map((v) => `<button class="chip" type="button" data-v="${esc(v)}">${esc(v)}</button>`).join("")}</div>
           <input class="tell-line" id="gMore" type="text" autocomplete="off" placeholder="Por ejemplo: CTOs de startups de logística">
-          <div class="actions-in"><button class="key primary block" type="button" id="gAgain">Buscar de nuevo</button></div></div>`) : "";
+          <div class="actions-in"><button class="key primary block" type="button" id="gAgain">Buscar de nuevo</button></div></div>`)
+      : reading[pid] ? sec("Gente para tu objetivo", `<div class="next-card"><p class="label vivo-wait"><i class="vivo-spin"></i>Tu agente está leyendo lo que buscas…</p></div>`) : "";
     const meSec = it ? sec("Tú en ReiNet", `<ul class="rows">
         <li><button class="row" type="button" data-go="#/solicitudes/${esc(pid)}"><span class="row-ic">${lu("inbox", 18)}</span><span class="row-t"><b>Tus solicitudes${nReq ? ` · ${nReq} nuevas` : ""}</b><span>Matches enviados y quién quiere conocerte</span></span></button></li>
         <li><button class="row" type="button" data-go="#/entendido/${esc(pid)}"><span class="row-ic">${lu("sparkles", 18)}</span><span class="row-t"><b>Lo que buscas</b><span>${esc(it.objetivo || it.entiendo)}</span></span></button></li>
