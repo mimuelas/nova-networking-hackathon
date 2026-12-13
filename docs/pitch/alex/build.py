@@ -15,9 +15,10 @@ def main():
     src = (HERE / "pitch.src.html").read_text(encoding="utf-8")
     font = base64.b64encode((HERE / "archivo-latin.woff2").read_bytes()).decode()
     alex = base64.b64encode((HERE / "alex.png").read_bytes()).decode()
+    app = base64.b64encode((HERE / "app.jpg").read_bytes()).decode()
     qr = (HERE.parent / "qr.svg").read_text(encoding="utf-8")
     qr = qr[qr.index("<svg"):].replace("<svg ", '<svg role="img" aria-label="QR code to reinet-working.vercel.app/app" ', 1)
-    out = src.replace("{{FONT}}", font).replace("{{MARK}}", MARK).replace("{{QR}}", qr).replace("{{ALEX}}", alex)
+    out = src.replace("{{FONT}}", font).replace("{{MARK}}", MARK).replace("{{QR}}", qr).replace("{{ALEX}}", alex).replace("{{APP}}", app)
     # Nothing may be loaded from disk or the network: only data: URIs (links to https pages are fine).
     assert not re.search(r'src="(?!data:)|<link\b|url\((?![\'"]?(data:|#))', out), "external resource left in pitch.html"
     html = HERE / "pitch.html"

@@ -1,6 +1,6 @@
 # Estado actual
 
-Actualizado el 13/12/2026 a las 15:10.
+Actualizado el 13/12/2026 a las 15:15.
 
 ## Dónde estamos
 
@@ -133,6 +133,7 @@ Actualizado el 13/12/2026 a las 15:10.
 - 13/12, 15:30: el PDF del pitch (`docs/pitch/alex/pitch.pdf`) lleva la portada, pedido por Angels: ahora tiene 6 páginas (portada más las 5 diapositivas). La portada sale fija, sin animación y con «ReiNet» junto. Ojo: BuilderBase pide 5 diapositivas como máximo.
 - 13/12, 15:40: el PDF del pitch lleva también el cierre en negro (logo, «Don't write to strangers. Ask their agent.», equipo y QR) como última página, pedido por Angels: 7 páginas en total (portada, las 5 diapositivas y el cierre).
 - 13/12, 15:10: diapositiva 1 · Problem del pitch (`docs/pitch/alex/`), pedido por Angels: debajo de la tarjeta del QR va el enlace reinet-working.vercel.app/app, con el mismo estilo que bajo el móvil de la diapositiva 3.
+- 13/12, 15:15: diapositiva 3 · Product del pitch (`docs/pitch/alex/`), pedido por Angels: después de la animación del logo sale todo a la vez (móvil con el QR, «Live demo» y la petición de Alex ya escrita, sin letra a letra); pasa de 4 pasos a 2.
 
 ## Pendiente
 
