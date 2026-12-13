@@ -246,23 +246,51 @@ window.ReiNetChat = (() => {
       const b = $("#chatGmail");
       if (b) b.addEventListener("click", async () => { const ok = await connectGmail(); if (ok) H.toast("Gmail conectado", "Tu agente puede dejarte borradores y buscar en tu correo", "check"); if (list.isConnected) drawTools(); });
     }
-    function drawAll() {
-      list.innerHTML = `<div class="cm agent"><div class="bubble">${md(hello)}</div></div>` + st.items.map(itemHtml).join("") +
-        (st.items.length ? "" : `<div class="chat-ideas">${IDEAS.map((t) => `<button class="chip" type="button">${esc(t)}</button>`).join("")}</div>`);
+    // the ideas read as answers to pick: a line that says so, and each one a tappable row with an arrow
+    const ideasHtml = () => `<div class="chat-ideas" role="group" aria-label="Ideas para empezar">
+        <p class="chat-ideas-k">Elige una para empezar o escríbele lo tuyo</p>
+        ${IDEAS.map((t) => `<button class="chip idea" type="button"><span>${esc(t)}</span>${lu("arrow-up-right", 16)}</button>`).join("")}</div>`;
+    let intro = 0; // bumped by a redraw, so an older greeting stops typing
+    function drawAll(animate) {
+      const fresh = !st.items.length;
+      list.innerHTML = `<div class="cm agent"><div class="bubble">${md(hello)}</div></div>` + st.items.map(itemHtml).join("") + (fresh ? ideasHtml() : "");
       fit(); bottom();
+      if (animate && fresh && !matchMedia("(prefers-reduced-motion: reduce)").matches) typeHello();
     }
-    drawTools(); drawAll();
+    // a new conversation: the agent "types" its greeting (dots, then the text a few letters at a time), then the ideas come in one by one
+    function typeHello() {
+      const mine = ++intro, alive = () => mine === intro && list.isConnected;
+      const msg = $(".cm.agent", list), bub = $(".bubble", msg), ideas = $(".chat-ideas", list);
+      const full = bub.innerHTML;
+      ideas.classList.add("pending");
+      bub.classList.add("wait"); bub.innerHTML = "<span></span><span></span><span></span>";
+      setTimeout(() => {
+        if (!alive()) return;
+        bub.classList.remove("wait"); bub.classList.add("typing");
+        let n = 0;
+        const step = () => {
+          if (!alive()) return;
+          n = Math.min(hello.length, n + 3);
+          bub.textContent = hello.slice(0, n);
+          if (n < hello.length) return setTimeout(step, 22);
+          bub.classList.remove("typing"); bub.innerHTML = full;
+          ideas.classList.remove("pending"); ideas.classList.add("in");
+        };
+        step();
+      }, 700);
+    }
+    drawTools(); drawAll(true);
 
     const grow = () => { input.style.height = "auto"; input.style.height = Math.min(input.scrollHeight, 132) + "px"; };
     input.addEventListener("input", grow);
     input.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); box.requestSubmit(); } });
     box.addEventListener("submit", (e) => { e.preventDefault(); send(input.value); });
-    $("#chatNew").addEventListener("click", () => { if (busy) return; st.items = []; st.transcript = []; save(ck, st); /* the roadmap stays */ drawAll(); input.focus(); });
+    $("#chatNew").addEventListener("click", () => { if (busy) return; st.items = []; st.transcript = []; save(ck, st); /* the roadmap stays */ drawAll(true); input.focus(); });
 
     // draft cards and idea chips: one delegated listener
     list.addEventListener("click", async (e) => {
       const idea = e.target.closest(".chat-ideas .chip");
-      if (idea) return send(idea.textContent);
+      if (idea) return send(idea.textContent.trim());
       const head = e.target.closest(".rd-head");
       if (head) { head.setAttribute("aria-expanded", head.parentNode.classList.toggle("open") ? "true" : "false"); return; }
       const b = e.target.closest("[data-act]"); if (!b) return;
