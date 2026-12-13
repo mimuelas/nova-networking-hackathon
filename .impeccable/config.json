@@ -128,6 +128,15 @@
         ],
         "createdAt": "2026-12-13T13:19:07.776Z",
         "reason": "Claude: the pulsing dot is the 'Live demo' cue on the product slide, shown right before the presenter switches to the live app; it marks a genuinely live moment"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "docs/pitch/alex/pitch.src.html"
+        ],
+        "createdAt": "2026-12-13T13:30:00.977Z",
+        "reason": "Claude, at Angels' request on 13/12: the QR card sits on the screen of a phone mock on the product slide, a device frame and not a card"
       }
     ]
   }
