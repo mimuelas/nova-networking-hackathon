@@ -1,6 +1,6 @@
 # ReiNet — pitch and demo script (English)
 
-The pitch and the demo are in English. Source in Spanish: `docs/guion.md`. Version A (the agent is the story). Deck: `docs/pitch/deck-a.pdf` (printed from `docs/pitch/deck-a.html`). Version B, with waterfall enrichment as the headline: `PITCH_EN_B.md` and `docs/pitch/deck-b.pdf`. The team picks one. The QR in the deck opens https://reinet-blond.vercel.app/app/.
+The pitch and the demo are in English. Source in Spanish: `docs/guion.md`. Version A (the agent is the story). Deck: `docs/pitch/deck-alex-cto.pdf` (printed from `docs/pitch/deck-alex-cto.html`). Version B, with waterfall enrichment as the headline: `PITCH_EN_B.md` and `docs/pitch/deck-b.pdf`. The team picks one. The QR in the deck opens https://reinet-blond.vercel.app/app/.
 
 ## The line
 

@@ -1,6 +1,6 @@
 # Guion: producto, pitch y demo (borrador)
 
-12/12/2026, 17:08; rehecho el 13/12 de madrugada alrededor del caso de Alex (repaso con Miguel). Material interno. La versión en inglés que se dice en el escenario es `reinet/docs/PITCH_EN.md`; dos versiones del deck para que el equipo elija: `docs/pitch/deck-a.pdf` (el agente como historia) y `docs/pitch/deck-b.pdf` (el waterfall enrichment como titular, en inglés en `reinet/docs/PITCH_EN_B.md`).
+12/12/2026, 17:08; rehecho el 13/12 de madrugada alrededor del caso de Alex (repaso con Miguel). Material interno. La versión en inglés que se dice en el escenario es `reinet/docs/PITCH_EN.md`; dos versiones del deck para que el equipo elija: `docs/pitch/deck-alex-cto.pdf` (el agente como historia) y `docs/pitch/deck-b.pdf` (el waterfall enrichment como titular, en inglés en `reinet/docs/PITCH_EN_B.md`).
 
 Las cifras «N de 200» salen del dataset del kit, cuyas respuestas son simuladas: en el pitch se dicen como tal.
 
@@ -29,7 +29,7 @@ Las cifras «N de 200» salen del dataset del kit, cuyas respuestas son simulada
 - Métrica de calidad: **% de dobles síes que acepta la otra persona**. Nunca «los mejores candidatos»: «encajan y su agente dice sí».
 - Por qué ahora: los mensajes en frío hechos con IA saturan los buzones, y los agentes ya pueden hablar con agentes (MCP).
 
-## 4. Pitch, versión A: 5 diapositivas (`docs/pitch/deck-a.pdf`)
+## 4. Pitch, versión A: 5 diapositivas (`docs/pitch/deck-alex-cto.pdf`)
 
 1. **Problema**: «Alex needs a CTO.»
 2. **Usuarios**: dos lados, un agente cada uno; quién paga y quién no.
@@ -48,6 +48,21 @@ Pedida por Miguel el 13/12 para que el equipo elija. El mismo caso de Alex y el 
 5. **Siguientes pasos, con el QR**: Nova como fuente de fuera, consentimiento o API oficial a escala (los términos de LinkedIn no permiten la lectura automática) y medir la aceptación.
 
 A favor: es lo que Javier ya entendió («waterfall enrichment») y enseña la profundidad técnica (MVP, 50 %). En contra: compite de frente con Clay, Apollo y Nova Recruiter, y la §8 desaconseja venderlo como fortaleza; por eso la versión A lo deja como motor (nota de la diapositiva 3, frase en el minuto 0:45).
+
+## 4 ter. Versiones por ejemplo (todas como historia; lo técnico, en la demo)
+
+Pedidas por Miguel el 13/12: el mismo deck con un ejemplo distinto, para elegir según el jurado. Se generan con `python -I docs/pitch/build_decks.py` (textos en ese script; marca en `deck.css`).
+
+- **Dolor, en todas** (diapositiva 1): en la encuesta del kit, 91 de 200 reciben a menudo mensajes hechos con IA y unos 79 de 200 los ignoran o borran (`investigacion/datos-soluciones.md`; respuestas simuladas, dicho en la nota).
+- **Cierre, en todas** (diapositiva 5): «Don't write to strangers. Ask their agent.» y la cifra que medimos desde hoy, el % de dobles síes que acepta la otra persona. Aún no hay un porcentaje real: no se dice ninguno.
+
+| Versión | Archivo | Ejemplo | Quién paga |
+|---|---|---|---|
+| Alex busca CTO | `docs/pitch/deck-alex-cto.pdf` | Fundador; los que encajan pueden estar en la sala | Fundadores y autónomos (12 de 14 y 21 de 41 en el kit) |
+| Karumi busca un Forward Deployed Engineer | `docs/pitch/deck-karumi-fde.pdf` | Karumi (YC F25, la empresa de Javier, del jurado) busca un ingeniero que trabaje con clientes; fuera, la lista de Nova «ReiNet · forward deployed» (perfiles anonimizados en el entorno de pruebas) | Startups que contratan (18 de 32 de los que contratan, en el kit) |
+| Marta busca su primer cliente grande | `docs/pitch/deck-freelance-cliente.pdf` | Diseñadora freelance (ejemplo inventado, dicho así); fuera, la web pública y anuncios de contratación | Autónomos y fundadores |
+
+Ojo con Karumi: Javier está en el jurado. Va a mirar si lo que decimos de Karumi es verdad; solo lo público (YC F25, agentes de IA para demos de venta) y nada de su proceso de contratación real.
 
 ## 5. Demo: 5 minutos en total, en directo
 

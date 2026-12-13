@@ -108,6 +108,8 @@ Actualizado el 13/12/2026 a las 01:05.
 
 - 13/12, 03:45: **dos versiones del pitch y del deck** (pedido por Miguel; las revisa el equipo): A, el agente como historia (`docs/pitch/deck-a.pdf`, antes `deck.pdf`, y `reinet/docs/PITCH_EN.md`), con el waterfall enrichment como motor (nota en la diapositiva 3, frase en el minuto 0:45 y apartado «Under the hood»); B, el waterfall enrichment como titular (`docs/pitch/deck-b.pdf`, `reinet/docs/PITCH_EN_B.md`, `docs/guion.md` §4 bis, con pros y contras). Nova no va dentro de la cascada de lectura: su API no busca perfiles (según `hackathon · nova y dos modos`).
 
+- 13/12, 04:20: **una versión del deck por ejemplo**, todas como historia (pedido por Miguel por el frente): `docs/pitch/build_decks.py` (librería estándar, imprime con Edge) genera `deck-alex-cto` (antes `deck-a`) y `deck-freelance-cliente`; `deck-karumi-fde` espera la lista de Nova «ReiNet · forward deployed» que prepara `hackathon · nova y dos modos`. Dolor con dato del kit (91 de 200 reciben a menudo mensajes con IA, ~79 los ignoran o borran) y cierre con el % de dobles síes como la cifra que medimos desde hoy, sin inventar ninguno. Guion: `docs/guion.md` §4 ter.
+
 ## Origen
 
 Todo lo anterior al 11/12 a las 20:16 se recabó en el repo `varios` (carpeta `hackathon-madrid-2026/`, commits 7ae6557 a fa776e6) y se movió aquí.
