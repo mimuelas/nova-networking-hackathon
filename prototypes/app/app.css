@@ -933,6 +933,22 @@ h1[tabindex="-1"]:focus, .sheet:focus { outline: none; }
 }
 .peek-veil { position: absolute; inset: 0; border-radius: inherit; background: var(--surface); opacity: calc(0.72 * (1 - var(--reveal, 0))); transition: opacity 0.22s; pointer-events: none; }
 .stack:has(.card.dragging) .card.behind.peek, .stack:has(.card.dragging) .peek-veil { transition: none; }
+/* first steps, passing a card: it drifts away slowly while the one behind comes forward and sharpens; once it is gone,
+   that same card becomes the top one without moving (no entry bounce), the blank card behind slides up into its place
+   and the next card shows through it softly */
+.first-stack .card:not(.behind) { transition: transform 0.42s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.34s ease 0.08s; }
+.first-stack .card.dragging { transition: none; }
+.first-stack .card.out-right { transform: translateX(110%) rotate(4deg); }
+.first-stack .card.out-left { transform: translateX(-110%) rotate(-4deg); }
+.first-stack .card.behind { transition: transform 0.42s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.42s ease; }
+.first-stack .card.behind.peek { transition: transform 0.42s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.42s ease, filter 0.42s ease; }
+.first-stack .peek-veil { transition: opacity 0.42s ease; }
+.first-stack.advancing .card.behind.b2 { transform: translateY(12px) scale(0.95); opacity: 0.9; }
+.first-stack .card.behind.peek.arrive .peek-veil { animation: veilLift 0.6s ease backwards; }
+.first-stack .card.behind.b2.arrive { animation: behindIn 0.5s ease backwards; }
+@keyframes veilLift { from { opacity: 1; } }
+@keyframes behindIn { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .first-stack .card, .first-stack .peek-veil { transition-duration: 0.01s !important; animation: none !important; } }
 .feed .actions .key svg { width: 18px; height: 18px; }
 
 /* ---------- sheets: who it goes to and how ---------- */

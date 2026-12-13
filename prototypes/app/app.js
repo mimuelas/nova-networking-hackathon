@@ -887,9 +887,13 @@
       </section>`, "done");
     renderFirst(pid, cards);
   }
-  function renderFirst(pid, cards) {
+  // promoted: the card on top is the one that was already showing behind, so it takes its place without an entry animation
+  const FIRST_OUT = 420;
+  function renderFirst(pid, cards, promoted = false) {
     const i = state.firstAt[pid] || 0, stack = $("#stack"), acts = $("#acts"), count = $("#firstCount");
     if (!stack) return;
+    stack.classList.remove("advancing");
+    const arrive = promoted ? " arrive" : "";
     // «4 de 5» sits under the deck, not inside the card, so the card keeps its height for the person
     count.textContent = i < cards.length ? `${i + 1} de ${cards.length}` : "";
     // passed every one: ask why (a few quick reasons and a free line), so the next ones fit better
@@ -905,9 +909,9 @@
     const { deck, card, j } = cards[i];
     const act = actionFor(pid, deck, card, true);
     const behind = cards.slice(i + 1, i + 3).map((c, k) => k === 0
-      ? `<div class="card behind b1 peek" aria-hidden="true" inert>${cardHtml(pid, c.deck, c.card, i + 1, 0)}<i class="peek-veil"></i></div>`
-      : `<div class="card behind b${k + 1}" aria-hidden="true"></div>`).reverse().join("");
-    stack.innerHTML = `${behind}<article class="card in" id="card">
+      ? `<div class="card behind b1 peek${arrive}" aria-hidden="true" inert>${cardHtml(pid, c.deck, c.card, i + 1, 0)}<i class="peek-veil"></i></div>`
+      : `<div class="card behind b${k + 1}${arrive}" aria-hidden="true"></div>`).reverse().join("");
+    stack.innerHTML = `${behind}<article class="card${promoted ? "" : " in"}" id="card">
         <span class="stamp yes" aria-hidden="true">${esc(act.kind === "event" ? "Asistir" : act.kind === "cafe" ? "Café" : act.kind === "ask" ? "Pedir" : "Mensaje")}</span>
         <span class="stamp no" aria-hidden="true">Pasar</span>
         ${cardHtml(pid, deck, card, i, 0)}</article>`;
@@ -924,6 +928,7 @@
     reveal(0);
     const next = (dir) => {
       reveal(1);
+      stack.classList.add("advancing");
       el.classList.remove("in");
       el.classList.add(dir === "right" ? "out-right" : "out-left");
       vibrate(8);
@@ -932,7 +937,8 @@
       state.idx[key] = Math.max(state.idx[key] || 0, j + 1);
       state.firstAt[pid] = i + 1;
       if (dir === "right") (state.firstActed ||= {})[pid] = true;
-      setTimeout(() => { if (app.contains(el)) renderFirst(pid, cards); }, 220);
+      // swap only once the card has left and the one behind has fully come forward
+      setTimeout(() => { if (app.contains(el)) renderFirst(pid, cards, true); }, FIRST_OUT + 30);
     };
     const doPrimary = () => runAction(pid, deck, card, act, () => next("right"));
     $("#pass").addEventListener("click", () => next("left"));
