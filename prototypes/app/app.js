@@ -345,8 +345,7 @@
           <label class="sr" for="q">Busca tu perfil: escribe tu nombre y apellidos</label>
           <div class="search-box">
             ${lu("search", 20)}
-            <input id="q" type="search" enterkeyhint="search" autocomplete="name" spellcheck="false" placeholder="Escribe tu nombre y apellidos">
-            ${login ? "" : `<button class="clear" type="button" id="out" aria-label="No soy yo: cambiar de cuenta" hidden>${lu("x", 16, 2)}</button>`}
+            <input id="q" type="text" enterkeyhint="search" autocomplete="name" spellcheck="false" placeholder="Escribe tu nombre y apellidos">
             <button class="go" type="submit" id="go" aria-label="Buscarme" disabled>${lu("arrow-right", 20, 2)}</button>
           </div>
         </form>
@@ -398,14 +397,8 @@
       }).catch(() => { gsi = "error"; });
     }
     // Signed in: your name is already typed (the one Google gave, or the person you were reading), so you only
-    // tap the arrow; the × at the end of the field is "not me": it signs out and leaves the field empty.
-    if (!login) {
-      const out = $("#out"), sync = () => { out.hidden = !q.value; };
-      if (me) { q.value = me; render(); }
-      sync();
-      q.addEventListener("input", sync);
-      out.addEventListener("click", () => go("#/salir"));
-    }
+    // tap the arrow. Not you: erase it with backspace and type yours (no clear button, decided by Angels).
+    if (!login && me) { q.value = me; render(); }
   }
 
   // ---------- 02 · onboarding after picking yourself ----------
