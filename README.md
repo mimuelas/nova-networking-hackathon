@@ -7,6 +7,7 @@ Hackathon Claude Community × Nova «Reinventing Networking in the AI Era» (Mad
 - **Entrega**: domingo 13/12 a las 15:30 en BuilderBase › Hand in. Repo, deck de 5 diapositivas en PDF y vídeo de 1 minuto.
 - **Demo en directo**: 5 minutos + 3 de preguntas.
 - **Nota**: MVP 50 %, negocio 25 %, pitch 25 %.
+- **Despliegue**: push a `main` → producción en https://reinet-blond.vercel.app (Vercel conectado a GitHub); `npm run deploy` solo para urgencias.
 - **Equipo**: de 2 a 4; sin equipo creado en BuilderBase no se puede entregar.
 
 ## Qué hay
