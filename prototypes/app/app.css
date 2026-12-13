@@ -514,7 +514,7 @@ textarea.field { min-height: 150px; margin-top: var(--sp-3_5); }
 .onb-steps i.on { background: var(--ink); }
 .onb .title { margin-top: var(--sp-2_5); }
 /* the steps' header sits lower, in the spare space above the answers; it grows with the screen height (not in settings) */
-.onb:not(.settings) .title { margin-top: clamp(var(--sp-2_5), 10vh, 96px); }
+.onb:not(.settings) > .title { margin-top: clamp(var(--sp-2_5), 10vh, 96px); }
 .onb .sub { margin-top: var(--sp-2); color: var(--grey); }
 .onb-act { margin: auto calc(-1 * var(--pad)) 0; }
 
