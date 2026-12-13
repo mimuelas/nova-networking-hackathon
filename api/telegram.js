@@ -7,7 +7,7 @@
 // The bot only ever writes to the chat that wrote to it. Drafts come as text: the person copies and sends them.
 import { timingSafeEqual } from "node:crypto";
 import { runAgent } from "./_agent.js";
-import { answerRequest } from "./_requests.js";
+import { answerRequest, answerUseful, confirmMeeting } from "./_requests.js";
 import { dropState, dropStateWhere, findState, getState, setState, stateReady, telegram, telegramReady, telegramSay } from "./_connectors.js";
 
 const MAX_TRANSCRIPT = 400_000; // characters kept between turns; past that the conversation starts over
@@ -39,8 +39,24 @@ export default async function handler(req, res) {
 
 const CANAL = { linkedin: "LinkedIn", email: "Correo", telefono: "Teléfono", whatsapp: "WhatsApp" };
 
+// Buttons after the double yes: "cita:<id>:y|n" confirms or cancels the agreed time; "fb:<id>:y|n|p" answers
+// "was it useful?" (p: the other did not show up). Logic in api/_requests.js.
+async function onFollowUp(cq, kind, id, v) {
+  const chatId = cq.message && cq.message.chat && String(cq.message.chat.id);
+  const owner = chatId ? await findState("telegram", "chat_id", chatId) : null;
+  if (!owner) return telegram("answerCallbackQuery", { callback_query_id: cq.id, text: "No encuentro esa solicitud." });
+  const r = kind === "cita" ? await confirmMeeting(owner.user_id, id, v === "y") : await answerUseful(owner.user_id, id, { y: "si", n: "no", p: "plantado" }[v]);
+  await telegram("answerCallbackQuery", { callback_query_id: cq.id, text: r.ok ? "Anotado" : r.error });
+  if (!r.ok) return null;
+  const keep = ((cq.message.reply_markup && cq.message.reply_markup.inline_keyboard) || []).filter((row) => row.some((b) => b.url));
+  await telegram("editMessageReplyMarkup", { chat_id: chatId, message_id: cq.message.message_id, reply_markup: { inline_keyboard: keep } }).catch(() => {});
+  return telegramSay(chatId, r.dicho || "Anotado.");
+}
+
 // A button under a notice: "req:<id>:y" accepts the match request, "req:<id>:n" is "ahora no".
 async function onButton(cq) {
+  const follow = String(cq.data || "").match(/^(cita|fb):([0-9a-f-]{36}):([ynp])$/i);
+  if (follow) return onFollowUp(cq, follow[1].toLowerCase(), follow[2], follow[3].toLowerCase());
   const m = String(cq.data || "").match(/^req:([0-9a-f-]{36}):([yn])$/i);
   const chatId = cq.message && cq.message.chat && String(cq.message.chat.id);
   const owner = m && chatId ? await findState("telegram", "chat_id", chatId) : null;

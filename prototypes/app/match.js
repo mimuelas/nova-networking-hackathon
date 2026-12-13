@@ -152,14 +152,40 @@ window.ReiNetMatch = (() => {
   const when = (iso) => { try { return new Date(iso).toLocaleString("es-ES", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); } catch { return ""; } };
   const STATE = { pending: "Esperando respuesta", accepted: "Doble sí", declined: "Ahora no", invited: "Aún no está en ReiNet" };
 
+  // After the double yes: an optional agreed time (the other side confirms, either can cancel with one tap)
+  // and "was it useful?". My answer is mine: the other side never sees it (api/_requests.js).
+  const UTIL = { si: "Sí, me sirvió", no: "No me sirvió", plantado: "No se presentó" };
+  function follow(k, r, first) {
+    const { esc } = k, id = esc(r.id), c = r.cita;
+    const future = c && new Date(c.cuando).getTime() > Date.now();
+    let meet;
+    if (!c && r.util) meet = ""; // already talked and answered: no time left to agree
+    else if (!c) meet = `<label class="mt-label" for="w-${id}">¿Ya tenéis hora? Os lo confirmo a los dos el día antes.</label>
+      <div class="mt-two"><input class="field" id="w-${id}" type="datetime-local"><button class="key" type="button" data-act="cita" data-id="${id}">Proponer hora</button></div>`;
+    else if (!future) meet = `<p class="mt-note">Quedasteis el ${esc(when(c.cuando))}.</p>`;
+    else if (c.confirmada) meet = `<p class="mt-note"><b>Habláis el ${esc(when(c.cuando))}.</b> Confirmado por los dos.</p>
+      <button class="key block mt-gap" type="button" data-act="cancelar" data-id="${id}">No puedo ir</button>`;
+    else if (c.mia) meet = `<p class="mt-note">Propusiste el ${esc(when(c.cuando))}. Falta que ${esc(first)} confirme.</p>
+      <button class="key block mt-gap" type="button" data-act="cancelar" data-id="${id}">Cancelar la hora</button>`;
+    else meet = `<p class="mt-note"><b>${esc(first)} propone el ${esc(when(c.cuando))}.</b></p>
+      <div class="mt-two"><button class="key primary" type="button" data-act="confirmar" data-id="${id}">Confirmo</button><button class="key" type="button" data-act="cancelar" data-id="${id}">No puedo</button></div>`;
+    const util = future ? "" : r.util
+      ? `<p class="mt-note">Dijiste: ${esc(UTIL[r.util] || r.util)}. ${esc(first)} no ve tu respuesta.</p>`
+      : `<p class="mt-label">Cuando hayáis hablado: ¿te sirvió?</p>
+        <div class="mt-three">${Object.keys(UTIL).map((u) => `<button class="key" type="button" data-act="util" data-v="${u}" data-id="${id}">${{ si: "Sí", no: "No", plantado: "No se presentó" }[u]}</button>`).join("")}</div>`;
+    return `<div class="mt-follow">${meet}${util}</div>`;
+  }
+
   function row(k, pid, r) {
     const { esc } = k, o = r.otro || {};
     const first = (o.nombre || "").split(" ")[0];
     const texto = `Hola, ${first}. Nuestros agentes de ReiNet nos han puesto en contacto${r.motivo ? `: ${r.motivo}` : "."} ¿Hablamos?`;
     let body = "";
-    if (r.estado === "accepted") body = r.contacto ? buttons(r.contacto, { asunto: "Hola desde ReiNet", texto: r.enviada ? texto : `Hola, ${first}. He aceptado en ReiNet: hablamos cuando quieras.` }) : `<p class="mt-note">Ha dicho que sí, pero aún no ha elegido canal. Te aviso cuando lo haga.</p>`;
+    if (r.estado === "accepted") body = (r.contacto ? buttons(r.contacto, { asunto: "Hola desde ReiNet", texto: r.enviada ? texto : `Hola, ${first}. He aceptado en ReiNet: hablamos cuando quieras.` }) : `<p class="mt-note">Ha dicho que sí, pero aún no ha elegido canal. Te aviso cuando lo haga.</p>`) + follow(k, r, first);
     else if (r.estado === "pending" && !r.enviada) body = `<div class="mt-two"><button class="key primary" type="button" data-ans="si" data-id="${esc(r.id)}">Acepto</button><button class="key" type="button" data-ans="no" data-id="${esc(r.id)}">Ahora no</button></div><p class="mt-note">Si aceptas, os pasamos vuestros canales y habláis vosotros.</p>`;
-    else if (r.estado === "pending") body = `<p class="mt-note">Su agente se lo ha pasado. Te aviso en cuanto conteste.</p>`;
+    else if (r.estado === "pending") body = `<p class="mt-note">Su agente se lo ha pasado. Te aviso en cuanto conteste.</p>${r.recordada
+      ? `<p class="mt-note">Se lo recordaste el ${esc(when(r.recordada))}. No se insiste más.</p>`
+      : `<button class="key block mt-gap" type="button" data-act="recordar" data-id="${esc(r.id)}">Recordárselo una vez</button>`}`;
     else if (r.estado === "invited") body = `${r.publico && r.publico.url ? buttons({ canal: "linkedin", valor: r.publico.url, publico: true }) : ""}<p class="mt-note">Aún no está en ReiNet: lo de arriba es lo que tiene público. Puedes invitarle a reclamar su agente.</p><button class="key block" type="button" data-invite="${esc(r.invitacion || "")}" data-name="${esc(first)}">Invitar a ${esc(first)}</button>`;
     else body = `<p class="mt-note">Nadie queda mal. Tu agente sigue buscando.</p>`;
     return `<article class="mt-card" data-state="${esc(r.estado)}">
@@ -198,6 +224,32 @@ window.ReiNetMatch = (() => {
         const res = await api("PATCH", { id: ans.dataset.id, respuesta: ans.dataset.ans });
         if (!res.ok) { ans.disabled = false; return k.toast("No se ha guardado", res.error || "", "alert-triangle"); }
         k.toast(res.estado === "accepted" ? "Doble sí" : "Respondido", res.estado === "accepted" ? "Ya tenéis vuestros canales" : "No le llega nada más", "check");
+        return viewRequests(k, pid);
+      }
+      const act = e.target.closest("[data-act]");
+      if (act) {
+        const id = act.dataset.id, a = act.dataset.act;
+        let body;
+        if (a === "recordar") body = { id, recordar: true };
+        else if (a === "confirmar") body = { id, confirmar: true };
+        else if (a === "cancelar") body = { id, confirmar: false };
+        else if (a === "util") body = { id, util: act.dataset.v };
+        else {
+          const v = (document.getElementById(`w-${id}`) || {}).value, t = v ? new Date(v) : null;
+          if (!t || Number.isNaN(t.getTime()) || t.getTime() < Date.now()) return k.toast("Pon día y hora", "Tiene que ser a partir de ahora.", "alert-triangle");
+          body = { id, cita: t.toISOString() };
+        }
+        act.disabled = true;
+        const res = await api("PATCH", body);
+        if (!res.ok) { act.disabled = false; return k.toast("No se ha guardado", res.error || "", "alert-triangle"); }
+        const done = {
+          recordar: res.avisado ? ["Recordado", "Una sola vez. No se insiste más."] : ["Sin avisos conectados", "Lo verá cuando entre en ReiNet."],
+          cita: ["Hora propuesta", res.avisado ? "Le he avisado para que confirme." : "La verá cuando entre en ReiNet."],
+          confirmar: ["Confirmado", "Os aviso a los dos el día antes."],
+          cancelar: ["Hora cancelada", "Se lo he dicho. Nadie queda mal."],
+          util: ["Anotado", "Tu respuesta no se la enseño."],
+        }[a];
+        k.toast(done[0], done[1], "check");
         return viewRequests(k, pid);
       }
       const inv = e.target.closest("[data-invite]");

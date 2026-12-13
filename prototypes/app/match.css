@@ -9,6 +9,13 @@
 .mt-why { margin: var(--sp-2) 0 0; line-height: 1.45; }
 .mt-when { margin: var(--sp-1) 0 var(--sp-3); font-size: var(--fs-sm); color: var(--grey); }
 .mt-two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); }
+.mt-three { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); }
+.mt-three > :last-child { grid-column: 1 / -1; } /* "No se presentó" takes its own row */
+.mt-gap { margin-top: var(--sp-3); }
+.mt-follow { margin-top: var(--sp-4); padding-top: var(--sp-3); border-top: 1px solid var(--hair); } /* after the double yes: agreed time and "was it useful?" */
+.mt-label { display: block; margin: var(--sp-3) 0 var(--sp-2); font-size: var(--fs-sm); line-height: 1.45; }
+.mt-follow > .mt-label:first-child { margin-top: 0; }
+.mt-follow .field { margin: 0; min-width: 0; }
 .mt-contact { display: flex; align-items: center; justify-content: center; gap: var(--sp-2); text-decoration: none; }
 .mt-warn { margin-bottom: var(--sp-2); }
 .mt-badge { position: absolute; top: 2px; right: 2px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px; background: var(--orange); color: #fff; font-size: 11px; line-height: 16px; text-align: center; }
