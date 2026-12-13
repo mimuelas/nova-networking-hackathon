@@ -722,7 +722,7 @@ button.search-box.other { width: 100%; text-align: left; cursor: pointer; font-s
 /* what the deck holds (people or events, never both), as a small pill under the headline */
 .first-kind { display: flex; align-items: center; justify-content: center; gap: 6px; width: max-content; margin: var(--sp-2) auto 0; padding: 4px 12px; border-radius: 999px; background: var(--alu-0); font-size: var(--fs-xs); font-weight: 600; color: var(--ink); }
 /* loading the first steps: three blank cards; the top one is dealt again and again while its lines shimmer */
-.first-stack.deal { position: relative; min-height: 340px; }
+.first.fit .first-stack.deal { position: relative; flex: none; min-height: 370px; padding-bottom: 0; }
 .first-stack .card.ghost { position: absolute; left: 0; right: 0; top: var(--sp-6); height: 300px; display: flex; flex-direction: column; gap: 12px; padding: var(--sp-5); }
 .first-stack .card.ghost.g2 { transform: translateY(14px) scale(0.95); opacity: 0.7; }
 .first-stack .card.ghost.g3 { transform: translateY(28px) scale(0.9); opacity: 0.45; }
