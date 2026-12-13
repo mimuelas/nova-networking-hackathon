@@ -176,10 +176,16 @@
     DB.bind(pid);
   }
   // Entering by picking your name (no Google): a session without email, on an anonymous account.
+  // Picking another name before finishing onboarding (back to the start, a different person) makes the
+  // anonymous session that person: new name, no profile until they choose one, same account.
   function ensureSession(name) {
-    if (session()) return;
-    localStorage.setItem(SES, JSON.stringify({ email: "", name: name || "", picture: "", pid: null }));
-    DB.anonymous(name).then(() => { const s = session(); if (s && s.pid) DB.bind(s.pid); });
+    const s = session();
+    if (s && s.email) return;
+    if (s) {
+      if (s.name !== name) { localStorage.setItem(SES, JSON.stringify({ ...s, name: name || "", pid: null })); DB.rename(name); }
+      if (DB.account()) return;
+    } else localStorage.setItem(SES, JSON.stringify({ email: "", name: name || "", picture: "", pid: null }));
+    DB.anonymous(name).then(() => { const now = session(); if (now && now.pid) DB.bind(now.pid); });
   }
   // What the database holds for the signed-in account replaces what this browser remembered.
   function restore(snap) {
@@ -250,7 +256,7 @@
       done = true;
       s.classList.add("out");
       const me = session();
-      setTimeout(() => redirect(me && me.pid && feedOf(me.pid) ? `#/inicio/${me.pid}` : me ? "#/entrar" : "#/acceso"), 220);
+      setTimeout(() => redirect(me && onboarded(me.pid) ? `#/inicio/${me.pid}` : me ? "#/entrar" : "#/acceso"), 220);
     };
     s.addEventListener("click", leave);
     setTimeout(leave, 2000);
@@ -330,6 +336,8 @@
 
   function viewStart(login) {
     const acct = session() || {};
+    // someone halfway through onboarding (profile already read) can carry on from here
+    const mine = acct.pid && feedOf(acct.pid) && feedOf(acct.pid).quien ? feedOf(acct.pid) : null;
     const all = people();
     mount(`
       <section class="view start">
@@ -357,7 +365,7 @@
             <button class="key soc" type="button" data-soc="LinkedIn" aria-label="Continuar con LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" fill="${TOOL_LOGO.linkedin[0]}" aria-hidden="true"><path d="${TOOL_LOGO.linkedin[1]}"/></svg><span>LinkedIn</span></button>
           </div>
         </div>` : ""}
-        ${login ? "" : `<p class="foot acct">${acct.picture ? `<img class="acct-pic" src="${esc(acct.picture)}" alt="" referrerpolicy="no-referrer">` : ""}<b>${esc(acct.email || acct.name || "")}</b> <button class="linkish" type="button" data-go="#/salir">Cambiar</button></p>`}
+        ${login ? "" : `<p class="foot acct">${acct.picture ? `<img class="acct-pic" src="${esc(acct.picture)}" alt="" referrerpolicy="no-referrer">` : ""}<b>${esc(acct.email || (mine ? mine.quien.nombre : acct.name) || "")}</b>${mine ? ` <button class="linkish" type="button" data-go="#/herramientas/${esc(acct.pid)}">Seguir</button> ·` : ""} <button class="linkish" type="button" data-go="#/salir">Cambiar</button></p>`}
         <p class="foot note">${login ? `De Google solo leemos tu nombre, tu correo y tu foto, y los guardamos en tu cuenta de ReiNet. <a class="linkish" href="../privacidad/">Privacidad</a>` : "Perfiles públicos leídos en directo, cada dato con su fuente. Eventos de Luma reales, consultados el 12/12."}</p>
       </section>`, "start");
     typewriter($("#tw"));
@@ -434,6 +442,9 @@
   // summary of what we know → profile you aim for → what you look for → how you like to connect
   // → thinking → "we have your first next X" with one card
   const onb = (pid) => (state.onb[pid] ||= { cv: false });
+  // Inicio is home only once onboarding is over; before that the start screen lets you pick another person.
+  // Accounts from before the `hecho` mark count as done if they already moved through a deck.
+  const onboarded = (pid) => !!(pid && feedOf(pid) && ((state.onb[pid] || {}).hecho || Object.keys(state.idx).some((k) => k.startsWith(`${pid}/`))));
   const GOALS = [
     ["trabajo", "Trabajo", "Un puesto nuevo o un cambio de rumbo", "trabajo"],
     ["clientes", "Clientes", "Proyectos o gente que te contrate", "cliente"],
@@ -956,6 +967,7 @@
     if (!f) return redirect("#/entrar");
     const isCompany = pid === "EMPRESA";
     const o = onb(pid);
+    o.hecho = true;
     const x = (GOALS.find((g) => g[0] === o.busca) || GOALS[3])[3];
     const steps = isCompany
       ? ["Conectando con Claude", "Leyendo las búsquedas", "Mirando perfiles del reto", "Viendo cómo prefiere cada uno que le escriban"]
@@ -1771,15 +1783,22 @@
       const t = steps[i], el = $(t.sel, app);
       if (!el) return done();
       const r = el.getBoundingClientRect(), ph = phone.getBoundingClientRect(), pad = 8;
-      const above = r.top + r.height / 2 > innerHeight / 2;
-      const place = above ? `bottom:${Math.round(innerHeight - r.top + pad + 12)}px` : `top:${Math.round(r.bottom + pad + 12)}px`;
       wrap.innerHTML = `
         <div class="coach-hole" style="left:${r.left - pad}px;top:${r.top - pad}px;width:${r.width + pad * 2}px;height:${r.height + pad * 2}px;border-radius:${t.radius}px"></div>
-        <div class="coach-tip" style="${place};left:${Math.round(ph.left + 16)}px;width:${Math.round(ph.width - 32)}px">
+        <div class="coach-tip" style="visibility:hidden;top:0;left:${Math.round(ph.left + 16)}px;width:${Math.round(ph.width - 32)}px">
           ${t.hand ? `<span class="coach-hand">${lu("hand", 26)}</span>` : ""}
           <b>${esc(t.title)}</b><p>${esc(t.text)}</p>
           <div class="coach-foot"><span class="coach-n">${i + 1} de ${steps.length}</span><button class="key sm dark" type="button" id="coachNext">${i < steps.length - 1 ? "Siguiente" : "Entendido"}</button></div>
         </div>`;
+      // The tip goes where it fits whole: below or above the element, the roomier side first; if neither
+      // fits (a card that fills the screen), inside the element's lower edge, never past the screen.
+      const tip = $(".coach-tip", wrap), h = tip.offsetHeight, gap = pad + 12, edge = 12;
+      const below = innerHeight - r.bottom - gap - edge, above = r.top - gap - edge;
+      const order = above > below ? ["above", "below"] : ["below", "above"];
+      const side = order.find((k) => (k === "above" ? above : below) >= h);
+      let top = side === "above" ? r.top - gap - h : side === "below" ? r.bottom + gap : Math.min(r.bottom, innerHeight) - h - 16;
+      top = Math.max(edge, Math.min(top, innerHeight - h - edge));
+      tip.style.top = `${Math.round(top)}px`; tip.style.visibility = "";
       const nb = $("#coachNext", wrap);
       nb.focus({ preventScroll: true });
       nb.addEventListener("click", () => { markTip(t.k); i++; if (i < steps.length) show(); else done(); });
@@ -1808,7 +1827,7 @@
       sessionStorage.setItem(WANTED, location.hash);
       return redirect("#/acceso");
     }
-    if (view === "acceso") return session() ? redirect(session().pid && feedOf(session().pid) ? `#/inicio/${session().pid}` : "#/entrar") : viewLogin();
+    if (view === "acceso") return session() ? redirect(onboarded(session().pid) ? `#/inicio/${session().pid}` : "#/entrar") : viewLogin();
     if (view === "salir") { signOut(); return redirect("#/acceso"); }
     if (view === "entrar") return viewStart();
     if (view === "leyendo") { bindProfile(a); return viewReading(a); }

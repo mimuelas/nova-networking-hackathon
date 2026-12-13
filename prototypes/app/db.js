@@ -67,12 +67,37 @@ window.ReiNetDB = (() => {
   }
 
   // Entering by picking a name: an anonymous account, so onboarding and messages are kept too.
+  // Calls made while one is being opened share it; a stored account whose session is gone opens a new one.
+  let opening = null;
   async function anonymous(name) {
-    if (!sb || account) return account;
-    const { data, error } = await sb.auth.signInAnonymously({ options: { data: { name: name || "" } } });
-    if (error || !data.user) { console.warn("ReiNetDB: anonymous sign-in failed", error && error.message); return null; }
-    const snap = await load(data.user.id);
-    return snap && snap.account;
+    if (!sb) return null;
+    if (opening) return opening;
+    opening = (async () => {
+      const { data: cur } = await sb.auth.getSession();
+      if (account && cur && cur.session) return account;
+      account = null;
+      const { data, error } = await sb.auth.signInAnonymously({ options: { data: { name: name || "" } } });
+      if (error || !data.user) { console.warn("ReiNetDB: anonymous sign-in failed", error && error.message); return null; }
+      const snap = await load(data.user.id);
+      return snap && snap.account;
+    })().catch(() => null).finally(() => { opening = null; });
+    return opening;
+  }
+
+  // The server refused the token (expired, or the user was deleted): drop it and open a new anonymous account.
+  async function renew(name) {
+    if (!sb) return null;
+    if (opening) return opening;
+    account = null;
+    await sb.auth.signOut({ scope: "local" }).catch(() => {});
+    return anonymous(name);
+  }
+
+  // Someone who picks another name before finishing onboarding: the anonymous account takes the new name.
+  function rename(name) {
+    if (!sb || !account || account.email || account.name === name) return;
+    account.name = name;
+    sb.from("accounts").update({ name }).eq("id", account.id).then(() => {}, () => {});
   }
 
   // The profile the person chose in the app; the database resolves the people row from it.
@@ -126,5 +151,5 @@ window.ReiNetDB = (() => {
     await signOut();
   }
 
-  return { ready: within(ready, 5000), token, account: () => account, nonce, google, anonymous, bind, save, signOut, reset, client: sb };
+  return { ready: within(ready, 5000), token, account: () => account, nonce, google, anonymous, renew, rename, bind, save, signOut, reset, client: sb };
 })();

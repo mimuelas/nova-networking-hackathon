@@ -114,7 +114,7 @@ window.ReiNetChat = (() => {
     return `<li class="rd-row ${fit}${open ? " open" : ""}" data-p="${esc(p.id)}">
         <button class="rd-head" type="button" ${more ? `aria-expanded="${open ? "true" : "false"}"` : "disabled"}>
           ${avatar(p)}
-          <span class="rd-who"><b>${esc(p.nombre)}</b><span>${esc([p.rol || (p.fuera ? "Fuera de la sala" : ""), p.origen && p.origen !== "sala" ? p.fuente : ""].filter(Boolean).join(" · "))}</span></span>
+          <span class="rd-who"><b>${esc(p.nombre)}</b><span>${esc(p.rol || "")}</span></span>
           ${a ? `<span class="rd-fit">${FIT[fit]}</span>${more ? lu("chevron-down", 16) : ""}` : `<span class="spin" role="img" aria-label="Esperando a su agente"></span>`}
         </button>
         <p class="rd-why">${a ? esc(a.motivo) : "Su agente está contestando…"}</p>
@@ -419,7 +419,7 @@ window.ReiNetChat = (() => {
         <div class="card-top"><span class="why">${a.encaja === "si" ? "Su agente dice que sí" : "Su agente dice que quizá"}</span><span class="label num">${i + 1} de ${cards.length}</span></div>
         <div class="who">${photo ? `<span class="avatar face has-photo"><img src="${esc(photo)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='${ini}'"></span>` : `<span class="avatar face">${ini}</span>`}
           <div class="who-t"><h2 class="title">${esc(f.nombre)}</h2><p class="meta">${esc(f.titular || "")}</p></div></div>
-        <p class="fin-tags"><span class="fin-tag">Simulado</span>${f.origen === "nova" ? `<span class="fin-tag out">Nova · entorno de pruebas</span>` : f.origen === "reinet" ? `<span class="fin-tag">En ReiNet</span>` : f.fuera ? `<span class="fin-tag out">Aún no está en ReiNet</span>` : ""}</p>
+        <p class="fin-tags"><span class="fin-tag">Simulado</span>${f.origen === "reinet" ? `<span class="fin-tag">En ReiNet</span>` : f.fuera || f.origen === "nova" ? `<span class="fin-tag out">Aún no está en ReiNet</span>` : ""}</p>
         ${f.trayectoria && f.trayectoria.length ? `<div class="fin-sec"><span>Trayectoria</span><ul>${f.trayectoria.map((l) => `<li>${esc(l)}</li>`).join("")}</ul></div>` : ""}
         <div class="facts">
           ${fact("Por qué", a.motivo || "")}

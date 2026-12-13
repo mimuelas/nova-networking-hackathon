@@ -52,15 +52,19 @@ window.ReiNetVivo = (() => {
 
   // Someone who has just picked their name gets an anonymous account a moment later: wait for its token (up to 8 s)
   // instead of calling without one, which the server refuses.
+  // If none comes (the sign-in failed or the stored session expired), a session without Google opens a new one.
+  const visitor = () => { try { const s = JSON.parse(localStorage.getItem("reinet:sesion")); return s && !s.email ? s : null; } catch { return null; } };
   async function token() {
     for (let i = 0; i < 32; i++) {
       const t = await window.ReiNetDB.token();
       if (t) return t;
+      if (i === 8 && visitor()) await window.ReiNetDB.anonymous(visitor().name);
       await new Promise((ok) => setTimeout(ok, 250));
     }
     return null;
   }
-  async function tool(name, args) {
+  // A refused token is renewed once for a session without Google; the profile chosen so far goes with it.
+  async function tool(name, args, retried) {
     const t = await token();
     let r;
     // a live read takes 5-15 s; past a minute something is stuck and the screen offers to try again
@@ -71,6 +75,10 @@ window.ReiNetVivo = (() => {
       throw new Error(e && e.name === "TimeoutError" ? "Está tardando demasiado. Vuelve a intentarlo." : "No hay conexión con el servidor. Comprueba la red y vuelve a intentarlo.");
     }
     const d = await r.json().catch(() => ({}));
+    if (r.status === 401 && !retried && visitor()) {
+      const v = visitor();
+      if (await window.ReiNetDB.renew(v.name)) { if (v.pid) window.ReiNetDB.bind(v.pid); return tool(name, args, true); }
+    }
     if (r.status === 401) throw new Error("No hemos podido abrir tu sesión. Vuelve atrás y entra otra vez.");
     if (!r.ok) throw new Error(d.error || `El servidor contestó ${r.status}`);
     return d.result;
@@ -158,7 +166,7 @@ window.ReiNetVivo = (() => {
     if (r) box.innerHTML = (list.length
       ? `<p class="label">${list.length} ${list.length === 1 ? "perfil" : "perfiles"} con ese nombre${hint ? ` y «${esc(hint)}»` : ""}. Abre su LinkedIn si dudas.</p>` + list.map((c, i) => `
         <div class="vivo-p"><b>${esc(c.nombre)}</b>${c.titular ? `<p class="body">${esc(c.titular)}</p>` : ""}
-          ${c.pid ? `<p class="label">${esc(c.lugar)}</p>` : c.extracto ? `<p class="label">${esc(c.extracto.slice(0, 140))}${c.extracto.length > 140 ? "…" : ""}</p>` : ""}
+          ${!c.pid && c.extracto ? `<p class="label">${esc(c.extracto.slice(0, 140))}${c.extracto.length > 140 ? "…" : ""}</p>` : ""}
           <p class="vivo-acts"><button class="key sm" type="button" data-pick="${i}">Soy yo</button>${c.url ? `<a class="linkish" href="${esc(c.url)}" target="_blank" rel="noopener">Ver su LinkedIn</a>` : ""}</p></div>`).join("")
       : `<p class="label">No hemos encontrado un perfil público con ese nombre.</p>`)
       + `<p class="label">¿No sales${list.length ? " o no estás seguro" : ""}? Escribe tu empresa o tu ciudad, o pega el enlace de tu LinkedIn.</p>${HINT}`;
