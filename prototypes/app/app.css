@@ -1291,13 +1291,16 @@ h1[tabindex="-1"]:focus, .sheet:focus { outline: none; }
 .rm-list li.ok b { text-decoration: line-through; color: var(--ink-2); }
 .fin .avatar.face img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-/* "Cuéntanos" and "Esto es lo que hemos entendido de ti": Claude reads the person's own words */
+/* "Cuéntanos" (with what Claude understood on the same screen): Claude reads the person's own words */
 .tell-box {
   width: 100%; margin-top: var(--sp-5); padding: var(--sp-4); min-height: 150px; resize: vertical;
   background: var(--surface); border: 1px solid transparent; border-radius: var(--r-lg); box-shadow: var(--soft);
   font: inherit; font-size: var(--fs-base); color: var(--ink); line-height: 1.45;
 }
 .tell-box:focus, .tell-line:focus { outline: 0; border-color: var(--orange-pale); }
+/* once Claude has read it, your text stays editable but shorter; under the question when ?abajo */
+.tell-box.read { min-height: 96px; }
+.intent-q .tell-box { margin-top: var(--sp-3); }
 .tell-line {
   width: 100%; margin-top: var(--sp-3); min-height: 48px; padding: 0 var(--sp-4);
   background: var(--surface); border: 1px solid var(--hair); border-radius: var(--r-pill);

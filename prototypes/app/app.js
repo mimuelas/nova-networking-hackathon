@@ -545,7 +545,7 @@
   const secs = (ms) => `${(ms / 1000).toFixed(1).replace(".", ",")} s`;
   const todo = (o) => (o.intencion ? STEPS.filter((s) => (o.intencion.falta || []).includes(s)) : STEPS);
   const nextStep = (pid, cur) => { const t = todo(onb(pid)), i = cur ? t.indexOf(cur) : -1; return t[i + 1] ? `#/${t[i + 1]}/${pid}` : `#/contacto/${pid}/onb`; };
-  const prevStep = (pid, cur) => { const t = todo(onb(pid)), i = t.indexOf(cur); return i > 0 ? `#/${t[i - 1]}/${pid}` : `#/entendido/${pid}`; };
+  const prevStep = (pid, cur) => { const t = todo(onb(pid)), i = t.indexOf(cur); return i > 0 ? `#/${t[i - 1]}/${pid}` : `#/cuentanos/${pid}`; };
   function profileFor(pid) {
     const q = feedOf(pid).quien || {};
     return { nombre: q.nombre, titular: q.titular, rol: q.rol || q.cargo, empresa: q.empresa, sector: q.sector || q.area, seniority: q.seniority, ciudad: q.ciudad, temas: (q.temas || []).slice(0, 8) };
@@ -594,78 +594,77 @@
     return searching[pid];
   }
 
+  // "Cuéntanos" and what Claude understood are one screen: you write, Claude reads it, and what it understood shows up
+  // under your words (step 2 of 3) with its one question; correct things in the same text box or by tapping a chip.
+  // Two layouts to compare (Angels, 13/12): the box stays on top, or with ?abajo in the URL it moves under the question.
+  const TELL_LOW = new URLSearchParams(location.search).has("abajo");
+  const INTENT_ROWS = [["roles", "Perfiles"], ["busca", "Buscas"], ["modalidad", "Cómo quieres trabajar"], ["sectores", "Sectores"], ["palabras_clave", "Palabras clave"]];
   function viewTell(pid) {
     const f = feedOf(pid);
     if (!f) return redirect("#/entrar");
-    const o = onb(pid), first_ = (o.textos || [])[0];
-    mount(`
-      <section class="view onb">
-        ${onbTop(`#/conectar/${esc(pid)}`, 1)}
-        <h1 class="title">Cuéntanos qué buscas</h1>
-        <p class="sub">A qué te dedicas y qué quieres ahora, a tu manera. Claude lo lee para buscarte a la gente adecuada.</p>
-        <label class="sr" for="tell">Qué haces y qué buscas</label>
-        <textarea class="tell-box" id="tell" rows="6" placeholder="Por ejemplo: soy ingeniero de datos, quiero hacerme autónomo y busco mis primeros clientes de proyectos cloud">${esc(first_ ? first_.respuesta : "")}</textarea>
-        <div class="actions one onb-act"><button class="key primary block" type="button" id="next">Seguir</button>
-          <button class="key quiet ghost block" type="button" id="skip">Prefiero elegir de una lista</button></div>
-      </section>`, "connect");
-    const box = $("#tell"), next = $("#next");
-    const upd = () => { next.disabled = box.value.trim().length < 8; };
-    box.addEventListener("input", upd); upd();
-    $("#skip").addEventListener("click", () => { delete o.intencion; o.textos = []; go(`#/aspira/${pid}`); });
-    next.addEventListener("click", async () => {
-      const text = box.value.trim();
-      if (first_ && first_.respuesta === text && o.intencion) return go(`#/entendido/${pid}`);
-      thinking(next, "Claude está leyendo lo que has escrito…");
-      delete o.intencion;
-      o.textos = [{ pregunta: "Qué haces y qué buscas", respuesta: text }];
-      try { await readIntent(pid, o.textos); if (app.contains(next)) go(`#/entendido/${pid}`); }
-      catch (e) { toast("No hemos podido leerlo ahora", `${e.message}. Seguimos con las preguntas.`, "alert-triangle"); go(`#/aspira/${pid}`); }
-    });
-  }
-
-  // What Claude understood, editable: tap a chip to drop it; its one question refines the profile.
-  const INTENT_ROWS = [["roles", "Perfiles"], ["busca", "Buscas"], ["modalidad", "Cómo quieres trabajar"], ["sectores", "Sectores"], ["palabras_clave", "Palabras clave"]];
-  function viewUnderstood(pid) {
-    const f = feedOf(pid);
-    if (!f) return redirect("#/entrar");
-    const o = onb(pid), it = o.intencion;
-    if (!it) return redirect(`#/cuentanos/${pid}`);
+    const o = onb(pid), it = o.intencion, first_ = (o.textos || [])[0], said0 = first_ ? first_.respuesta : "";
+    const low = !!it && TELL_LOW;
     const label = (k, v) => (k === "busca" ? (GOALS.find((g) => g[0] === v) || [, v])[1] : v);
-    mount(`
-      <section class="view onb">
-        ${onbTop(`#/cuentanos/${esc(pid)}`, 2)}
-        <h1 class="title">Esto es lo que hemos entendido de ti</h1>
+    const tell = `<label class="sr" for="tell">Qué haces y qué buscas</label>
+        <textarea class="tell-box${it ? " read" : ""}" id="tell" rows="${it ? 3 : 6}" placeholder="Por ejemplo: soy ingeniero de datos, quiero hacerme autónomo y busco mis primeros clientes de proyectos cloud">${esc(said0)}</textarea>`;
+    const understood = it ? `
         <p class="intent-says">${lu("sparkles", 18)}<span>${esc(it.entiendo)}</span></p>
         <div class="intent-q">
           <p class="body"><b>${esc(it.pregunta.texto)}</b></p>
           <div class="chips" id="opts">${it.pregunta.opciones.map((v) => `<button class="chip" type="button" data-v="${esc(v)}" aria-pressed="false">${esc(v)}</button>`).join("")}</div>
-          <label class="sr" for="ans">Tu respuesta o algo que corregir</label>
-          <input class="tell-line" id="ans" type="text" autocomplete="off" placeholder="O contesta a tu manera, o corrige algo">
+          ${low ? tell : ""}
         </div>
         <div class="intent-rows" id="rows">${INTENT_ROWS.filter(([k]) => (it[k] || []).length).map(([k, t]) => `
           <div class="intent-row"><span class="k">${esc(t)}</span><span class="chips">${it[k].map((v, i) => `<button class="chip intent-chip" type="button" data-k="${k}" data-i="${i}" aria-label="Quitar ${esc(label(k, v))}">${esc(label(k, v))} ${lu("x", 14)}</button>`).join("")}</span></div>`).join("")}</div>
-        <p class="sum-src">Leído por Claude en ${secs(it.ms || 0)} · se guarda en tu cuenta y lo usa tu agente</p>
-        <div class="actions one onb-act"><button class="key primary block" type="button" id="next">Así es, seguir</button></div>
+        <p class="sum-src">Leído por Claude en ${secs(it.ms || 0)} · se guarda en tu cuenta y lo usa tu agente</p>` : "";
+    mount(`
+      <section class="view onb">
+        ${onbTop(`#/conectar/${esc(pid)}`, it ? 2 : 1)}
+        <h1 class="title">Cuéntanos qué buscas</h1>
+        <p class="sub">${it ? "Esto es lo que hemos entendido de ti. Si algo no encaja, cámbialo en tu texto o quita lo que sobre." : "A qué te dedicas y qué quieres ahora, a tu manera. Claude lo lee para buscarte a la gente adecuada."}</p>
+        ${low ? "" : tell}
+        ${understood}
+        <div class="actions one onb-act"><button class="key primary block" type="button" id="next">${it ? "Así es, seguir" : "Seguir"}</button>
+          ${it ? "" : `<button class="key quiet ghost block" type="button" id="skip">Prefiero elegir de una lista</button>`}</div>
       </section>`, "connect");
-    const ans = $("#ans"), next = $("#next");
+    const box = $("#tell"), next = $("#next");
     let pick = "";
-    $$("#rows .intent-chip").forEach((b) => b.addEventListener("click", () => {
-      it[b.dataset.k].splice(+b.dataset.i, 1);
-      if (b.dataset.k === "busca") { o.buscas = it.busca.slice(); o.busca = o.buscas[0] || ""; if (!it.busca.length && !it.falta.includes("busca")) it.falta.push("busca"); }
-      if (b.dataset.k === "roles" && !it.roles.length && !it.falta.includes("aspira")) it.falta.push("aspira");
-      vibrate(6); sync(); viewUnderstood(pid);
-    }));
-    $$("#opts .chip").forEach((b) => b.addEventListener("click", () => {
-      pick = b.getAttribute("aria-pressed") === "true" ? "" : b.dataset.v;
-      $$("#opts .chip").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.v === pick)));
-      next.textContent = pick || ans.value.trim() ? "Seguir" : "Así es, seguir";
-    }));
-    ans.addEventListener("input", () => { next.textContent = pick || ans.value.trim() ? "Seguir" : "Así es, seguir"; });
+    const changed = () => box.value.trim() !== said0.trim();
+    const upd = () => {
+      if (!it) { next.disabled = box.value.trim().length < 8; return; }
+      next.disabled = box.value.trim().length < 8;
+      next.textContent = pick || changed() ? "Seguir" : "Así es, seguir";
+    };
+    box.addEventListener("input", upd); upd();
+    if (!it) $("#skip").addEventListener("click", () => { delete o.intencion; o.textos = []; go(`#/aspira/${pid}`); });
+    if (it) {
+      $$("#rows .intent-chip").forEach((b) => b.addEventListener("click", () => {
+        it[b.dataset.k].splice(+b.dataset.i, 1);
+        if (b.dataset.k === "busca") { o.buscas = it.busca.slice(); o.busca = o.buscas[0] || ""; if (!it.busca.length && !it.falta.includes("busca")) it.falta.push("busca"); }
+        if (b.dataset.k === "roles" && !it.roles.length && !it.falta.includes("aspira")) it.falta.push("aspira");
+        vibrate(6); sync(); viewTell(pid);
+      }));
+      $$("#opts .chip").forEach((b) => b.addEventListener("click", () => {
+        pick = b.getAttribute("aria-pressed") === "true" ? "" : b.dataset.v;
+        $$("#opts .chip").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.v === pick)));
+        upd();
+      }));
+    }
     next.addEventListener("click", async () => {
-      const reply = [pick, ans.value.trim()].filter(Boolean).join(". ");
-      if (!reply) return go(nextStep(pid));
+      const text = box.value.trim();
+      // first read: Claude reads your words and this same screen shows what it understood
+      if (!it) {
+        thinking(next, "Claude está leyendo lo que has escrito…");
+        o.textos = [{ pregunta: "Qué haces y qué buscas", respuesta: text }];
+        try { await readIntent(pid, o.textos); if (app.contains(next)) viewTell(pid); }
+        catch (e) { toast("No hemos podido leerlo ahora", `${e.message}. Seguimos con las preguntas.`, "alert-triangle"); go(`#/aspira/${pid}`); }
+        return;
+      }
+      if (!pick && !changed()) return go(nextStep(pid));
+      // you rewrote your words and/or answered Claude's question: it reads again and you move on
       thinking(next, "Claude está afinando tu perfil…");
-      try { await readIntent(pid, said(o, it.pregunta.texto, reply)); }
+      if (changed()) { delete o.intencion; o.textos = [{ pregunta: "Qué haces y qué buscas", respuesta: text }]; }
+      try { await readIntent(pid, pick ? said(o, it.pregunta.texto, pick) : o.textos); }
       catch (e) { toast("No hemos podido afinarlo", e.message, "alert-triangle"); }
       if (app.contains(next)) go(nextStep(pid));
     });
@@ -2100,7 +2099,7 @@
     if (view === "herramientas") return viewTools(a);
     if (view === "conectar") return viewSummary(a);
     if (view === "cuentanos") return viewTell(a);
-    if (view === "entendido") return viewUnderstood(a);
+    if (view === "entendido") return viewTell(a); // merged into "Cuéntanos"; old links still land there
     if (view === "aspira") return viewAim(a);
     if (view === "busca") return viewGoal(a);
     if (view === "como") return viewWays(a);
