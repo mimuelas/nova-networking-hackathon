@@ -10,6 +10,8 @@ window.ReiNetI18n = (() => {
   const KEY = "uiLang"; // not "reinet…": «Reiniciar la demo» wipes those and must keep the language
   const asked = new URLSearchParams(location.search).get("lang");
   if (asked === "en" || asked === "es") { try { localStorage.setItem(KEY, asked); } catch {} }
+  // once kept, the parameter leaves the address: a later switch in the sheet must not be undone by it on reload
+  if (asked) { const u = new URL(location.href); u.searchParams.delete("lang"); history.replaceState(history.state, "", u); }
   let saved = null;
   try { saved = localStorage.getItem(KEY); } catch {}
   const phone = (navigator.languages && navigator.languages[0]) || navigator.language || "es";

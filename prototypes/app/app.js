@@ -413,7 +413,7 @@
     // On a phone, typing (keyboard up): the typing line folds away and the field rises right under the headline, so
     // it is already in sight and Safari doesn't push the whole screen up. Done on touchstart, before the keyboard opens.
     if (matchMedia("(pointer: coarse)").matches) {
-      const view = $(".view.start"); let off = 0;
+      const view = $(".view.start", app); let off = 0;
       const lift = () => { clearTimeout(off); view.classList.add("typing"); };
       q.addEventListener("touchstart", lift, { passive: true });
       q.addEventListener("focus", () => { lift(); requestAnimationFrame(() => window.scrollTo(0, 0)); });
