@@ -401,6 +401,20 @@ check("persona abierta: sin correo ni teléfono en la respuesta", not any(x in j
 _sala_k = next(iter(S.by))
 _r = _ab.persona(S, S.by[_sala_k]["nombre"], fetch=lambda q, n: [], guardar=False)
 check("persona abierta: alguien de la sala por su nombre sale entre los que elegir, con su id", _r["modo"] == "choose" and _r["elegir"][0]["pid"] == _sala_k, str(_r))
+check("persona abierta: quien está en la sala lleva su foto y dónde está", all(k in _r["elegir"][0] for k in ("foto", "lugar", "jurado", "equipo")))
+# a typo in the surname, a first name alone and a juror: built from the room data, no real name written here
+_tk = next(k for k, b in S.by.items() if len(_ab._palabras(b["nombre"])) >= 2 and len(_ab._palabras(b["nombre"])[-1]) >= 6)
+_tw = _ab._palabras(S.by[_tk]["nombre"])
+_errata = " ".join(_tw[:-1] + [_tw[-1][:2] + _tw[-1][3:]])  # one letter of the surname missing
+check("persona abierta: una errata en el apellido sigue encontrando a quien está en la sala", _tk in _ab._en_sala(S, _errata), _errata)
+_solo = _ab.persona(S, _tw[0], fetch=lambda q, n: 1 / 0, guardar=False)
+check("persona abierta: con solo el nombre de pila salen los de la sala y no se busca fuera",
+      _solo["modo"] == "choose" and _tk in [x["pid"] for x in _solo["elegir"]] and not _solo["fuentes"])
+_jk = next(k for k, b in S.by.items() if S.es_jurado(b))
+_j = _ab.persona(S, S.by[_jk]["nombre"], fetch=lambda q, n: [{"url": "https://www.linkedin.com/in/otra-persona", "titulo": S.by[_jk]["nombre"] + " - Otra | LinkedIn", "extracto": ""}], guardar=False)
+check("persona abierta: el jurado sale el primero, marcado como jurado, por delante de lo que venga de fuera",
+      _j["elegir"][0]["pid"] == _jk and _j["elegir"][0]["jurado"] and _j["elegir"][0]["lugar"].startswith("Jurado"))
+check("persona abierta: un nombre que no se parece a nadie no trae a nadie de la sala", not _ab._en_sala(S, "Zzyx Qwvkpt"))
 _r = _m.call("buscar_persona", {"pid": _sala_k})
 check("MCP buscar_persona: elegido alguien de la sala, sale de lo ya leído, sin llamar a nadie", _r["modo"].startswith("room") and _r["persona"] == _sala_k and _r["meta"]["llamadas"] == {})
 _vacio = _ab.persona(S, _nom, fetch=lambda q, n: [], leer=_leer, guardar=False)
