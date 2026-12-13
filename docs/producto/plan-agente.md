@@ -21,12 +21,12 @@ Dos cosas distintas que no hay que mezclar: **el canal por el que te contactan**
 ## Decisiones de Miguel (13/12)
 
 - **Fuera el dataset de la app.** Las 200 personas simuladas sirvieron para entender el problema; los ejemplos tienen que ser con datos reales. Se quitan de la vista: tarjetas, perfiles para entrar, modo empresa y herramientas del agente que tiran de él. En el pitch quedan sus cifras (el criterio del jurado «uso real del dataset» está en `docs/informe.md`, sección 0).
-- **Tiene que funcionar con muy pocos usuarios.** Propuesta de Claude, pendiente del visto bueno de Miguel: la oferta no depende de cuántos usuarios haya, porque sale de la web pública y de Nova Recruiter. A quien se encuentra fuera se le crea en el momento un **agente provisional** con sus datos públicos, marcado «aún no está en ReiNet»; los usuarios registrados van primero y con más peso, porque su agente sí conoce lo que quieren y pueden aceptar de verdad.
+- **Tiene que funcionar con muy pocos usuarios.** Aprobado por Miguel a propuesta de Claude: la oferta no depende de cuántos usuarios haya, porque sale de la web pública y de Nova Recruiter. A quien se encuentra fuera se le crea en el momento un **agente provisional** con sus datos públicos, marcado «aún no está en ReiNet»; los usuarios registrados van primero y con más peso, porque su agente sí conoce lo que quieren y pueden aceptar de verdad.
 - **Buscarte por nombre no puede devolver a otra persona.** Se arregla (elegir entre los perfiles que coinciden o pegar el LinkedIn) o se quita. En marcha en la sesión `hackathon · búsqueda por nombre`.
 - **Herramientas**: se quedan las que hay; no se añaden más por ahora.
 - **Demo**: la prepara Miguel. No se construye nada solo para la demo.
 
-## Embudo (propuesta, pendiente del visto bueno de Miguel)
+## Embudo (aprobado por Miguel el 13/12)
 
 Hoy la ronda consulta hasta 8 agentes a la vez (6 en 3,5 s, medido en producción). Lo que se quiere es un embudo que se vea:
 
@@ -37,9 +37,9 @@ Hoy la ronda consulta hasta 8 agentes a la vez (6 en 3,5 s, medido en producció
 
 Así el coste y la espera crecen con los finalistas, no con todos los candidatos.
 
-## Lectura del perfil en dos tiempos (propuesta)
+## Lectura del perfil en dos tiempos (aprobado por Miguel el 13/12)
 
-Hoy, al identificarte, se lee tu LinkedIn (perfil y publicaciones, por Apify) y se buscan menciones tuyas en la web (GitHub, X, YouTube, artículos, Crunchbase, Instagram), pero esas páginas no se abren. Propuesta: una primera lectura rápida para entrar (como ahora) y una segunda en segundo plano que abre las mejores menciones (GitHub, web personal, charlas, prensa) y busca a la persona en Nova Recruiter; cuando termina, tu agente te avisa de lo que ha añadido. Cada dato, con su fuente.
+Hoy, al identificarte, se lee tu LinkedIn (perfil y publicaciones, por Apify) y se buscan menciones tuyas en la web (GitHub, X, YouTube, artículos, Crunchbase, Instagram), pero esas páginas no se abren. Se hará así: una primera lectura rápida para entrar (como ahora) y una segunda en segundo plano que abre las mejores menciones (GitHub, web personal, charlas, prensa) y busca a la persona en Nova Recruiter; cuando termina, tu agente te avisa de lo que ha añadido. Cada dato, con su fuente.
 
 ## Estado a 13/12, 01:00
 
