@@ -39,15 +39,19 @@ Cada pulsación de → hace aparecer lo siguiente.
 - Paso 0, **la animación del logo** en fondo negro (los dos aros entran desde los lados, sale el punto naranja con una onda, luego «ReiNet» y la frase). Espera unos 4 segundos sin hablar. Después: *"Don't write to strangers. Ask their agent."*
 - Paso 1, el QR: *"Scan it now. Look yourself up by name."*
 - Paso 2, Alex escribe su petición, letra a letra.
-- Paso 3, los 30 puntos: cuentan hasta 30, se apagan 28 y quedan 2 en naranja. *"His agent asked 30 agents in parallel. Two fit and said yes."*
+- Paso 3, los 30 puntos: cuentan hasta 30, se apagan 28 y quedan 2 en naranja. *"His agent checked 30 profiles. The code decides who fits. Two fit, and both said yes."* (en pantalla, «30 profiles checked»: el dossier del jurado pide no vender «agents talking to agents»)
 - Paso 4: *"Match, double yes, and a button to their channel. Let me show you."* Aquí se pasa a la app (demo de 1:30 a 4:00, según `docs/guion.md` §5).
 
 **4 · Business** (4:00)
-- *"Having an agent is free. You pay when they say yes: 29 euros per accepted connection."*
+- Paso 0, el título: *"Having an agent is free. You pay only when the other person says yes."*
+- Paso 1, las tres tarjetas: *"Everyone gets five matches a day. A match is a double yes: both people said yes. Founders and freelancers who use it every day pay per extra match, or raise their limit. Recruiters pay a monthly plan: here they find candidates who want to talk now, and other recruiters to work with."*
+- Paso 2, coste y por qué ahora: *"Reading a person costs us about two cents. The code decides who fits; Claude writes. What we don't know yet is the price. We start testing it with this room."*
+- Cierre de la diapositiva, sin explicarlo: *"The agent finds. You earn the trust."*
+- No se dice: cuántos matches o mensajes en total, porcentajes de aceptación, «MCP», «agents talking to agents», «Tinder». Si preguntan el precio: *"Today, we don't know yet. Recruiters next to what Nova Recruiter charges today."* (Starter, 49 € al mes).
 
 **5 · Next** (4:20)
 - Pasos 1 y 2: Nova como fuente de fuera y los avisos por Telegram.
-- Paso 3: la cifra que se mide desde hoy.
+- Paso 3: la cifra que se cuenta desde hoy, conexiones útiles, preguntando a los dos después (no un porcentaje: aún no hay ninguno).
 - **Paso final, el cierre** en negro con el logo, la frase, el equipo y el QR. Se queda en pantalla durante las preguntas.
 
 ## De dónde sale cada dato
@@ -68,11 +72,14 @@ Cada pulsación de → hace aparecer lo siguiente.
 | 3 | 30 agentes consultados (6 de ReiNet y 24 de listas de Nova), 2 encajan y dicen que sí | Prueba en producción del 13/12 a las 03:26 con el caso de Alex buscando CTO con equity (la redacción era «CTO», no «co-founder»: **conviene repetirla con la frase nueva antes de subir** y cambiar la cifra si sale otra) (`docs/estado-actual.md`, entrada «flujos de quien paga»). Sustituye al «Example: 24 · 19 · 5» del deck anterior, que era un ejemplo inventado. | Medido |
 | 3 | La posición de los 2 puntos naranjas entre los 30 | Elegida para que se vea bien | Dibujo, no dato |
 | 3 y cierre | QR | `docs/pitch/qr.svg`, abre https://reinet-working.vercel.app/app/ (la dirección nueva del commit 0fc81c0 de Miguel; la vieja, reinet-blond, sigue funcionando). Regenerado el 13/12 con `npx qrcode@1.5.4 -t svg -d 1a1a1aff -l ffffffff`, la misma herramienta que el anterior. | — |
-| 4 | 29 € por conexión aceptada; paquetes de 5 por 119 € y de 25 por 490 € | `docs/modelo-negocio.md` (12/12), **sin validar por el equipo** | **Propuesta**, y la diapositiva lo dice («Proposed pricing») |
-| 4 | En Nova Recruiter un crédito es un candidato contactado | `docs/investigacion/nova-mcp.md`, tabla de planes: «Créditos de contacto» (50, 300 o a medida según el plan) | Dato del producto de Nova |
+| 4 | Gratis con 5 matches al día; pago por match extra o más límite para fundadores y freelancers; suscripción mensual para recruiters | Notas de la reunión del equipo del 13/12, pasadas por Angels a las 13:55. «Match = doble sí» es la lectura de Claude para cuadrarlo con «pagas solo cuando la otra persona dice que sí» (dossier del jurado): **pendiente de que el equipo lo confirme** | Decisión del equipo; sin precios todavía |
+| 4 | Unos 2 céntimos por leer a una persona | `docs/estado-actual.md`, 13/12 01:05: «unos 0,02 $ de Apify por persona», medido con cinco personas reales | Medido (en dólares) |
+| 4 | 91 de 200 reciben a menudo mensajes que suenan a IA | El mismo dato de la diapositiva 1 (`p21_mensajes_ia`) | Kit, respuestas simuladas |
+| Guion | Recruiters «junto a lo que cobra Nova Recruiter»: Starter 49 €/mes, Growth 199 €/mes | `docs/investigacion/nova-mcp.md`, tabla de planes | Dato del producto de Nova |
+| — | Ya no sale el 29 € por conexión aceptada (`docs/modelo-negocio.md`, 12/12): el equipo cambió el modelo el 13/12 | — | — |
 | 5 | Seis listas de Nova de unos 500 perfiles, leídas por su API, en el entorno de pruebas | `docs/estado-actual.md`, 13/12 03:05 (`api/_nova.js`, `api/_nova_data.js`) | Construido |
 | 5 | Avisos por Telegram | `api/telegram.js`, `api/_notify.js`; `docs/estado-actual.md`, 13/12 10:30 | Construido |
-| 5 | % de dobles síes aceptados | Métrica propuesta. **Aún no hay ninguna cifra real** y no se dice ninguna. | Propuesta |
+| 5 | Conexiones útiles, preguntando a los dos después | Métrica propuesta; es la respuesta que sugiere el dossier del jurado. **Aún no hay ninguna cifra real** y no se dice ninguna. | Propuesta |
 
 ## Lo que he cambiado respecto al deck de Miguel (`docs/pitch/deck-alex-cto.*`)
 

@@ -110,6 +110,15 @@
         ],
         "createdAt": "2026-12-12T15:12:13.103Z",
         "reason": "Intentional: on desktop the app sits in a phone frame; the feed card is inside that frame"
+      },
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          "docs/pitch/alex/pitch.src.html"
+        ],
+        "createdAt": "2026-12-13T12:52:51.966Z",
+        "reason": "Claude: 1920x1080 slide deck projected on a TV; one-sentence display headlines per slide are the intended slide format, not a web hero"
       }
     ]
   }

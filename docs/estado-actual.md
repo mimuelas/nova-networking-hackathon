@@ -1,6 +1,6 @@
 # Estado actual
 
-Actualizado el 13/12/2026 a las 13:41.
+Actualizado el 13/12/2026 a las 14:05.
 
 ## Dónde estamos
 
@@ -111,6 +111,8 @@ Actualizado el 13/12/2026 a las 13:41.
 - 13/12, 13:30: en la portada del pitch (`docs/pitch/alex/`) el logo es más pequeño y el nombre entra como «Reinventing Network» y se cierra en «ReiNet» (se van «nventing » y «work»). Pedido por Angels.
 - 13/12, 13:50: **`docs/pitch/alex/pitch.html` se abre en cualquier ordenador** (pedido por Angels): la foto de Alex, que era lo único que se cargaba de fuera, va ahora incrustada (`alex.png`, 400 px) como la fuente, el logo y el QR. Sin rutas relativas ni absolutas ni red: basta copiar ese archivo suelto. `build.py` falla si queda algún recurso externo y encuentra solo el Chrome del Mac. Comprobado copiando solo `pitch.html` a una carpeta vacía y abriéndolo con Chrome sin red: la diapositiva 1 sale con foto y fuente. PDF regenerado.
 - 13/12, 13:41: pitch de `docs/pitch/alex/`, pedido por Angels: la portada dice «Reinventing Networking» (se cierra en «ReiNet»; texto a 112 px y medido al cerrarse, que antes se cortaba); la diapositiva 1 lleva la foto de Alex (enlazada, la misma de la app: sin internet sale un círculo gris), el subtítulo en una frase y las cifras más cortas y pequeñas; la 2 (Users) queda **vacía para que la rellene Miguel**; el QR (`docs/pitch/qr.svg`, que también usan los `deck-*.html`) y la dirección pasan a https://reinet-working.vercel.app/app/. Guion y fuentes al día en `FUENTES.md`.
+- 13/12, 14:05: **diapositiva de negocio del pitch (`docs/pitch/alex/`) con el modelo que acordó el equipo**, pedido por Angels a partir de sus notas y del dossier del jurado: «Free to start. You pay only when the other person says yes.»; tres tarjetas (todos gratis con 5 matches al día, y un match es un doble sí; fundadores y freelancers pagan por match extra o más límite; recruiters, plan mensual), y debajo «unos 2 céntimos por leer a una persona» y el por qué ahora. Sin precios: no están decididos. Fuera del deck lo que el dossier pide no decir: «30 agents asked in parallel» pasa a «30 profiles checked» y «agents can now talk to agents» desaparece; la métrica de la diapositiva 5 pasa a conexiones útiles preguntando a los dos. Guion y fuentes en `FUENTES.md`. Pendiente: que el equipo confirme que «match» es el doble sí y los precios.
+
 ## Pendiente
 
 - Prototipo: afinar al coordinador y a los representantes con peticiones de prueba; calcular de antemano con Claude lo que busca y ofrece cada persona de la sala y sus tres personas; búsqueda de Nova Recruiter en la demo; evaluación pequeña; botón de borrar el perfil (necesita guardar algo en servidor).
