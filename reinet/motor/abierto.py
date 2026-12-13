@@ -16,6 +16,7 @@ Web mentions match by name only, so they are returned apart and marked as not ve
 person's company.
 """
 import concurrent.futures
+import difflib
 import os
 import re
 import time
@@ -60,9 +61,38 @@ def _paso(fuentes, fuente, proveedor, fn):
     return r
 
 
+PARECIDO = 0.75  # "asensio" finds Asenjo and "kenneth" finds Keneth; "garcia" does not find Garzón
+
+
+def _casi(w, t):
+    """How a typed word matches one word of a name: 2 same word, 1 its start or a likely typo, 0 no match."""
+    if w == t:
+        return 2
+    if len(w) >= 3 and t.startswith(w):
+        return 1
+    return 1 if len(w) >= 4 and difflib.SequenceMatcher(None, w, t).ratio() >= PARECIDO else 0
+
+
 def _en_sala(sala, nombre):
-    """Room people whose name matches `nombre` (every one of them: two people can share a name)."""
-    return [k for k, b in sala.by.items() if (_es(nombre, b["nombre"]) and len(_palabras(nombre)) >= 2) or _norm(nombre) == _norm(b["nombre"])]
+    """Room people who could be `nombre`, best match first (every one of them: two people can share a name).
+
+    The room is known and small, so it forgives what a web search cannot: a typo, a missing second surname or only a
+    first name. Every typed word has to match a word of the person's name, and at least one of them exactly or by its start.
+    """
+    q = _palabras(nombre)
+    if not q:
+        return []
+    out = []
+    for k, b in sala.by.items():
+        if _norm(nombre) == _norm(b["nombre"]):
+            out.append((3.0, k))
+            continue
+        t = _palabras(b["nombre"])
+        notas = [max((_casi(w, x) for x in t), default=0) for w in q]
+        firme = any(w == x or (len(w) >= 3 and x.startswith(w)) for w in q for x in t)
+        if all(notas) and firme:
+            out.append((sum(notas) / len(q), k))
+    return [k for _, k in sorted(out, key=lambda x: -x[0])]
 
 
 def _elegir(sala, nombre, pista, fetch, base, t0):
@@ -75,8 +105,13 @@ def _elegir(sala, nombre, pista, fetch, base, t0):
     for k in sala_ids:
         b, li = sala.by[k], sala.li.get(k) or {}
         elegir.append({"pid": k, "nombre": b["nombre"], "titular": li.get("headline") or b.get("titular"),
-                       "lugar": "En la sala del hackathon", "url": li.get("url"), "foto": li.get("foto")})
+                       "lugar": "Jurado del hackathon" if sala.es_jurado(b) else "En la sala del hackathon",
+                       "jurado": sala.es_jurado(b), "equipo": b.get("equipo"), "url": li.get("url"), "foto": li.get("foto")})
     fuentes = []
+    if len(_palabras(nombre)) < 2:  # a first name alone finds room people; it is not enough to search the web
+        return dict(base, modo="choose", elegir=elegir, fuentes=fuentes,
+                    nota="Room people with that name. For someone outside the room, give a first name and a surname.",
+                    ms=round((time.perf_counter() - t0) * 1000))
     if fetch is None:
         prov, fetch = fuera.buscador()
     else:
