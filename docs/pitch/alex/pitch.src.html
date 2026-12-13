@@ -81,8 +81,10 @@ b, strong { font-weight: 700; color: var(--ink); }
 .problem .face { width: 150px; height: 150px; flex: none; border-radius: 50%; object-fit: cover; background: var(--alu-1); }
 .problem .lead { margin-top: 48px; font-size: 46px; }
 .problem .qr-big { background: var(--surface); border-radius: 32px; padding: 28px; }
-.problem .qr-big svg { width: 384px; height: 384px; display: block; }
-.problem .stats { margin-top: 64px; }
+.problem .qr-big { text-align: center; padding-top: 20px; padding-bottom: 30px; }
+.problem .qr-big svg { width: 320px; height: 320px; display: block; margin: 0 auto; }
+.problem .qr-big b { display: block; margin-top: 4px; font-size: 32px; line-height: 1.2; }
+.problem .stats { margin-top: 48px; }
 .stat { display: flex; align-items: baseline; gap: 40px; margin-top: 72px; margin-bottom: 32px; }
 .stat .num { font-size: 200px; font-weight: 800; font-stretch: 80%; letter-spacing: -.04em; line-height: .9; }
 .stat .num small { font-size: 96px; font-weight: 600; color: var(--grey); letter-spacing: -.02em; }
@@ -251,7 +253,7 @@ b, strong { font-weight: 700; color: var(--ink); }
       </div>
       <p class="lead" data-s="1">Alex writes to strangers on LinkedIn, while the right person might be in this room.</p>
     </div>
-    <div class="qr-big">{{QR}}</div>
+    <div class="qr-big">{{QR}}<b>And you,<br>what do you need?</b></div>
   </div>
   <div class="stats">
     <div class="st" data-s="2"><div class="num">100<small>/200</small></div><p>rate their network 1 or 2 out of 5.</p></div>
