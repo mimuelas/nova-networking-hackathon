@@ -106,8 +106,8 @@ window.ReiNetMatch = (() => {
         ${top}
         <h1 class="title">¿Por dónde quieres que te escriban?</h1>
         <p class="sub">Solo lo verá quien acepte hablar contigo: primero dicen que sí los dos.</p>
-        <div class="picks tiles" id="canales" role="radiogroup" aria-label="Canal">${CANALES.map(([c, t, ic, d]) => `
-          <button class="pick" type="button" role="radio" data-k="${c}" aria-checked="${c === canal}" aria-pressed="${c === canal}">
+        <div class="picks tiles" id="canales" role="group" aria-label="Canal">${CANALES.map(([c, t, ic, d]) => `
+          <button class="pick" type="button" data-k="${c}" aria-pressed="${c === canal}">
             <span class="pick-ic">${lu(ic, 22, 1.5)}</span><span class="pick-c" aria-hidden="true">${check}</span>
             <span class="pick-t">${esc(t)}</span><span class="pick-d${known[c] ? " mt-val" : ""}">${esc(known[c] ? short(c, vals[c]) : d)}</span>
           </button>`).join("")}</div>
@@ -123,7 +123,7 @@ window.ReiNetMatch = (() => {
       input.type = c[5]; input.placeholder = c[4]; input.value = vals[canal] || "";
       input.setAttribute("aria-label", c[3]);
       input.hidden = !!after && known[canal];
-      $$("#canales .pick").forEach((b) => { const on = String(b.dataset.k === canal); b.setAttribute("aria-pressed", on); b.setAttribute("aria-checked", on); });
+      $$("#canales .pick").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === canal)));
       upd();
     };
     const upd = () => { save.disabled = !valid(canal, input.value); };
