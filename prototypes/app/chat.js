@@ -202,6 +202,9 @@ window.ReiNetChat = (() => {
       aspira_a: o.aspira || undefined,
       busca: (o.buscas || [o.busca]).filter(Boolean).map((g) => name(H.GOALS, g) || g),
       prefiere_conectar_por: (o.como || []).map((w) => name(H.WAYS, w) || w),
+      // what Claude understood from their own words in onboarding (api/intencion.js); it outranks the public profile
+      intencion: o.intencion ? { entiendo: o.intencion.entiendo, objetivo: o.intencion.objetivo, roles: o.intencion.roles, modalidad: o.intencion.modalidad, sectores: o.intencion.sectores, palabras_clave: o.intencion.palabras_clave } : undefined,
+      en_sus_palabras: (o.textos || []).length ? o.textos.map((t) => `${t.pregunta}: ${t.respuesta}`) : undefined,
     };
   }
 

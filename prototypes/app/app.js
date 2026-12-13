@@ -550,7 +550,7 @@
         ${onbTop(`#/herramientas/${esc(pid)}`, 0)}
         <div class="sum-card">
           <div class="sum-id">${face(pid, q.nombre, "avatar xl")}<h1 class="title">Hola, ${esc(first(q.nombre))}</h1>
-            ${missingCv ? `<p class="muted">Esto es lo que ya sabemos de ti</p>` : `<div class="sum-ok">Tenemos tu información completa</div>`}</div>
+            <p class="muted">Esto es lo que hemos leído de ti. Lo que buscas nos lo cuentas tú en el paso siguiente.</p></div>
           <div class="sum-list">${rows.map(([k, v]) => Array.isArray(v)
             // topics as pills under their label: a list of tags reads better than one long line
             ? `<div class="sum-row tags"><span class="k">${esc(k)}</span><span class="v">${v.map((t) => `<span class="sum-tag" title="${esc(t)}">${esc(t.replace(/\s*\([A-Z0-9]{2,6}\)$/, ""))}</span>`).join("")}</span></div>`
@@ -564,7 +564,7 @@
           <p class="sum-src">${esc(srcLine)}</p>
         </div>
         <div class="actions one onb-act">
-          <button class="key primary block" type="button" data-go="#/aspira/${esc(pid)}">${missingCv && !o.cv ? "Seguir sin CV" : "Seguir"}</button>
+          <button class="key primary block" type="button" data-go="#/cuentanos/${esc(pid)}">${missingCv && !o.cv ? "Seguir sin CV" : "Seguir"}</button>
         </div>
       </section>`, "connect");
     const cv = $("#cv");
@@ -574,18 +574,125 @@
     });
   }
 
+  // ---------- Claude reads what you write (POST /api/intencion) ----------
+  // Your own words ("Cuéntanos", the answer to Claude's question, any "Otro") become an intent profile that is kept in
+  // the account (onboarding[pid].intencion, Supabase) and read by the chat, the round of agents and the search outside.
+  const STEPS = ["aspira", "busca", "como"];
+  const secs = (ms) => `${(ms / 1000).toFixed(1).replace(".", ",")} s`;
+  const todo = (o) => (o.intencion ? STEPS.filter((s) => (o.intencion.falta || []).includes(s)) : STEPS);
+  const nextStep = (pid, cur) => { const t = todo(onb(pid)), i = cur ? t.indexOf(cur) : -1; return t[i + 1] ? `#/${t[i + 1]}/${pid}` : `#/contacto/${pid}/onb`; };
+  const prevStep = (pid, cur) => { const t = todo(onb(pid)), i = t.indexOf(cur); return i > 0 ? `#/${t[i - 1]}/${pid}` : `#/entendido/${pid}`; };
+  function profileFor(pid) {
+    const q = feedOf(pid).quien || {};
+    return { nombre: q.nombre, titular: q.titular, rol: q.rol || q.cargo, empresa: q.empresa, sector: q.sector || q.area, seniority: q.seniority, ciudad: q.ciudad, temas: (q.temas || []).slice(0, 8) };
+  }
+  async function readIntent(pid, textos) {
+    const o = onb(pid), t = await DB.token();
+    const r = await fetch("/api/intencion", { method: "POST", headers: { "Content-Type": "application/json", ...(t ? { Authorization: `Bearer ${t}` } : {}) },
+      body: JSON.stringify({ perfil: profileFor(pid), textos, ...(o.intencion ? { previo: o.intencion } : {}) }), signal: AbortSignal.timeout(60000) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.intencion) throw new Error(d.error || `El servidor contestó ${r.status}`);
+    o.intencion = { ...d.intencion, ms: d.ms };
+    // what Claude understood pre-fills the questions that follow, so none of them starts from zero
+    if (o.intencion.busca.length) { o.buscas = o.intencion.busca.slice(); o.busca = o.buscas[0]; }
+    if (o.intencion.roles.length && !o.aspiraMano) o.aspira = o.intencion.roles[0];
+    if (o.intencion.como.length) o.como = o.intencion.como.slice();
+    sync();
+    return o.intencion;
+  }
+  const said = (o, pregunta, respuesta) => { o.textos = (o.textos || []).concat({ pregunta, respuesta }); return o.textos; };
+  const thinking = (btn, text) => { btn.disabled = true; btn.classList.add("busy"); btn.innerHTML = `<i class="vivo-spin"></i> ${esc(text)}`; };
+
+  function viewTell(pid) {
+    const f = feedOf(pid);
+    if (!f) return redirect("#/entrar");
+    const o = onb(pid), first_ = (o.textos || [])[0];
+    mount(`
+      <section class="view onb">
+        ${onbTop(`#/conectar/${esc(pid)}`, 1)}
+        <h1 class="title">Cuéntanos qué buscas</h1>
+        <p class="sub">A qué te dedicas y qué quieres ahora, a tu manera. Claude lo lee para buscarte a la gente adecuada.</p>
+        <label class="sr" for="tell">Qué haces y qué buscas</label>
+        <textarea class="tell-box" id="tell" rows="6" placeholder="Por ejemplo: soy ingeniero de datos, quiero hacerme autónomo y busco mis primeros clientes de proyectos cloud">${esc(first_ ? first_.respuesta : "")}</textarea>
+        <div class="actions one onb-act"><button class="key primary block" type="button" id="next">Seguir</button>
+          <button class="key quiet ghost block" type="button" id="skip">Prefiero elegir de una lista</button></div>
+      </section>`, "connect");
+    const box = $("#tell"), next = $("#next");
+    const upd = () => { next.disabled = box.value.trim().length < 8; };
+    box.addEventListener("input", upd); upd();
+    $("#skip").addEventListener("click", () => { delete o.intencion; o.textos = []; go(`#/aspira/${pid}`); });
+    next.addEventListener("click", async () => {
+      const text = box.value.trim();
+      if (first_ && first_.respuesta === text && o.intencion) return go(`#/entendido/${pid}`);
+      thinking(next, "Claude está leyendo lo que has escrito…");
+      delete o.intencion;
+      o.textos = [{ pregunta: "Qué haces y qué buscas", respuesta: text }];
+      try { await readIntent(pid, o.textos); if (app.contains(next)) go(`#/entendido/${pid}`); }
+      catch (e) { toast("No hemos podido leerlo ahora", `${e.message}. Seguimos con las preguntas.`, "alert-triangle"); go(`#/aspira/${pid}`); }
+    });
+  }
+
+  // What Claude understood, editable: tap a chip to drop it; its one question refines the profile.
+  const INTENT_ROWS = [["roles", "Perfiles"], ["busca", "Buscas"], ["modalidad", "Cómo quieres trabajar"], ["sectores", "Sectores"], ["palabras_clave", "Palabras clave"]];
+  function viewUnderstood(pid) {
+    const f = feedOf(pid);
+    if (!f) return redirect("#/entrar");
+    const o = onb(pid), it = o.intencion;
+    if (!it) return redirect(`#/cuentanos/${pid}`);
+    const label = (k, v) => (k === "busca" ? (GOALS.find((g) => g[0] === v) || [, v])[1] : v);
+    mount(`
+      <section class="view onb">
+        ${onbTop(`#/cuentanos/${esc(pid)}`, 2)}
+        <h1 class="title">Esto es lo que hemos entendido de ti</h1>
+        <p class="intent-says">${lu("sparkles", 18)}<span>${esc(it.entiendo)}</span></p>
+        <div class="intent-q">
+          <p class="body"><b>${esc(it.pregunta.texto)}</b></p>
+          <div class="chips" id="opts">${it.pregunta.opciones.map((v) => `<button class="chip" type="button" data-v="${esc(v)}" aria-pressed="false">${esc(v)}</button>`).join("")}</div>
+          <label class="sr" for="ans">Tu respuesta o algo que corregir</label>
+          <input class="tell-line" id="ans" type="text" autocomplete="off" placeholder="O contesta a tu manera, o corrige algo">
+        </div>
+        <div class="intent-rows" id="rows">${INTENT_ROWS.filter(([k]) => (it[k] || []).length).map(([k, t]) => `
+          <div class="intent-row"><span class="k">${esc(t)}</span><span class="chips">${it[k].map((v, i) => `<button class="chip intent-chip" type="button" data-k="${k}" data-i="${i}" aria-label="Quitar ${esc(label(k, v))}">${esc(label(k, v))} ${lu("x", 14)}</button>`).join("")}</span></div>`).join("")}</div>
+        <p class="sum-src">Leído por Claude en ${secs(it.ms || 0)} · se guarda en tu cuenta y lo usa tu agente</p>
+        <div class="actions one onb-act"><button class="key primary block" type="button" id="next">Así es, seguir</button></div>
+      </section>`, "connect");
+    const ans = $("#ans"), next = $("#next");
+    let pick = "";
+    $$("#rows .intent-chip").forEach((b) => b.addEventListener("click", () => {
+      it[b.dataset.k].splice(+b.dataset.i, 1);
+      if (b.dataset.k === "busca") { o.buscas = it.busca.slice(); o.busca = o.buscas[0] || ""; if (!it.busca.length && !it.falta.includes("busca")) it.falta.push("busca"); }
+      if (b.dataset.k === "roles" && !it.roles.length && !it.falta.includes("aspira")) it.falta.push("aspira");
+      vibrate(6); sync(); viewUnderstood(pid);
+    }));
+    $$("#opts .chip").forEach((b) => b.addEventListener("click", () => {
+      pick = b.getAttribute("aria-pressed") === "true" ? "" : b.dataset.v;
+      $$("#opts .chip").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.v === pick)));
+      next.textContent = pick || ans.value.trim() ? "Seguir" : "Así es, seguir";
+    }));
+    ans.addEventListener("input", () => { next.textContent = pick || ans.value.trim() ? "Seguir" : "Así es, seguir"; });
+    next.addEventListener("click", async () => {
+      const reply = [pick, ans.value.trim()].filter(Boolean).join(". ");
+      if (!reply) return go(nextStep(pid));
+      thinking(next, "Claude está afinando tu perfil…");
+      try { await readIntent(pid, said(o, it.pregunta.texto, reply)); }
+      catch (e) { toast("No hemos podido afinarlo", e.message, "alert-triangle"); }
+      if (app.contains(next)) go(nextStep(pid));
+    });
+  }
+
   function viewAim(pid) {
     const f = feedOf(pid);
     if (!f) return redirect("#/entrar");
-    const o = onb(pid), sugg = suggestAims(pid);
+    const o = onb(pid), roles = (o.intencion && o.intencion.roles) || [];
+    const sugg = [...new Set(roles.concat(suggestAims(pid)))].slice(0, 6);
     if (o.aspira == null) o.aspira = sugg[0] || "";
     const aimOn = () => (o.aspira.trim() ? ["user", "route", "aim"] : ["user", "route"]);
     const aimLine = () => (o.aspira.trim() ? `Gente que ya llegó a ${o.aspira.trim()}` : "Gente que ya hizo ese camino");
     mount(`
       <section class="view onb">
-        ${onbTop(`#/conectar/${esc(pid)}`, 1)}
+        ${onbTop(o.intencion ? prevStep(pid, "aspira") : `#/cuentanos/${esc(pid)}`, 3)}
         <h1 class="title">¿A qué perfil aspiras?</h1>
-        <p class="sub">Lo que te gustaría ser en uno o dos años. Buscamos gente que ya hizo ese camino.</p>
+        <p class="sub">${roles.length ? "Los primeros salen de lo que nos contaste. Elige uno o escríbelo." : "Lo que te gustaría ser en uno o dos años. Buscamos gente que ya hizo ese camino."}</p>
         <label class="sr" for="aim">Escribe el perfil al que aspiras</label>
         <div class="search-box aim-box"><input id="aim" type="text" autocomplete="off" placeholder="Escríbelo a tu manera" value="${esc(sugg.includes(o.aspira) ? "" : o.aspira)}"></div>
         ${sugg.length ? `<div class="chips aim-pills" id="aims">${sugg.map((s) => `<button class="chip" type="button" data-v="${esc(s)}" aria-pressed="${s === o.aspira}">${esc(s)}</button>`).join("")}</div>` : ""}
@@ -598,12 +705,12 @@
       $$("#aims .chip").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); sync();
     }));
     input.addEventListener("input", () => {
-      o.aspira = input.value || ($("#aims .chip[aria-pressed=true]") || {}).dataset?.v || "";
+      o.aspira = input.value || ($("#aims .chip[aria-pressed=true]") || {}).dataset?.v || ""; o.aspiraMano = !!input.value;
       if (input.value) $$("#aims .chip").forEach((x) => x.setAttribute("aria-pressed", "false"));
       sync();
     });
     sync();
-    next.addEventListener("click", () => go(`#/busca/${pid}`));
+    next.addEventListener("click", () => go(nextStep(pid, "aspira")));
   }
 
   const choice = (k, t, d, on, sug, ic) => `
@@ -617,22 +724,33 @@
   function viewGoal(pid) {
     const f = feedOf(pid);
     if (!f) return redirect("#/entrar");
-    const o = onb(pid), sug = suggestGoal(pid);
+    const o = onb(pid), told = !!(o.intencion && o.intencion.busca.length), sug = told ? "" : suggestGoal(pid);
     // several goals can be picked; o.busca keeps the first one for the screens that name a single goal
     if (!Array.isArray(o.buscas)) o.buscas = [o.busca || sug];
     const syncGoals = () => { o.busca = o.buscas[0] || ""; };
     syncGoals();
     mount(`
       <section class="view onb">
-        ${onbTop(`#/aspira/${esc(pid)}`, 2)}
+        ${onbTop(o.intencion ? prevStep(pid, "busca") : `#/aspira/${esc(pid)}`, 3)}
         <h1 class="title">¿Qué buscas?</h1>
-        <p class="sub">Te marcamos lo que encaja con tu perfil. Puedes elegir más de una.</p>
+        <p class="sub">${told ? "Lo hemos marcado por lo que nos contaste. Cambia lo que quieras." : "Te marcamos lo que encaja con tu perfil. Puedes elegir más de una."}</p>
         <div class="picks tiles" id="picks">${GOALS.filter(([k]) => k !== "otro").map(([k, t, d]) => choice(k, t, d, o.buscas.includes(k), k === sug, GOAL_ICON[k])).join("")}</div>
         <div class="search-box other${(o.otro || "").trim() ? " on" : ""}" id="otherBox"><input id="other" type="text" autocomplete="off" aria-label="Otra cosa que buscas" placeholder="Otro: cuéntanos qué buscas" value="${esc(o.otro || "")}"><span class="pick-c" aria-hidden="true">${CHECK}</span></div>
-        <div class="actions one onb-act"><button class="key primary block" type="button" id="goalNext" data-go="#/como/${esc(pid)}">Seguir</button></div>
+        <div class="actions one onb-act"><button class="key primary block" type="button" id="goalNext">Seguir</button></div>
       </section>`, "connect");
     const next = $("#goalNext");
     next.disabled = !o.buscas.length;
+    // "Otro" goes back to Claude too, in the background: the tiles you picked stay as you left them
+    next.addEventListener("click", () => {
+      const other = (o.otro || "").trim(), to = nextStep(pid, "busca");
+      if (other && other !== o.otroLeido) {
+        o.otroLeido = other;
+        const picked = o.buscas.slice(), dest = to;
+        readIntent(pid, said(o, "Qué buscas (otro)", other)).then(() => { o.buscas = picked; o.busca = picked[0] || ""; sync(); }, () => {});
+        return go(dest);
+      }
+      go(to);
+    });
     $$("#picks .pick").forEach((b) => b.addEventListener("click", () => {
       const k = b.dataset.k, on = !o.buscas.includes(k);
       o.buscas = on ? o.buscas.concat(k) : o.buscas.filter((x) => x !== k);
@@ -659,7 +777,7 @@
     if (!o.como) o.como = ["cafe", "mensajes"];
     mount(`
       <section class="view onb">
-        ${onbTop(`#/busca/${esc(pid)}`, 3)}
+        ${onbTop(o.intencion ? prevStep(pid, "como") : `#/busca/${esc(pid)}`, 3)}
         <h1 class="title">¿Cómo te gusta conectar?</h1>
         <p class="sub">Elige una o varias. Así te proponemos el primer paso que más te va.</p>
         <div class="picks tiles stacked" id="picks">${WAYS.map(([k, t, d]) => choice(k, t, d, o.como.includes(k), false, WAY_ICON[k])).join("")}</div>
@@ -673,7 +791,7 @@
       b.setAttribute("aria-pressed", String(o.como.includes(k))); sync();
     }));
     sync();
-    next.addEventListener("click", () => go(`#/contacto/${pid}/onb`));
+    next.addEventListener("click", () => go(nextStep(pid, "como")));
   }
 
   // the first card: from the deck that fits what you look for and how you like to connect
@@ -971,7 +1089,7 @@
     const x = (GOALS.find((g) => g[0] === o.busca) || GOALS[3])[3];
     const steps = isCompany
       ? ["Conectando con Claude", "Leyendo las búsquedas", "Mirando perfiles del reto", "Viendo cómo prefiere cada uno que le escriban"]
-      : ["Leyendo tus respuestas", ...(o.cv ? ["Leyendo tu CV"] : []),
+      : [o.intencion ? "Leyendo lo que nos contaste" : "Leyendo tus respuestas", ...(o.cv ? ["Leyendo tu CV"] : []),
          o.aspira ? `Buscando gente que ya llegó a ${o.aspira}` : "Sacando tus intereses",
          `Buscando tu siguiente ${x}`, "Viendo quién te puede presentar",
          ...((o.como || []).includes("eventos") ? ["Cruzando eventos de Luma"] : [])];
@@ -1736,6 +1854,7 @@
           ${MORE_TOOLS.concat(EXTRA_TOOLS).map(toolRow).join("")}
         </div></section>
         ${pid === "EMPRESA" ? "" : `<section class="set-sec"><h2 class="sec-t">Lo que buscas</h2><div class="set-card">
+          ${pref("Lo que hemos entendido de ti", o.intencion && o.intencion.objetivo, o.intencion ? `#/entendido/${esc(pid)}` : `#/cuentanos/${esc(pid)}`)}
           ${pref("Perfil al que aspiras", o.aspira, `#/aspira/${esc(pid)}`)}
           ${pref("Qué buscas", goalNames, `#/busca/${esc(pid)}`)}
           ${pref("Cómo te gusta conectar", wayNames, `#/como/${esc(pid)}`)}
@@ -1833,6 +1952,8 @@
     if (view === "leyendo") { bindProfile(a); return viewReading(a); }
     if (view === "herramientas") return viewTools(a);
     if (view === "conectar") return viewSummary(a);
+    if (view === "cuentanos") return viewTell(a);
+    if (view === "entendido") return viewUnderstood(a);
     if (view === "aspira") return viewAim(a);
     if (view === "busca") return viewGoal(a);
     if (view === "como") return viewWays(a);

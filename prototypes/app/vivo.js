@@ -40,15 +40,12 @@ window.ReiNetVivo = (() => {
     ["ReiNet database", "", "Ya te habíamos leído: sale de la base de ReiNet", ""], // only when an earlier live read was kept
     ["room data", "", "Estás en la sala: tu perfil ya estaba leído", ""],
     ["cards from the engine", "Calculando tus tarjetas…", "Tus tarjetas, calculadas", ""],
-    ["people outside the room", "Buscando gente de fuera de la sala para ti…", "Gente de fuera de la sala para ti", "Nadie de fuera con un motivo claro"],
+    ["people outside the room", "Buscando gente de fuera de la sala para ti…", "Gente de fuera de la sala, calculada", "Nadie de fuera con un motivo claro"],
   ];
-  const GOALS = [["vender", "Clientes"], ["contratar", "Equipo"], ["socio", "Socio"], ["inversion", "Inversión"]];
   // a company or a city tells namesakes apart; a LinkedIn link goes straight to the profile
   const HINT = `<form class="vivo-hint" id="vivoHint"><label class="sr" for="vivoPista">Tu empresa, tu ciudad o tu enlace de LinkedIn</label>
     <input class="vivo-q" id="vivoPista" type="text" autocomplete="off" placeholder="Tu empresa, tu ciudad o tu enlace de LinkedIn"><button class="key sm" type="submit">Buscar de nuevo</button></form>`;
   const secs = (ms) => `${(ms / 1000).toFixed(1).replace(".", ",")} s`;
-  const why = (m) => m.replace(/^Works in (.+)$/, "Trabaja en $1").replace(/^Their role says.*$/, "Su cargo encaja con lo que buscas")
-    .replace(/^Their headline matches.*$/, "Su titular coincide con lo que buscas").replace(/^Their public profile mentions (.+)$/, "Su perfil menciona $1");
 
   // Someone who has just picked their name gets an anonymous account a moment later: wait for its token (up to 8 s)
   // instead of calling without one, which the server refuses.
@@ -101,48 +98,6 @@ window.ReiNetVivo = (() => {
       <div class="facts">${p.acerca ? fact(esc(p.acerca.slice(0, 220)) + (p.acerca.length > 220 ? "…" : ""), "LinkedIn", li) : ""}${exp.join("")}${edu.join("")}${topics}</div>
       ${(r.menciones || []).length ? `<h3 class="vivo-h">En la web con tu nombre</h3>
       <div class="facts">${r.menciones.map((m) => fact(`${esc(m.titulo)}${m.confianza === "doubtful" ? ` <span class="vivo-when">sin verificar: puede ser otra persona</span>` : ""}`, m.sitio, m.url)).join("")}</div>` : ""}`;
-  }
-
-  function outside(root, who) {
-    const { $, $$, esc, toast } = H, box = $("#vivoOut", root);
-    box.innerHTML = `
-      <h3 class="vivo-h">Gente de fuera de la sala para ti</h3>
-      <label class="sr" for="vivoQ">A quién buscas</label>
-      <input class="vivo-q" id="vivoQ" type="text" autocomplete="off" placeholder="A quién buscas (opcional): «fundadores de fintech»">
-      <div class="vivo-goals">${GOALS.map(([k, t]) => `<button class="chip" type="button" data-goal="${k}" aria-pressed="false">${t}</button>`).join("")}</div>
-      <div id="vivoList" aria-live="polite"></div>`;
-    const list = $("#vivoList", box);
-    $$("[data-goal]", box).forEach((b) => b.addEventListener("click", async () => {
-      $$("[data-goal]", box).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-      const q = $("#vivoQ", box).value.trim(), t0 = performance.now();
-      list.innerHTML = `<p class="label vivo-wait"><i class="vivo-spin"></i>Buscando en directo…</p>`;
-      try {
-        const args = { objetivo: b.dataset.goal, limite: 5, ...(q ? { consulta: q } : {}), ...(who.persona ? { persona: who.persona } : { perfil: { ...who.ficha, ...(q ? { busca: [q] } : {}) } }) };
-        const r = await tool("buscar_fuera", args);
-        if (!String(r.modo).startsWith("live") && !String(r.modo).startsWith("cached")) { list.innerHTML = `<p class="label">${esc(r.nota || r.modo)}</p>`; return; }
-        list.innerHTML = `<p class="label">${r.gente.length} personas · ${secs(performance.now() - t0)} · búsqueda pública, sin guardar</p>` + (r.gente.map((g, i) => `
-          <div class="vivo-p"><b>${esc(g.nombre)}</b><p class="body">${esc(g.titular || "")}</p>
-            <p class="label">${esc(g.motivos.map((m) => why(m.dato)).join(" · "))}</p>
-            <p class="vivo-acts"><a class="linkish" href="${esc(g.url)}" target="_blank" rel="noopener">Ver perfil</a><button class="linkish" type="button" data-draft="${i}">Escribir primer mensaje</button></p>
-            <div data-msg="${i}"></div></div>`).join("") || `<p class="label">Nadie con un motivo comprobable. Prueba a escribir a quién buscas.</p>`);
-        $$("[data-draft]", list).forEach((d) => d.addEventListener("click", async () => {
-          const g = r.gente[+d.dataset.draft], out = $(`[data-msg="${d.dataset.draft}"]`, list), t1 = performance.now();
-          d.disabled = true;
-          out.innerHTML = `<p class="label vivo-wait"><i class="vivo-spin"></i>Leyendo su perfil y redactando con Claude…</p>`;
-          try {
-            const m = await tool("redactar_mensaje", { url: g.url, objetivo: b.dataset.goal, idioma: "es", ...(who.persona ? { persona: who.persona } : { perfil: { ...who.ficha, ...(q ? { busca: [q] } : {}) } }) });
-            out.innerHTML = m.mensaje
-              ? `<p class="vivo-msg">${esc(m.mensaje)}</p><p class="label">Escrito con Claude en ${secs(performance.now() - t1)} · lo envías tú${m.aviso ? ` · ${esc(m.aviso)}` : ""}</p>`
-              : `<p class="label">${esc(m.nota || m.modo)}</p>`;
-          } catch (e) { out.innerHTML = `<p class="label">${esc(e.message)}</p>`; }
-          d.disabled = false;
-        }));
-      } catch (e) {
-        // the engine could not read a sector from the headline: it needs the person's own words
-        if (/^perfil: needs/.test(e.message)) { list.innerHTML = `<p class="label">Escribe arriba a quién buscas (por ejemplo «fundadores de fintech») y vuelve a pulsar.</p>`; $("#vivoQ", box).focus(); return; }
-        list.innerHTML = `<p class="label">${esc(e.message)}</p>`; toast("No se pudo buscar", e.message);
-      }
-    }));
   }
 
   // Step 0: a name is not a person. With only the name the server lists who could be you (room people and public
@@ -201,7 +156,6 @@ window.ReiNetVivo = (() => {
         <div class="tl vivo-tl"><ol class="tl-list">${ROWS.map(([k, t]) => `<li class="tl-row ${FEED_ROWS.includes(k) ? "next" : "now"}" data-src="${k}"${t ? "" : " hidden"}><span class="tl-ic"><i class="spin"></i>${lu("check", 14, 2.6)}</span><span class="tl-t">${t}</span></li>`).join("")}</ol></div>
         <div id="vivoGo" aria-live="polite"></div>
         <div id="vivoBody" aria-live="polite"></div>
-        <div id="vivoOut"></div>
       </section>`, "connect");
     const root = $("#app .vivo"), body = $("#vivoBody", root), goBox = $("#vivoGo", root);
     const alive = () => mine === run && document.contains(root);
@@ -231,7 +185,6 @@ window.ReiNetVivo = (() => {
       body.innerHTML = `<p class="label">Ya estabas en la sala: tu perfil estaba leído.</p>
         <div class="vivo-who"><div><h2 class="vivo-name">${esc(f.nombre)}</h2><p class="body">${esc(f.rol || "")}</p></div></div>
         <div class="facts">${(f.sala.hechos || []).slice(0, 8).map((h) => fact(esc(h.texto), h.fuente || "", h.url)).join("")}</div>`;
-      outside(root, { persona: r.persona });
     } else if (!r.perfil) {
       FEED_ROWS.forEach((k) => { $(`[data-src="${k}"]`, root).hidden = true; });
       body.innerHTML = `<p class="label">No hemos podido leer ese perfil. Prueba con otro enlace, tu empresa o tu ciudad.</p>${HINT}`;
@@ -247,7 +200,6 @@ window.ReiNetVivo = (() => {
       body.insertAdjacentHTML("beforeend", `<p class="vivo-agent"><button class="key block" type="button" data-go="#/chat/vivo">${lu("sparkles", 18)} Hablar con mi agente</button></p>`);
       $("#vivoNotMe", body).addEventListener("click", () => H.go(`#/vivo/${encodeURIComponent(name)}`));
       again();
-      outside(root, { ficha: r.ficha });
     }
     // Step 2: your cards (the app's feed), built on the server from what was just read. With it you follow the same
     // flow as everyone else: the feed goes next to the ones of data.js and the account is tied to that person.
@@ -269,8 +221,7 @@ window.ReiNetVivo = (() => {
     install(b.feed, true);
     H.bindProfile(b.pid);
     if (/^V-/.test(b.pid)) expand(b.pid);
-    const n = Object.values(b.feed.barajas).reduce((x, l) => x + l.length, 0);
-    goBox.innerHTML = `<div class="vivo-go"><p class="label">Tu perfil y tus ${n} tarjetas están listos.</p><button class="key primary block" type="button" data-go="#/herramientas/${esc(b.pid)}">Seguir</button></div>`;
+    goBox.innerHTML = `<div class="vivo-go"><p class="label">Perfil leído. Ahora nos cuentas tú qué buscas, y Claude lo usa para elegir a quién proponerte.</p><button class="key primary block" type="button" data-go="#/herramientas/${esc(b.pid)}">Seguir</button></div>`;
   }
 
   // Second read, in the background (approved by Miguel on 13/12): the server opens the best pages that name the person
