@@ -15,7 +15,7 @@ def main():
     src = (HERE / "pitch.src.html").read_text(encoding="utf-8")
     font = base64.b64encode((HERE / "archivo-latin.woff2").read_bytes()).decode()
     qr = (HERE.parent / "qr.svg").read_text(encoding="utf-8")
-    qr = qr[qr.index("<svg"):].replace("<svg ", '<svg role="img" aria-label="QR code to reinet-blond.vercel.app/app" ', 1)
+    qr = qr[qr.index("<svg"):].replace("<svg ", '<svg role="img" aria-label="QR code to reinet-working.vercel.app/app" ', 1)
     out = src.replace("{{FONT}}", font).replace("{{MARK}}", MARK).replace("{{QR}}", qr)
     html = HERE / "pitch.html"
     html.write_text(out, encoding="utf-8", newline="\n")

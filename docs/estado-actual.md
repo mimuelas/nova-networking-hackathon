@@ -1,6 +1,6 @@
 # Estado actual
 
-Actualizado el 13/12/2026 a las 13:30.
+Actualizado el 13/12/2026 a las 13:41.
 
 ## Dónde estamos
 
@@ -109,6 +109,7 @@ Actualizado el 13/12/2026 a las 13:30.
 - 13/12, 12:45: el pitch de `docs/pitch/alex/` pasa de «Alex needs a CTO» a **«Alex needs a co-founder»** (dicho por Angels); la petición es «A technical co-founder with product and AI experience who wants equity, in Madrid». El embudo (30 agentes, 2 sí) se midió con la frase del CTO: repetir con la nueva antes de subir. Publicado como página privada de Angels en claude.ai: https://claude.ai/artifact/S79cQAHFbM8Qru1ecj83aA.
 - 13/12, 12:50: el pitch de `docs/pitch/alex/` gana una portada («ReiNet», «Meaningful connections in seconds», logo animado y el equipo; no sale en el PDF, que sigue con 5 diapositivas) y la diapositiva 1 pasa a tres cifras del kit: 100 de 200 valoran su red con 1-2 sobre 5 y nadie le da un 5 (P14), 99 de 200 hicieron 2 o menos conexiones útiles en 3 meses (P3) y 91 de 200 reciben a menudo mensajes con IA (P21). Pedido por Angels.
 - 13/12, 13:30: en la portada del pitch (`docs/pitch/alex/`) el logo es más pequeño y el nombre entra como «Reinventing Network» y se cierra en «ReiNet» (se van «nventing » y «work»). Pedido por Angels.
+- 13/12, 13:41: pitch de `docs/pitch/alex/`, pedido por Angels: la portada dice «Reinventing Networking» (se cierra en «ReiNet»; texto a 112 px y medido al cerrarse, que antes se cortaba); la diapositiva 1 lleva la foto de Alex (enlazada, la misma de la app: sin internet sale un círculo gris), el subtítulo en una frase y las cifras más cortas y pequeñas; la 2 (Users) queda **vacía para que la rellene Miguel**; el QR (`docs/pitch/qr.svg`, que también usan los `deck-*.html`) y la dirección pasan a https://reinet-working.vercel.app/app/. Guion y fuentes al día en `FUENTES.md`.
 ## Pendiente
 
 - Prototipo: afinar al coordinador y a los representantes con peticiones de prueba; calcular de antemano con Claude lo que busca y ofrece cada persona de la sala y sus tres personas; búsqueda de Nova Recruiter en la demo; evaluación pequeña; botón de borrar el perfil (necesita guardar algo en servidor).
