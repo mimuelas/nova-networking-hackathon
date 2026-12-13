@@ -35,7 +35,7 @@ window.ReiNetVivo = (() => {
   }
   // a company or a city tells namesakes apart; a LinkedIn link goes straight to the profile
   const HINT = `<form class="vivo-hint" id="vivoHint"><label class="sr" for="vivoPista">Tu empresa, tu ciudad o tu enlace de LinkedIn</label>
-    <input class="vivo-q" id="vivoPista" type="text" autocomplete="off" placeholder="Tu empresa, tu ciudad o tu enlace de LinkedIn"><button class="key block" type="submit">Buscar de nuevo</button></form>`;
+    <input class="vivo-q" id="vivoPista" type="text" autocomplete="off" placeholder="Tu empresa, tu ciudad o tu enlace de LinkedIn"><button class="key primary block" type="submit">Buscar de nuevo</button></form>`;
 
   // Someone who has just picked their name gets an anonymous account a moment later: wait for its token (up to 8 s)
   // instead of calling without one, which the server refuses.
