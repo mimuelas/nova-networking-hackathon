@@ -138,6 +138,34 @@ window.ReiNetVivo = (() => {
     });
   }
 
+  // One card per person who could be you: photo (room people) or initials, name with a grey LinkedIn mark that opens
+  // their profile, one description clamped to three lines, and a radio at the top right. «Seguir» goes on with the pick.
+  const LI_MARK = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect width="24" height="24" rx="5" fill="currentColor"/><path fill="var(--surface)" d="M19.3 19.3h-3v-4.7c0-1.1 0-2.6-1.6-2.6s-1.8 1.2-1.8 2.5v4.8h-3V9.6h2.9v1.3c.4-.8 1.4-1.6 2.8-1.6 3 0 3.6 2 3.6 4.6v5.4zM6.4 8.3a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5zM7.9 19.3h-3V9.6h3v9.7z"/></svg>`;
+  const ini = (n) => String(n || "").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+  // headline plus what the search result adds (company, city), without repeating the name and headline it starts with
+  function about(c) {
+    const t = (c.titular || "").trim(), low = (x) => x.toLowerCase();
+    let e = !c.pid ? (c.extracto || "").trim() : "";
+    for (const lead of [c.nombre, t]) if (lead && low(e).startsWith(low(lead))) e = e.slice(lead.length).replace(/^[\s.,·|–-]+/, "");
+    e = e.replace(/\s*\.{2,}\s*$|\s*…\s*$/, "");
+    return [t, c.lugar, e].filter(Boolean).join(" · ");
+  }
+  function card(c, i, only) {
+    const { esc } = H, d = about(c);
+    const pic = c.foto
+      ? `<span class="vivo-av has-photo" data-ini="${esc(ini(c.nombre))}"><img src="${esc(c.foto)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('has-photo');this.parentNode.textContent=this.parentNode.dataset.ini"></span>`
+      : `<span class="vivo-av">${esc(ini(c.nombre))}</span>`;
+    return `<label class="vivo-card">
+        <input class="sr" type="radio" name="vivoWho" value="${i}"${only ? " checked" : ""}>
+        ${pic}
+        <span class="vivo-c">
+          <span class="vivo-cn"><b>${esc(c.nombre)}</b>${c.url ? `<a class="vivo-in" href="${esc(c.url)}" target="_blank" rel="noopener" aria-label="Ver el LinkedIn de ${esc(c.nombre)}">${LI_MARK}</a>` : ""}</span>
+          ${d ? `<span class="vivo-cd">${esc(d)}</span>` : ""}
+        </span>
+        <span class="vivo-radio" aria-hidden="true"></span>
+      </label>`;
+  }
+
   async function choose(kit, name, hint) {
     H = kit;
     const { $, $$, esc, lu, mount } = H, mine = ++run;
@@ -162,16 +190,19 @@ window.ReiNetVivo = (() => {
     }
     const list = (r && r.elegir) || [];
     if (r) box.innerHTML = (list.length
-      ? `<p class="label">${list.length} ${list.length === 1 ? "perfil" : "perfiles"} con ese nombre${hint ? ` y «${esc(hint)}»` : ""}. Abre su LinkedIn si dudas.</p>` + list.map((c, i) => `
-        <div class="vivo-p"><b>${esc(c.nombre)}</b>${c.titular ? `<p class="body">${esc(c.titular)}</p>` : ""}
-          ${!c.pid && c.extracto ? `<p class="label">${esc(c.extracto.slice(0, 140))}${c.extracto.length > 140 ? "…" : ""}</p>` : ""}
-          <p class="vivo-acts"><button class="key sm" type="button" data-pick="${i}">Soy yo</button>${c.url ? `<a class="linkish" href="${esc(c.url)}" target="_blank" rel="noopener">Ver su LinkedIn</a>` : ""}</p></div>`).join("")
+      ? `<p class="label">${list.length} ${list.length === 1 ? "perfil" : "perfiles"} con ese nombre${hint ? ` y «${esc(hint)}»` : ""}. Abre su LinkedIn si dudas.</p>
+        <div class="vivo-cards" role="radiogroup" aria-label="Tu perfil">${list.map((c, i) => card(c, i, list.length === 1)).join("")}</div>`
       : `<p class="label">No hemos encontrado un perfil público con ese nombre.</p>`)
-      + `<p class="label">¿No sales${list.length ? " o no estás seguro" : ""}? Escribe tu empresa o tu ciudad, o pega el enlace de tu LinkedIn.</p>${HINT}`;
-    $$("[data-pick]", box).forEach((b) => b.addEventListener("click", () => {
-      const c = list[+b.dataset.pick];
+      + `<p class="label">¿No sales${list.length ? " o no estás seguro" : ""}? Escribe tu empresa o tu ciudad, o pega el enlace de tu LinkedIn.</p>${HINT}`
+      + (list.length ? `<div class="actions one onb-act"><button class="key primary block" type="button" id="vivoSeguir"${list.length === 1 ? "" : " disabled"}>Seguir</button></div>` : "");
+    const next = $("#vivoSeguir", box), picked = () => $("input[name=vivoWho]:checked", box);
+    $$("input[name=vivoWho]", box).forEach((x) => x.addEventListener("change", () => { next.disabled = !picked(); }));
+    if (next) next.addEventListener("click", () => {
+      const x = picked();
+      if (!x) return;
+      const c = list[+x.value];
       H.go(`#/vivo/${encodeURIComponent(c.nombre)}/${encodeURIComponent(c.pid || c.url)}`);
-    }));
+    });
     hinted(kit, name, box);
   }
   // the hint form: a LinkedIn link reads that profile; a company or a city narrows the list of who could be you
