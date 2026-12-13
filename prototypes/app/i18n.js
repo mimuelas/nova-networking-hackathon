@@ -48,6 +48,7 @@ window.ReiNetI18n = (() => {
     let out = memo.get(core);
     if (out === undefined) {
       out = exact.get(core) || null;
+      if (!out) { const n = /^(\d+) de (\d+)$/.exec(core); if (n) out = `${n[1]} of ${n[2]}`; } // «1 de 5»: too short for a pattern
       if (!out) for (const p of patterns) {
         const m = p.re.exec(core);
         if (!m) continue;

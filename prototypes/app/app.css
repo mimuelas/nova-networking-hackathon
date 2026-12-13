@@ -1484,3 +1484,14 @@ h1[tabindex="-1"]:focus, .sheet:focus { outline: none; }
 .lang-opt svg { width: 18px; height: 18px; color: var(--orange); }
 
 .lang-pick { margin-left: auto; display: flex; flex: none; }
+
+/* «Guardar para más tarde» on a first-step card: a quiet bookmark key in its top right corner; filled once saved */
+.first-stack .card .save-key {
+  position: absolute; z-index: 3; top: var(--sp-3); right: var(--sp-3); width: 44px; height: 44px;
+  display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--grey); cursor: pointer;
+}
+.first-stack .card .save-key svg { width: 20px; height: 20px; transition: fill 0.2s, color 0.2s; }
+.first-stack .card .save-key[aria-pressed="true"] { color: var(--orange); }
+.first-stack .card .save-key[aria-pressed="true"] svg { fill: currentColor; }
+.first-stack .card:has(.save-key) .who, .first-stack .card:has(.save-key) > .title, .first-stack .card:has(.save-key) .card-top { padding-right: 40px; }
+@media (hover: hover) { .first-stack .card .save-key:hover { color: var(--ink); } }

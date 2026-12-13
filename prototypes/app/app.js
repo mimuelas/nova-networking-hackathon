@@ -386,7 +386,7 @@
       e.preventDefault();
       if (!ready()) { help.hidden = !typed(); return q.focus(); }
       // halfway through onboarding and still yourself: carry on where you left it
-      if (mine && typed() === me) return go(`#/herramientas/${encodeURIComponent(acct.pid)}`);
+      if (mine && typed() === me) return go(`#/conectar/${encodeURIComponent(acct.pid)}`);
       ensureSession(typed());
       go(`#/vivo/${encodeURIComponent(typed())}`);
     });
@@ -543,7 +543,7 @@
     const srcLine = imp.en_vivo ? "" : isPrepId(pid) ? "Perfil público y lo que conectaste" : "Datos del reto (simulado) y lo que conectaste";
     mount(`
       <section class="view onb">
-        ${onbTop(`#/herramientas/${esc(pid)}`, 0)}
+        ${onbTop("#/entrar", 0)}
         <div class="sum-card">
           <div class="sum-id">${face(pid, q.nombre, "avatar xl")}<h1 class="title">Hola, ${esc(first(q.nombre))}</h1>
             <p class="muted">Esto es lo que hemos leído de ti.</p></div>
@@ -889,6 +889,16 @@
     return deck ? { deck, card: B[deck][0], n: B[deck].length } : null;
   }
 
+  // Saved for later (first steps): kept in the account with the onboarding (onboarding[pid].guardados), shown in Inicio
+  const savedKey = (deck, card) => `${deck}/${card.id}`;
+  const isSaved = (pid, deck, card) => (onb(pid).guardados || []).includes(savedKey(deck, card));
+  function toggleSaved(pid, deck, card) {
+    const o = onb(pid), k = savedKey(deck, card), on = !(o.guardados || []).includes(k);
+    o.guardados = on ? (o.guardados || []).concat(k) : o.guardados.filter((x) => x !== k);
+    sync();
+    return on;
+  }
+
   // What to do with a card, from how you like to connect (the first one you picked):
   // an event → sign up; a two-hop path → ask the bridge; a café or a message → the draft for it.
   function actionFor(pid, deck, card, long) {
@@ -963,6 +973,7 @@
     stack.innerHTML = `${behind}<article class="card${promoted ? "" : " in"}" id="card">
         <span class="stamp yes" aria-hidden="true">${esc(act.kind === "event" ? "Asistir" : act.kind === "cafe" ? "Café" : act.kind === "ask" ? "Pedir" : "Mensaje")}</span>
         <span class="stamp no" aria-hidden="true">Pasar</span>
+        <button class="save-key" type="button" id="saveCard" aria-pressed="${isSaved(pid, deck, card)}" aria-label="Guardar para más tarde" title="Guardar para más tarde">${lu("bookmark", 20)}</button>
         ${cardHtml(pid, deck, card, i, 0)}</article>`;
     acts.className = "actions first-btns";
     acts.innerHTML = `<button class="key" type="button" id="pass">${lu("x", 18, 2)} Pasar</button>` +
@@ -1000,6 +1011,12 @@
     const doPrimary = () => runAction(pid, deck, card, act, () => next("right"));
     $("#pass").addEventListener("click", () => next("left"));
     $("#primary").addEventListener("click", doPrimary);
+    // save for later: the card stays (you can still pass or take the step); it waits in Inicio › Guardados
+    $("#saveCard").addEventListener("click", (e) => {
+      const on = toggleSaved(pid, deck, card);
+      e.currentTarget.setAttribute("aria-pressed", String(on)); vibrate(6);
+      if (on) toast("Guardado para más tarde", "Lo tienes en Inicio, en Guardados", "bookmark");
+    });
     // while dragging, the side it will go to shows as a stamp on the card
     const yes = $(".stamp.yes", el), no = $(".stamp.no", el);
     swipe(el, () => next("left"), doPrimary, (dx) => {
@@ -1159,7 +1176,7 @@
       }, SPIN);
       i++;
       if (i < rows.length) setTimeout(tick, STEP);
-      else setTimeout(() => { if (app.contains(list)) redirect(`#/herramientas/${pid}`); }, STEP);
+      else setTimeout(() => { if (app.contains(list)) redirect(`#/conectar/${pid}`); }, STEP);
     };
     setTimeout(tick, 150);
   }
@@ -1183,66 +1200,6 @@
     linkedin: ["#0A66C2", "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"],
   };
   const TOOL_IMG = { gcal: "tools/gcal.png", grokbot: "tools/grokbot.png", gmail: "tools/gmail.png" };
-  function viewTools(pid) {
-    const f = feedOf(pid);
-    if (!f) return redirect("#/entrar");
-    const o = onb(pid);
-    o.tools = o.tools || [];
-    // each tile is a toggle: pick the tools, then "Conectar" connects them all at once
-    const row = ([k, t]) => {
-      const on = o.tools.includes(k), [hex, path] = TOOL_LOGO[k] || ["#111110", ""];
-      const logo = TOOL_IMG[k] ? `<img src="${TOOL_IMG[k]}" alt="" width="28" height="28">` : `<svg viewBox="0 0 24 24" width="26" height="26" fill="${hex}"><path d="${path}"/></svg>`;
-      return `<button class="tool-card" type="button" data-k="${k}" aria-pressed="${on}">
-        <span class="tool-logo" aria-hidden="true">${logo}</span>
-        <span class="tool-tick" aria-hidden="true">${CHECK}</span>
-        <span class="tool-t"><b>${esc(t)}</b></span>
-      </button>`;
-    };
-    const showExtra = EXTRA_TOOLS.some(([k]) => o.tools.includes(k));
-    mount(`
-      <section class="view onb tools">
-        <div class="top flush"><button class="back" type="button" data-go="#/entrar" aria-label="Volver">${icon.back}</button></div>
-        <h1 class="title">Herramientas</h1>
-        <p class="sub">Conecta más si quieres: cuanto más sepamos, mejor afinamos a quién escribir.</p>
-        <div class="tool-list" id="tools">${MORE_TOOLS.map(row).join("")}${showExtra ? EXTRA_TOOLS.map(row).join("") : ""}</div>
-        ${showExtra ? "" : `<button class="linkish tool-more" type="button" id="more">Ver más</button>`}
-        <div class="actions one onb-act tool-act">
-          <button class="key primary block" type="button" id="connect">Conectar</button>
-          <button class="key quiet ghost block" type="button" id="skip">Seguir sin conectar</button>
-        </div>
-      </section>`, "connect");
-    const connect = $("#connect");
-    const sync = () => { connect.disabled = !o.tools.length; };
-    // one delegated listener: tiles added by "Ver más" work without being wired twice
-    $("#tools").addEventListener("click", (e) => {
-      const c = e.target.closest(".tool-card");
-      if (!c || connect.classList.contains("busy")) return;
-      const k = c.dataset.k, on = !o.tools.includes(k);
-      o.tools = on ? [...o.tools, k] : o.tools.filter((x) => x !== k);
-      c.setAttribute("aria-pressed", String(on));
-      vibrate(4); sync();
-    });
-    const more = $("#more");
-    if (more) more.addEventListener("click", () => {
-      const list = $("#tools");
-      list.insertAdjacentHTML("beforeend", EXTRA_TOOLS.map(row).join(""));
-      more.remove();
-      $$(".tool-card", list).slice(-EXTRA_TOOLS.length).forEach((r) => r.classList.add("in"));
-    });
-    sync();
-    connect.addEventListener("click", () => {
-      if (!o.tools.length || connect.classList.contains("busy")) return;
-      connect.classList.add("busy"); connect.disabled = true; connect.textContent = "Conectando…";
-      setTimeout(() => {
-        if (!app.contains(connect)) return;
-        $$(".tool-card[aria-pressed='true']").forEach((c) => c.classList.add("ok"));
-        connect.textContent = "Conectado"; vibrate(6);
-        setTimeout(() => { if (app.contains(connect)) go(`#/conectar/${pid}`); }, 550);
-      }, 900);
-    });
-    $("#skip").addEventListener("click", () => { o.tools = []; go(`#/conectar/${pid}`); });
-  }
-
   // ---------- 03 · generating your connections ----------
   function viewGenerating(pid) {
     const f = feedOf(pid);
@@ -1965,6 +1922,12 @@
       return `<li><button class="row" type="button" data-deck="eventos" data-i="${(state.idx[`${pid}/eventos`] || 0) + k}"><span class="cal sm"><span class="m">${esc(mon)}</span><span class="d num">${d.toLocaleDateString(REINET_LOCALE, { day: "numeric", timeZone: "Europe/Madrid" })}</span></span><span class="row-t"><b>${esc(c.evento.nombre)}</b><span class="cap">${esc(when)}</span></span>${lu("chevron-right", 18)}</button></li>`;
     };
     const sec = (title, body, more) => `<section class="home-sec"><div class="sec-h"><h2 class="sec-t">${title}</h2>${more || ""}</div>${body}</section>`;
+    // saved for later from the first steps: people open their profile, events open the events deck on that one
+    const saved = (o.guardados || []).map((k) => { const [d, ...rest] = k.split("/"), id = rest.join("/"), i = (B[d] || []).findIndex((c) => c.id === id); return i < 0 ? null : { d, c: B[d][i], i }; }).filter(Boolean);
+    const savedRow = ({ d, c, i }) => c.evento
+      ? `<li><button class="row" type="button" data-deck="eventos" data-i="${i}"><span class="set-ic">${lu("calendar", 18)}</span><span class="row-t"><b>${esc(c.evento.nombre)}</b><span>${esc(c.evento.lugar || "")}</span></span>${lu("chevron-right", 18)}</button></li>`
+      : `<li><button class="row" type="button" data-go="#/ficha/${esc(pid)}/${esc(d)}/${esc(c.id)}">${face(c.persona.id, c.persona.nombre, "avatar sm")}<span class="row-t"><b>${esc(c.persona.nombre)}</b><span>${esc(why(c))}</span></span>${lu("chevron-right", 18)}</button></li>`;
+    const savedSec = saved.length ? sec("Guardados", `<ul class="rows">${saved.map(savedRow).join("")}</ul>`) : "";
     const peopleSec = people.length > 1 ? sec(`Gente para tu siguiente ${esc(x)}`, `<ul class="rows">${people.slice(1).map(row).join("")}</ul>`,
       `<button class="linkish" type="button" data-go="#/feed/${esc(pid)}/${people[1].d}">Ver todo</button>`) : "";
     const eventsSec = events.length ? sec("Eventos esta semana", `<ul class="rows">${events.map(evRow).join("")}</ul>`,
@@ -2004,6 +1967,7 @@
             <button class="next-who" type="button" data-deck="${nx.d}" data-i="${nx.i}">${face(nx.c.persona.id, nx.c.persona.nombre, "avatar")}<span class="row-t"><b>${esc(nx.c.persona.nombre)}</b><span>${esc(why(nx.c))}</span></span></button>
             <button class="key primary block" type="button" id="homeAct">${esc(act.label)}</button>
           </div>`) : ""}
+        ${savedSec}
         ${evFirst ? eventsSec + peopleSec : peopleSec + eventsSec}
         ${meSec}
         ${sentSec}
@@ -2087,7 +2051,6 @@
         <h1 class="title">Configuración</h1>
         <section class="set-sec"><h2 class="sec-t">Cuenta</h2><div class="set-card">
           <div class="set-row acct">${s.picture ? `<img class="avatar has-photo" src="${esc(s.picture)}" alt="" referrerpolicy="no-referrer">` : face(pid, q.nombre, "avatar")}<span class="set-t"><b>${esc(q.nombre)}</b><span>${esc(s.email || "Entraste buscando tu nombre, sin cuenta de Google")}</span></span></div>
-          <button class="set-row link" type="button" data-go="#/salir"><span class="set-ic">${lu("log-out", 18)}</span><span class="set-t">Cerrar sesión</span></button>
         </div></section>
         <section class="set-sec"><h2 class="sec-t">Herramientas</h2><div class="set-card" id="setTools">
           ${TOOLS.map(([t, , img]) => `<div class="set-row"><span class="set-logo"><img src="${img}" alt="" width="22" height="22"></span><span class="set-t">${esc(t)}</span><span class="set-ok">${CHECK} Conectado</span></div>`).join("")}
@@ -2107,6 +2070,7 @@
           <div class="set-row"><span class="set-ic">${lu("globe", 18)}</span><span class="set-t">Idioma</span><span class="chips sm lang-pick" id="langPick" data-no-i18n>${[["es", "Español"], ["en", "English"]].map(([k, t]) => `<button class="chip" type="button" lang="${k}" data-l="${k}" aria-pressed="${window.ReiNetI18n.lang === k}">${t}</button>`).join("")}</span></div>
           <a class="set-row link" href="../privacidad/"><span class="set-ic">${lu("shield", 18)}</span><span class="set-t">Privacidad</span>${lu("chevron-right", 18)}</a>
           ${LOCAL ? `<button class="set-row link" type="button" id="resetDemo"><span class="set-ic">${lu("rotate-ccw", 18)}</span><span class="set-t">Reiniciar la demo</span></button>` : ""}
+          <button class="set-row link" type="button" data-go="#/salir"><span class="set-ic">${lu("log-out", 18)}</span><span class="set-t">Cerrar sesión</span></button>
         </div></section>
       </section>`, "connect");
     $("#setTools").addEventListener("click", (e) => {
@@ -2219,7 +2183,8 @@
     if (view === "salir") { signOut(); return redirect("#/acceso"); }
     if (view === "entrar") return viewStart();
     if (view === "leyendo") { bindProfile(a); return viewReading(a); }
-    if (view === "herramientas") return viewTools(a);
+    // the tools step left onboarding (Angels, 13/12): old links land on the summary; tools live in Configuración
+    if (view === "herramientas") return redirect(`#/conectar/${a}`);
     if (view === "conectar") return viewSummary(a);
     if (view === "cuentanos") return viewTell(a);
     if (view === "entendido") return viewTell(a); // merged into "Cuéntanos"; old links still land there

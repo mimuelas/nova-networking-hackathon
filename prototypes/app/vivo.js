@@ -297,7 +297,7 @@ window.ReiNetVivo = (() => {
     if (/^V-/.test(b.pid)) expand(b.pid);
     await load.done();
     // replace, so going back from the next step does not land on the loader again (not if they left during the fade)
-    if (alive()) H.redirect(`#/herramientas/${encodeURIComponent(b.pid)}`);
+    if (alive()) H.redirect(`#/conectar/${encodeURIComponent(b.pid)}`);
   }
 
   // Second read, in the background (approved by Miguel on 13/12): the server opens the best pages that name the person

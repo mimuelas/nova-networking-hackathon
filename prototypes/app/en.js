@@ -765,5 +765,17 @@ window.REINET_EN = {
 "La clave de Claude del servidor no es válida.": "The server's Claude key isn't valid.",
 "Claude está saturado ahora mismo. Prueba en unos segundos.": "Claude is busy right now. Try again in a few seconds.",
 "Claude devolvió un error ({0}).": "Claude returned an error ({0}).",
-"Algo falló en el servidor.": "Something went wrong on the server."
+"Algo falló en el servidor.": "Something went wrong on the server.",
+"Enviar mensaje a {0}": "Message {0}",
+"Pedir a {0}": "Ask {0}",
+"Preguntar a {0}": "Ask {0}",
+"Escribir a {0}": "Write to {0}",
+"Fuente: {0}": "Source: {0}",
+"Guardar para más tarde": "Save for later",
+"Guardado para más tarde": "Saved for later",
+"Lo tienes en Inicio, en Guardados": "You'll find it on Home, under Saved",
+"Guardados": "Saved",
+"Conectar {0}": "Connect {0}",
+"Para conectarlo, entra con tu cuenta de Google: así queda unido a ti en cualquier dispositivo.": "To connect it, sign in with your Google account: that way it stays tied to you on any device.",
+"Gente para tu siguiente {0}": "People for your next {0}"
 };
