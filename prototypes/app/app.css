@@ -627,7 +627,7 @@ textarea.field { min-height: 150px; margin-top: var(--sp-3_5); }
 .picks.tiles .pick-t { font-size: var(--fs-md); display: flex; align-items: center; gap: var(--sp-1_5); }
 .picks.tiles .pick-d { font-size: var(--fs-2xs); line-height: 1.3; }
 .picks.tiles .sug { margin-left: 0; padding: 2px 6px; font-size: 10.5px; }
-.picks.tiles .pick[aria-pressed="true"] { border-color: var(--orange); }
+.picks.tiles .pick[aria-pressed="true"], .picks.tiles .pick[aria-pressed="true"] .pick-c { border-color: var(--orange); }
 /* ways: the same white cards, stacked in one column as rows (icon, name and line, check on the right) */
 .picks.tiles.stacked { grid-template-columns: 1fr; }
 .picks.tiles.stacked .pick { min-height: 0; justify-content: center; padding: var(--sp-3_5) 52px var(--sp-3_5) 58px; }

@@ -420,7 +420,7 @@
   ];
   const WAYS = [
     ["eventos", "Eventos", "Conocer gente en persona"],
-    ["cafe", "Coffee talk", "Un café de 20 minutos"],
+    ["cafe", "Café virtual", "Un café de 20 minutos"],
     ["mensajes", "Enviar mensajes", "Escribir y que te contesten"],
   ];
   const GOAL_ICON = { trabajo: "briefcase", clientes: "handshake", inversor: "trending-up", network: "network", otro: "sparkles" };
