@@ -1,6 +1,6 @@
 # Estado actual
 
-Actualizado el 13/12/2026 a las 01:05.
+Actualizado el 13/12/2026 a las 10:03.
 
 ## Dónde estamos
 
@@ -123,6 +123,7 @@ Actualizado el 13/12/2026 a las 01:05.
 - 13/12, 04:20: **una versión del deck por ejemplo**, todas como historia (pedido por Miguel por el frente): `docs/pitch/build_decks.py` (librería estándar, imprime con Edge) genera `deck-alex-cto` (antes `deck-a`) y `deck-freelance-cliente`; `deck-karumi-fde` espera la lista de Nova «ReiNet · forward deployed» que prepara `hackathon · nova y dos modos`. Dolor con dato del kit (91 de 200 reciben a menudo mensajes con IA, ~79 los ignoran o borran) y cierre con el % de dobles síes como la cifra que medimos desde hoy, sin inventar ninguno. Guion: `docs/guion.md` §4 ter.
 
 - 13/12, 04:40: `docs/pitch/deck-karumi-fde.pdf` generado con los datos reales de la lista de Nova «ReiNet · Forward Deployed Engineers Spain» (500 perfiles en España, 204 con «Forward Deployed» en el puesto, 221 en Madrid) y el embudo medido en producción por `hackathon · nova y dos modos` (30 agentes, 5 finalistas, unos 30 s). Ya están las tres versiones por ejemplo.
+- 13/12, 10:03: **buscador de la portada sin lista** (pedido por Angels). Desde que `data.js` va vacío (3add877), escribir un nombre no encontraba a nadie y salía «Escribe tu nombre y apellido para buscarte», que parecía un fallo. Ahora la caja dice «Escribe tu nombre y apellidos» y lleva a la derecha una flecha (en lugar de la ✕), apagada hasta que hay nombre y al menos un apellido; la flecha o Intro abren `#/vivo/<nombre>` (búsqueda en directo, como antes «Buscarme en directo»). Sin desplegable. Con una cuenta de Google nueva, el nombre completo de Google ya viene escrito. `prototypes/app/app.js`, `app.css`, `icons.js` (icono `arrow-right` de Lucide). Sin comprobar en el navegador: Claude in Chrome estaba apagado.
 
 ## Origen
 

@@ -308,12 +308,8 @@
   const GOOGLE_G = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>';
   const APPLE = '<svg viewBox="0 0 24 24" width="20" height="20" fill="#000" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>';
 
-  // ---------- 01 · start: search yourself among the challenge people ----------
+  // ---------- 01 · start: type your name and surname, the engine looks you up live ----------
   const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-  function people() {
-    return D.selector.map((p) => ({ id: p.id, nombre: p.nombre, sub: `${p.rol} · ${p.ciudad}`, grupo: "Persona del reto" }))
-      .concat(D.prep.map((p) => ({ id: p.id, nombre: p.nombre, sub: p.grupo === "jurado" ? `${p.cargo} · ${p.empresa}` : p.cargo, grupo: p.grupo === "jurado" ? "Jurado" : "Equipo" })));
-  }
   // Start headline: the end of the sentence types itself, erases and changes
   const NEXT = ["tu próximo cofounder", "tu próxima compañera de trabajo", "tu próximo empleado", "tu próxima mentora", "tu próximo cliente", "tu próxima socia", "tu próximo compañero de trabajo"];
   function typewriter(el) {
@@ -338,7 +334,6 @@
     const acct = session() || {};
     // someone halfway through onboarding (profile already read) can carry on from here
     const mine = acct.pid && feedOf(acct.pid) && feedOf(acct.pid).quien ? feedOf(acct.pid) : null;
-    const all = people();
     mount(`
       <section class="view start">
         <div class="start-c">
@@ -346,15 +341,15 @@
         <span class="wordmark">ReiNet</span>
         <h1 class="display">Haz crecer tu red.</h1>
         <p class="typer">En cuestión de segundos, te encontramos a<br><span class="tw"><span id="tw" aria-hidden="true"></span><i class="caret"></i></span><span class="sr">tu próximo cofounder, compañero de trabajo o empleado.</span></p>
-        <div class="search">
-          <label class="sr" for="q">Entra como alguien del reto: busca tu nombre</label>
+        <form class="search" id="qf" role="search">
+          <label class="sr" for="q">Busca tu perfil: escribe tu nombre y apellidos</label>
           <div class="search-box">
             ${lu("search", 20)}
-            <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Escribe tu nombre" role="combobox" aria-expanded="false" aria-controls="res" aria-autocomplete="list">
-            <button class="clear" type="button" id="clear" aria-label="Borrar" hidden>${lu("x", 16, 2)}</button>
+            <input id="q" type="search" enterkeyhint="search" autocomplete="name" spellcheck="false" placeholder="Escribe tu nombre y apellidos">
+            ${login ? "" : `<button class="clear" type="button" id="out" aria-label="No soy yo: cambiar de cuenta" hidden>${lu("x", 16, 2)}</button>`}
+            <button class="go" type="submit" id="go" aria-label="Buscarme" disabled>${lu("arrow-right", 20, 2)}</button>
           </div>
-          <div class="dd" id="res" role="listbox" aria-label="Personas del reto" hidden></div>
-        </div>
+        </form>
         </div>
         ${login ? `
         <div class="social">
@@ -365,45 +360,26 @@
             <button class="key soc" type="button" data-soc="LinkedIn" aria-label="Continuar con LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" fill="${TOOL_LOGO.linkedin[0]}" aria-hidden="true"><path d="${TOOL_LOGO.linkedin[1]}"/></svg><span>LinkedIn</span></button>
           </div>
         </div>` : ""}
-        ${login ? "" : `<p class="foot acct">${acct.picture ? `<img class="acct-pic" src="${esc(acct.picture)}" alt="" referrerpolicy="no-referrer">` : ""}<b>${esc(acct.email || (mine ? mine.quien.nombre : acct.name) || "")}</b>${mine ? ` <button class="linkish" type="button" data-go="#/herramientas/${esc(acct.pid)}">Seguir</button> ·` : ""} <button class="linkish" type="button" data-go="#/salir">Cambiar</button></p>`}
+        <!-- signed in: who you are is the search field's value; its × is "not me", it signs out and empties the field -->
         <p class="foot note">${login ? `De Google solo leemos tu nombre, tu correo y tu foto, y los guardamos en tu cuenta de ReiNet. <a class="linkish" href="../privacidad/">Privacidad</a>` : "Perfiles públicos leídos en directo, cada dato con su fuente. Eventos de Luma reales, consultados el 12/12."}</p>
       </section>`, "start");
     typewriter($("#tw"));
-    const q = $("#q"), res = $("#res"), clear = $("#clear");
-    // names first (any word starting with what you type), then role or company from 3 letters
-    const find = (t) => {
-      const words = (x) => norm(x).split(/[\s.·,()-]+/);
-      const byName = all.filter((p) => words(p.nombre).some((w) => w.startsWith(t)) || norm(p.nombre).startsWith(t));
-      const byRest = t.length < 3 ? [] : all.filter((p) => !byName.includes(p) && words(`${p.sub} ${p.grupo}`).some((w) => w.startsWith(t)));
-      return byName.concat(byRest).slice(0, 5);
-    };
-    const tag = (p) => (p.grupo === "Persona del reto" ? "" : `<span class="tag">${esc(p.grupo)}</span>`);
-    const render = () => {
-      const t = norm(q.value.trim());
-      clear.hidden = !q.value;
-      if (!t) { res.hidden = true; res.innerHTML = ""; q.setAttribute("aria-expanded", "false"); return; }
-      const hits = find(t);
-      res.innerHTML = hits.length
-        ? hits.map((p) => `
-          <button class="dd-item" type="button" role="option" data-go="#/leyendo/${esc(p.id)}">
-            ${face(p.id, p.nombre, "dd-av")}
-            <span class="dd-txt"><span class="dd-name">${esc(p.nombre)}</span><span class="dd-sub">${esc(p.sub)}</span></span>
-            ${tag(p)}
-          </button>`).join("")
-        : `<p class="dd-none" role="option" aria-disabled="true">Escribe tu nombre y apellido para buscarte.</p>`;
-      // not in the list: with a first name and a surname, the engine's real tools look them up live (vivo.js)
-      const typed = q.value.trim().replace(/\s+/g, " ");
-      if (typed.split(" ").length >= 2 && !hits.some((p) => norm(p.nombre) === norm(typed))) res.innerHTML += `
-          <button class="dd-item live" type="button" role="option" data-go="#/vivo/${encodeURIComponent(typed)}">
-            <span class="dd-av live-av">${lu("search", 18)}</span>
-            <span class="dd-txt"><span class="dd-name">${esc(typed)}</span><span class="dd-sub">Buscarme en directo fuera de la sala</span></span>
-          </button>`;
-      q.setAttribute("aria-expanded", "true");
-      if (res.hidden) { res.hidden = false; res.classList.remove("in"); void res.offsetWidth; res.classList.add("in"); }
-    };
+    const q = $("#q"), goBtn = $("#go");
+    // no list to pick from: with a first name and a surname the engine's real tools look the person up live (vivo.js)
+    const typed = () => q.value.trim().replace(/\s+/g, " ");
+    const me = (mine ? mine.quien.nombre : acct.name || "").trim().replace(/\s+/g, " ");
+    const ready = () => typed().split(" ").length >= 2;
+    const render = () => { goBtn.disabled = !ready(); };
     q.addEventListener("input", render);
-    // picking yourself is enough to enter the demo: it opens a session without Google if there is none
-    res.addEventListener("click", (e) => { const b = e.target.closest(".dd-item"); if (b) ensureSession($(".dd-name", b).textContent); });
+    // looking yourself up is enough to enter the demo: it opens a session without Google if there is none
+    $("#qf").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!ready()) return q.focus();
+      // halfway through onboarding and still yourself: carry on where you left it
+      if (mine && typed() === me) return go(`#/herramientas/${encodeURIComponent(acct.pid)}`);
+      ensureSession(typed());
+      go(`#/vivo/${encodeURIComponent(typed())}`);
+    });
     if (login) {
       $$(".soc[data-soc]").forEach((b) => b.addEventListener("click", () =>
         toast(`Entrar con ${b.dataset.soc} llegará pronto`, "De momento, busca tu nombre o entra con Google.", "clock")));
@@ -421,21 +397,15 @@
         slot.classList.add("on");
       }).catch(() => { gsi = "error"; });
     }
-    // Fresh account: look the person up by the first name Google gave us, so they only have to tap themselves.
-    if (!login && !acct.pid && acct.email && acct.name && find(norm(first(acct.name))).length) { q.value = first(acct.name); render(); }
-    clear.addEventListener("click", () => { q.value = ""; render(); q.focus(); });
-    q.addEventListener("keydown", (e) => {
-      const first_ = $(".dd-item", res);
-      if (e.key === "Enter" && first_) { e.preventDefault(); first_.click(); }
-      if (e.key === "ArrowDown" && first_) { e.preventDefault(); first_.focus(); }
-      if (e.key === "Escape") { q.value = ""; render(); }
-    });
-    res.addEventListener("keydown", (e) => {
-      const items = $$(".dd-item", res), i = items.indexOf(document.activeElement);
-      if (e.key === "ArrowDown" && i < items.length - 1) { e.preventDefault(); items[i + 1].focus(); }
-      if (e.key === "ArrowUp") { e.preventDefault(); (i > 0 ? items[i - 1] : q).focus(); }
-      if (e.key === "Escape") { q.focus(); }
-    });
+    // Signed in: your name is already typed (the one Google gave, or the person you were reading), so you only
+    // tap the arrow; the × at the end of the field is "not me": it signs out and leaves the field empty.
+    if (!login) {
+      const out = $("#out"), sync = () => { out.hidden = !q.value; };
+      if (me) { q.value = me; render(); }
+      sync();
+      q.addEventListener("input", sync);
+      out.addEventListener("click", () => go("#/salir"));
+    }
   }
 
   // ---------- 02 · onboarding after picking yourself ----------

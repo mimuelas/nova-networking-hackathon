@@ -104,7 +104,7 @@ a { color: inherit; }
 p { margin: 0; }
 
 /* one focus ring for everything you can tab to */
-:is(.key, .back, .reset, .chip, .linkish, .more, .clear, .pick, .tabbar button):focus-visible {
+:is(.key, .back, .reset, .chip, .linkish, .more, .go, .pick, .tabbar button):focus-visible {
   outline: var(--focus); outline-offset: 3px;
 }
 
@@ -312,17 +312,17 @@ main#app { flex: 1; display: flex; flex-direction: column; }
   border-radius: 50%; background: var(--alu-1); color: var(--ink-2);
 }
 .search-box:focus-within { border-color: var(--orange-pale); }
-/* with the results open, field and results read as one piece: no focus border */
-.search:has(.dd:not([hidden])) .search-box { border-color: transparent; }
 .search-box input { flex: 1; min-width: 0; height: 54px; border: 0; outline: 0; background: transparent; font: inherit; font-size: var(--fs-base); color: var(--ink); }
 .search-box input::placeholder { color: var(--grey-2); }
 .search-box input::-webkit-search-cancel-button { display: none; }
-.clear {
-  flex: none; width: 36px; height: 36px; margin-right: var(--sp-0_5); border: 0; border-radius: 50%;
-  background: transparent; color: var(--ink-2); display: grid; place-items: center; cursor: pointer;
-  transition: background 0.2s;
+/* send: a round key mirroring the search knob; it lights up orange once a name and a surname are typed */
+.go {
+  flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%;
+  background: var(--orange); color: var(--ink); display: grid; place-items: center; cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.1s;
 }
-.clear:active { background: var(--alu-1); }
+.go:active:not(:disabled) { transform: scale(0.94); }
+.go:disabled { background: var(--alu-1); color: var(--grey-2); cursor: default; }
 .field {
   width: 100%;
   border: 1px solid var(--hair); border-radius: var(--r-md);
@@ -444,34 +444,6 @@ textarea.field { min-height: 150px; margin-top: var(--sp-3_5); }
 .search { position: relative; margin-top: calc(var(--sp-5) + 9vh); text-align: left; }
 .start .foot { margin-top: var(--sp-6); text-align: center; font-size: var(--fs-xs); color: var(--grey); }
 .start .foot.note { margin-top: auto; padding-top: var(--sp-6); font-size: var(--fs-3xs); }
-/* results: a floating sheet under the field, no dividers */
-.dd {
-  position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 10;
-  padding: var(--sp-2);
-  background: var(--surface); border-radius: var(--r-card); box-shadow: var(--float);
-  max-height: 336px; overflow-y: auto;
-}
-.dd.in { animation: ddIn 0.18s var(--ease) both; }
-@keyframes ddIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
-.dd-item {
-  display: flex; align-items: center; gap: var(--sp-3);
-  width: 100%; padding: var(--sp-2) var(--sp-2_5); border: 0; border-radius: var(--r-md);
-  background: transparent; text-align: left; cursor: pointer;
-  transition: background 0.15s;
-}
-.dd-item:hover, .dd-item:focus-visible { background: var(--alu-2); outline: none; }
-.dd-av {
-  flex: none; width: 36px; height: 36px; border-radius: 50%;
-  background: var(--alu-1); color: var(--ink-2);
-  display: grid; place-items: center; font-size: var(--fs-2xs); font-weight: 600; letter-spacing: 0.02em;
-}
-.dd-txt { flex: 1; min-width: 0; }
-.dd-name, .dd-sub { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.dd-name { font-weight: 600; font-size: var(--fs-md); }
-.dd-sub { font-size: var(--fs-xs); color: var(--grey); }
-.dd .tag { flex: none; font-size: var(--fs-3xs); color: var(--grey); padding: 3px var(--sp-2); border-radius: var(--r-pill); background: var(--alu-2); }
-.dd-none { margin: 0; padding: var(--sp-3_5) var(--sp-3); color: var(--grey); font-size: var(--fs-sm); }
-
 /* ---------- 02 · Loaders: profile reading (rail history) and connections (one changing line) ---------- */
 .gen { justify-content: center; }
 .gen-in { padding-bottom: 12vh; text-align: center; }
@@ -877,8 +849,8 @@ textarea.field.why-text { margin-top: var(--sp-3); min-height: 0; height: 84px; 
 .acct-pic { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
 
 /* tap targets: small controls keep their look but get a 44px hit area */
-.back, .clear, .linkish, .more { position: relative; }
-.back::after, .clear::after, .reset::after { content: ""; position: absolute; inset: -4px; border-radius: inherit; }
+.back, .go, .linkish, .more { position: relative; }
+.back::after, .go::after, .reset::after { content: ""; position: absolute; inset: -4px; border-radius: inherit; }
 .linkish::after, .more::after { content: ""; position: absolute; inset: -10px -4px; }
 .key.sm { min-height: 44px; }
 /* headings take focus after a screen change (for screen readers) without a visible ring */
@@ -1225,7 +1197,6 @@ h1[tabindex="-1"]:focus, .sheet:focus { outline: none; }
 @media (prefers-reduced-motion: reduce) { .bubble.wait span, .chat-steps .spin, .rd-head .spin, .rd-fit { animation: none; } .rd-row, .rd-head > .lu { transition: none; } }
 
 /* ---------- Live lookup of anyone (vivo.js) ---------- */
-.dd-item.live .live-av { display: grid; place-items: center; background: var(--orange); color: var(--ink); }
 .view.vivo { justify-content: flex-start; overflow-y: auto; padding-bottom: var(--sp-10, 40px); }
 .vivo .vivo-tl { margin-top: var(--sp-4); height: auto; max-height: none; overflow: visible; mask-image: none; -webkit-mask-image: none; }
 .vivo .tl-row { height: 44px; }
