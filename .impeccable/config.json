@@ -119,6 +119,15 @@
         ],
         "createdAt": "2026-12-13T12:52:51.966Z",
         "reason": "Claude: 1920x1080 slide deck projected on a TV; one-sentence display headlines per slide are the intended slide format, not a web hero"
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "docs/pitch/alex/pitch.src.html"
+        ],
+        "createdAt": "2026-12-13T13:19:07.776Z",
+        "reason": "Claude: the pulsing dot is the 'Live demo' cue on the product slide, shown right before the presenter switches to the live app; it marks a genuinely live moment"
       }
     ]
   }
