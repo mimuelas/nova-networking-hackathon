@@ -1,0 +1,14 @@
+/* ReiNet · preferred channel and match requests (match.js) */
+.mt-field { margin-top: var(--sp-4); }
+.mt-note { margin: var(--sp-2) 0 0; font-size: var(--fs-sm); color: var(--grey); line-height: 1.45; }
+.mt-card { background: var(--surface); border: 1px solid var(--hair); border-radius: var(--r-md); padding: var(--sp-4); margin-top: var(--sp-3); }
+.mt-card header { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); }
+.mt-state { font-size: var(--fs-sm); color: var(--grey); white-space: nowrap; }
+.mt-card[data-state="accepted"] .mt-state { color: var(--orange); font-weight: 600; }
+.mt-card[data-state="pending"] .mt-state { color: var(--ink); }
+.mt-why { margin: var(--sp-2) 0 0; line-height: 1.45; }
+.mt-when { margin: var(--sp-1) 0 var(--sp-3); font-size: var(--fs-sm); color: var(--grey); }
+.mt-two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); }
+.mt-contact { display: flex; align-items: center; justify-content: center; gap: var(--sp-2); text-decoration: none; }
+.mt-warn { margin-bottom: var(--sp-2); }
+.mt-badge { position: absolute; top: 2px; right: 2px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px; background: var(--orange); color: #fff; font-size: 11px; line-height: 16px; text-align: center; }

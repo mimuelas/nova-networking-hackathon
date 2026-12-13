@@ -3,9 +3,11 @@
 //   /start <code>   links this chat to the account that asked for the code in the app (api/telegram-link.js)
 //   /nueva          starts a new conversation
 //   anything else   goes to the person's agent; the answer comes back as plain text
+//   buttons         "Acepto / Ahora no" under a match request (api/_requests.js) answer it
 // The bot only ever writes to the chat that wrote to it. Drafts come as text: the person copies and sends them.
 import { timingSafeEqual } from "node:crypto";
 import { runAgent } from "./_agent.js";
+import { answerRequest } from "./_requests.js";
 import { dropState, dropStateWhere, findState, getState, setState, stateReady, telegram, telegramReady, telegramSay } from "./_connectors.js";
 
 const MAX_TRANSCRIPT = 400_000; // characters kept between turns; past that the conversation starts over
@@ -18,6 +20,10 @@ export default async function handler(req, res) {
   if (!same(req.headers["x-telegram-bot-api-secret-token"], process.env.TELEGRAM_WEBHOOK_SECRET)) return res.status(401).json({ error: "Bad secret" });
   let up = req.body;
   if (typeof up === "string") { try { up = JSON.parse(up); } catch { up = null; } }
+  if (up && up.callback_query) {
+    await onButton(up.callback_query).catch((e) => console.error("telegram button:", e));
+    return res.status(200).json({ ok: true });
+  }
   const msg = up && up.message;
   // Telegram retries anything that is not a 200, so every path below answers 200.
   if (!msg || !msg.chat || msg.chat.type !== "private" || typeof msg.text !== "string") return res.status(200).json({ ok: true });
@@ -29,6 +35,28 @@ export default async function handler(req, res) {
     await telegramSay(chatId, "Algo ha fallado por mi lado. Vuelve a intentarlo en un momento.").catch(() => {});
   }
   return res.status(200).json({ ok: true });
+}
+
+const CANAL = { linkedin: "LinkedIn", email: "Correo", telefono: "Teléfono", whatsapp: "WhatsApp" };
+
+// A button under a notice: "req:<id>:y" accepts the match request, "req:<id>:n" is "ahora no".
+async function onButton(cq) {
+  const m = String(cq.data || "").match(/^req:([0-9a-f-]{36}):([yn])$/i);
+  const chatId = cq.message && cq.message.chat && String(cq.message.chat.id);
+  const owner = m && chatId ? await findState("telegram", "chat_id", chatId) : null;
+  if (!owner) return telegram("answerCallbackQuery", { callback_query_id: cq.id, text: "No encuentro esa solicitud." });
+  const r = await answerRequest(owner.user_id, m[1], m[2] === "y");
+  await telegram("answerCallbackQuery", { callback_query_id: cq.id, text: r.ok ? (r.estado === "accepted" ? "Aceptada" : "Respondida") : r.error });
+  if (!r.ok) return null;
+  // The question is answered: only the link to the app stays under it.
+  const keep = ((cq.message.reply_markup && cq.message.reply_markup.inline_keyboard) || []).filter((row) => row.some((b) => b.url));
+  await telegram("editMessageReplyMarkup", { chat_id: chatId, message_id: cq.message.message_id, reply_markup: { inline_keyboard: keep } }).catch(() => {});
+  const name = (r.otro && r.otro.nombre) || "esa persona";
+  if (r.estado !== "accepted") return telegramSay(chatId, `Hecho: le he dicho a ${name} que ahora no. No le llega nada más.`);
+  const c = r.contacto;
+  return telegramSay(chatId, `Hecho: ${name} y tú habéis dicho que sí. Ya tiene tu canal preferido para escribirte.${c ? `
+
+El suyo: ${CANAL[c.canal] || c.canal} · ${c.valor}${c.publico ? " (dato público)" : ""}` : ""}`);
 }
 
 async function handle(req, updateId, chatId, msg, text) {
