@@ -1,7 +1,7 @@
 // Nova Recruiter as the source of people from outside the room ("fuera" mode) and as the way to reach them.
 // Nova's public API (https://staging-aurora.preview.novatalent.com/v1, key NOVA_API_KEY, header "X-Api-Key: Nova <key>")
 // does not search profiles: it reads and fills the account's lists. Nova's own search agent filled one list per goal
-// (CTO, founders, AI engineers, product, investors, B2B sales; api/_gen_nova_data.py), and here:
+// (CTO, founders, AI engineers, forward deployed engineers, product, investors, B2B sales; api/_gen_nova_data.py), and here:
 //   novaCandidates() reads those lists live through the API and ranks the people for what the user is looking for;
 //   novaMatch() puts someone in the "ReiNet · quieren conocerte" list, from where Nova's own outreach would reach them.
 // Staging profiles come anonymised by Nova (first name + initial, fake LinkedIn URL); careers and companies are real.
@@ -11,7 +11,7 @@ import { NOVA } from "./_nova_data.js";
 const BASE = process.env.NOVA_API_URL || "https://staging-aurora.preview.novatalent.com/v1";
 const NOTE = "Nova Recruiter, entorno de pruebas: identidad anonimizada por Nova; puesto, empresa y trayectoria reales";
 // Which of Nova's lists answer each goal of ronda_de_agentes (keys of NOVA.listas)
-const BY_GOAL = { contratar: ["cto", "ia", "producto", "ventas"], socio: ["cto", "fundadores", "ia"], vender: ["fundadores", "ventas", "producto"], inversion: ["inversores", "fundadores"] };
+const BY_GOAL = { contratar: ["cto", "ia", "forward", "producto", "ventas"], socio: ["cto", "fundadores", "ia"], vender: ["fundadores", "ventas", "producto"], inversion: ["inversores", "fundadores"] };
 const cache = new Map(); // list id -> { at, ids } while the function stays warm
 const TTL = 10 * 60 * 1000;
 

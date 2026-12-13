@@ -30,7 +30,7 @@ Crear una lista o lanzar una secuencia no está en la API: se hace en la web o c
 ## Lo que hay en la cuenta (13/12, 02:45)
 
 - Claves: «ReiNet» (solo lectura) y «ReiNet app» (lectura, y escritura en listas), que es la que usa la app (`NOVA_API_KEY` en `.env`, Vercel producción y Bitwarden `env/NOVA_API_KEY`).
-- Seis búsquedas del agente de Nova guardadas como listas «ReiNet · …» (CTO y cofundadores técnicos, fundadores, ingenieros de IA, producto, inversores, ventas B2B en Madrid), unos 500 perfiles cada una, más la lista vacía «ReiNet · quieren conocerte». Sin créditos gastados.
+- Siete búsquedas del agente de Nova guardadas como listas «ReiNet · …» (CTO y cofundadores técnicos, fundadores, ingenieros de IA, producto, inversores, ventas B2B en Madrid; Forward Deployed Engineers en España), unos 500 perfiles cada una, más la lista vacía «ReiNet · quieren conocerte». Sin créditos gastados.
 - Los perfiles llegan **anonimizados** por ser el entorno de pruebas: nombre con inicial, foto genérica y LinkedIn `anon-…`. Puestos, empresas, años y estudios son reales (`nova-mcp.md`, sección 7).
 
 ## Para qué lo usa ReiNet
