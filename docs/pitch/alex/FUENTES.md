@@ -45,7 +45,7 @@ Cada pulsación de → hace aparecer lo siguiente.
 **4 · Business** (4:00)
 - Paso 0, el título: *"Having an agent is free. You pay only when the other person says yes."*
 - Paso 1, las tres tarjetas: *"Everyone gets five matches a day. A match is a double yes: both people said yes. Founders and freelancers who use it every day pay per extra match, or raise their limit. Recruiters pay a monthly plan: here they find candidates who want to talk now, and other recruiters to work with."*
-- Paso 2, la nota gris de abajo (coste por persona y por qué ahora): *"Reading a person costs us about two cents. The code decides who fits; Claude writes. What we don't know yet is the price. We start testing it with this room."*
+- Paso 2, la nota gris de abajo (por qué ahora; el coste por persona ya no sale en la diapositiva, se dice solo si preguntan): *"The code decides who fits; Claude writes. What we don't know yet is the price. We start testing it with this room."*
 - Cierre de la diapositiva, sin explicarlo: *"The agent finds. You earn the trust."*
 - No se dice: cuántos matches o mensajes en total, porcentajes de aceptación, «MCP», «agents talking to agents», «Tinder». Si preguntan el precio: *"Today, we don't know yet. Recruiters next to what Nova Recruiter charges today."* (Starter, 49 € al mes).
 
@@ -73,7 +73,7 @@ Cada pulsación de → hace aparecer lo siguiente.
 | 3 | La posición de los 2 puntos naranjas entre los 30 | Elegida para que se vea bien | Dibujo, no dato |
 | 3 y cierre | QR | `docs/pitch/qr.svg`, abre https://reinet-working.vercel.app/app/ (la dirección nueva del commit 0fc81c0 de Miguel; la vieja, reinet-blond, sigue funcionando). Regenerado el 13/12 con `npx qrcode@1.5.4 -t svg -d 1a1a1aff -l ffffffff`, la misma herramienta que el anterior. | — |
 | 4 | Gratis con 5 matches al día; pago por match extra o más límite para fundadores y freelancers; suscripción mensual para recruiters | Notas de la reunión del equipo del 13/12, pasadas por Angels a las 13:55. «Match = doble sí» es la lectura de Claude para cuadrarlo con «pagas solo cuando la otra persona dice que sí» (dossier del jurado): **pendiente de que el equipo lo confirme** | Decisión del equipo; sin precios todavía |
-| 4 | Unos 2 céntimos por leer a una persona | `docs/estado-actual.md`, 13/12 01:05: «unos 0,02 $ de Apify por persona», medido con cinco personas reales | Medido (en dólares) |
+| Guion (ya no sale en la diapositiva 4) | Unos 2 céntimos por leer a una persona | `docs/estado-actual.md`, 13/12 01:05: «unos 0,02 $ de Apify por persona», medido con cinco personas reales | Medido (en dólares) |
 | 4 | 91 de 200 reciben a menudo mensajes que suenan a IA | El mismo dato de la diapositiva 1 (`p21_mensajes_ia`) | Kit, respuestas simuladas |
 | Guion | Recruiters «junto a lo que cobra Nova Recruiter»: Starter 49 €/mes, Growth 199 €/mes | `docs/investigacion/nova-mcp.md`, tabla de planes | Dato del producto de Nova |
 | — | Ya no sale el 29 € por conexión aceptada (`docs/modelo-negocio.md`, 12/12): el equipo cambió el modelo el 13/12 | — | — |
