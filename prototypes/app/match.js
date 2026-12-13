@@ -7,7 +7,7 @@
 //   ReiNetMatch.pending()                                -> number of received requests still waiting (for the badge)
 //
 // Two different things: the channel others use to reach you (here, accounts.contact) and the tool your agent
-// uses to tell you things (Configuración › Herramientas: Telegram...). ReiNet has no messaging of its own.
+// uses (Configuración › Herramientas: Gmail, your AI assistant). ReiNet has no messaging of its own.
 window.ReiNetMatch = (() => {
   const CANALES = [
     ["linkedin", "LinkedIn", "linkedin", "Tu perfil de LinkedIn", "https://www.linkedin.com/in/…", "url"],

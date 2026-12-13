@@ -58,7 +58,7 @@ def signed_in(headers):
         return False
     service = os.environ.get("SUPABASE_SERVICE_ROLE_KEY")
     if service and hmac.compare_digest(auth, f"Bearer {service}"):
-        return True  # server to server: another function of this app (the Telegram webhook has no user token)
+        return True  # server to server: another function of this app
     req = urllib.request.Request(url.rstrip("/") + "/auth/v1/user", headers={"Authorization": auth, "apikey": anon})
     try:
         with urllib.request.urlopen(req, timeout=8) as r:

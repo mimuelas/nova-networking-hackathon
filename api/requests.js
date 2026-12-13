@@ -1,7 +1,7 @@
 // Match requests (double yes) of the signed-in person. Logic in api/_requests.js.
 //   GET   /api/requests                                               -> { enviadas, recibidas }
 //   POST  /api/requests { from_pid, from_name, to_ref, to_name, to_url, motivo }
-//         -> { ok, usuario, estado: pending|invited, id, avisado, invitacion?, publico? }
+//         -> { ok, usuario, estado: pending|invited, id, invitacion?, publico? }
 //   PATCH /api/requests { id, respuesta: "si" | "no" }                 -> { ok, estado, contacto? }
 //   POST  /api/requests { nova, nova_url }  (someone found by Nova)     -> { ok, estado: "nova", lista }: they go to the
 //         "ReiNet · quieren conocerte" list in Nova, from where Nova's outreach would ask them (api/_nova.js)

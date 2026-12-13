@@ -12,7 +12,7 @@ Proyecto `reinet` (ref `aviyhhabuudbnuqrakjp`, Fráncfort, plan Free), en la cue
 | `accounts` | Una fila por usuario de Auth (la crea un trigger al registrarse): correo, nombre y foto de Google, `app_pid` (el perfil con el que entra en la app), `person_id` (se resuelve solo desde `app_pid`), `onboarding`, `progress`, `tips`. | Solo su dueño |
 | `messages` | Lo que la persona envía desde la app (mensaje, café, evento, presentación). | Solo su dueño |
 | `photos` | La foto de cada perfil de LinkedIn que ReiNet ha leído (sala o fuera), por `slug`, con `url` y `read_at`. La rellenan `fotos_perfil` y cada lectura de perfil por Apify; las listas de `buscar_persona` y `buscar_fuera` salen ya con las guardadas. Decidido por Miguel el 13/12: se guardan las fotos de todos. | Solo el servidor |
-| `agent_state` | Estado del agente por usuario y clave (`telegram`, `telegram_link`, `chat:web`…), del endpoint de chat y sus conectores. | Solo el servidor |
+| `agent_state` | Estado del agente por usuario y clave (`mcp`, `chat:web`…), del endpoint de chat y sus conectores. | Solo el servidor |
 
 Sin correos, teléfonos ni direcciones de personas reales (`reinet/CLAUDE.md`, regla 3): `people` no tiene columna para ello y la carga se salta los bloques de contacto.
 

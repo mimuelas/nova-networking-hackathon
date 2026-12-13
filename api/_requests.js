@@ -1,16 +1,15 @@
 // Match with a double yes. A person's agent asks another person for a conversation; if that person is on
-// ReiNet, their agent tells them (Telegram, with "Acepto / Ahora no") and, when they accept, each side gets
+// ReiNet, they see it in their requests screen ("Acepto / Ahora no") and, when they accept, each side gets
 // the other's preferred channel. Nobody's channel is shown before both said yes. If the person is not on
 // ReiNet yet, the requester gets what is public about them and a link to invite them to claim their agent.
-// Used by api/requests.js (the app) and api/telegram.js (the buttons). Not a route.
-import { APP_URL, accountOf, db, notify } from "./_notify.js";
+// Used by api/requests.js. Not a route.
+import { APP_URL, accountOf, db } from "./_db.js";
 
 const CANALES = ["linkedin", "email", "telefono", "whatsapp"];
 const clean = (s, n = 300) => String(s || "").replace(/\s+/g, " ").trim().slice(0, n);
 const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const slug = (s) => norm(s).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
 const q = (v) => `"${String(v).replace(/"/g, "")}"`; // a value inside a PostgREST in.(...) list
-const first = (n) => clean(n).split(" ")[0] || "";
 
 // Same id the app gives someone who entered by looking themselves up (reinet/motor/vivo.py, pid_de).
 function liveId(url) {
@@ -20,14 +19,9 @@ function liveId(url) {
 }
 
 // The same person can have several accounts (entering by name makes an anonymous one per browser): the one
-// with Telegram linked wins, so the notice reaches them; otherwise the one used last.
+// used last wins (rows come ordered by last_seen_at).
 async function pick(rows) {
-  if (!rows || !rows.length) return null;
-  if (rows.length > 1) {
-    const tg = await db(`agent_state?key=eq.telegram&user_id=in.(${rows.map((r) => q(r.id)).join(",")})&select=user_id&limit=1`);
-    if (tg && tg[0]) return tg[0].user_id;
-  }
-  return rows[0].id;
+  return rows && rows.length ? rows[0].id : null;
 }
 
 // The account behind a person of the app, or null when they have not entered ReiNet.
@@ -65,8 +59,6 @@ const view = (r, me, contacto) => ({
   ...(r.status === "invited" ? { invitacion: invite(r.to_name), publico: { url: r.to_url || "", aviso: "Dato público · aún no está en ReiNet" } } : {}),
 });
 
-const askButtons = (id) => [{ text: "Acepto", callback_data: `req:${id}:y` }, { text: "Ahora no", callback_data: `req:${id}:n` }];
-
 export async function createRequest(userId, body) {
   const b = body || {};
   const to_ref = clean(b.to_ref, 200), to_name = clean(b.to_name, 120), to_url = clean(b.to_url, 300) || null;
@@ -84,12 +76,7 @@ export async function createRequest(userId, body) {
     method: "POST", headers: { Prefer: "return=representation" },
     body: JSON.stringify({ from_user: userId, from_pid, from_name, to_user, to_ref, to_name, to_url, motivo, status: to_user ? "pending" : "invited" }),
   });
-  let avisado = false;
-  if (to_user) {
-    const text = `${from_name} quiere hablar contigo${motivo ? `.\n\nPor esto: ${motivo}` : "."}\n\n¿Aceptas? Si dices que sí, os paso vuestros canales de contacto y habláis vosotros. Si no, no le llega nada más que «ahora no».`;
-    avisado = await notify(to_user, text, "solicitudes/{pid}", askButtons(row.id)).catch((e) => { console.error("notify:", e); return false; });
-  }
-  return { ok: true, usuario: !!to_user, avisado, ...view(row, userId) };
+  return { ok: true, usuario: !!to_user, ...view(row, userId) };
 }
 
 // yes = true accepts, false is "ahora no". Only the person who received it can answer.
@@ -104,11 +91,6 @@ export async function answerRequest(userId, id, yes) {
     body: JSON.stringify({ status: yes ? "accepted" : "declined", answered_at: new Date().toISOString() }),
   });
   const final = done || r;
-  const who = first(final.to_name) || "La persona";
-  const text = yes
-    ? `${who} ha aceptado hablar contigo. En ReiNet tienes el botón directo a su canal preferido: escribes tú.`
-    : `${who} no puede ahora. Nadie queda mal; tu agente sigue buscando.`;
-  await notify(final.from_user, text, "solicitudes/{pid}").catch((e) => console.error("notify:", e));
   return { ok: true, ...(await withContact(final, userId)) };
 }
 

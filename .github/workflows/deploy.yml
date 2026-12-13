@@ -2,12 +2,13 @@
 # Why: on the Hobby plan Vercel blocks Git-triggered (and CLI) deployments whose commit
 # author is not a member of the Vercel team, so teammates' pushes never reached production.
 # Deploying from a copy without .git sends no commit author, so any push deploys.
-# push to main -> production; any other branch -> preview.
+# push to main -> production. Other branches do not deploy (each preview counted against the
+# 100 deployments a day of Hobby); to try a branch, run this workflow by hand on it (-> preview).
 name: Deploy to Vercel
 
 on:
   push:
-    branches: ["**"]
+    branches: ["main"]
   workflow_dispatch:
 
 concurrency:
