@@ -256,7 +256,7 @@ main#app { flex: 1; display: flex; flex-direction: column; }
   --ledge: 4px; --edge: var(--edge-alu);
   appearance: none;
   display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2);
-  min-height: 56px; padding: 0 var(--sp-6);
+  min-height: 48px; padding: 0 var(--sp-6); /* 48: Material's minimum tap target; 56 felt too big (Angels, 13/12) */
   border: 1.5px solid transparent; border-radius: var(--r-pill);
   background: var(--alu-3); color: var(--ink);
   font-weight: 650; font-size: var(--fs-base);
@@ -274,7 +274,7 @@ main#app { flex: 1; display: flex; flex-direction: column; }
 .key.dark { --edge: var(--edge-ink); background: var(--ink); color: var(--alu-2); }
 .key.block { width: 100%; }
 .key.sm { --ledge: 3px; min-height: 40px; padding: 0 var(--sp-4); font-size: var(--fs-sm); }
-.key.quiet { --ledge: 0px; background: transparent; box-shadow: none; color: var(--grey); min-height: 44px; }
+.key.quiet { --ledge: 0px; background: transparent; box-shadow: none; color: var(--grey); } /* same 48px as the others: stacked under a key they read as a pair */
 /* quiet keys have no ledge: on hover and press they only take a warm fill, never a line or a lift */
 @media (hover: hover) { .key.quiet:hover:not(:disabled) { transform: none; box-shadow: none; background: var(--sand); } }
 .key.quiet:active:not(:disabled) { transform: none; box-shadow: none; background: var(--sand); }
