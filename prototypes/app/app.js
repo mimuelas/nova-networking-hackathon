@@ -346,7 +346,7 @@
           <div class="search-box">
             ${lu("search", 20)}
             <input id="q" type="text" enterkeyhint="search" autocomplete="name" spellcheck="false" placeholder="Escribe tu nombre y apellidos">
-            <button class="go" type="submit" id="go" aria-label="Buscarme" disabled>${lu("arrow-right", 20, 2)}</button>
+            <button class="go" type="submit" id="go" aria-label="Buscarme" disabled hidden>${lu("arrow-right", 20, 2)}</button>
           </div>
         </form>
         </div>
@@ -368,7 +368,7 @@
     const typed = () => q.value.trim().replace(/\s+/g, " ");
     const me = (mine ? mine.quien.nombre : acct.name || "").trim().replace(/\s+/g, " ");
     const ready = () => typed().split(" ").length >= 2;
-    const render = () => { goBtn.disabled = !ready(); };
+    const render = () => { goBtn.hidden = !q.value.trim(); goBtn.disabled = !ready(); }; // the arrow shows once you type
     q.addEventListener("input", render);
     // looking yourself up is enough to enter the demo: it opens a session without Google if there is none
     $("#qf").addEventListener("submit", (e) => {

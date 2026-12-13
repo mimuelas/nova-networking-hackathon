@@ -44,7 +44,7 @@ window.ReiNetVivo = (() => {
   ];
   // a company or a city tells namesakes apart; a LinkedIn link goes straight to the profile
   const HINT = `<form class="vivo-hint" id="vivoHint"><label class="sr" for="vivoPista">Tu empresa, tu ciudad o tu enlace de LinkedIn</label>
-    <input class="vivo-q" id="vivoPista" type="text" autocomplete="off" placeholder="Tu empresa, tu ciudad o tu enlace de LinkedIn"><button class="key sm" type="submit">Buscar de nuevo</button></form>`;
+    <input class="vivo-q" id="vivoPista" type="text" autocomplete="off" placeholder="Tu empresa, tu ciudad o tu enlace de LinkedIn"><button class="key block" type="submit">Buscar de nuevo</button></form>`;
   const secs = (ms) => `${(ms / 1000).toFixed(1).replace(".", ",")} s`;
 
   // Someone who has just picked their name gets an anonymous account a moment later: wait for its token (up to 8 s)
@@ -176,24 +176,40 @@ window.ReiNetVivo = (() => {
     if (mine !== run) return;
     await finish();
     if (mine !== run) return;
+    const back = `<div class="top flush"><button class="back" type="button" data-go="#/entrar" aria-label="Volver">${lu("chevron-left", 22)}</button></div>`;
+    // the search could not run: a centred note in the product's terms, try again or give a hint to find you
+    if (err) {
+      mount(`
+      <section class="view vivo">
+        ${back}
+        <div class="vivo-err">
+          <span class="vivo-err-ic">${lu("network", 28)}</span>
+          <h1 class="title">Tu agente se ha quedado sin red</h1>
+          <p class="body">No hemos podido buscar a «${esc(name)}» ahora mismo. Vuelve a intentarlo o danos una pista para encontrarte.</p>
+          <p class="label">${esc(err.message)}</p>
+          <button class="key primary block" type="button" id="vivoRetry">Reintentar</button>
+        </div>
+        <div class="vivo-foot" id="vivoPick">${HINT}</div>
+      </section>`, "connect");
+      const box = $("#vivoPick", $("#app .vivo"));
+      $("#vivoRetry").addEventListener("click", () => choose(kit, name, hint));
+      return hinted(kit, name, box);
+    }
     mount(`
       <section class="view vivo">
-        <div class="top flush"><button class="back" type="button" data-go="#/entrar" aria-label="Volver">${lu("chevron-left", 22)}</button></div>
+        ${back}
         <h1 class="title">¿Cuál eres tú?</h1>
-        <p class="body">Varias personas pueden llamarse «${esc(name)}». Elige tu perfil: hasta entonces no leemos ni guardamos nada.</p>
-        <div id="vivoPick" aria-live="polite"></div>
+        <p class="body">Elige tu perfil para crearlo</p>
+        <div class="vivo-pick" id="vivoPick" aria-live="polite"></div>
       </section>`, "connect");
     const box = $("#vivoPick", $("#app .vivo"));
-    if (err) {
-      box.innerHTML = `<p class="label">${esc(err.message)} <button class="linkish" type="button" id="vivoRetry">Reintentar</button></p>${HINT}`;
-      $("#vivoRetry", box).addEventListener("click", () => choose(kit, name, hint));
-    }
     const list = (r && r.elegir) || [];
-    if (r) box.innerHTML = (list.length
+    // cards first; the "not you?" hint and «Seguir» wait at the bottom
+    box.innerHTML = (list.length
       ? `<p class="label">${list.length} ${list.length === 1 ? "perfil" : "perfiles"} con ese nombre${hint ? ` y «${esc(hint)}»` : ""}. Abre su LinkedIn si dudas.</p>
         <div class="vivo-cards" role="radiogroup" aria-label="Tu perfil">${list.map((c, i) => card(c, i, list.length === 1)).join("")}</div>`
       : `<p class="label">No hemos encontrado un perfil público con ese nombre.</p>`)
-      + `<p class="label">¿No sales${list.length ? " o no estás seguro" : ""}? Escribe tu empresa o tu ciudad, o pega el enlace de tu LinkedIn.</p>${HINT}`
+      + `<div class="vivo-foot"><p class="label">¿No sales${list.length ? " o no estás seguro" : ""}? Escribe tu empresa o tu ciudad, o pega el enlace de tu LinkedIn.</p>${HINT}</div>`
       + (list.length ? `<div class="actions one onb-act"><button class="key primary block" type="button" id="vivoSeguir"${list.length === 1 ? "" : " disabled"}>Seguir</button></div>` : "");
     const next = $("#vivoSeguir", box), picked = () => $("input[name=vivoWho]:checked", box);
     $$("input[name=vivoWho]", box).forEach((x) => x.addEventListener("change", () => { next.disabled = !picked(); }));
