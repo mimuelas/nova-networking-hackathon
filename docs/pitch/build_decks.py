@@ -44,8 +44,9 @@ VERSIONS = {
         "found": ("Who is found · free", "Engineers",
                   "Their agent says yes only to roles that fit what they want now. No more spam."),
         "ask": "A Forward Deployed Engineer: agents and LLMs, ships with customers, Spanish and English, Madrid.",
-        "where": "Its agent searches ReiNet (everyone who scanned this QR) and outside, with Nova's list «ReiNet · forward deployed» ({nova}).",
+        "where": "Its agent searches ReiNet (everyone who scanned this QR) and outside, with a Nova list: {nova}.",
         "who": "Karumi",
+        "funnel": "Measured in production: 30 agents asked · 5 finalists in about 30 s",
         "next_extra": "Nova as the outside source: its search agent fills candidate lists, ReiNet reads them through Nova's API.",
     },
     "freelance-cliente": {
@@ -100,7 +101,7 @@ def deck(v, nova):
     <ol>
       <li>{who} asks: <b>\u201c{v['ask']}\u201d</b></li>
       <li>{v['where'].format(nova=nova)}</li>
-      <li>It asks their agents in parallel and keeps the few who fit and whose agent says yes.<br><span class="funnel">Example: 24 agents asked · 19 out · 5 finalists</span></li>
+      <li>It asks their agents in parallel and keeps the few who fit and whose agent says yes.<br><span class="funnel">{v.get('funnel', 'Example: 24 agents asked · 19 out · 5 finalists')}</span></li>
       <li>{who} swipes and matches. The other person accepts: <b>double yes</b>, and a button to their preferred channel.</li>
     </ol>
     <p class="note" style="margin-top:20px">People not on ReiNet yet get a provisional agent built from their public profile, marked as such. ReiNet never sends anything on its own.</p>

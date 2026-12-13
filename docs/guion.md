@@ -59,7 +59,7 @@ Pedidas por Miguel el 13/12: el mismo deck con un ejemplo distinto, para elegir 
 | Versión | Archivo | Ejemplo | Quién paga |
 |---|---|---|---|
 | Alex busca CTO | `docs/pitch/deck-alex-cto.pdf` | Fundador; los que encajan pueden estar en la sala | Fundadores y autónomos (12 de 14 y 21 de 41 en el kit) |
-| Karumi busca un Forward Deployed Engineer | `docs/pitch/deck-karumi-fde.pdf` | Karumi (YC F25, la empresa de Javier, del jurado) busca un ingeniero que trabaje con clientes; fuera, la lista de Nova «ReiNet · forward deployed» (perfiles anonimizados en el entorno de pruebas) | Startups que contratan (18 de 32 de los que contratan, en el kit) |
+| Karumi busca un Forward Deployed Engineer | `docs/pitch/deck-karumi-fde.pdf` | Karumi (YC F25, la empresa de Javier, del jurado) busca un ingeniero que trabaje con clientes; fuera, la lista de Nova «ReiNet · Forward Deployed Engineers Spain» (búsqueda 4453, lista 1115, hecha por `hackathon · nova y dos modos` el 13/12): 500 perfiles en España, 204 con «Forward Deployed» en el puesto, 221 en Madrid; anonimizados en el entorno de pruebas, por eso el deck no nombra a nadie. Embudo medido en producción: 30 agentes y 5 finalistas en unos 30 s | Startups que contratan (18 de 32 de los que contratan, en el kit) |
 | Marta busca su primer cliente grande | `docs/pitch/deck-freelance-cliente.pdf` | Diseñadora freelance (ejemplo inventado, dicho así); fuera, la web pública y anuncios de contratación | Autónomos y fundadores |
 
 Ojo con Karumi: Javier está en el jurado. Va a mirar si lo que decimos de Karumi es verdad; solo lo público (YC F25, agentes de IA para demos de venta) y nada de su proceso de contratación real.
