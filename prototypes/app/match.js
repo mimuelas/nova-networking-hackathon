@@ -119,11 +119,9 @@ window.ReiNetMatch = (() => {
       const contact = { canal, valor: input.value.trim() };
       save.disabled = true;
       const a = DB().account(), sb = DB().client;
-      if (a && sb) {
-        const { error } = await sb.from("accounts").update({ contact }).eq("id", a.id);
-        if (error) { save.disabled = false; return k.toast("No se ha guardado", "Prueba otra vez en un momento.", "alert-triangle"); }
-        a.contact = contact;
-      }
+      const { error } = a && sb ? await sb.from("accounts").update({ contact }).eq("id", a.id) : { error: true };
+      if (error) { save.disabled = false; return k.toast("No se ha guardado", "Prueba otra vez en un momento.", "alert-triangle"); }
+      a.contact = contact;
       k.toast("Canal guardado", `${NAME[canal]} · solo tras un doble sí`, "check");
       next();
     });
