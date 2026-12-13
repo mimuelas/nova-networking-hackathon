@@ -163,8 +163,13 @@ b, strong { font-weight: 700; color: var(--ink); }
 .phone .app-top .brand { gap: 14px; }
 .phone .app-top .mark { width: 56px; }
 .phone .app-top .wordmark { font-size: 34px; }
-.phone .live { font-size: 20px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
-.phone .live i { width: 12px; height: 12px; border-radius: 50%; background: var(--orange); animation: pulse 1.6s var(--ease) infinite; }
+.phone .live { font-size: 20px; font-weight: 600; display: flex; align-items: center; padding: 10px 16px 10px 14px; border-radius: 999px; background: var(--orange-wash); }
+.phone .live[data-s] { transform: scale(.4); transition: opacity .35s var(--ease), transform .7s cubic-bezier(.3, 1.5, .5, 1); }
+.phone .live.on { transform: none; }
+.phone .live i { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--orange); }
+.phone .live.on i { animation: spark .45s var(--ease) .15s both, pulse 1.6s var(--ease) .6s infinite; }
+.phone .live span { display: inline-block; max-width: 0; margin-left: 0; overflow: hidden; white-space: nowrap; opacity: 0; transition: max-width .9s var(--ease) .45s, margin-left .9s var(--ease) .45s, opacity .6s var(--ease) .6s; }
+.phone .live.on span { max-width: 160px; margin-left: 10px; opacity: 1; }
 .phone .qr-card { align-self: stretch; background: var(--surface); border-radius: var(--r-card); padding: 22px 16px 26px; text-align: center; }
 .phone .qr-card svg { width: 280px; height: 280px; display: block; margin: 0 auto; }
 .phone .qr-card b { display: block; margin-top: 8px; font-size: 32px; }
@@ -315,7 +320,7 @@ b, strong { font-weight: 700; color: var(--ink); }
     <h1>Your agent,<br>on top of the networks<br>you already use.</h1>
     <div class="device" data-s="1">
     <div class="phone">
-      <div class="app-top"><div class="brand"><svg class="mark" viewBox="0 0 220 140" aria-hidden="true"><circle class="ring l" cx="72.5" cy="70" r="60"/><circle class="ring r" cx="147.5" cy="70" r="60"/><circle class="spark" cx="110" cy="70" r="14.5"/></svg><span class="wordmark">ReiNet</span></div><span class="live" data-s="3"><i></i>Live demo</span></div>
+      <div class="app-top"><div class="brand"><svg class="mark" viewBox="0 0 220 140" aria-hidden="true"><circle class="ring l" cx="72.5" cy="70" r="60"/><circle class="ring r" cx="147.5" cy="70" r="60"/><circle class="spark" cx="110" cy="70" r="14.5"/></svg><span class="wordmark">ReiNet</span></div><span class="live" data-s="3"><i></i><span>Live demo</span></span></div>
       <div class="qr-card"><svg role="img" aria-label="QR code to reinet-working.vercel.app/app" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h37v37H0z"/><path stroke="#1a1a1a" d="M4 4.5h7m2 0h2m4 0h1m1 0h4m1 0h7M4 5.5h1m5 0h1m1 0h1m1 0h4m1 0h1m2 0h3m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m2 0h1m1 0h2m2 0h2m1 0h2m2 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h3m3 0h1m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m2 0h2m3 0h3m1 0h2m2 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M14 11.5h2m1 0h3m1 0h1m2 0h1M4 12.5h1m1 0h1m1 0h1m1 0h1m4 0h2m1 0h1m1 0h2m1 0h2m3 0h1m2 0h1M6 13.5h1m1 0h2m1 0h2m1 0h1m5 0h2m2 0h3m2 0h1m2 0h1M4 14.5h1m1 0h3m1 0h3m4 0h1m7 0h2m3 0h3M4 15.5h1m2 0h3m3 0h1m1 0h2m3 0h4m4 0h1m2 0h1M5 16.5h2m2 0h3m1 0h2m1 0h1m2 0h3m1 0h4m2 0h1m1 0h2M4 17.5h2m2 0h2m2 0h2m2 0h2m3 0h2m1 0h1m1 0h1m2 0h1m2 0h1M5 18.5h1m2 0h1m1 0h2m1 0h1m1 0h2m1 0h1m1 0h3m2 0h5m1 0h2M5 19.5h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1m3 0h1m1 0h3m1 0h1M5 20.5h3m1 0h2m1 0h2m1 0h1m2 0h1m2 0h1m1 0h2m1 0h1m2 0h1m1 0h2M5 21.5h2m1 0h1m2 0h1m2 0h2m2 0h1m1 0h2m2 0h3m2 0h2m1 0h1M4 22.5h1m1 0h3m1 0h1m1 0h2m2 0h2m2 0h3m1 0h2m1 0h2m2 0h2M5 23.5h4m2 0h3m1 0h2m2 0h1m1 0h2m6 0h1m1 0h1M4 24.5h1m1 0h3m1 0h4m1 0h1m5 0h1m2 0h5M12 25.5h2m1 0h1m1 0h1m2 0h2m2 0h1m3 0h1m1 0h3M4 26.5h7m3 0h3m1 0h1m4 0h2m1 0h1m1 0h2m1 0h2M4 27.5h1m5 0h1m4 0h5m1 0h2m1 0h1m3 0h2m1 0h2M4 28.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m2 0h5m2 0h2M4 29.5h1m1 0h3m1 0h1m4 0h1m2 0h1m1 0h1m3 0h1m2 0h2m1 0h3M4 30.5h1m1 0h3m1 0h1m1 0h1m3 0h2m2 0h1m2 0h1m1 0h1m1 0h3m2 0h1M4 31.5h1m5 0h1m5 0h1m1 0h1m1 0h2m1 0h2m2 0h2m2 0h1M4 32.5h7m1 0h1m1 0h3m2 0h7m2 0h2m1 0h2"/></svg>
 <b>Try it now</b></div>
     </div>

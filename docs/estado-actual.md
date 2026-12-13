@@ -1,6 +1,6 @@
 # Estado actual
 
-Actualizado el 13/12/2026 a las 15:15.
+Actualizado el 13/12/2026 a las 15:20.
 
 ## Dónde estamos
 
@@ -127,6 +127,7 @@ Actualizado el 13/12/2026 a las 15:15.
 - 13/12, 15:00: diapositiva de negocio del pitch (`docs/pitch/alex/`) con precios, pedido por Angels tras repasarla contra el dossier del jurado: fundadores y freelancers 19 € al mes (más límite, o pago por match extra), recruiters 99 € al mes por puesto, y debajo de cada uno quién pagaría según el kit (12 de 14 fundadores, 21 de 41 autónomos, 18 de 32 de los que contratan; nota: respuestas simuladas). En `FUENTES.md`, el guion recupera el por qué ahora, el coste por match y cómo se llega a la gente, y hay respuestas preparadas para Ramón (LinkedIn y Gravity), Eduardo (AI Act; pendiente de comprobar con Miguel que el recruiter no ve un ranking) y Cristian (coste). Republicada en https://claude.ai/artifact/DEYYo7E5fQQoXrMxZFhmFk.
 - 13/12, 15:10: diapositiva 1 · Problem del pitch (`docs/pitch/alex/`), pedido por Angels: «And you, what do you need?» bajo el QR, más minimalista: una sola línea, gris, 26 px y peso normal (antes negrita en dos líneas).
 - 13/12, 15:15: **pitch de `docs/pitch/alex/` con una sola regla visual** (pedido por Angels, que veía unas diapositivas con línea y otras con tarjeta blanca): las listas de puntos llevan una línea negra arriba y nada más (cifras de la 1, precios de la 4 y ahora también los seis pasos de la 5, que eran tarjetas con sombra y puntos de color; el número va en gris como la etiqueta de los precios); los objetos son tarjetas blancas planas, con el mismo radio y sin sombra ni contorno (los QR de la 1, del móvil y del cierre, el mensaje de Alex y las cajas de la arquitectura de la 2, que pierden el contorno negro). Solo el móvil conserva su sombra. Fuera el CSS de la antigua diapositiva de usuarios. HTML y PDF regenerados.
+- 13/12, 15:20: diapositiva 3 · Product del pitch (`docs/pitch/alex/`), pedido por Angels: el badge «Live demo» ya no solo aparece; entra como una pastilla naranja suave que crece desde el punto (salta con rebote, el punto se enciende y el texto se despliega) y el punto sigue latiendo. Sigue en el mismo clic (paso 3).
 
 ## Pendiente
 

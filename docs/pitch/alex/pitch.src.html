@@ -163,8 +163,13 @@ b, strong { font-weight: 700; color: var(--ink); }
 .phone .app-top .brand { gap: 14px; }
 .phone .app-top .mark { width: 56px; }
 .phone .app-top .wordmark { font-size: 34px; }
-.phone .live { font-size: 20px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
-.phone .live i { width: 12px; height: 12px; border-radius: 50%; background: var(--orange); animation: pulse 1.6s var(--ease) infinite; }
+.phone .live { font-size: 20px; font-weight: 600; display: flex; align-items: center; padding: 10px 16px 10px 14px; border-radius: 999px; background: var(--orange-wash); }
+.phone .live[data-s] { transform: scale(.4); transition: opacity .35s var(--ease), transform .7s cubic-bezier(.3, 1.5, .5, 1); }
+.phone .live.on { transform: none; }
+.phone .live i { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--orange); }
+.phone .live.on i { animation: spark .45s var(--ease) .15s both, pulse 1.6s var(--ease) .6s infinite; }
+.phone .live span { display: inline-block; max-width: 0; margin-left: 0; overflow: hidden; white-space: nowrap; opacity: 0; transition: max-width .9s var(--ease) .45s, margin-left .9s var(--ease) .45s, opacity .6s var(--ease) .6s; }
+.phone .live.on span { max-width: 160px; margin-left: 10px; opacity: 1; }
 .phone .qr-card { align-self: stretch; background: var(--surface); border-radius: var(--r-card); padding: 22px 16px 26px; text-align: center; }
 .phone .qr-card svg { width: 280px; height: 280px; display: block; margin: 0 auto; }
 .phone .qr-card b { display: block; margin-top: 8px; font-size: 32px; }
@@ -314,7 +319,7 @@ b, strong { font-weight: 700; color: var(--ink); }
     <h1>Your agent,<br>on top of the networks<br>you already use.</h1>
     <div class="device" data-s="1">
     <div class="phone">
-      <div class="app-top"><div class="brand">{{MARK}}<span class="wordmark">ReiNet</span></div><span class="live" data-s="3"><i></i>Live demo</span></div>
+      <div class="app-top"><div class="brand">{{MARK}}<span class="wordmark">ReiNet</span></div><span class="live" data-s="3"><i></i><span>Live demo</span></span></div>
       <div class="qr-card">{{QR}}<b>Try it now</b></div>
     </div>
     <a class="demo-link" href="https://reinet-working.vercel.app/app/" target="_blank" rel="noopener">reinet-working.vercel.app/app</a>
