@@ -361,6 +361,8 @@ def persona(sala, nombre, pista=None, linkedin=None, guardar=None, fetch=None, l
 # public API, other pages through Firecrawl. Facts are taken by code (no model): the page title and up to two sentences
 # that name the person, each with its link. Nova Recruiter is not searched: the project has no key for it.
 MAX_ABRIR = 3
+# boilerplate, and never an email or a phone (rule 3 of reinet/CLAUDE.md)
+RUIDO = re.compile(r"cookie|living persons|subscri|suscri|newsletter|sign up|log in|inicia sesion|privacy|privacidad|all rights|derechos reservados|@|\+?\d[\d .-]{7,}\d")
 ORDEN_TIPO = {"GitHub": 0, "web": 1, "article": 2, "YouTube": 3, "company profile": 4}  # X and Instagram ask for a login
 
 
@@ -410,15 +412,15 @@ def _pagina(url, nombre, scrape=None):
     palabras = _palabras(nombre)
     claves = {palabras[0], palabras[-1]} if palabras else set()  # bios name them by first name after the first line
     frases, vistas = [], set()
+    texto = re.sub(r"<[^>]{0,200}>?", " ", texto)  # HTML leftovers
     for f in re.split(r"(?<=[.!?])\s+|\n+", texto):
         f = re.sub(r"\s+", " ", f).strip()
         n = _norm(f)
-        if 40 <= len(f) <= 320 and claves & set(re.split(r"[^a-z0-9]+", n)) and n not in vistas:
+        pf = re.split(r"[^a-z0-9]+", n)
+        if 40 <= len(f) <= 320 and claves & set(pf) and n not in vistas and not f.endswith("?") and not RUIDO.search(n):
             vistas.add(n)
-            frases.append(f)
-        if len(frases) == 2:
-            break
-    out = [{"texto": f, "detalle": titulo[:140] or None, "url": url} for f in frases]
+            frases.append((pf[0] not in claves, len(frases), f))  # sentences that start with their name go first
+    out = [{"texto": f, "detalle": titulo[:140] or None, "url": url} for _, _, f in sorted(frases)[:2]]
     if not out and titulo:
         out.append({"texto": titulo[:200], "url": url})
     return out, texto
