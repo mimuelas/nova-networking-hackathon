@@ -316,6 +316,14 @@ main#app { flex: 1; display: flex; flex-direction: column; }
 .search-box input::placeholder { color: var(--grey-2); }
 .search-box input::-webkit-search-cancel-button { display: none; }
 /* send: a round key mirroring the search knob; it lights up orange once a name and a surname are typed */
+/* signed in: the × at the end of the field is "not me" (signs out and empties it) */
+.search-box .clear {
+  flex: none; width: 36px; height: 36px; border: 0; border-radius: 50%;
+  background: transparent; color: var(--grey); display: grid; place-items: center; cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.search-box .clear[hidden] { display: none; }
+.search-box .clear:active { background: var(--alu-1); color: var(--ink); }
 .go {
   flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%;
   background: var(--orange); color: var(--ink); display: grid; place-items: center; cursor: pointer;
