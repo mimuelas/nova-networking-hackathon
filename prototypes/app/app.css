@@ -538,6 +538,9 @@ textarea.field { min-height: 150px; margin-top: var(--sp-3_5); }
 .key.ghost { border-color: transparent; color: var(--ink); }
 .key.primary.busy:disabled { opacity: 1; }
 .tool-more { display: block; margin: var(--sp-4) auto 0; font-size: var(--fs-sm); }
+/* tiles and «Ver más» sit at the bottom, right above the buttons, like the onboarding picks */
+.tools .tool-list { margin-top: auto; padding-top: var(--sp-6); }
+.tools .tool-list ~ .onb-act { margin-top: 0; }
 
 /* summary: one verification card, centred in the view (photo, greeting, data, status, source) */
 .sum-card {
