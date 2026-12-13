@@ -1222,3 +1222,4 @@ h1[tabindex="-1"]:focus, .sheet:focus { outline: none; }
 .rm-ic { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--alu-0); display: grid; place-items: center; margin-top: 1px; }
 .rm-list li.ok .rm-ic { background: var(--ink); border-color: var(--ink); color: var(--surface); }
 .rm-list li.ok b { text-decoration: line-through; color: var(--ink-2); }
+.fin .avatar.face img { width: 100%; height: 100%; object-fit: cover; display: block; }

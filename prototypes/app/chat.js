@@ -412,17 +412,19 @@ window.ReiNetChat = (() => {
     const at = () => cards.findIndex((f) => !it.decision[f.persona]);
     function cardOf(f, i) {
       const a = it.answers[f.persona] || {}, ini = esc(String(f.nombre || "").split(/\s+/).slice(0, 2).map((w) => w[0] || "").join("").toUpperCase());
-      const photo = /^https?:\/\//.test(f.foto || "") ? f.foto : "";
+      const photo = /^(https?:\/\/|fotos\/[\w.-]+$)/.test(f.foto || "") ? f.foto : "";
+      // the label is left out when the agent's sentence already starts with it («Le interesaría conocer…»)
+      const fact = (label, text) => `<div class="fact"><span class="v">${text.toLowerCase().startsWith(label.toLowerCase()) ? "" : `<b>${label}</b> `}${esc(text)}</span><span class="s">su agente</span></div>`;
       return `
         <div class="card-top"><span class="why">${a.encaja === "si" ? "Su agente dice que sí" : "Su agente dice que quizá"}</span><span class="label num">${i + 1} de ${cards.length}</span></div>
-        <div class="who">${photo ? `<span class="avatar face"><img src="${esc(photo)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='${ini}'"></span>` : `<span class="avatar face">${ini}</span>`}
+        <div class="who">${photo ? `<span class="avatar face has-photo"><img src="${esc(photo)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='${ini}'"></span>` : `<span class="avatar face">${ini}</span>`}
           <div class="who-t"><h2 class="title">${esc(f.nombre)}</h2><p class="meta">${esc(f.titular || "")}</p></div></div>
         <p class="fin-tags"><span class="fin-tag">Simulado</span>${f.fuera ? `<span class="fin-tag out">Aún no está en ReiNet</span>` : ""}</p>
         ${f.trayectoria && f.trayectoria.length ? `<div class="fin-sec"><span>Trayectoria</span><ul>${f.trayectoria.map((l) => `<li>${esc(l)}</li>`).join("")}</ul></div>` : ""}
         <div class="facts">
-          <div class="fact"><span class="v"><b>Por qué</b> ${esc(a.motivo || "")}</span><span class="s">su agente</span></div>
-          ${a.le_interesaria ? `<div class="fact"><span class="v"><b>Le interesaría</b> ${esc(a.le_interesaria)}</span><span class="s">su agente</span></div>` : ""}
-          ${a.como_acercarse ? `<div class="fact"><span class="v"><b>Cómo acercarte</b> ${esc(a.como_acercarse)}</span><span class="s">su agente</span></div>` : ""}
+          ${fact("Por qué", a.motivo || "")}
+          ${a.le_interesaria ? fact("Le interesaría", a.le_interesaria) : ""}
+          ${a.como_acercarse ? fact("Cómo acercarte", a.como_acercarse) : ""}
         </div>
         <p class="source">Fuente: ${esc(f.fuente || "datos públicos")}</p>
         ${f.url ? `<a class="more" href="${esc(f.url)}" target="_blank" rel="noopener">Ver su perfil público ${lu("chevron-right", 16)}</a>` : ""}`;
