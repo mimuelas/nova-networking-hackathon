@@ -5,12 +5,12 @@ demo that feed is built ahead by scripts/build.py. This builds the same shape, i
 person that abierto.py has just read, so they follow the same flow: summary, onboarding, first step, decks, Home.
 
 Where each deck comes from:
-  conocer   real people first: public profiles outside the room that fit (fuera.py, one search) and people in the room
-            who work on the same things; then the engine's matches in the simulated dataset, labelled as such.
-  rutas     the engine's routes in the simulated dataset (same rule as for the jury and the team).
+  conocer   real people only: public profiles outside the room that fit (fuera.py, one search) and people in the room
+            who work on the same things. The simulated dataset is not shown in the app any more (decided on 13/12/2026).
   eventos   this week's real Luma events, matched by the person's topics; if none fits, the next three, without
             claiming that they fit.
   reactivar left out: it needs people the person already knows, and nothing public says who they are.
+  rutas     left out: it only existed in the simulated dataset.
 
 Code decides every card and its reason; no model is called. No emails or phones.
 """
@@ -24,7 +24,7 @@ from sala import SECTOR, _norm
 
 _LOCK = threading.Lock()  # the engine's prepared profiles are a shared dict: one live person at a time
 MAX_FUERA, MAX_SALA, MAX_CONOCER = 5, 4, 12
-VERSION = 2  # of the feed's rules: a feed kept with another number is built again (abierto.py)
+VERSION = 3  # of the feed's rules: a feed kept with another number is built again (abierto.py)
 SIN_EMAIL = {"valor": None, "tipo": "no_publicado", "fuente": "No consta un email publicado por la persona: contacto por su perfil público"}
 CLAUDE = {"activo": False, "nota": "Plantilla del motor. En el chat, tu agente lo reescribe con tu tono; no cambia a quién ni por qué."}
 TEMA_ES = {"AI agents": "Agentes de IA", "hackathons": "Hackathons", "startups and founding": "Startups", "product": "Producto",
@@ -33,10 +33,7 @@ TEMA_ES = {"AI agents": "Agentes de IA", "hackathons": "Hackathons", "startups a
 SECTOR_ES = {"agents": "agentes de IA", "ai": "IA", "marketing": "marketing", "cybersecurity": "ciberseguridad", "creators": "creadores",
              "sales": "ventas", "product": "producto", "talent": "talento", "fintech": "fintech", "education": "educación",
              "data": "datos", "health": "salud", "design": "diseño"}
-# what the engine looks for in the simulated dataset for this person (motor._prep_conocer)
-TEMA_DATASET = {"agents": "agente|ia\\b|automatiz", "ai": "ia\\b|inteligencia|automatiz", "data": "datos|analit", "marketing": "marketing|marca|visibilidad",
-                "sales": "venta|cliente", "talent": "talento|seleccion|recruit", "product": "producto", "education": "formacion|aprend|curso",
-                "fintech": "finanz|pago", "health": "salud", "design": "diseno", "cybersecurity": "seguridad", "creators": "contenido|creador"}
+
 
 
 def _slug(texto):
@@ -188,10 +185,7 @@ def feed(M, sala, r, pid=None, fetch=None):
     cargo = (actual or {}).get("puesto") or _rol_corto(pf.get("titular")) or ""
     quien = {"id": pid, "grupo": "vivo", "nombre": nombre, "cargo": cargo, "empresa": (actual or {}).get("empresa") or ficha.get("empresa") or "",
              "ciudad": (pf.get("ciudad") or "").split(",")[0].strip(), "vacio": False, "temas": temas[:4], "titular": pf.get("titular"),
-             "foto": pf.get("foto"), "linkedin": pf.get("linkedin"),
-             "busca_en_dataset": {"usa_ia": bool({"ai", "agents"} & set(sect)) or not sect,
-                                  "tema": "|".join(TEMA_DATASET[s] for s in sect if s in TEMA_DATASET) or TEMA_DATASET["ai"],
-                                  "contrata": any(t["tema"] == "hiring" for t in r.get("temas") or [])}}
+             "foto": pf.get("foto"), "linkedin": pf.get("linkedin")}
     # words the engine matches events with (motor.eventos reads topics and role, three letters or more)
     claves = [w for s, w in (("ai", "inteligencia artificial tecnologia software"), ("agents", "inteligencia artificial tecnologia software"),
                              ("data", "datos tecnologia"), ("product", "producto"), ("marketing", "marketing visibilidad marca")) if s in sect]
@@ -202,15 +196,16 @@ def feed(M, sala, r, pid=None, fetch=None):
     with _LOCK:
         M.prep[pid] = dict(quien, temas=quien["temas"] + claves)
         try:
-            base = M.feed(pid)
-            for cards in base["barajas"].values():
-                for c in cards:
-                    c["primer_paso"] = M.preparar_mensaje(pid, c)
+            eventos = M.enrich(pid, "eventos", M.eventos(pid))  # real Luma events only: the dataset decks are not built
+            for c in eventos:
+                c["primer_paso"] = M.preparar_mensaje(pid, c)
+                for m in c.get("motivos") or []:
+                    if m.get("fuente") == "dataset":  # the city warning: here the city comes from their public profile
+                        m["fuente"] = "perfil público"
         finally:
             del M.prep[pid]
     pasos.append({"fuente": "cards from the engine", "proveedor": "engine", "ok": True, "ms": round((time.perf_counter() - t0) * 1000),
-                  "nota": ", ".join(f"{len(v)} {k}" for k, v in base["barajas"].items())})
-    B = base["barajas"]
+                  "nota": f"{len(eventos)} eventos"})
     t0 = time.perf_counter()
     try:
         fuera_, modo, nota = cartas_fuera(sala, pid, nombre, ficha, sect, fetch)
@@ -221,8 +216,7 @@ def feed(M, sala, r, pid=None, fetch=None):
         pasos.append({"fuente": "people outside the room", "proveedor": "search", "ok": False, "ms": round((time.perf_counter() - t0) * 1000), "nota": str(e)})
     en_sala = cartas_sala(sala, pid, nombre, set(sect), excluir=pid if pid in sala.by else None)
     reales = fuera_ + en_sala
-    conocer = (reales + B.get("conocer", []))[:max(MAX_CONOCER, len(reales))]
-    eventos = B.get("eventos") or []
+    conocer = reales[:MAX_CONOCER]
     if not eventos:  # nobody is left without events: the next three, with no claim that they fit (as the app does for the 14)
         for e in sorted(M.luma["eventos"], key=lambda e: e["inicio"])[:3]:
             c = {"baraja": "eventos", "id": f"eve-{pid}-{e['url'].rsplit('/', 1)[-1]}", "score": 1, "evento": e, "titular": e["nombre"],
@@ -232,8 +226,8 @@ def feed(M, sala, r, pid=None, fetch=None):
             c["primer_paso"] = {"mensaje": f"Me apunto a «{e['nombre']}» ({e['inicio'][:10]}). Enlace: {e['url']}", "lo_envia": "la persona, nunca el agente",
                                 "redactado_por": "plantilla determinista", "claude": CLAUDE, "para": None}
             eventos.append(c)
-    barajas = {k: v for k, v in (("conocer", conocer), ("rutas", B.get("rutas") or []), ("eventos", eventos)) if v}
-    q = {k: v for k, v in quien.items() if k != "busca_en_dataset"}
+    barajas = {k: v for k, v in (("conocer", conocer), ("eventos", eventos)) if v}
+    q = dict(quien)
     q["fuente"] = "perfil público"
     return ({"v": VERSION, "quien": q,
              "importado": {"experiencias": len(pf.get("experiencia") or []) or None, "contactos": None, "publicaciones": r.get("publicaciones_leidas") or 0,

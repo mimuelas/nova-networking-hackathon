@@ -422,9 +422,10 @@ _f = _v.get("feed") or {}
 _cs = [c for cards in (_f.get("barajas") or {}).values() for c in cards]
 check("feed en vivo: id estable V-, quién es y de dónde sale", _v.get("pid") == "V-ada-ejemplo" and _f["quien"]["id"] == "V-ada-ejemplo" and _f["quien"]["cargo"] == "Founder"
       and _f["quien"]["empresa"] == "Motores SL" and _f["quien"]["ciudad"] == "Madrid" and _f["quien"]["fuente"] == "perfil público" and _f["importado"]["experiencias"] == 1, str(_f.get("quien")))
-check("feed en vivo: conocer empieza por gente real (de fuera y de la sala), luego el dataset marcado; sin baraja reactivar",
+check("feed en vivo: solo gente real en conocer (de fuera y de la sala), nada del dataset; sin reactivar ni rutas",
       [c["persona"]["fuente"] for c in _f["barajas"]["conocer"]][:2] == ["perfil público", "perfil público"] and _f["barajas"]["conocer"][0]["persona"]["id"].startswith("X-")
-      and any(c["persona"]["id"].startswith("S-") for c in _f["barajas"]["conocer"]) and "reactivar" not in _f["barajas"] and _f["barajas"].get("rutas") and _f["barajas"].get("eventos"),
+      and any(c["persona"]["id"].startswith("S-") for c in _f["barajas"]["conocer"]) and not any(c["persona"]["id"].startswith("R") for c in _f["barajas"]["conocer"])
+      and set(_f["barajas"]) == {"conocer", "eventos"},
       str({k: len(v) for k, v in _f["barajas"].items()}))
 check("feed en vivo: cada tarjeta lleva motivo con fuente y primer paso; nadie real con correo",
       all(c["por_que"] and c["motivos"] and all(m["fuente"] for m in c["motivos"]) and c["primer_paso"]["mensaje"] for c in _cs)
@@ -439,7 +440,7 @@ check("feed en vivo: alguien de la sala también lo tiene, con su id de sala y s
 check("feed en vivo: sin pedirlo, la respuesta no lleva feed ni gasta una búsqueda", "feed" not in _p)
 _fetch3 = lambda q, n: [] if "-site:" in q else _filas[True] if f'"{_nom}"' in q else _filas[True] + _fuera_res  # noqa: E731  (the search returns the person too)
 _v3 = _ab.persona(S, _nom, linkedin=_li, fetch=_fetch3, leer=_leer2, guardar=False, motor=M)["feed"]
-check("feed en vivo: la propia persona no sale entre sus tarjetas", not any(_ab._es(_nom, c["persona"]["nombre"]) for c in _v3["barajas"]["conocer"]) and _v3["v"] == 2)
+check("feed en vivo: la propia persona no sale entre sus tarjetas", not any(_ab._es(_nom, c["persona"]["nombre"]) for c in _v3["barajas"]["conocer"]) and _v3["v"] == 3)
 
 print(f"\n{ok} ok · {fail} fallos")
 sys.exit(1 if fail else 0)
