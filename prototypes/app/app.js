@@ -601,6 +601,9 @@
   // and under it the profiles you could aim for as chips. With text, Claude reads it and what it understood shows up
   // on this same screen (step 2 of 3); correct it in the same box or by dropping chips. Without text, a chip is enough
   // and the list questions follow. «¿A qué perfil aspiras?» stays reachable on its own from Configuración only.
+  // the default aim chip: no new profile, grow where you are (kept as an empty aim, so no search for "people who got to…")
+  const STAY = "Crecer en mi rol actual";
+  const stayChip = (o) => `<button class="chip" type="button" data-v="" aria-pressed="${!o.aspira.trim()}">${STAY}</button>`;
   const INTENT_ROWS = [["roles", "Perfiles"], ["busca", "Buscas"], ["modalidad", "Cómo quieres trabajar"], ["sectores", "Sectores"], ["palabras_clave", "Palabras clave"]];
   function viewTell(pid) {
     const f = feedOf(pid);
@@ -608,9 +611,9 @@
     const o = onb(pid), it = o.intencion, first_ = (o.textos || [])[0], said0 = first_ ? first_.respuesta : "";
     const roles = (it && it.roles) || [];
     const sugg = [...new Set(roles.concat(suggestAims(pid)))].slice(0, 6);
-    if (o.aspira == null) o.aspira = sugg[0] || "";
+    if (o.aspira == null) o.aspira = "";
     // once Claude has read your roles they show in the "Perfiles" row, so the aim chips only stay when it found none
-    const aims = (!it || !roles.length) && sugg.length;
+    const aims = !it || !roles.length;
     const label = (k, v) => (k === "busca" ? (GOALS.find((g) => g[0] === v) || [, v])[1] : v);
     const understood = it ? `
         <p class="intent-says">${lu("sparkles", 18)}<span>${esc(it.entiendo)}</span></p>
@@ -629,7 +632,7 @@
         <label class="sr" for="tell">Qué haces y qué buscas</label>
         <textarea class="tell-box${it ? " read" : ""}" id="tell" rows="${it ? 3 : 5}" placeholder="Por ejemplo: soy ingeniero de datos, quiero hacerme autónomo y busco mis primeros clientes de proyectos cloud">${esc(said0)}</textarea>
         ${aims ? `<p class="label aim-k">¿A qué perfil aspiras?</p>
-        <div class="chips aim-pills" id="aims">${sugg.map((v) => `<button class="chip" type="button" data-v="${esc(v)}" aria-pressed="${v === o.aspira}">${esc(v)}</button>`).join("")}</div>` : ""}
+        <div class="chips aim-pills" id="aims">${stayChip(o)}${sugg.map((v) => `<button class="chip" type="button" data-v="${esc(v)}" aria-pressed="${v === o.aspira}">${esc(v)}</button>`).join("")}</div>` : ""}
         ${understood}
         <div class="actions one onb-act"><button class="key primary block" type="button" id="next">${it ? "Así es, seguir" : "Seguir"}</button></div>
       </section>`, "connect");
@@ -639,16 +642,16 @@
     const written = () => box.value.trim().length >= 8;
     const art = () => setArt(o.aspira.trim() ? ["user", "route", "aim"] : ["user", "route"], o.aspira.trim() ? `Gente que ya llegó a ${o.aspira.trim()}` : "Gente que ya hizo ese camino");
     const upd = () => {
-      if (!it) { next.disabled = !written() && !o.aspira.trim(); return; }
+      if (!it) { next.disabled = false; return; } // a chip is always picked: «Crecer en mi rol actual» by default
       next.disabled = !written();
       next.textContent = pick || changed() ? "Seguir" : "Así es, seguir";
     };
     box.addEventListener("input", upd); upd();
-    // aim chips: one at a time, tap again to drop it; picking one by hand keeps Claude from replacing it
+    // aim chips: one at a time; dropping one goes back to «Crecer en mi rol actual»; a tap keeps Claude from replacing it
     $$("#aims .chip").forEach((b) => b.addEventListener("click", () => {
       const on = b.getAttribute("aria-pressed") !== "true";
-      o.aspira = on ? b.dataset.v : ""; o.aspiraMano = on;
-      $$("#aims .chip").forEach((x) => x.setAttribute("aria-pressed", String(on && x === b)));
+      o.aspira = on ? b.dataset.v : ""; o.aspiraMano = true;
+      $$("#aims .chip").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.v === o.aspira)));
       vibrate(6); art(); upd(); sync();
     }));
     if (aims) art();
@@ -692,7 +695,7 @@
     if (!f) return redirect("#/entrar");
     const o = onb(pid), roles = (o.intencion && o.intencion.roles) || [];
     const sugg = [...new Set(roles.concat(suggestAims(pid)))].slice(0, 6);
-    if (o.aspira == null) o.aspira = sugg[0] || "";
+    if (o.aspira == null) o.aspira = "";
     const aimOn = () => (o.aspira.trim() ? ["user", "route", "aim"] : ["user", "route"]);
     const aimLine = () => (o.aspira.trim() ? `Gente que ya llegó a ${o.aspira.trim()}` : "Gente que ya hizo ese camino");
     mount(`
@@ -702,13 +705,13 @@
         <p class="sub">${roles.length ? "Los primeros salen de lo que nos contaste. Elige uno o escríbelo." : "Lo que te gustaría ser en uno o dos años. Buscamos gente que ya hizo ese camino."}</p>
         <label class="sr" for="aim">Escribe el perfil al que aspiras</label>
         <div class="search-box aim-box"><input id="aim" type="text" autocomplete="off" placeholder="Escríbelo a tu manera" value="${esc(sugg.includes(o.aspira) ? "" : o.aspira)}"></div>
-        ${sugg.length ? `<div class="chips aim-pills" id="aims">${sugg.map((s) => `<button class="chip" type="button" data-v="${esc(s)}" aria-pressed="${s === o.aspira}">${esc(s)}</button>`).join("")}</div>` : ""}
+        <div class="chips aim-pills" id="aims">${stayChip(o)}${sugg.map((s) => `<button class="chip" type="button" data-v="${esc(s)}" aria-pressed="${s === o.aspira}">${esc(s)}</button>`).join("")}</div>
         <div class="actions one onb-act"><button class="key primary block" type="button" id="next">Seguir</button></div>
       </section>`, "connect");
     const input = $("#aim"), next = $("#next");
-    const sync = () => { next.disabled = !o.aspira.trim(); setArt(aimOn(), aimLine()); };
+    const sync = () => { setArt(aimOn(), aimLine()); };
     $$("#aims .chip").forEach((b) => b.addEventListener("click", () => {
-      o.aspira = b.dataset.v; input.value = "";
+      o.aspira = b.dataset.v; o.aspiraMano = true; input.value = "";
       $$("#aims .chip").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); sync();
     }));
     input.addEventListener("input", () => {
@@ -1992,7 +1995,7 @@
         </div></section>
         ${pid === "EMPRESA" ? "" : `<section class="set-sec"><h2 class="sec-t">Lo que buscas</h2><div class="set-card">
           ${pref("Lo que hemos entendido de ti", o.intencion && o.intencion.objetivo, o.intencion ? `#/entendido/${esc(pid)}` : `#/cuentanos/${esc(pid)}`)}
-          ${pref("Perfil al que aspiras", o.aspira, `#/aspira/${esc(pid)}`)}
+          ${pref("Perfil al que aspiras", o.aspira == null ? "" : o.aspira || STAY, `#/aspira/${esc(pid)}`)}
           ${pref("Qué buscas", goalNames, `#/busca/${esc(pid)}`)}
           ${pref("Cómo te gusta conectar", wayNames, `#/como/${esc(pid)}`)}
           ${pref("Por dónde te escriben", (() => { const c = (DB.account() || {}).contact || {}; return c.canal ? `${{ linkedin: "LinkedIn", email: "Correo", telefono: "Teléfono", whatsapp: "WhatsApp" }[c.canal] || c.canal} · ${c.valor}` : ""; })(), `#/contacto/${esc(pid)}`)}
