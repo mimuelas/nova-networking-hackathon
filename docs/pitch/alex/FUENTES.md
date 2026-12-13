@@ -43,11 +43,19 @@ Cada pulsación de → hace aparecer lo siguiente.
 
 **4 · Business** (4:00)
 - Paso 0, el título: *"Having an agent is free. You pay only when the other person says yes."*
-- Paso 1, las tres tarjetas: *"Everyone gets five matches a day. A match is a double yes: both people said yes. Founders and freelancers who use it every day pay per extra match, or raise their limit. Recruiters pay a monthly plan: here they find candidates who want to talk now, and other recruiters to work with."*
-- Después, con la misma pantalla (la diapositiva ya no tiene nota abajo: ni coste por persona ni por qué ahora): *"The code decides who fits; Claude writes. What we don't know yet is the price. We start testing it with this room."*
+- Paso 1, las tres columnas con precio: *"Everyone gets five matches a day. A match is a double yes: both people said yes. Founders and freelancers pay 19 euros a month for a higher limit, or per extra match. Recruiters pay 99 euros a month per seat: candidates who want to talk now. In the challenge data, 12 of 14 founders said they would pay."*
+- Por qué ahora, una frase: *"Why now: AI made writing messages free, so inboxes fill up with them. Now an agent can read them for you, and only bring you the ones where both sides want to talk."*
+- Si sale rentable, una frase: *"Each match costs us cents in Claude. We charge in euros."*
+- Cómo llegamos, una frase: *"We go in through events and communities, starting with this room."*
 - Cierre de la diapositiva, sin explicarlo: *"The agent finds. You earn the trust."*
-- Si preguntan el coste: *"Reading a person costs us about two cents."*
-- No se dice: cuántos matches o mensajes en total, porcentajes de aceptación, «MCP», «agents talking to agents», «Tinder». Si preguntan el precio: *"Today, we don't know yet. Recruiters next to what Nova Recruiter charges today."* (Starter, 49 € al mes).
+- No se dice: cuántos matches o mensajes en total, porcentajes de aceptación, «MCP», «agents talking to agents», «Tinder». Los «would pay» del dataset son respuestas simuladas: se dicen como «in the challenge data», nunca como mercado.
+
+**Respuestas preparadas para las preguntas de negocio**
+- **Ramón: «¿Por qué no lo hace ya LinkedIn o nuestro Gravity?»** *"Gravity introduces Nova members inside Nova, three introductions a year. LinkedIn charges you to send a message, whether or not anyone answers. ReiNet works on top of the networks you already use: your agent asks the other person's agent, and you only pay when both say yes. Nova is our outside source, and the recruiter plan sits next to Nova Recruiter, not against it."*
+- **Eduardo: «Si ordenáis personas para recruiters, ¿es alto riesgo según el AI Act?»** *"The candidate sees the request first and decides. The recruiter never gets a ranking: only the people who already said yes, each with why it fits."* **Comprobar con Miguel antes de decirlo** que la app no enseña al recruiter una lista ordenada.
+- **Cristian: «¿Cuánto cuesta cada recomendación?»** *"Reading a person costs us about two cents, measured."* Con unas tres peticiones por match, menos de 1 € de Claude por match (HIPÓTESIS, `docs/modelo-negocio.md`).
+- **«¿De dónde salen 19 y 99?»** *"19 sits inside the 10 to 30 euros a month that people who would pay give in the challenge data. 99 is per seat for teams that hire, next to what Nova Recruiter charges."* (Starter, 49 € al mes; Growth, 199 €.)
+- **«¿Cuánto ingresaríais?»** Solo si lo preguntan, y como HIPÓTESIS: con 500 suscriptores el primer año (325 fundadores y freelancers, 175 recruiters), unos 282.000 € al año, sin contar los matches extra.
 
 **5 · Next** (4:20)
 - Pasos 1 y 2: Nova como fuente de fuera y los avisos por Telegram.
@@ -76,6 +84,8 @@ Cada pulsación de → hace aparecer lo siguiente.
 | Guion (ya no sale en la diapositiva 4) | Unos 2 céntimos por leer a una persona | `docs/estado-actual.md`, 13/12 01:05: «unos 0,02 $ de Apify por persona», medido con cinco personas reales | Medido (en dólares) |
 | 4 (ya no sale) | 91 de 200 reciben a menudo mensajes que suenan a IA | El mismo dato de la diapositiva 1 (`p21_mensajes_ia`) | Kit, respuestas simuladas |
 | Guion | Recruiters «junto a lo que cobra Nova Recruiter»: Starter 49 €/mes, Growth 199 €/mes | `docs/investigacion/nova-mcp.md`, tabla de planes | Dato del producto de Nova |
+| 4 | 19 € al mes (fundadores y freelancers) y 99 € al mes por puesto (recruiters) | Propuesta de Claude aceptada por Angels el 13/12: 19 € dentro de los 10-30 €/mes de quienes pagarían (P18); 99 € por puesto, de `docs/modelo-negocio.md` | Propuesta |
+| 4 | Pagarían 12 de 14 fundadores, 21 de 41 autónomos y 18 de 32 de los que contratan | `docs/investigacion/datos-soluciones.md`, sección 2 y línea de quien contrata (P18 × P1). Respuestas simuladas | Dato del kit |
 | — | Ya no sale el 29 € por conexión aceptada (`docs/modelo-negocio.md`, 12/12): el equipo cambió el modelo el 13/12 | — | — |
 | 5 | Seis listas de Nova de unos 500 perfiles, leídas por su API, en el entorno de pruebas | `docs/estado-actual.md`, 13/12 03:05 (`api/_nova.js`, `api/_nova_data.js`) | Construido |
 | 5 | Avisos por Telegram | `api/telegram.js`, `api/_notify.js`; `docs/estado-actual.md`, 13/12 10:30 | Construido |
