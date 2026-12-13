@@ -8,3 +8,11 @@ __pycache__/
 dist/
 *.log
 local/
+
+# Personal data of real people (room research, BuilderBase, talk transcript): local only, also in Supabase.
+privado/
+# Regenerated outputs that carry real people's data: never commit them.
+reinet/web/data.js
+reinet/web/fotos/
+reinet/data/export/
+web/data/room.json

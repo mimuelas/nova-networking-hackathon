@@ -1,7 +1,8 @@
 """Load what the repo already knows about the room into Supabase: 47 people (43 participants and 4 judges)
 and the 7 dataset people the app shows, each with its sources and its facts.
 
-Reads analisis/sala/, reinet/data/sala/ and prototypes/app/data.js; writes through reinet/motor/bd.py.
+Reads privado/analisis/sala/, reinet/data/sala/ and prototypes/app/data.js; writes through reinet/motor/bd.py.
+The room research (privado/) is not in the repo: it is git-ignored and kept only locally and in Supabase.
 It can be run again: people are matched by id, a source read again replaces its facts.
 
 Usage:  python -I supabase/seed.py            # needs SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY (.env)
@@ -16,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "reinet" / "motor"))
 import bd  # noqa: E402
 
-SALA = ROOT / "analisis" / "sala"
+SALA = ROOT / "privado" / "analisis" / "sala"  # local only, git-ignored
 ENGINE = ROOT / "reinet" / "data" / "sala"
 # Ids the app uses for the team and the jury (prototypes/app/build_data.py, LINKEDIN_ID).
 APP_ID = {

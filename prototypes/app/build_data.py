@@ -18,8 +18,8 @@ PEOPLE = ["R004", "R006", "R021", "R191", "R024", "R114", "R097"]
 PREPARED = ["J-RAMON", "J-CRISTIAN", "J-JAVIER", "J-EDUARDO", "T-ALEX", "T-MIGUEL", "T-ANGIE"]
 
 # Prepared profiles (team and jury) take their facts from the LinkedIn profiles read on 12/12
-# (analisis/sala/linkedin/perfiles.json), so the front shows the real data, not the engine's placeholders.
-LINKEDIN = Path(__file__).resolve().parents[2] / "analisis" / "sala" / "linkedin" / "perfiles.json"
+# (privado/analisis/sala/linkedin/perfiles.json, local only and git-ignored), so the front shows the real data, not the engine's placeholders.
+LINKEDIN = Path(__file__).resolve().parents[2] / "privado" / "analisis" / "sala" / "linkedin" / "perfiles.json"
 LINKEDIN_ID = {
     "T-ANGIE": "a9fac5c6-571e-4011-a639-6286ff59aa95",
     "T-ALEX": "84e428d3-6f5f-4bab-842e-2187e471b5b8",

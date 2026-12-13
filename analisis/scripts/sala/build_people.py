@@ -1,6 +1,6 @@
 """Build the list of people in the room (participants and judges) with their profile links.
 
-Usage: python -I analisis/scripts/sala/build_people.py analisis/builderbase analisis/sala
+Usage: python -I analisis/scripts/sala/build_people.py privado/analisis/builderbase privado/analisis/sala
 
 Reads participants.json and teams.json (BuilderBase browse list) and extra.json (viewer, own team, judges).
 Writes personas.json and personas.csv in the output folder. Standard library only.

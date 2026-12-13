@@ -1,6 +1,6 @@
 """Coverage of the public profile data gathered for the people in the room, and the overlaps between them.
 
-Usage: python -I analisis/scripts/sala/coverage.py analisis/sala
+Usage: python -I analisis/scripts/sala/coverage.py privado/analisis/sala
 
 Reads personas.json, linkedin/perfiles.json, linkedin/actividad.json and web/<id>.json in the folder.
 Writes cobertura.json (what each person has, and totals) and coincidencias.json (attendees who share a company,

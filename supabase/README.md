@@ -65,5 +65,5 @@ Node (funciones `api/*.js`): no hay módulo aparte; `api/_auth.js` comprueba el 
 ## Cambiar el esquema y cargar datos
 
 - Migraciones en `supabase/migrations/`, con la versión que les dio Supabase al aplicarlas. Se aplican con la Management API (`POST /v1/projects/<ref>/database/migrations`, con el token `env/SUPABASE_ACCESS_TOKEN` de Bitwarden) o con `supabase db push`.
-- Carga de lo que ya hay en el repo: `python -I supabase/seed.py` (con `--dry` solo cuenta). Lee `analisis/sala/`, `reinet/data/sala/` y `prototypes/app/data.js`. Cargado el 12/12/2026: 54 personas (43 participantes, 4 jueces y las 7 personas simuladas que enseña la app), 283 fuentes y 1.573 datos. Se puede repetir.
+- Carga de lo que ya hay en el repo: `python -I supabase/seed.py` (con `--dry` solo cuenta). Lee `privado/analisis/sala/`, `reinet/data/sala/` y `prototypes/app/data.js`. **La investigación de la sala no está en el repo** (es público desde el 13/12): vive en `privado/`, ignorada por git, en el PC de Miguel y ya cargada en esta base. Cargado el 12/12/2026: 54 personas (43 participantes, 4 jueces y las 7 personas simuladas que enseña la app), 283 fuentes y 1.573 datos. Se puede repetir.
 - La precarga de más gente no está hecha (pendiente de decidir): el esquema ya la admite (`kind = 'external'`).

@@ -1,6 +1,6 @@
 """Turn the raw LinkedIn profile text of each person in the room into a structured profile.
 
-Usage: python -I analisis/scripts/sala/parse_linkedin.py analisis/sala
+Usage: python -I analisis/scripts/sala/parse_linkedin.py privado/analisis/sala
 
 Reads personas.json and linkedin/raw/<id>.json (visible text of the profile, Spanish LinkedIn UI) in the folder.
 Writes linkedin/perfiles.json (one structured profile per person) and linkedin/actividad.json (recent posts,
