@@ -73,10 +73,12 @@
     const items = (pid === "EMPRESA" ? [] : [["home", "Inicio", "house", `#/inicio/${pid}`]])
       .concat(decks.map((k) => [k, label(k), DECK_ICON[k] || "users", `#/feed/${pid}/${k}`]));
     return `<nav class="tabbar" aria-label="Menú">${items.map(([k, t, ic, href]) =>
-      `<button type="button" data-k="${k}" data-go="${esc(href)}" aria-label="${esc(t)}"${k === cur ? ' aria-current="page"' : ""}>${lu(ic, 22)}<span class="t" aria-hidden="true">${esc(t)}</span></button>`).join("")}</nav>`;
+      `<button type="button" data-k="${k}" data-go="${esc(href)}" aria-label="${esc(t)}"${k === cur ? ' aria-current="page"' : ""}>${lu(ic, 22)}<span class="t" aria-hidden="true">${esc(t)}</span></button>`).join("")}</nav>` +
+      // your agent: a round floating key with the ReiNet mark, on the menu's row at the right (it used to be a sparkles icon up top)
+      (pid === "EMPRESA" ? "" : `<button class="agent-fab" type="button" data-go="#/chat/${esc(pid)}" aria-label="Tu agente">${MARK}</button>`);
   }
   // In-app header: the module's name and the settings key (no back arrow, no profile)
-  const appTop = (pid, title, cls = "") => `<div class="app-top"><h1 class="title ${cls}">${esc(title)}</h1><span class="top-keys">${pid === "EMPRESA" ? "" : `<button class="icon-btn" type="button" data-go="#/solicitudes/${esc(pid)}" aria-label="Solicitudes">${lu("inbox", 22)}</button><button class="icon-btn" type="button" data-go="#/chat/${esc(pid)}" aria-label="Tu agente">${lu("sparkles", 22)}</button>`}<button class="icon-btn" type="button" data-go="#/ajustes/${esc(pid)}" aria-label="Configuración">${lu("settings", 22)}</button></span></div>`;
+  const appTop = (pid, title, cls = "") => `<div class="app-top"><h1 class="title ${cls}">${esc(title)}</h1><span class="top-keys">${pid === "EMPRESA" ? "" : `<button class="icon-btn" type="button" data-go="#/solicitudes/${esc(pid)}" aria-label="Solicitudes">${lu("inbox", 22)}</button>`}<button class="icon-btn" type="button" data-go="#/ajustes/${esc(pid)}" aria-label="Configuración">${lu("settings", 22)}</button></span></div>`;
 
   const state = { onb: {}, idx: {}, flows: {}, sent: [], toastT: 0 };
 
@@ -2074,17 +2076,16 @@
     const list = names.length > 1 ? `${names.slice(0, -1).join(", ")} y ${names[names.length - 1]}` : names[0] || "";
     const sh = sheet(`
       <div class="intro">
-        <span class="intro-mark">${MARK}</span>
         <button class="intro-x" type="button" id="introX" aria-label="Cerrar">${lu("x", 20, 2)}</button>
         <div class="intro-art" aria-hidden="true">
           <div class="mini">
-            <div class="mini-top"><span class="mini-h"></span><span class="mini-gear">${lu("settings", 16)}</span></div>
+            <div class="mini-top"><span class="mini-h"></span><span class="mini-keys">${isCompany ? "" : lu("inbox", 15, 1.8)}<span class="mini-gear">${lu("settings", 15, 1.8)}</span></span></div>
             <span class="mini-line"></span><span class="mini-line short"></span>
-            <div class="mini-bar">${items.map(([k, t, ic], i) => `<span class="${i === 0 ? "on" : ""}">${lu(ic, 16, 1.8)}${i === 0 ? `<em>${esc(t)}</em>` : ""}</span>`).join("")}</div>
+            <div class="mini-nav"><div class="mini-bar">${items.map(([k, t, ic], i) => `<span class="${i === 0 ? "on" : ""}">${lu(ic, 15, 1.8)}${i === 0 ? `<em>${esc(t)}</em>` : ""}</span>`).join("")}</div>${isCompany ? "" : `<span class="mini-fab">${MARK}</span>`}</div>
           </div>
         </div>
         <h2 class="title">Tu menú, siempre abajo</h2>
-        <p class="intro-p">${isCompany ? `Tus búsquedas (${esc(list)})` : `Inicio y tus módulos (${esc(list)})`} están a un toque. Arriba a la derecha, la configuración.</p>
+        <p class="intro-p">${isCompany ? `Tus búsquedas (${esc(list)})` : `Inicio y tus módulos (${esc(list)})`} están a un toque${isCompany ? "" : "; a su lado, tu agente"}. Arriba a la derecha, la configuración.</p>
         <button class="key primary block" type="button" id="introOk">Entendido</button>
       </div>`);
     sh.classList.add("intro-sheet");
