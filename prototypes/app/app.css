@@ -1221,7 +1221,7 @@ h1[tabindex="-1"]:focus, .sheet:focus { outline: none; }
 .vivo-q { width: 100%; box-sizing: border-box; margin-top: var(--sp-3); min-height: 44px; padding: 0 var(--sp-4); border: 1px solid var(--hair); border-radius: var(--r-pill); background: var(--surface); font: inherit; font-size: var(--fs-sm); }
 .vivo-goals { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-3); }
 /* who could be you: one card each, radio at the top right; picked = orange edge, like .pick */
-.vivo-cards { display: grid; gap: var(--sp-2); margin: var(--sp-3) 0 var(--sp-5); }
+.vivo-cards { display: grid; gap: var(--sp-2); margin: var(--sp-5) 0; }
 .vivo-card {
   position: relative; display: flex; gap: var(--sp-3); align-items: flex-start; cursor: pointer;
   padding: var(--sp-3_5); border-radius: var(--r-md);

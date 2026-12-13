@@ -174,20 +174,20 @@ window.ReiNetVivo = (() => {
       $("#vivoRetry").addEventListener("click", () => choose(kit, name, hint));
       return hinted(kit, name, box);
     }
+    const list = (r && r.elegir) || [];
+    // same header as the onboarding steps (class onb): title and one grey line
     mount(`
-      <section class="view vivo">
+      <section class="view vivo onb">
         ${back}
         <h1 class="title">¿Cuál eres tú?</h1>
-        <p class="body">Elige tu perfil para crearlo</p>
+        <p class="sub">${list.length ? "Elige tu perfil para crearlo. Abre su LinkedIn si dudas." : "No hemos encontrado un perfil público con ese nombre."}</p>
         <div class="vivo-pick" id="vivoPick" aria-live="polite"></div>
       </section>`, "connect");
     const box = $("#vivoPick", $("#app .vivo"));
-    const list = (r && r.elegir) || [];
     // cards first; at the bottom «Seguir» and, under it, "not you?", which opens a sheet with the hint field
     box.innerHTML = (list.length
-      ? `<p class="label">${list.length} ${list.length === 1 ? "perfil" : "perfiles"} con ese nombre${hint ? ` y «${esc(hint)}»` : ""}. Abre su LinkedIn si dudas.</p>
-        <div class="vivo-cards" role="radiogroup" aria-label="Tu perfil">${list.map((c, i) => card(c, i, list.length === 1)).join("")}</div>`
-      : `<p class="label">No hemos encontrado un perfil público con ese nombre.</p>`)
+      ? `<div class="vivo-cards" role="radiogroup" aria-label="Tu perfil">${list.map((c, i) => card(c, i, list.length === 1)).join("")}</div>`
+      : "")
       + `<div class="actions one onb-act">${list.length ? `<button class="key primary block" type="button" id="vivoSeguir"${list.length === 1 ? "" : " disabled"}>Seguir</button>` : ""}
           <button class="key quiet ghost block" type="button" id="vivoNotMe">${list.length ? "¿No sales o no estás seguro?" : "¿No sales?"}</button></div>`;
     const next = $("#vivoSeguir", box), picked = () => $("input[name=vivoWho]:checked", box);
