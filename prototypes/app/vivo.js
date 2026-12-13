@@ -102,21 +102,64 @@ window.ReiNetVivo = (() => {
 
   // Step 0: a name is not a person. With only the name the server lists who could be you (room people and public
   // LinkedIn profiles with that name) and reads nothing; your profile is read, built and kept only after you pick one.
+  // While it searches, a full-screen loader like the app's others: title, bar and one changing line, all centred.
+  // The wait has no known length, so the bar creeps towards the end and only fills when the answer arrives.
+  const FIND_LINES = ["Mirando si estás en la sala", "Buscando perfiles públicos con tu nombre", "Aún no leemos ni guardamos nada"];
+  function finding(name) {
+    const { $, esc, mount } = H;
+    mount(`
+      <section class="view gen">
+        <div class="gen-in">
+          <h1 class="title">Buscando a «${esc(name)}»</h1>
+          <div class="loader" role="progressbar" aria-label="Buscando perfiles"><i id="bar" style="transition-duration:1600ms"></i></div>
+          <p class="gen-line out" id="line" aria-live="polite"></p>
+        </div>
+      </section>`, "connect");
+    const view = $("#app .view.gen"), bar = $("#bar", view), line = $("#line", view), t0 = Date.now();
+    let k = 0, timer;
+    const tick = () => {
+      if (!document.contains(view)) return;
+      bar.style.width = `${Math.round(92 * (1 - 0.62 ** (k + 1)))}%`;
+      const text = FIND_LINES[k % FIND_LINES.length];
+      line.classList.add("out");
+      setTimeout(() => { line.textContent = `${text}…`; line.classList.remove("out"); }, k ? 380 : 0);
+      k++;
+      timer = setTimeout(tick, 1800);
+    };
+    setTimeout(tick, 200);
+    // fills the bar, lets the first line be read and fades out; resolves when the next screen can go in
+    return () => new Promise((done) => {
+      clearTimeout(timer);
+      setTimeout(() => {
+        if (!document.contains(view)) return done();
+        bar.style.transitionDuration = "320ms"; bar.style.width = "100%";
+        setTimeout(() => { view.classList.add("leave"); setTimeout(done, 480); }, 360);
+      }, Math.max(0, 1400 - (Date.now() - t0)));
+    });
+  }
+
   async function choose(kit, name, hint) {
     H = kit;
     const { $, $$, esc, lu, mount } = H, mine = ++run;
+    const finish = finding(name);
+    let r, err;
+    try { r = await tool("buscar_persona", { nombre: name, ...(hint ? { pista: hint } : {}) }); }
+    catch (e) { err = e; }
+    if (mine !== run) return;
+    await finish();
+    if (mine !== run) return;
     mount(`
       <section class="view vivo">
         <div class="top flush"><button class="back" type="button" data-go="#/entrar" aria-label="Volver">${lu("chevron-left", 22)}</button></div>
         <h1 class="title">¿Cuál eres tú?</h1>
         <p class="body">Varias personas pueden llamarse «${esc(name)}». Elige tu perfil: hasta entonces no leemos ni guardamos nada.</p>
-        <div id="vivoPick" aria-live="polite"><p class="label vivo-wait"><i class="vivo-spin"></i>Buscando perfiles con ese nombre…</p></div>
+        <div id="vivoPick" aria-live="polite"></div>
       </section>`, "connect");
-    const root = $("#app .vivo"), box = $("#vivoPick", root);
-    let r;
-    try { r = await tool("buscar_persona", { nombre: name, ...(hint ? { pista: hint } : {}) }); }
-    catch (e) { if (mine === run) { box.innerHTML = `<p class="label">${esc(e.message)} <button class="linkish" type="button" id="vivoRetry">Reintentar</button></p>${HINT}`; $("#vivoRetry", box).addEventListener("click", () => choose(kit, name, hint)); } }
-    if (mine !== run || !document.contains(root)) return;
+    const box = $("#vivoPick", $("#app .vivo"));
+    if (err) {
+      box.innerHTML = `<p class="label">${esc(err.message)} <button class="linkish" type="button" id="vivoRetry">Reintentar</button></p>${HINT}`;
+      $("#vivoRetry", box).addEventListener("click", () => choose(kit, name, hint));
+    }
     const list = (r && r.elegir) || [];
     if (r) box.innerHTML = (list.length
       ? `<p class="label">${list.length} ${list.length === 1 ? "perfil" : "perfiles"} con ese nombre${hint ? ` y «${esc(hint)}»` : ""}. Abre su LinkedIn si dudas.</p>` + list.map((c, i) => `

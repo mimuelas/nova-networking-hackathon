@@ -1,6 +1,6 @@
 # Estado actual
 
-Actualizado el 13/12/2026 a las 10:03.
+Actualizado el 13/12/2026 a las 10:06.
 
 ## Dónde estamos
 
@@ -125,6 +125,7 @@ Actualizado el 13/12/2026 a las 10:03.
 
 - 13/12, 04:40: `docs/pitch/deck-karumi-fde.pdf` generado con los datos reales de la lista de Nova «ReiNet · Forward Deployed Engineers Spain» (500 perfiles en España, 204 con «Forward Deployed» en el puesto, 221 en Madrid) y el embudo medido en producción por `hackathon · nova y dos modos` (30 agentes, 5 finalistas, unos 30 s). Ya están las tres versiones por ejemplo.
 - 13/12, 10:03: **buscador de la portada sin lista** (pedido por Angels). Desde que `data.js` va vacío (3add877), escribir un nombre no encontraba a nadie y salía «Escribe tu nombre y apellido para buscarte», que parecía un fallo. Ahora la caja dice «Escribe tu nombre y apellidos» y lleva a la derecha una flecha (en lugar de la ✕), apagada hasta que hay nombre y al menos un apellido; la flecha o Intro abren `#/vivo/<nombre>` (búsqueda en directo, como antes «Buscarme en directo»). Sin desplegable. Con una cuenta de Google nueva, el nombre completo de Google ya viene escrito. `prototypes/app/app.js`, `app.css`, `icons.js` (icono `arrow-right` de Lucide). Sin comprobar en el navegador: Claude in Chrome estaba apagado.
+- 13/12, 10:06: **loader a pantalla completa al buscar tu nombre** (pedido por Angels). Mientras el servidor lista quién puede ser la persona, en lugar del spinner pequeño bajo «¿Cuál eres tú?» sale el loader de los otros pasos, centrado: «Buscando a «<nombre>»», la barra horizontal y una línea que cambia («Mirando si estás en la sala», «Buscando perfiles públicos con tu nombre», «Aún no leemos ni guardamos nada»). Como la espera no tiene duración conocida, la barra avanza cada vez más despacio y solo se llena al llegar la respuesta; se ve al menos 1,4 s y se funde hacia la lista. `prototypes/app/vivo.js`. Comprobado con capturas de Chrome sin ventana a 390 px, con el servidor local sin funciones: el loader y el paso a la pantalla siguiente (con el error 501) salen bien; la lista con resultados reales, sin ver.
 
 ## Origen
 
