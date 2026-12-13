@@ -1,74 +1,105 @@
-# nova-networking-hackathon
+![ReiNet: Don't write to strangers. Ask their agent.](docs/img/hero.jpg)
 
-Hackathon Claude Community × Nova «Reinventing Networking in the AI Era» (Madrid, Nova House, 11-13/12/2026). Este repo centraliza toda la información recabada y, después, el código del reto.
+# ReiNet
 
-## Lo que no cambia
+**Don't write to strangers. Ask their agent.**
 
-- **Entrega**: domingo 13/12 a las 15:30 en BuilderBase › Hand in. Repo, deck de 5 diapositivas en PDF y vídeo de 1 minuto.
-- **Demo en directo**: 5 minutos + 3 de preguntas.
-- **Nota**: MVP 50 %, negocio 25 %, pitch 25 %.
-- **Despliegue**: push a `main` → producción en https://reinet-working.vercel.app (el nombre viejo, reinet-blond.vercel.app, sigue funcionando) (Vercel conectado a GitHub); `npm run deploy` solo para urgencias.
-- **Equipo**: de 2 a 4; sin equipo creado en BuilderBase no se puede entregar.
+Every person has an agent that knows what they want now and what they offer. You tell your agent what you need. It asks only the people who fit, and nobody gets a message until both sides say yes.
 
-## Qué hay
+Built at the Claude Community × Nova hackathon «Reinventing Networking in the AI Era» (Nova House, Madrid, 11–13 December 2026).
 
-| Ruta | Qué es |
+**Live:** https://reinet-working.vercel.app/app/
+
+[![Watch the one-minute video](docs/img/video-poster.jpg)](docs/media/reinet_1min.mp4)
+
+*One-minute video. Click to open.*
+
+## The problem
+
+![Alex needs a co-founder: 100 of 200 rate their network 1 or 2 out of 5](docs/img/problem.jpg)
+
+Alex is a founder who needs a co-founder. Today he searches LinkedIn, writes to strangers and waits. The right person might be in the same room, and neither of them knows it.
+
+The figures come from the challenge kit: 200 real anonymised profiles with simulated answers. They are not market data.
+
+## How it works
+
+![Architecture: channels, sources, onboarding, matching, data](docs/img/how-it-works.jpg)
+
+1. **It finds you.** Public sources are read live, and every fact keeps its source.
+2. **You say what you want.** In your own words, to your agent.
+3. **Code decides who fits.** A deterministic Python engine picks the candidates and explains why. Claude then reads each finalist in full and writes.
+4. **Double yes.** Nobody's contact channel is shown until both people say yes.
+
+## The product
+
+![Your agent, on top of the networks you already use](docs/img/product.jpg)
+
+- **Mobile web app**, in Spanish and English.
+- **Your own chatbot.** One personal address adds your ReiNet agent to Claude, ChatGPT, Grok Bot or Muse.
+- **Sources with their link.** LinkedIn, the open web, Nova Recruiter lists and Luma events.
+- **You send, not the agent.** It prepares the message and you decide.
+
+### What is real today and what is not
+
+| Works in production | Simulated or not built yet |
 |---|---|
-| `docs/informe.md` | Logística, horario, reto, entrega, criterios, jurado, premios, con quién hablar y qué pasó en octubre |
-| `docs/guion.md` | **Pitch y demo** alrededor del caso de Alex (busca CTO): quién paga, las 5 diapositivas, la demo de 5 min con el QR, Nova sin prometer de más y lo que preguntará cada juez. Dos versiones para elegir: A, el agente como historia (`reinet/docs/PITCH_EN.md`), y B, el waterfall enrichment como titular (`reinet/docs/PITCH_EN_B.md`) |
-| `docs/pitch/` | **Deck de entrega**, 5 diapositivas en inglés con el QR a la app, una versión por ejemplo contada como historia (`deck-alex-cto.pdf`, `deck-karumi-fde.pdf`, `deck-freelance-cliente.pdf`, generadas con `build_decks.py` y `deck.css`) y la versión B con el waterfall enrichment como titular (`deck-b.pdf`); `qr.svg` apunta a https://reinet-blond.vercel.app/app/ |
-| `docs/modelo-negocio.md` | **El modelo de negocio propuesto, contado de corrido**: tener agente es gratis y paga quien saca dinero de la conexión, solo cuando la otra persona acepta (29 € como hipótesis); ejemplos, quién paga y quién no, las cuentas, cómo se consigue a la gente, qué gana Nova y, al final, los otros modelos posibles y por qué no |
-| `docs/negocio.md` | **Borrador del plan de negocio, para elegir**: quién puede pagar, cinco modelos de cobro comparados, opciones para el papel de la comunidad y para el precio, cuánto cuesta servir una petición (medido), cómo arranca, tamaño del mercado, competidores, qué gana Nova, qué hay que demostrar el primer año, riesgos y respuestas de negocio para el jurado |
-| `docs/arquitectura.html` | **Esquemas del diseño de ReiNet con agentes representantes** (se abre en el navegador): el backend (entrada, alta con scrapers y entrevista, red de agentes, eventos en tiempo real y datos) y los casos de uso paso a paso, cada uno el primer día y un día cualquiera, diez días o un mes después (quien busca trabajo, quien contrata, quien busca inversores y quien no busca nada), con qué funciona hoy y qué falta |
-| `docs/informe-ideas.md` | **Para decidir qué construir.** Informe del brainstorming del 12/12: las 10 candidatas, las tres finalistas con ejemplo, pegas y preguntas del jurado, y lo que no hay que decir en el pitch |
-| `docs/investigacion/sintesis.md` | **Empezar por aquí.** Una página con lo esencial de toda la investigación y lo que falta por comprobar |
-| `docs/investigacion/datos-cuantitativo.md` | El dataset en números: quién hay, qué quieren, quién paga, el otro lado del mercado, y el grafo de relaciones con los caminos hasta la empresa objetivo |
-| `docs/investigacion/datos-problemas.md` | Las respuestas abiertas leídas una a una: 9 problemas con cuántas personas los tienen, quiénes son y citas |
-| `docs/investigacion/datos-soluciones.md` | Qué herramienta piden, quién pagaría, qué hace que alguien conteste a un desconocido y qué pasa con los mensajes escritos por IA |
-| `docs/investigacion/jurado.md` | Quién es cada juez, qué ha dicho en público y qué valora; patrocinadores y organización |
-| `docs/investigacion/nova.md` | Nova y Nova Recruiter: negocio, precios, lo que publican de su MCP y su tesis sobre networking |
-| `docs/investigacion/nova-mcp.md` | El MCP de Nova Recruiter comprobado al conectarlo: cómo se entra, las 165 herramientas, qué devuelve una búsqueda y un perfil, tiempos, límites y qué no llamar |
-| `docs/investigacion/nova-api.md` | La API pública de Nova Recruiter (36 operaciones, con clave): no busca perfiles, da listas, candidatos y ofertas; cómo la usa ReiNet en el modo «fuera» y en el match |
-| `docs/investigacion/charlas.md` | Lo que se dice en las charlas y presentaciones del fin de semana, con quién lo cuenta y cuándo |
-| `docs/charlas/` | Material en bruto de cada charla, una carpeta por charla con su `LEEME.md`. Hay una: `2026-12-12-karumi-agent-to-agent/`, con la transcripción y el resumen que mandó Angels |
-| `docs/investigacion/builderbase.md` | Lo que dice el panel de BuilderBase campo a campo: plazos, check-ins, entrega, criterios, jurado, premios, recursos y ayuda |
-| `docs/investigacion/mercado.md` | Productos que ya existen por área, huecos y datos con fuente |
-| `docs/investigacion/participantes.md` | Equipos y participantes según BuilderBase el viernes por la noche (la hora está en el archivo) |
-| `docs/investigacion/scrapers-en-directo.md` | Los scrapers de Alex probados en directo el 13/12 con personas de fuera de la sala: qué devuelve cada fuente, cuánto tarda, qué falla y cuánto dura lo gratis |
-| `docs/investigacion/personas-sala.md` | Información pública profesional de las 47 personas de la sala (LinkedIn entero, perfil estructurado y búsqueda web con agentes): qué hay, cobertura por dato, quién queda pobre, coincidencias entre personas y límites para comparar con el scraper |
-| `docs/investigacion/lecciones-hackiamm.md` | Qué funcionó y qué no en el hackathon anterior, y piezas reutilizables |
-| `docs/investigacion/ideas.md` | Brainstorming del 12/12: las 10 ideas candidatas, votos de los ideadores, notas y preguntas del jurado simulado, lo que ya existe para cada una y las tres finalistas |
-| `docs/investigacion/propuesta-equipo.md` | La propuesta de valor que el equipo está perfilando (correo de Angels del 12/12): qué dice, qué problemas ataca con su dato, con qué candidatas coincide y qué le falta |
-| `docs/producto/brand-book-v1.pdf` | **Brand book v1 de ReiNet** (12/12): claim, creencias, personalidad, posicionamiento, logotipo, color y contraste, tipografía (solo Archivo), los tres controles, voz, tono, vocabulario, microcopy, deck, vídeo y post. Lo marcado «Propuesta» está sin validar; los tokens en código están en `prototypes/app/app.css` (`:root`) |
-| `docs/producto/brief-marca.md` | Encargo con el que se hizo el brand book. Su sección 8 está superada: IBM Plex Mono se retiró, manda el brand book |
-| `docs/producto/plan-agente.md` | **Cómo queda el producto y qué falta** (13/12, acordado con Miguel): el norte, el recorrido de principio a fin, las decisiones (fuera el dataset, funcionar con pocos usuarios), el embudo de agentes con finalistas para deslizar, el estado y las piezas que faltan, por orden |
-| `docs/producto/flujos.md` | ReiNet: decisiones de producto, usuarios, flujos numerados, caso de demo (Claudia G., R097) y las tres variantes de prototipo |
-| `docs/producto/encargo-noche-stack.md` | Encargo para un agente nocturno (sin lanzar): Vite sin React, `app.js` partido por pantallas, servidor Node con Claude escribiendo los borradores (con plan B) y README de instalación, en una rama aparte y sin push |
-| `docs/post-linkedin.md` | Borradores del post de LinkedIn (sin publicar) |
-| `kit/` | Kit del reto tal cual lo dan los organizadores: diapositivas (`Nova_Hackathon_The_Challenge.pdf`), `LEEME.md`, frase de entrevista y el dataset en Excel, `csv/` y `json/` |
-| `analisis/scripts/` | Scripts de Python que producen las cifras de los tres análisis del dataset (solo librería estándar) |
-| `analisis/salidas/` | Salidas en bruto de esos scripts y extractos de las 200 respuestas |
-| `analisis/builderbase/` | Listas de equipos y participantes en JSON y el script que genera `participantes.md`; en `panel/`, los datos en bruto del panel (evento, criterios, entrega, horario, jurado, recursos) |
-| `analisis/sala/` | **La gente de la sala para la demo**: `personas.json` y `personas.csv` con los 43 participantes y los 4 jueces (nombre, equipo, enlace de LinkedIn y GitHub, foto y bio de BuilderBase). `extra.json` es la parte escrita a mano (jueces y equipo propio). En `linkedin/raw/`, el texto visible del perfil de LinkedIn de cada persona, un archivo por persona |
-| `analisis/scripts/sala/` | `build_people.py` genera `personas.json` y `personas.csv` a partir de las listas de BuilderBase y de `extra.json`; `linkedin_profiles.js` lee los perfiles de LinkedIn uno a uno con el Chrome dedicado |
-| `prototypes/bocetos/` | Tres bocetos de diseño para elegir (consola, ficha y escenario), cada uno un HTML que lee los datos de `prototypes/app/`; `index.html` los compara |
-| `prototypes/privacidad/` | Política de privacidad del prototipo (la pide Google para el botón «Continuar con Google») |
-| `analisis/scripts/app/` | `build_cards.py` genera las fichas que lee la web: `room.json` (las 47 personas de la sala) y `network.json` (las 200 del dataset), con el mismo formato de ficha por persona |
-| `web/` | **Prototipo de ReiNet** (Next.js, pensado para móvil; se publica en Vercel). Pantallas: inicio, lista de la sala, tu representante y tus tres personas, búsqueda de quien paga y QR. Cómo arrancarlo y qué variables necesita: `web/README.md`. Los datos van en `web/data/` |
-| `analisis/nova-mcp/` | Lista completa de herramientas del MCP de Nova Recruiter con sus parámetros (`tools.json`, `herramientas.md`), instrucciones del servidor y respuestas reales de ejemplo |
-| `analisis/scripts/nova-mcp/` | Script que genera `herramientas.md` a partir de `tools.json` |
-| `prototypes/` | Prototipos de front de ReiNet (HTML, CSS y JS sin dependencias, PWA). **`app/`**: la UI actual, con el flujo de Alex (rama `reinet-prototipo`) y el brand book v1; `app/data.js` sale de su motor con `app/build_data.py`. Las fotos del jurado y del equipo salen de los datos de la sala de Alex con `app/build_photos.py` (`app/fotos.js` y `app/fotos/`); la gente del dataset es simulada y no lleva foto. La exploración anterior (RUTA, PUENTE y RADAR) se quitó el 12/12 y sigue en el historial de git. Se sirve con `python3 -m http.server 4173 --directory prototypes` en `http://localhost:4173/app/` |
-| `.impeccable/config.json` | Excepciones del revisor de diseño para los prototipos, cada una con su motivo |
-| `.mcp.json` | Conexión del MCP de Nova Recruiter para Claude Code en este repo; cada persona entra con su cuenta con `/mcp` |
-| `.gitattributes` | Marca los PDF como binarios para que git no les cambie los saltos de línea |
-| `local/` | Solo en el portátil, no se sube: PDF de créditos de Claude (enlace personal) y el zip original del kit |
+| Looking a person up by name, with sources | The other person's agent: today it is simulated from public data |
+| The matching engine and the reasons for each match | Payments |
+| Chat with your agent, streamed | The always-on watcher (coded, not scheduled) |
+| Google sign-in and Gmail drafts | Verified identity and consent of people outside the room |
+| The remote MCP server for chatbots | |
 
-## Cómo leer la investigación
+## Business
 
-- Cada archivo separa dato con fuente de deducción (marcada HIPÓTESIS).
-- El dataset son perfiles reales anonimizados con **respuestas simuladas**: sirve para explorar y para una demo, no para dar cifras de mercado. Las cifras se citan como «N de 200».
-- Repetir un análisis: `python -I analisis/scripts/cuantitativo/03_grafo.py kit` (cada script recibe la carpeta del kit).
+![Free to start. You pay only when the other person says yes.](docs/img/business.jpg)
 
-## Antes de hacerlo público
+Having an agent is free. You pay only when the other person says yes. Prices are our proposal, not validated yet.
 
-Este repo es privado. `docs/investigacion/jurado.md`, `ideas.md`, `participantes.md`, `nova.md`, `nova-mcp.md`, `builderbase.md`, `analisis/builderbase/`, `analisis/sala/`, `web/data/room.json`, `analisis/nova-mcp/`, `docs/guion.md`, `docs/negocio.md`, `docs/modelo-negocio.md`, `docs/informe-ideas.md`, `docs/investigacion/propuesta-equipo.md`, `docs/charlas/` y `docs/post-linkedin.md` son material interno y con datos de personas: no deben quedar a la vista del jurado ni en internet, y cambiar la visibilidad del repo publicaría también todo su historial. Para la entrega se publica el código desde un historial limpio (repo nuevo o historial reescrito sin esas rutas).
+## Roadmap
+
+| When | What |
+|---|---|
+| **Next month** · Pilot with this community | Real people claim their agent and correct what it knows. Verified identity, consent and a delete button (GDPR). Count useful connections, asking both people. |
+| **Months 2 to 3** · A sharper product | Calendar, Notion and WhatsApp connected. Always-on watcher that alerts only when something new fits. More live sources, cached to cut the cost per search. |
+| **Months 4 to 6** · Launch | Daily match limit and in-app payments. Events and communities as the way in, starting with Nova. Beyond Madrid, one community at a time. |
+
+## Stack
+
+| Layer | What |
+|---|---|
+| Front | Static HTML, CSS and JavaScript in `prototypes/app/`, no build step |
+| Agent | Claude through the Anthropic SDK, Node functions in `api/*.js` |
+| Engine | Python, standard library, in `reinet/motor/`, served by `api/*.py` |
+| Data | Supabase: Postgres, Google auth and row-level security |
+| Sources | Apify and Unipile (LinkedIn), Firecrawl (web), Nova Recruiter API, Luma |
+| Hosting | Vercel serverless, Node and Python |
+
+## Run it
+
+```bash
+npm install
+npm run dev            # the app and the functions on http://localhost:4173
+npm run dev:local      # local run without Vercel
+npm run test:engine    # tests of the matching engine
+```
+
+The keys go in `.env`, which is never committed. The list of variables is in [docs/migracion-vercel.md](docs/migracion-vercel.md).
+
+## Repository layout
+
+| Path | What is there |
+|---|---|
+| `prototypes/app/` | The mobile web app |
+| `api/` | Serverless functions: chat, MCP server, requests, engine |
+| `reinet/motor/` | The matching engine and the live readers |
+| `reinet/tests/` | Engine tests |
+| `supabase/` | Database migrations |
+| `docs/pitch/` | The decks |
+| `docs/` | Research, business model and the team's working notes ([docs/notas-internas.md](docs/notas-internas.md)) |
+
+## Team
+
+**Alex Aguirre** · **Miguel Muelas Tenorio** · **Angels Gutierrez**
+
+Team ReiNet, Claude Community × Nova hackathon, Madrid, December 2026.
