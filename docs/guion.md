@@ -1,6 +1,6 @@
 # Guion: producto, pitch y demo (borrador)
 
-12/12/2026, 17:08; rehecho el 13/12 de madrugada alrededor del caso de Alex (repaso con Miguel). Material interno. La versión en inglés que se dice en el escenario es `reinet/docs/PITCH_EN.md`; el deck, `docs/pitch/deck.pdf`.
+12/12/2026, 17:08; rehecho el 13/12 de madrugada alrededor del caso de Alex (repaso con Miguel). Material interno. La versión en inglés que se dice en el escenario es `reinet/docs/PITCH_EN.md`; dos versiones del deck para que el equipo elija: `docs/pitch/deck-a.pdf` (el agente como historia) y `docs/pitch/deck-b.pdf` (el waterfall enrichment como titular, en inglés en `reinet/docs/PITCH_EN_B.md`).
 
 Las cifras «N de 200» salen del dataset del kit, cuyas respuestas son simuladas: en el pitch se dicen como tal.
 
@@ -29,13 +29,25 @@ Las cifras «N de 200» salen del dataset del kit, cuyas respuestas son simulada
 - Métrica de calidad: **% de dobles síes que acepta la otra persona**. Nunca «los mejores candidatos»: «encajan y su agente dice sí».
 - Por qué ahora: los mensajes en frío hechos con IA saturan los buzones, y los agentes ya pueden hablar con agentes (MCP).
 
-## 4. Pitch: 5 diapositivas (`docs/pitch/deck.pdf`)
+## 4. Pitch, versión A: 5 diapositivas (`docs/pitch/deck-a.pdf`)
 
 1. **Problema**: «Alex needs a CTO.»
 2. **Usuarios**: dos lados, un agente cada uno; quién paga y quién no.
 3. **Producto, con el QR**: la petición de Alex, búsqueda en la app y fuera, embudo (ejemplo: «24 agents asked · 19 out · 5 finalists»), doble sí y botón al canal. Agentes provisionales, marcados.
 4. **Negocio**: 29 € por conexión aceptada, la métrica de calidad, por qué ahora.
 5. **Siguientes pasos, con el QR otra vez**: Nova como fuente de fuera, avisos en tu herramienta (Telegram hoy), medir la aceptación real empezando por esta sala. Frase de cierre.
+
+## 4 bis. Pitch, versión B: el waterfall enrichment como titular (`docs/pitch/deck-b.pdf`)
+
+Pedida por Miguel el 13/12 para que el equipo elija. El mismo caso de Alex y el mismo negocio; cambia lo que se pone delante.
+
+1. **Problema**: «LinkedIn le dice a Alex dónde ha estado la gente», no quién quiere entrar ahora. Las herramientas de enriquecimiento dicen cómo llegar a alguien; nadie dice a quién y por qué ahora.
+2. **Usuarios**: fundadores sin equipo (pagan); quien es buscado ve lo que se ha leído de él, con su fuente, lo corrige y decide quién pasa.
+3. **Producto, con el QR**: «Waterfall enrichment, en directo, para cualquiera»: eliges tu perfil (nunca se coge a un homónimo), cascada de LinkedIn y publicaciones y menciones en la web, segunda lectura en segundo plano; **6,5-8,5 s y unos 0,02 $ por persona**, medido (`estado-actual.md`, 13/12 01:05); encima, el agente de Alex pregunta a los agentes de quienes encajan y doble sí.
+4. **Negocio**: leer un perfil cuesta céntimos y se cobra 29 € cuando dicen que sí.
+5. **Siguientes pasos, con el QR**: Nova como fuente de fuera, consentimiento o API oficial a escala (los términos de LinkedIn no permiten la lectura automática) y medir la aceptación.
+
+A favor: es lo que Javier ya entendió («waterfall enrichment») y enseña la profundidad técnica (MVP, 50 %). En contra: compite de frente con Clay, Apollo y Nova Recruiter, y la §8 desaconseja venderlo como fortaleza; por eso la versión A lo deja como motor (nota de la diapositiva 3, frase en el minuto 0:45).
 
 ## 5. Demo: 5 minutos en total, en directo
 

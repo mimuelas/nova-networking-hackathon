@@ -1,6 +1,6 @@
 # ReiNet — pitch and demo script (English)
 
-The pitch and the demo are in English. Source in Spanish: `docs/guion.md`. Deck: `docs/pitch/deck.pdf` (printed from `docs/pitch/deck.html`). The QR in the deck opens https://reinet-blond.vercel.app/app/.
+The pitch and the demo are in English. Source in Spanish: `docs/guion.md`. Version A (the agent is the story). Deck: `docs/pitch/deck-a.pdf` (printed from `docs/pitch/deck-a.html`). Version B, with waterfall enrichment as the headline: `PITCH_EN_B.md` and `docs/pitch/deck-b.pdf`. The team picks one. The QR in the deck opens https://reinet-blond.vercel.app/app/.
 
 ## The line
 
@@ -19,7 +19,7 @@ Never say "the best candidates": say "they fit and their agent says yes".
 
 1. **Problem — "Alex needs a CTO."** Writing to strangers doesn't work; the person who fits may be in this room; inboxes are full of AI messages nobody answers.
 2. **Users — "Two sides. One agent each."** Who looks pays: founders and freelancers who hire, sell or need a co-founder (in the kit's simulated answers, 12 of 14 founders and 21 of 41 freelancers would pay). Who is found is free: their agent lets through only what fits.
-3. **Product, with the QR — "Your agent, on top of the networks you already use."** Alex's request, the search in ReiNet and outside, agents asked in parallel (example: 24 asked · 19 out · 5 finalists), swipe, match, double yes and a button to the other person's preferred channel. People not on ReiNet yet get a provisional agent built from their public profile, marked as such. ReiNet never sends anything on its own.
+3. **Product, with the QR — "Your agent, on top of the networks you already use."** Alex's request, the search in ReiNet and outside, agents asked in parallel (example: 24 asked · 19 out · 5 finalists), swipe, match, double yes and a button to the other person's preferred channel. People not on ReiNet yet get a provisional agent built from their public profile, marked as such. ReiNet never sends anything on its own. Footnote: every profile is read live by waterfall enrichment, every fact with its source.
 4. **Business — "Free to have an agent. You pay when they say yes."** €29 per accepted connection; packs of 5 for €119 and 25 for €490. Quality metric: % of double yeses the other person accepts. Why now: AI cold messages flood inboxes, and agents can now talk to agents (MCP).
 5. **Next, with the QR again.** Nova as the outside source; alerts in your own tool (Telegram today); measure the real acceptance rate, starting with this room. Closing line.
 
@@ -28,13 +28,17 @@ Never say "the best candidates": say "they fit and their agent says yes".
 | Min | What happens |
 |---|---|
 | 0:00 | Slides 1 and 2 |
-| 0:45 | Slide 3 with the QR: the room scans and looks themselves up by name. Each person sees what their agent understood about them, every fact with its source |
+| 0:45 | Slide 3 with the QR: the room scans and looks themselves up by name. Each person sees what their agent understood about them, every fact with its source. Say it: "this is waterfall enrichment, live: about 7 seconds and 2 cents per person" |
 | 1:30 | Alex types his request in the app, live |
 | 2:15 | The funnel with the real count: agents asked, out, finalists |
 | 3:15 | A finalist card: why them, what they'd care about. Match → double yes → button to their channel |
 | 4:00 | Slides 4 and 5, closing line |
 
 Before going on stage: preload the jury (each QR scan reads a new public profile on the scrapers' free plans). Backup: the 1-minute video, said out loud to be a recording.
+
+## Under the hood: waterfall enrichment
+
+The agent is the story; enrichment is what makes it real. When someone types their name, ReiNet first asks which profile is theirs (a namesake is never taken for them), then reads in a cascade: LinkedIn profile and posts, then web mentions (GitHub, X, YouTube, articles, Crunchbase). A second pass opens the best mentions in the background and the agent says what it added. Measured on 13/12 with five real people outside the room: full profile in 6.5–8.5 s, about $0.02 per person. Every fact carries its source; web mentions matched only by name are marked unverified unless they name the person's company. A gap beats a false fact.
 
 ## Who pays and why
 

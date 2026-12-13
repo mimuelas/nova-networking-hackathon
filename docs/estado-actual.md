@@ -105,6 +105,8 @@ Actualizado el 13/12/2026 a las 01:05.
 
 - 13/12, 03:10: **arquitectura puesta al día** (`docs/arquitectura.html`, republicada en el mismo artifact «ReiNet por dentro»): sección nueva al principio con el caso de Alex (busca CTO) en carriles (en la app con la sala que entra por el QR, fuera con las listas de Nova y agentes provisionales, filtro del motor, ronda de agentes, finalistas, match y doble sí), los dos modos en el backend, fuera «los mejores» del caso del recruiter, el doble sí como medida de calidad y «Qué hay ya» según este documento.
 
+- 13/12, 03:45: **dos versiones del pitch y del deck** (pedido por Miguel; las revisa el equipo): A, el agente como historia (`docs/pitch/deck-a.pdf`, antes `deck.pdf`, y `reinet/docs/PITCH_EN.md`), con el waterfall enrichment como motor (nota en la diapositiva 3, frase en el minuto 0:45 y apartado «Under the hood»); B, el waterfall enrichment como titular (`docs/pitch/deck-b.pdf`, `reinet/docs/PITCH_EN_B.md`, `docs/guion.md` §4 bis, con pros y contras). Nova no va dentro de la cascada de lectura: su API no busca perfiles (según `hackathon · nova y dos modos`).
+
 ## Origen
 
 Todo lo anterior al 11/12 a las 20:16 se recabó en el repo `varios` (carpeta `hackathon-madrid-2026/`, commits 7ae6557 a fa776e6) y se movió aquí.
