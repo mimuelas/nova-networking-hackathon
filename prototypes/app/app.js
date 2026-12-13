@@ -609,7 +609,8 @@
   function findPeople(pid) {
     if (searching[pid]) return searching[pid];
     const o = onb(pid), it = o.intencion || {}, q = feedOf(pid).quien || {};
-    const objetivo = GOAL_OBJ[(o.buscas || [])[0]] ?? null;
+    // a paying goal wins over the suggested «Network» tile, whatever order they were picked in
+    const objetivo = GOAL_OBJ[["clientes", "trabajo", "inversor"].find((k) => (o.buscas || []).includes(k))] ?? null;
     const words = it.busqueda || [].concat(it.roles || [], it.sectores || []).slice(0, 3).join(" ") || o.aspira || q.cargo || "";
     const consulta = words ? (objetivo === "vender" ? `${DECIDERS} ${words}` : objetivo === "inversion" ? `("investor" OR "business angel") ${words}` : words) : undefined;
     const vistos = (o.gente || []).map((g) => g.url);
