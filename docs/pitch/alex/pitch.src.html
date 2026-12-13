@@ -91,28 +91,39 @@ b, strong { font-weight: 700; color: var(--ink); }
 .stat .num small { font-size: 96px; font-weight: 600; color: var(--grey); letter-spacing: -.02em; }
 .stat .txt { font-size: 44px; line-height: 1.25; max-width: 900px; color: var(--ink-2); }
 
-/* 2 · technical solution: built (solid) and next (dashed orange) */
-.atop { display: flex; align-items: baseline; justify-content: space-between; margin-top: 40px; }
-.arch h1 { font-size: 84px; }
-.arch .legend { display: flex; gap: 40px; font-size: 26px; color: var(--grey); }
-.arch .legend span { display: inline-flex; align-items: center; gap: 12px; }
-.arch .legend i { width: 34px; height: 20px; border-radius: 6px; background: var(--surface); }
-.arch .legend i.nx { background: var(--orange-wash); border: 2px dashed var(--orange); }
-.agrid { margin-top: 28px; display: grid; grid-template-columns: 380px 56px 1fr 56px 400px; align-items: stretch; }
-.acol { display: flex; flex-direction: column; }
-.acol h3 { font-size: 22px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--grey); margin-bottom: 12px; }
-.acol .stack { display: grid; gap: 12px; align-content: start; }
-.box { background: var(--surface); border-radius: var(--r-box); padding: 14px 22px 16px; }
-.box b { display: block; font-size: 29px; letter-spacing: -.01em; line-height: 1.15; }
-.box span { display: block; margin-top: 4px; font-size: 22px; line-height: 1.3; color: var(--ink-2); }
-.box .nxt { color: var(--orange); font-weight: 600; }
-.box.core { background: var(--ink); }
-.box.core b { color: var(--alu-3); }
-.box.core span { color: #c9c8c2; }
-.box.core b .k { display: inline; color: var(--orange); font-size: inherit; margin: 0; }
-.box.nx { background: var(--orange-wash); border: 2px dashed var(--orange); }
-.aarrow { display: grid; place-items: center; font-size: 44px; color: var(--grey); }
-.abase { margin-top: 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+/* 2 · technical solution: the backend, live (solid) and next (dashed orange) */
+.atop { display: flex; align-items: baseline; justify-content: space-between; margin-top: 28px; }
+.arch h1 { font-size: 72px; }
+.arch .legend { display: flex; gap: 32px; font-size: 22px; color: var(--grey); }
+.arch .legend span { display: inline-flex; align-items: center; gap: 10px; }
+.arch .legend i { width: 30px; height: 18px; border-radius: 6px; background: var(--surface); border: 2px solid var(--line); }
+.arch .legend i.ag { background: var(--orange-wash); border: 2px solid var(--orange); }
+.arch .legend i.nx { background: transparent; border: 2px dashed var(--orange); }
+.arch h3 { font-size: 16px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--grey); margin: 0 0 8px; }
+.bk { margin-top: 20px; display: grid; grid-template-columns: 250px 1fr 250px; gap: 22px; flex: 1; min-height: 0; }
+.bk .n { background: var(--surface); border: 2px solid var(--line); border-radius: 14px; padding: 8px 12px 10px; }
+.bk .n b { display: block; font-size: 21px; line-height: 1.15; letter-spacing: -.005em; }
+.bk .n span { display: block; margin-top: 2px; font-size: 16px; line-height: 1.25; color: var(--grey); }
+.bk .n.ag { background: var(--orange-wash); border-color: var(--orange); }
+.bk .n.nx { background: transparent; border: 2px dashed var(--orange); }
+.bk .n.hot { background: var(--orange); border-color: var(--orange); }
+.bk .n.hot span { color: var(--ink); }
+.bk .n.big { padding: 16px 14px; }
+.bk .n.big b { font-size: 26px; }
+.side { display: flex; flex-direction: column; gap: 8px; }
+.side h3 + .n { margin-top: 0; }
+.side h3:not(:first-child) { margin-top: 14px; }
+.core { border: 2.5px solid var(--ink); border-radius: 26px; padding: 14px; display: flex; flex-direction: column; gap: 12px; position: relative; }
+.core::before { content: "→"; position: absolute; left: -22px; top: 46%; font-size: 26px; color: var(--grey); }
+.core::after { content: "↔"; position: absolute; right: -24px; top: 18%; font-size: 26px; color: var(--grey); }
+.zone { background: var(--alu-1); border-radius: 16px; padding: 10px 12px 12px; }
+.zone.in, .zone.db { display: grid; gap: 8px; }
+.zone.in { grid-template-columns: repeat(5, 1fr); }
+.zone.db { grid-template-columns: repeat(4, 1fr); }
+.zone.in h3, .zone.db h3 { grid-column: 1 / -1; margin: 0; }
+.mid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 12px; flex: 1; }
+.mid .zone { display: flex; flex-direction: column; }
+.mid .zone > i { font-style: normal; text-align: center; font-size: 18px; line-height: 1; color: var(--grey); margin: 3px 0; }
 
 /* 3 · solution: the logo reveal on ink, then the product */
 .reveal {
@@ -200,6 +211,11 @@ b, strong { font-weight: 700; color: var(--ink); }
 .nstep span { font-size: 28px; color: var(--grey); }
 .nstep h2 { margin-top: 12px; font-size: 40px; font-weight: 800; font-stretch: 92%; letter-spacing: -.02em; line-height: 1.05; }
 .nstep p { margin-top: 12px; font-size: 26px; line-height: 1.35; color: var(--ink-2); }
+.road { margin-top: 64px; }
+.road h2 { font-size: 48px; }
+.road ul { margin-top: 20px; padding-left: 0; list-style: none; display: grid; gap: 16px; }
+.road li { font-size: 30px; line-height: 1.3; color: var(--ink-2); padding-left: 28px; position: relative; }
+.road li::before { content: ""; position: absolute; left: 0; top: .5em; width: 12px; height: 12px; border-radius: 50%; background: var(--orange); }
 .close {
   position: absolute; inset: 0; z-index: 5; background: var(--ink); color: var(--alu-3);
   display: grid; grid-template-columns: 1fr 460px; gap: 96px; align-items: center; padding: 96px 128px;
@@ -261,44 +277,57 @@ b, strong { font-weight: 700; color: var(--ink); }
   <p class="note" data-s="2">Challenge kit: 200 real anonymised profiles with simulated answers (questions 14, 3 and 21). Not market data.</p>
 </section>
 
-<!-- 2 · How it works: the architecture, built (solid) and next (dashed) -->
+<!-- 2 · Technical solution: the backend, live (solid) and next (dashed) -->
 <section class="slide arch" data-steps="3">
   <div class="head"><div class="brand">{{MARK}}<span class="wordmark">ReiNet</span></div><span class="pager">2 / 5 · Technical solution</span></div>
-  <div class="atop"><h1>How it works.</h1><div class="legend"><span><i></i>Live in production today</span><span data-s="2"><i class="nx"></i>Next</span></div></div>
-  <div class="agrid" data-s="1">
-    <div class="acol">
-      <h3>Where you talk</h3>
-      <div class="stack">
-        <div class="box"><b>Mobile web app</b><span>Static HTML and JS, Spanish and English</span></div>
-        <div class="box"><b>Your AI assistant</b><span>One personal token adds your agent to any chatbot: Grok Bot, Muse, Claude, ChatGPT</span></div>
-        <div class="box nx" data-s="2"><b>Always-on watcher</b><span>Tells you only when something new fits. Coded, not scheduled yet</span></div>
+  <div class="atop"><h1>How it works.</h1><div class="legend"><span><i class="ag"></i>Agent on Claude</span><span><i></i>Live today</span><span data-s="2"><i class="nx"></i>Next</span></div></div>
+  <div class="bk" data-s="1">
+    <div class="side">
+      <h3>Channels</h3>
+      <div class="n"><b>Web app</b><span>mobile, ES / EN</span></div>
+      <div class="n"><b>Your chatbot</b><span>one token: Grok Bot, Claude, ChatGPT, Muse</span></div>
+      <h3>Sources</h3>
+      <div class="n"><b>LinkedIn</b><span>Apify, Unipile</span></div>
+      <div class="n"><b>Google and the web</b><span>Firecrawl: GitHub, news, posts</span></div>
+      <div class="n"><b>Nova Recruiter API</b><span>lists per goal</span></div>
+      <div class="n"><b>Shakers · Luma · jobs</b><span>projects, events, openings</span></div>
+    </div>
+    <div class="core">
+      <div class="zone in"><h3>Entry</h3>
+        <div class="n"><b>Login</b><span>Google, you say who you are</span></div>
+        <div class="n ag"><b>Chat with your agent</b><span>streamed, in real time</span></div>
+        <div class="n"><b>Connectors</b><span>Gmail drafts</span></div>
+        <div class="n nx" data-s="2"><b>Calendar · Notion</b><span>your own tools</span></div>
+        <div class="n nx" data-s="2"><b>Always-on watcher</b><span>alerts when something fits</span></div>
+      </div>
+      <div class="mid">
+        <div class="zone"><h3>Onboarding</h3>
+          <div class="n"><b>Scrapers</b><span>find you, read you live</span></div><i>↓</i>
+          <div class="n"><b>Background profile</b><span>every fact with its source</span></div><i>↓</i>
+          <div class="n ag"><b>Interview</b><span>what you want, in your words</span></div><i>↓</i>
+          <div class="n ag"><b>Your agent</b><span>goal, rules, memory</span></div>
+        </div>
+        <div class="zone"><h3>Matching</h3>
+          <div class="n"><b>Scrapers again, for your goal</b><span>Nova, LinkedIn, web, Shakers, Luma</span></div><i>↓</i>
+          <div class="n"><b>Matching engine · Python</b><span>code decides who fits and why</span></div><i>↓</i>
+          <div class="n ag"><b>Claude agents analyse</b><span>read every finalist in full, with your agent</span></div><i>↓</i>
+          <div class="n hot"><b>Matches · double yes</b><span>people, jobs, clients, investors, events. Their channel opens when both say yes</span></div>
+        </div>
+      </div>
+      <div class="zone db"><h3>Data · Supabase</h3>
+        <div class="n"><b>People</b><span>and their sources</span></div>
+        <div class="n"><b>Facts</b><span>each with its link</span></div>
+        <div class="n"><b>Accounts</b><span>Google auth, row-level security</span></div>
+        <div class="n"><b>Requests</b><span>double yes, both sides</span></div>
       </div>
     </div>
-    <div class="aarrow">→</div>
-    <div class="acol">
-      <h3>ReiNet · serverless on Vercel</h3>
-      <div class="stack">
-        <div class="box core"><b>Your agent <span class="k">· Claude Opus 5.5</span></b><span>Node functions with tools: reads what you want, asks other agents in parallel, drafts the message. It prepares, you send.</span></div>
-        <div class="box core"><b>Matching engine <span class="k">· Python</span></b><span>Deterministic: who fits and why is decided by code, with the source of every fact.</span></div>
-        <div class="box core"><b>Double yes</b><span>Nobody's channel is shown until both sides say yes.</span></div>
-        <div class="box nx" data-s="2"><b>Real people answering</b><span>Each person claims and trains their own agent. Today the other side is simulated from public data.</span></div>
-      </div>
+    <div class="side">
+      <h3>External</h3>
+      <div class="n ag big"><b>Claude API</b><span>Opus 5.5 and Sonnet 5.5 think for every agent</span></div>
+      <h3>Runs on</h3>
+      <div class="n"><b>Vercel</b><span>serverless, Node + Python</span></div>
+      <div class="n"><b>GitHub Actions</b><span>every push deploys</span></div>
     </div>
-    <div class="aarrow">↔</div>
-    <div class="acol">
-      <h3>Public data, read live</h3>
-      <div class="stack">
-        <div class="box"><b>LinkedIn profiles</b><span>Apify and Unipile: experience, posts, photos</span></div>
-        <div class="box"><b>Web search</b><span>Firecrawl, for people outside the room</span></div>
-        <div class="box"><b>Nova Recruiter API</b><span>Lists of about 500 profiles per goal</span><span class="nxt" data-s="2">Next: live search and outreach</span></div>
-        <div class="box"><b>Luma</b><span>Upcoming events in Madrid</span></div>
-      </div>
-    </div>
-  </div>
-  <div class="abase" data-s="1">
-    <div class="box"><b>Supabase</b><span>Postgres, Google sign-in, row-level security: people, facts, sources, requests</span></div>
-    <div class="box"><b>Gmail</b><span>Drafts saved in your inbox with your Google token, never stored</span></div>
-    <div class="box"><b>GitHub Actions → Vercel</b><span>Every push to main deploys to production</span></div>
   </div>
 </section>
 
@@ -351,14 +380,11 @@ b, strong { font-weight: 700; color: var(--ink); }
 <!-- 5 · Next -->
 <section class="slide next" data-steps="4">
   <div class="head"><div class="brand">{{MARK}}<span class="wordmark">ReiNet</span></div><span class="pager">5 / 5 · Next</span></div>
-  <h1>Next: from demo to product.</h1>
-  <div class="ngrid">
-    <div class="nstep" data-s="1"><span>1</span><h2>An agent for every person</h2><p>Claim your profile, say what you want now and approve what your agent answers for you.</p></div>
-    <div class="nstep" data-s="1"><span>2</span><h2>Real people, not simulations</h2><p>The people you ask answer through their own agent, replacing today's simulated representatives.</p></div>
-    <div class="nstep" data-s="1"><span>3</span><h2>Verified identity and consent</h2><p>Prove who you are before claiming a profile. Outsiders' data only with consent, and a delete button.</p></div>
-    <div class="nstep" data-s="2"><span>4</span><h2>Live sources at scale</h2><p>Nova live search and outreach, and LinkedIn and web reading on paid plans, cached.</p></div>
-    <div class="nstep" data-s="2"><span>5</span><h2>Always on</h2><p>A scheduled watcher that writes to you, in your chatbot or by email, only when something new fits.</p></div>
-    <div class="nstep" data-s="2"><span>6</span><h2>Payments and a quality loop</h2><p>Pay in the app when the other person says yes, and agents that learn from every yes and no.</p></div>
+  <h1>Next: from demo to a real product.</h1>
+  <div class="ngrid road">
+    <div class="nstep" data-s="1"><span>Next month</span><h2>Pilot with this community</h2><ul><li>Real people claim their agent and correct what it knows</li><li>Verified identity, consent and a delete button (GDPR)</li><li>Count useful connections, asking both people</li></ul></div>
+    <div class="nstep" data-s="1"><span>Months 2 to 3</span><h2>A sharper product</h2><ul><li>Calendar, Notion and WhatsApp connected</li><li>Always-on watcher: alerts only when something new fits</li><li>More live sources, cached to cut the cost per search</li></ul></div>
+    <div class="nstep" data-s="2"><span>Months 4 to 6</span><h2>Launch</h2><ul><li>Turn on the daily match limit and in-app payments</li><li>Events and communities as the way in, starting with Nova</li><li>Beyond Madrid, one community at a time</li></ul></div>
   </div>
   <p class="note print-only">Alex Aguirre · Miguel Muelas Tenorio · Angels Gutierrez · reinet-working.vercel.app/app</p>
   <div class="close" id="close">
