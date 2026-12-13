@@ -1129,7 +1129,9 @@ h1[tabindex="-1"]:focus, .sheet:focus { outline: none; }
 /* the header keys as the app draws them: plain icons; settings marked with a soft peach halo, not a ring */
 .mini-keys { display: flex; align-items: center; gap: 6px; color: var(--ink-2); }
 .mini-keys svg { display: block; }
-.mini-gear { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; color: var(--ink); background: var(--orange-pale); }
+.mini-gear { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; color: var(--ink-2); }
+/* the company account has no agent: there the settings key keeps the highlight */
+.mini-keys.lit .mini-gear { color: var(--ink); background: var(--orange-pale); }
 .mini-line { display: block; margin-top: var(--sp-3); height: 34px; border-radius: 14px; background: var(--surface); }
 .mini-line.short { height: 20px; width: 70%; margin-top: var(--sp-2); }
 /* the menu as the app draws it: a compact pill with the round agent key right next to it, the pair centred */
@@ -1139,8 +1141,17 @@ h1[tabindex="-1"]:focus, .sheet:focus { outline: none; }
   padding: 4px; border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--soft); color: var(--grey);
 }
 .mini-bar span { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 30px; height: 30px; border-radius: var(--r-pill); }
-.mini-fab { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); box-shadow: var(--soft); }
-.mini-fab .mark { width: 22px; height: auto; }
+/* the agent is what this sheet points out: its key a little larger, a peach halo that breathes and a "Pregúntame" bubble */
+.mini-fab { position: relative; flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); box-shadow: 0 0 0 4px var(--orange-pale), var(--soft); animation: fabHalo 2.4s var(--ease-soft) infinite; }
+@keyframes fabHalo { 50% { box-shadow: 0 0 0 7px var(--orange-pale), var(--soft); } }
+.mini-fab .mark { width: 24px; height: auto; }
+.mini-say {
+  position: absolute; bottom: calc(100% + 12px); left: 50%; transform: translateX(-50%);
+  padding: 5px 10px; border-radius: var(--r-pill); background: var(--ink); color: var(--alu-3);
+  font-size: 11px; font-weight: 600; white-space: nowrap; line-height: 1.2;
+}
+.mini-say::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -5px; border: 5px solid transparent; border-top-color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .mini-fab { animation: none; } }
 .mini-fab .mark .ring { stroke-width: 13; }
 .mini-bar span.on { padding: 0 10px; background: var(--ink); color: var(--alu-3); }
 .mini-bar em { font-style: normal; font-size: 11px; font-weight: 600; }

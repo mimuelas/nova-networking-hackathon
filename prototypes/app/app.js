@@ -2079,13 +2079,15 @@
         <button class="intro-x" type="button" id="introX" aria-label="Cerrar">${lu("x", 20, 2)}</button>
         <div class="intro-art" aria-hidden="true">
           <div class="mini">
-            <div class="mini-top"><span class="mini-h"></span><span class="mini-keys">${isCompany ? "" : lu("inbox", 15, 1.8)}<span class="mini-gear">${lu("settings", 15, 1.8)}</span></span></div>
+            <div class="mini-top"><span class="mini-h"></span><span class="mini-keys${isCompany ? " lit" : ""}">${isCompany ? "" : lu("inbox", 15, 1.8)}<span class="mini-gear">${lu("settings", 15, 1.8)}</span></span></div>
             <span class="mini-line"></span><span class="mini-line short"></span>
-            <div class="mini-nav"><div class="mini-bar">${items.map(([k, t, ic], i) => `<span class="${i === 0 ? "on" : ""}">${lu(ic, 15, 1.8)}${i === 0 ? `<em>${esc(t)}</em>` : ""}</span>`).join("")}</div>${isCompany ? "" : `<span class="mini-fab">${MARK}</span>`}</div>
+            <div class="mini-nav"><div class="mini-bar">${items.map(([k, t, ic], i) => `<span class="${i === 0 ? "on" : ""}">${lu(ic, 15, 1.8)}${i === 0 ? `<em>${esc(t)}</em>` : ""}</span>`).join("")}</div>${isCompany ? "" : `<span class="mini-fab">${MARK}<span class="mini-say">Pregúntame</span></span>`}</div>
           </div>
         </div>
-        <h2 class="title">Tu menú, siempre abajo</h2>
-        <p class="intro-p">${isCompany ? `Tus búsquedas (${esc(list)})` : `Inicio y tus módulos (${esc(list)})`} están a un toque${isCompany ? "" : "; a su lado, tu agente"}. Arriba a la derecha, la configuración.</p>
+        <h2 class="title">${isCompany ? "Tu menú, siempre abajo" : "Tu agente, siempre a mano"}</h2>
+        <p class="intro-p">${isCompany
+          ? `Tus búsquedas (${esc(list)}) están a un toque. Arriba a la derecha, la configuración.`
+          : `Toca el círculo de ReiNet, abajo, y pídele que te busque gente o pregúntale lo que quieras. A su lado tienes Inicio y tus módulos (${esc(list)}); arriba a la derecha, la configuración.`}</p>
         <button class="key primary block" type="button" id="introOk">Entendido</button>
       </div>`);
     sh.classList.add("intro-sheet");
