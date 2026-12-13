@@ -61,8 +61,37 @@ def _paso(fuentes, fuente, proveedor, fn):
 
 
 def _en_sala(sala, nombre):
-    hits = [k for k, b in sala.by.items() if (_es(nombre, b["nombre"]) and len(_palabras(nombre)) >= 2) or _norm(nombre) == _norm(b["nombre"])]
-    return hits[0] if len(hits) == 1 else None
+    """Room people whose name matches `nombre` (every one of them: two people can share a name)."""
+    return [k for k, b in sala.by.items() if (_es(nombre, b["nombre"]) and len(_palabras(nombre)) >= 2) or _norm(nombre) == _norm(b["nombre"])]
+
+
+def _elegir(sala, nombre, pista, fetch, base, t0):
+    """A name alone never builds a profile: it answers who could be that person (room people and public LinkedIn
+    profiles with that name) so the person picks one. One search; no profile is read and nothing is kept."""
+    sala_ids = _en_sala(sala, nombre) if nombre else []
+    if len(_palabras(nombre)) < 2 and not sala_ids:
+        raise ValueError("Give a first name and a surname, or a linkedin.com/in/… link")
+    elegir = []
+    for k in sala_ids:
+        b, li = sala.by[k], sala.li.get(k) or {}
+        elegir.append({"pid": k, "nombre": b["nombre"], "titular": li.get("headline") or b.get("titular"),
+                       "lugar": "En la sala del hackathon", "url": li.get("url"), "foto": li.get("foto")})
+    fuentes = []
+    if fetch is None:
+        prov, fetch = fuera.buscador()
+    else:
+        prov = "test"
+    if fetch:
+        vistos = {re.sub(r"^https?://[^/]+", "", c["url"] or "").rstrip("/").lower() for c in elegir if c["url"]}
+        for c in _paso(fuentes, "LinkedIn profiles with that name", prov, lambda: _candidatos(nombre, pista, fetch)) or []:
+            if re.sub(r"^https?://[^/]+", "", c["url"]).rstrip("/").lower() not in vistos:
+                elegir.append({"nombre": c["nombre"], "titular": c.get("titular"), "extracto": c.get("extracto"), "url": c["url"]})
+    elif not elegir:
+        return dict(base, modo="not connected", nota="Add FIRECRAWL_API_KEY (or APIFY_TOKEN) to search for people. Nothing is made up without it.")
+    return dict(base, modo="choose" if elegir else "nothing found", elegir=elegir, fuentes=fuentes,
+                nota="Several people can share a name: pick one (pid for a room person, url as linkedin) and call again. Nothing was read or kept."
+                if elegir else "No public profile with that name. Try adding a company or a city, or paste the LinkedIn link.",
+                ms=round((time.perf_counter() - t0) * 1000))
 
 
 def _candidatos(nombre, pista, fetch):
@@ -161,11 +190,9 @@ def _guardado(nombre, linkedin, ref=None):
     if not bd.conectado():
         return None
     try:
-        if ref or linkedin:
-            p = bd.leer_persona(ref or linkedin, con_datos=False)
-        else:
-            p = next((x for x in bd.buscar_personas(nombre, 8) if x.get("kind") == "external" and _es(nombre, x.get("full_name") or "")
-                      and len(_palabras(x.get("full_name") or "")) == len(_palabras(nombre))), None)
+        if not (ref or linkedin):
+            return None  # never by name: a namesake would get someone else's profile
+        p = bd.leer_persona(ref or linkedin, con_datos=False)
         f = next((x for x in (bd.leer_persona(p["id"]) or {}).get("sources") or [] if x["kind"] == LECTURA), None) if p else None
         fila = bd.leer_fuente(f["id"]) if f else None
     except ValueError:
@@ -206,7 +233,8 @@ def _con_feed(motor, sala, r, fuentes, pid=None, fetch=None):
 
 
 def persona(sala, nombre, pista=None, linkedin=None, guardar=None, fetch=None, leer=None, refrescar=False, motor=None, pid=None):
-    """A live profile for `nombre`. `pista` narrows the search (company, city, role). `linkedin` skips the name search.
+    """A live profile of someone picked by `linkedin` or `pid`. With only `nombre` (and `pista`: company, city, role)
+    it answers `modo: "choose"` with who could be that person (`elegir`) and reads or keeps nothing: a name is not a person.
 
     `fetch(q, n)` and `leer(url)` can be injected (tests). `guardar`: True stores the result in the database and
     answers from it the next time; None follows REINET_GUARDAR_FUERA=1. `refrescar` reads live even if it is stored.
@@ -233,9 +261,10 @@ def persona(sala, nombre, pista=None, linkedin=None, guardar=None, fetch=None, l
             return r
     nombre = re.sub(r"\s+", " ", str(nombre or "")).strip()[:80]
     pista = re.sub(r"\s+", " ", str(pista or "")).strip()[:80] or None
-    sid = pid if pid in sala.by else _en_sala(sala, nombre) if nombre and not linkedin else None
-    if len(_palabras(nombre)) < 2 and not linkedin and not sid:
-        raise ValueError("Give a first name and a surname, or a linkedin.com/in/… link")
+    sid = pid if pid in sala.by else None
+    if not linkedin and not sid:
+        medir.inicio()
+        return dict(_elegir(sala, nombre, pista, fetch, {"nombre": nombre, "pista": pista, "aviso": AVISO}, time.perf_counter()), meta=medir.meta())
     if linkedin:
         enriquecer._slug(linkedin)  # raises a clear error if it is not a profile link
     medir.inicio()
@@ -285,8 +314,7 @@ def persona(sala, nombre, pista=None, linkedin=None, guardar=None, fetch=None, l
     fuentes, crudo = [], {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
         web = ex.submit(_paso, fuentes, "open web by name", prov, lambda: _menciones(nombre, pista, fetch)) if fetch and nombre else None
-        candidatos = [] if linkedin else _paso(fuentes, "LinkedIn profiles with that name", prov, lambda: _candidatos(nombre, pista, fetch)) or []
-        url = linkedin or (candidatos[0]["url"] if candidatos else None)
+        url = linkedin  # the person was picked: never the first search result by name
         lectura = {}
         if url:
             def _leer():
@@ -296,12 +324,10 @@ def persona(sala, nombre, pista=None, linkedin=None, guardar=None, fetch=None, l
                 return r, f"{r['modo']}: " + "; ".join(f"{t['proveedor']} {'ok' if t['ok'] else 'no'} ({t['nota']})" for t in r.get("probados") or [])
             lectura = _paso(fuentes, "LinkedIn profile and posts", "cascade", _leer) or {}
         menciones = (web.result() if web else None) or []
-    if not url and not menciones:
-        return dict(base, modo="nothing found", candidatos=[], fuentes=fuentes, ms=round((time.perf_counter() - t0) * 1000), meta=medir.meta(),
-                    nota="No public profile or page with that name. Try adding a company or a city, or paste the LinkedIn link.")
-    pf = dict(lectura.get("perfil") or {})
-    if candidatos and not pf.get("titular"):  # the cascade gave nothing better than the search result
-        pf.update({k: candidatos[0].get(k) for k in ("nombre", "titular", "extracto") if candidatos[0].get(k)})
+    if not lectura.get("perfil"):  # nothing is built or kept from the name alone
+        return dict(base, modo="nothing found", fuentes=fuentes, ms=round((time.perf_counter() - t0) * 1000), meta=medir.meta(),
+                    nota="That LinkedIn profile could not be read. Check the link and try again.")
+    pf = dict(lectura["perfil"])
     pf["linkedin"] = (url or "").split("?")[0] or None
     actual = next((e.get("empresa") for e in pf.get("experiencia") or [] if e.get("empresa") and not e.get("hasta")), None)
     for m in menciones:  # a page that also names their company is very likely them; name alone is not checked
@@ -311,7 +337,7 @@ def persona(sala, nombre, pista=None, linkedin=None, guardar=None, fetch=None, l
     crudo.update(perfil=lectura or None, menciones=menciones)
     hechos = _hechos(pf, lectura, pf["linkedin"])
     texto = " ".join(x for x in [pf.get("titular"), pf.get("acerca"), pf.get("extracto")] + [e.get("puesto") for e in pf.get("experiencia") or []] if x)
-    r = dict(base, modo=f"live ({', '.join(sorted({f['proveedor'] for f in fuentes if f['ok']}))})", candidatos=candidatos, perfil=pf,
+    r = dict(base, modo=f"live ({', '.join(sorted({f['proveedor'] for f in fuentes if f['ok']}))})", perfil=pf,
              leido_con=lectura.get("modo"), publicaciones_leidas=lectura.get("publicaciones_leidas", 0),
              temas=lectura.get("temas") or [], gancho=lectura.get("gancho"), senales=lectura.get("senales") or [],
              faceta_humana=lectura.get("faceta_humana") or [], menciones=menciones, hechos=hechos,

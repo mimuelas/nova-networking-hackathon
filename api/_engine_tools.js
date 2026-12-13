@@ -2,7 +2,7 @@
 export const ENGINE_TOOLS = [
   {
     "name": "buscar_persona",
-    "description": "Live profile of anyone. For someone who is NOT in the room: type a full name (optionally a hint such as company or city, or their linkedin.com/in/… link) and get their public professional profile read live: headline, city, experience, education, topics and a hook from their public posts, pages on the open web that name them, every fact with its source, and how long each source took. Room people are answered from the stored profile with no call. The returned `ficha` can be passed as `perfil` to buscar_fuera, sala_oportunidades and redactar_mensaje. Needs FIRECRAWL_API_KEY; APIFY_TOKEN or UNIPILE_API_KEY add experience and posts. No emails or phones. When the server keeps lookups (demo), the answer says so in `aviso` and a repeated lookup is answered from the database.",
+    "description": "Live profile of anyone. Two steps, so a namesake never gets someone else's profile. 1) With a full name only (optionally a hint such as company or city) it answers modo \"choose\" and `elegir`: the room people and public LinkedIn profiles with that name; nothing is read or kept. Show them and let the user pick (or ask for their link). 2) Call again with the picked `linkedin` url (or `pid` for a room person) to get their public professional profile read live: headline, city, experience, education, topics and a hook from their public posts, pages on the open web that name them, every fact with its source, and how long each source took. Room people are answered from the stored profile with no call. The returned `ficha` can be passed as `perfil` to buscar_fuera, sala_oportunidades and redactar_mensaje. Needs FIRECRAWL_API_KEY; APIFY_TOKEN or UNIPILE_API_KEY add experience and posts. No emails or phones. When the server keeps lookups (demo), the answer says so in `aviso` and a repeated lookup is answered from the database.",
     "input_schema": {
       "type": "object",
       "properties": {
@@ -16,11 +16,19 @@ export const ENGINE_TOOLS = [
         },
         "linkedin": {
           "type": "string",
-          "description": "Optional linkedin.com/in/… link; skips the search by name"
+          "description": "linkedin.com/in/… link of the person picked from `elegir` (or given by the user): reads that profile"
         },
         "refrescar": {
           "type": "boolean",
           "description": "Read live again even if this person was already looked up and kept"
+        },
+        "pid": {
+          "type": "string",
+          "description": "Instead of a name: the app id of someone already looked up and kept (V-…) or of a room person (S-…). Never reads live"
+        },
+        "feed": {
+          "type": "boolean",
+          "description": "Also build the app's feed for this person (who they are and their decks of cards), room people included. Only the app needs it; it costs one more search"
         }
       }
     }

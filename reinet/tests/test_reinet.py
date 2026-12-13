@@ -386,19 +386,27 @@ _leer = lambda u: {"modo": "live (apify)", "url": u, "probados": [{"proveedor": 
                               "experiencia": [{"puesto": "Founder", "empresa": "Motores SL", "desde": "2020", "hasta": None}], "estudios": [{"centro": "Una Universidad", "titulo": "Engineering"}]},
                    "publicaciones_leidas": 1, "temas": [{"tema": "AI agents", "fuente": "LinkedIn post", "url": _li, "cuando": "2026-12-01"}],
                    "gancho": {"texto": "I read your post.", "fuente": "LinkedIn post", "url": _li}, "senales": [], "faceta_humana": []}
-_p = _ab.persona(S, _nom, fetch=_fetch, leer=_leer, guardar=False)
-check("persona abierta: elige el perfil con ese nombre y trae titular, ciudad y experiencia", _p["modo"].startswith("live") and _p["perfil"]["linkedin"] == _li and _p["perfil"]["ciudad"] == "Madrid, Spain" and len(_p["candidatos"]) == 1, str(_p.get("modo")))
+_leidos = []
+_c = _ab.persona(S, _nom, fetch=_fetch, leer=lambda u: _leidos.append(u), guardar=True)
+check("persona abierta: con solo el nombre pide elegir; no lee ningún perfil ni guarda nada",
+      _c["modo"] == "choose" and [x["url"] for x in _c["elegir"]] == [_li] and not _leidos and "perfil" not in _c and "guardado" not in _c, str(_c.get("modo")))
+_p = _ab.persona(S, _c["elegir"][0]["nombre"], linkedin=_c["elegir"][0]["url"], fetch=_fetch, leer=_leer, guardar=False)
+check("persona abierta: elegido su enlace, trae titular, ciudad y experiencia", _p["modo"].startswith("live") and _p["perfil"]["linkedin"] == _li and _p["perfil"]["ciudad"] == "Madrid, Spain", str(_p.get("modo")))
 check("persona abierta: cada hecho lleva fuente y enlace", _p["hechos"] and all(h["fuente"] and h["texto"] for h in _p["hechos"]) and any(h["categoria"] == "experience" for h in _p["hechos"]))
 check("persona abierta: una mención que nombra su empresa es probable; solo el nombre, sin verificar; nada de webs de datos de contacto",
       {m["sitio"]: m["confianza"] for m in _p["menciones"]} == {"example.org": "inferred", "example.com": "doubtful"}, str(_p["menciones"]))
-check("persona abierta: dice cuánto tardó cada fuente", len(_p["fuentes"]) == 3 and all(isinstance(f["ms"], int) and f["ok"] for f in _p["fuentes"]))
+check("persona abierta: dice cuánto tardó cada fuente", len(_p["fuentes"]) == 2 and all(isinstance(f["ms"], int) and f["ok"] for f in _p["fuentes"]))
 check("persona abierta: la ficha sirve tal cual para buscar fuera", _fuera.ficha_de(S, dict(_p["ficha"], sectores=["ai"]))["nombre"] == _nom)
 check("persona abierta: sin correo ni teléfono en la respuesta", not any(x in json.dumps(_p).lower() for x in ("@", "email\"", "telefono", "phone\"")))
 _sala_k = next(iter(S.by))
-_r = _m.call("buscar_persona", {"nombre": S.by[_sala_k]["nombre"]})
-check("MCP buscar_persona: alguien de la sala sale de lo ya leído, sin llamar a nadie", _r["modo"].startswith("room") and _r["persona"] == _sala_k and _r["meta"]["llamadas"] == {})
+_r = _ab.persona(S, S.by[_sala_k]["nombre"], fetch=lambda q, n: [], guardar=False)
+check("persona abierta: alguien de la sala por su nombre sale entre los que elegir, con su id", _r["modo"] == "choose" and _r["elegir"][0]["pid"] == _sala_k, str(_r))
+_r = _m.call("buscar_persona", {"pid": _sala_k})
+check("MCP buscar_persona: elegido alguien de la sala, sale de lo ya leído, sin llamar a nadie", _r["modo"].startswith("room") and _r["persona"] == _sala_k and _r["meta"]["llamadas"] == {})
 _vacio = _ab.persona(S, _nom, fetch=lambda q, n: [], leer=_leer, guardar=False)
-check("persona abierta: sin resultados no inventa", _vacio["modo"] == "nothing found" and "perfil" not in _vacio)
+check("persona abierta: sin resultados no inventa", _vacio["modo"] == "nothing found" and not _vacio["elegir"] and "perfil" not in _vacio)
+_mal = _ab.persona(S, _nom, linkedin=_li, fetch=lambda q, n: [], leer=lambda u: {"modo": "nothing found", "probados": []}, guardar=True)
+check("persona abierta: si el perfil elegido no se puede leer, no monta ni guarda nada", _mal["modo"] == "nothing found" and "perfil" not in _mal and "guardado" not in _mal)
 try:
     _ab.persona(S, "Ada"); _ea = ""
 except ValueError as e:
@@ -409,7 +417,7 @@ print("Feed de la app para alguien leído en vivo")
 _fuera_res = [{"titulo": "Laura Prieto Sanz - CTO at Datos SL | LinkedIn", "extracto": "AI and data in Madrid", "url": "https://es.linkedin.com/in/laura-prieto-ejemplo"}]
 _fetch2 = lambda q, n: [] if "-site:" in q else _filas[True] if f'"{_nom}"' in q else _fuera_res  # noqa: E731
 _leer2 = lambda u: dict(_leer(u), perfil=dict(_leer(u)["perfil"], titular="Founder at Motores SL | AI agents", foto="https://example.org/a.jpg"))  # noqa: E731
-_v = _ab.persona(S, _nom, fetch=_fetch2, leer=_leer2, guardar=False, motor=M)
+_v = _ab.persona(S, _nom, linkedin=_li, fetch=_fetch2, leer=_leer2, guardar=False, motor=M)
 _f = _v.get("feed") or {}
 _cs = [c for cards in (_f.get("barajas") or {}).values() for c in cards]
 check("feed en vivo: id estable V-, quién es y de dónde sale", _v.get("pid") == "V-ada-ejemplo" and _f["quien"]["id"] == "V-ada-ejemplo" and _f["quien"]["cargo"] == "Founder"
@@ -430,7 +438,7 @@ check("feed en vivo: alguien de la sala también lo tiene, con su id de sala y s
       _rv["modo"].startswith("room") and _rv["pid"] == _rk and _rv["feed"]["quien"]["id"] == _rk and not any(c.get("persona", {}).get("id") == _rk for cards in _rv["feed"]["barajas"].values() for c in cards))
 check("feed en vivo: sin pedirlo, la respuesta no lleva feed ni gasta una búsqueda", "feed" not in _p)
 _fetch3 = lambda q, n: [] if "-site:" in q else _filas[True] if f'"{_nom}"' in q else _filas[True] + _fuera_res  # noqa: E731  (the search returns the person too)
-_v3 = _ab.persona(S, _nom, fetch=_fetch3, leer=_leer2, guardar=False, motor=M)["feed"]
+_v3 = _ab.persona(S, _nom, linkedin=_li, fetch=_fetch3, leer=_leer2, guardar=False, motor=M)["feed"]
 check("feed en vivo: la propia persona no sale entre sus tarjetas", not any(_ab._es(_nom, c["persona"]["nombre"]) for c in _v3["barajas"]["conocer"]) and _v3["v"] == 2)
 
 print(f"\n{ok} ok · {fail} fallos")
