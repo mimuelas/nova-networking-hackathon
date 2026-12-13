@@ -175,7 +175,7 @@ check("initialize negocia la versión que pide el cliente", o2[1]["result"]["pro
 nombres = {t["name"]: t for t in o2[2]["result"]["tools"]}
 check("el MCP trae sala, publicaciones y vigía", {"sala_buscar", "sala_ficha", "sala_recomendaciones", "leer_publicaciones", "vigia_activar", "vigia_novedades", "vigia_desactivar"} <= set(nombres))
 check("anotaciones honestas: solo el vigía escribe, solo leer_publicaciones y buscar_fuera salen fuera",
-      all(t["annotations"]["readOnlyHint"] == (n not in ("vigia_activar", "vigia_desactivar")) and t["annotations"]["openWorldHint"] == (n in ("leer_publicaciones", "buscar_fuera", "buscar_persona", "enriquecer_perfil", "anuncios_marca", "redactar_mensaje")) for n, t in nombres.items()))
+      all(t["annotations"]["readOnlyHint"] == (n not in ("vigia_activar", "vigia_desactivar")) and t["annotations"]["openWorldHint"] == (n in ("leer_publicaciones", "buscar_fuera", "buscar_persona", "enriquecer_perfil", "fotos_perfil", "anuncios_marca", "redactar_mensaje")) for n, t in nombres.items()))
 check("sala_buscar encuentra al equipo", len(o2[3]["result"]["structuredContent"]["items"]) == 3)
 rec = o2[4]["result"]["structuredContent"]["items"]
 check("recomendaciones por objetivo con motivo, fuente y mensaje", rec and all(r["por_que"] and r["primer_mensaje"].startswith("Hi ") for r in rec))
@@ -283,6 +283,11 @@ check("router MCP: las 4 herramientas de fuera llegan a su código, no al datase
       [("buscar_fuera", {"persona": "nadie"}), ("enriquecer_perfil", {"url": "no es un enlace"}), ("anuncios_marca", {"marca": ""}), ("redactar_mensaje", {"persona": "nadie", "url": "x"})]))
 check("enlace: solo vale linkedin.com de verdad", all(_err("enriquecer_perfil", {"url": u}) != "ok" for u in
       ["https://evil.com/linkedin.com/in/x", "https://linkedin.com.evil.com/in/x", "ftp://www.linkedin.com/in/x"]) and _enr._slug("es.linkedin.com/in/ana-p?x=1") == "ana-p")
+_fl = lambda p: [{"linkedinUrl": "https://www.linkedin.com/in/ana-p", "photo": "https://media.example/a.jpg"},
+                 {"publicIdentifier": "luis-q", "photo": None}]
+_fo = _enr.fotos(["https://es.linkedin.com/in/ana-p/", "linkedin.com/in/luis-q"], leer=_fl)
+check("fotos: una lectura para la lista, la foto vuelve con el enlace dado y sin foto no sale", _fo["fotos"] == {"https://es.linkedin.com/in/ana-p/": "https://media.example/a.jpg"})
+check("fotos: solo enlaces de LinkedIn y por el router", _err("fotos_perfil", {"urls": ["https://evil.com/in/x"]}) != "ok" and _err("fotos_perfil", {}) != "ok")
 _dup = [dict(_res[0]), dict(_res[0], url="https://www.linkedin.com/in/ejemplo-uno/")]
 check("fuera: la misma persona en es. y www. sale una vez", len(_fuera.buscar(S, "S-84e428d3", "vender", fetch=lambda q, n: _dup)["gente"]) == 1)
 
@@ -306,7 +311,7 @@ import mcp_server as _m
 _m.MODO_DEMO = True
 _dl = [t["name"] for t in _m.handle({"jsonrpc": "2.0", "id": 1, "method": "tools/list"})["result"]["tools"]]
 _m.MODO_DEMO = False
-check("modo demo: solo se anuncian las herramientas reales", set(_dl) == _m.DEMO and len(_dl) == 13, str(sorted(set(_dl) ^ _m.DEMO)))
+check("modo demo: solo se anuncian las herramientas reales", set(_dl) == _m.DEMO and len(_dl) == 14, str(sorted(set(_dl) ^ _m.DEMO)))
 import medir as _med
 _med.inicio(); _med.llamada("claude", 0.004); _med.cache()
 check("medidor: llamadas, caché y coste", _med.meta()["llamadas"] == {"claude": 1} and _med.meta()["cache_hits"] == 1 and _med.meta()["coste_est_usd"] == 0.004)

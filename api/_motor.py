@@ -39,7 +39,7 @@ MAX_BODY = 16384
 LOCAL = {"personas", "feed", "reactivar", "conocer", "rutas", "eventos", "preparar_mensaje", "buscar_perfiles", "cifras",
          "sala_buscar", "sala_ficha", "sala_recomendaciones", "sala_oportunidades"}
 # Tools that call a paid or rate-limited provider (search credits, the LinkedIn account, Claude): need a signed-in user.
-EXTERNAL = {"buscar_fuera", "buscar_persona", "enriquecer_perfil", "redactar_mensaje", "anuncios_marca", "leer_publicaciones"}
+EXTERNAL = {"buscar_fuera", "buscar_persona", "enriquecer_perfil", "fotos_perfil", "redactar_mensaje", "anuncios_marca", "leer_publicaciones"}
 # vigia_* writes to disk and is not exposed here: a serverless function has no disk to keep.
 
 

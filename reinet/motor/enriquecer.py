@@ -149,6 +149,39 @@ def _apify_perfil(url):
             "seguidores": r.get("followerCount"), "acerca": (r.get("about") or "")[:600] or None, "foto": foto}
 
 
+MAX_FOTOS = 8
+
+
+def fotos(urls, leer=None):
+    """Photo of up to 8 public LinkedIn profiles in a single Apify run, so a list of people can show faces without
+    reading each profile one by one. Returns {url as given: photo url}; profiles without a photo are left out.
+    Only the photo is kept from the answer; nothing is stored. `leer(payload)` can be injected (tests)."""
+    if not isinstance(urls, list) or not urls:
+        raise ValueError("Pass urls: a list of linkedin.com/in/… links")
+    por_slug = {}
+    for u in urls[:MAX_FOTOS]:
+        por_slug.setdefault(_slug(str(u)).lower(), str(u))  # raises on anything that is not a LinkedIn profile
+    if leer is None:
+        fuera.cargar_env()
+        if not os.environ.get("APIFY_TOKEN"):
+            return {"modo": "not connected", "fotos": {}, "nota": "Add APIFY_TOKEN to read profile photos."}
+        leer = lambda p: _apify(os.environ.get("APIFY_PROFILE_ACTOR") or APIFY_PERFIL, p)  # noqa: E731
+    rows = leer({"profileScraperMode": "Profile details no email ($4 per 1k)", "queries": [f"https://www.linkedin.com/in/{s}" for s in por_slug]})
+    rows = [r for r in rows if isinstance(r, dict)] if isinstance(rows, list) else []
+    medir._E["usd"] += medir.TARIFAS["apify_perfil"] * len(rows)
+    out = {}
+    for r in rows:
+        foto = r.get("photo") if isinstance(r.get("photo"), str) and r["photo"].startswith("https://") else None
+        try:
+            s = _slug(r.get("linkedinUrl") or "").lower()
+        except ValueError:
+            s = None
+        s = s if s in por_slug else str(r.get("publicIdentifier") or "").lower()
+        if foto and s in por_slug:
+            out[por_slug[s]] = foto
+    return {"modo": "live (apify)", "fotos": out, "nota": f"{len(out)} photo(s) for {len(por_slug)} profile(s). Nothing stored."}
+
+
 def _apify_posts(url):
     rows = _apify(os.environ.get("APIFY_LINKEDIN_ACTOR") or APIFY_POSTS, {"targetUrls": [url], "maxPosts": MAX_POSTS})
     posts = []
