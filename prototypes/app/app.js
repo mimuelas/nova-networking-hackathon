@@ -879,6 +879,7 @@
       <section class="view first">
         <h1 class="title first-h">¡Tenemos tus primeros pasos hacia tu siguiente ${esc(x)}!</h1>
         <div class="stack first-stack" id="stack"></div>
+        <p class="first-count num" id="firstCount" aria-live="polite"></p>
         <div class="first-act">
           <div class="actions first-btns" id="acts"></div>
           <button class="linkish first-more" type="button" data-go="#/inicio/${esc(pid)}">Saltar por ahora</button>
@@ -887,8 +888,10 @@
     renderFirst(pid, cards);
   }
   function renderFirst(pid, cards) {
-    const i = state.firstAt[pid] || 0, stack = $("#stack"), acts = $("#acts");
+    const i = state.firstAt[pid] || 0, stack = $("#stack"), acts = $("#acts"), count = $("#firstCount");
     if (!stack) return;
+    // «4 de 5» sits under the deck, not inside the card, so the card keeps its height for the person
+    count.textContent = i < cards.length ? `${i + 1} de ${cards.length}` : "";
     // passed every one: ask why (a few quick reasons and a free line), so the next ones fit better
     if (i >= cards.length && !(state.firstActed || {})[pid]) return askWhy(pid, cards.length);
     if (i >= cards.length) {
@@ -902,12 +905,12 @@
     const { deck, card, j } = cards[i];
     const act = actionFor(pid, deck, card, true);
     const behind = cards.slice(i + 1, i + 3).map((c, k) => k === 0
-      ? `<div class="card behind b1 peek" aria-hidden="true" inert>${cardHtml(pid, c.deck, c.card, i + 1, cards.length)}<i class="peek-veil"></i></div>`
+      ? `<div class="card behind b1 peek" aria-hidden="true" inert>${cardHtml(pid, c.deck, c.card, i + 1, 0)}<i class="peek-veil"></i></div>`
       : `<div class="card behind b${k + 1}" aria-hidden="true"></div>`).reverse().join("");
     stack.innerHTML = `${behind}<article class="card in" id="card">
         <span class="stamp yes" aria-hidden="true">${esc(act.kind === "event" ? "Asistir" : act.kind === "cafe" ? "Café" : act.kind === "ask" ? "Pedir" : "Mensaje")}</span>
         <span class="stamp no" aria-hidden="true">Pasar</span>
-        ${cardHtml(pid, deck, card, i, cards.length)}</article>`;
+        ${cardHtml(pid, deck, card, i, 0)}</article>`;
     acts.className = "actions first-btns";
     acts.innerHTML = `<button class="key" type="button" id="pass">${lu("x", 18, 2)} Pasar</button>` +
       `<button class="key primary" type="button" id="primary">${esc(act.label)}</button>`;
@@ -951,7 +954,7 @@
     stack.appendChild(m);
     let max = 0;
     rest.forEach(({ deck, card }, k) => {
-      m.innerHTML = cardHtml(pid, deck, card, k, rest.length);
+      m.innerHTML = cardHtml(pid, deck, card, k, 0);
       max = Math.max(max, m.offsetHeight);
     });
     m.remove();
@@ -1254,7 +1257,7 @@
 
   function cardHtml(pid, deck, card, i, n) {
     const isPrep = pid.startsWith("J-") || pid.startsWith("T-");
-    const counter = `<span class="label num">${i + 1} de ${n}</span>`;
+    const counter = n ? `<span class="label num">${i + 1} de ${n}</span>` : "";
     if (deck === "eventos") {
       const e = card.evento;
       const d = new Date(e.inicio);
@@ -1280,7 +1283,7 @@
     const visible = facts.slice(0, 3);
     const middle = middleHtml(deck, card, isPrep);
     return `
-      <div class="card-top end">${counter}</div>
+      ${counter ? `<div class="card-top end">${counter}</div>` : ""}
       <div class="who">${face(p.id, p.nombre, "avatar face")}<div class="who-t"><h2 class="title">${esc(p.nombre)}</h2><p class="meta">${esc(meta)}</p></div></div>
       ${middle}
       <p class="why-row"><span class="why">${esc(card.por_que || card.titular)}</span></p>

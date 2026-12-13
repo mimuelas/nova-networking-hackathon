@@ -690,7 +690,8 @@ button.search-box.other { width: 100%; text-align: left; cursor: pointer; font-s
 /* the card sits in the middle, between the heading and the actions */
 /* headline and card travel together, centred above the action: the headline sits right over the card */
 .first .first-h { margin-top: auto; }
-.first .first-stack { flex: none; margin: 0 0 auto; padding: var(--sp-6) 0 var(--sp-5); }
+.first .first-stack { flex: none; margin: 0; padding: var(--sp-6) 0 var(--sp-5); }
+.first-count { margin: 0 0 auto; text-align: center; font-size: var(--fs-xs); color: var(--grey); min-height: 1.4em; }
 .first-stack .card.in { animation-delay: 0.15s; }
 /* the deck: room under the top card for the two behind it to peek out */
 .first .first-stack { padding-bottom: calc(var(--sp-5) + 24px); }
