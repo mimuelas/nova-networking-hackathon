@@ -6,7 +6,7 @@
 
 | Archivo | Para qué |
 |---|---|
-| `pitch.html` | La presentación que se proyecta. Lleva dentro la fuente, el logo y el QR, así que funciona sin internet, salvo la foto de Alex (ver «Pendiente»). |
+| `pitch.html` | La presentación que se proyecta. Es un solo archivo con todo dentro (fuente, logo, QR y foto de Alex): no carga nada de internet ni de otras carpetas, así que se puede copiar suelto a cualquier ordenador y abrir con doble clic. |
 | `pitch.pdf` | Las 5 diapositivas en PDF, sin la portada, con la última versión de cada una, para la entrega en BuilderBase y como respaldo. |
 | `pitch.src.html`, `build.py` | El código fuente y el script que genera los dos archivos de arriba: `python -I docs/pitch/alex/build.py`. Hace falta Chrome. |
 | `archivo-latin.woff2` | Archivo, la única tipografía de la marca (licencia OFL, de Google Fonts). |
@@ -56,7 +56,7 @@ Cada pulsación de → hace aparecer lo siguiente.
 |---|---|---|---|
 | 1 | Alex Aguirre es fundador | LinkedIn de Alex leído el 12/12 (`analisis/sala/linkedin/perfiles.json`: «Fundador de THEOVERCODE · Presidente de UCM AI») y su ficha web (`analisis/sala/web/84e428d3-….json`: THEOVERCODE.AI, fundador desde agosto de 2025) | Dato público |
 | 1 | Alex busca un cofundador | Lo dijo Angels el 13/12 a las 12:38 («busca un co founder más bien»); sustituye al CTO del deck de Miguel. Falta saber qué perfil de cofundador: en las diapositivas va como **técnico**, por coherencia con la prueba medida. | Dicho por el equipo; perfil pendiente de confirmar |
-| 1 | Foto de Alex | La misma que usa la app (`prototypes/app/fotos.js`, clave `T-ALEX`): su foto de perfil, enlazada desde el servidor de imágenes, no copiada al repo | Foto del propio Alex |
+| 1 | Foto de Alex | La misma que usa la app (`prototypes/app/fotos.js`, clave `T-ALEX`): su foto de perfil, bajada del servidor de imágenes el 13/12 a las 13:46, reducida a 400 px (`alex.png`) e incrustada en `pitch.html` al generar | Foto del propio Alex |
 | Portada | «Meaningful connections in seconds» | Subtítulo elegido por Angels (13/12, 12:48) | Lema |
 | 1 | 100 de 200 valoran su red con un 1 o un 2 sobre 5, y nadie le da un 5 | `respuestas.csv`, columna `p14_satisfaccion_red`: 1 → 12, 2 → 88, 3 → 87, 4 → 13 y 5 → 0. Contado hoy. | Kit, respuestas simuladas |
 | 1 | 99 de 200 hicieron 2 o menos conexiones útiles en 3 meses | `respuestas.csv`, columna `p03_conexiones_nuevas_3m`: 0 → 13, 1 → 39 y 2 → 47. Contado hoy. | Kit, respuestas simuladas |
@@ -85,7 +85,6 @@ Cada pulsación de → hace aparecer lo siguiente.
 ## Pendiente
 
 - Confirmar qué perfil de cofundador busca Alex (técnico, de negocio, etc.) y repetir la prueba en producción con esa frase.
-- La foto de Alex (diapositiva 1) se carga de internet: sin conexión sale un círculo gris vacío. Para que funcione sin red hay que guardar la imagen en esta carpeta e incrustarla al generar, como la fuente.
 - Probarlo en la tele de la sala con el mando que haya.
 
 ## Otra cifra del kit, por si hace falta
