@@ -17,6 +17,7 @@
   --alu-1: #e6e5e0; --alu-2: #f1f0ec; --alu-3: #faf9f6; --surface: #fff;
   --line: #d3d2cc; --ink: #111110; --ink-2: #3b3b38; --grey: #63625d;
   --orange: #ff5a1f; --orange-wash: #fff3ec;
+  --r-card: 32px; --r-box: 24px; --rule: 2px solid var(--ink);
   --ease: cubic-bezier(.2, .7, .2, 1);
   --font: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
@@ -70,8 +71,8 @@ b, strong { font-weight: 700; color: var(--ink); }
 .cover:not(.cur) * { animation: none !important; }
 
 /* 1 · problem */
-.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px; margin-top: 80px; margin-bottom: 32px; }
-.st { padding-top: 28px; border-top: 2px solid var(--ink); }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 64px; margin-top: 80px; margin-bottom: 32px; }
+.st { padding-top: 28px; border-top: var(--rule); }
 .st .num { font-size: 120px; font-weight: 800; font-stretch: 80%; letter-spacing: -.04em; line-height: .9; }
 .st .num small { font-size: 48px; font-weight: 600; color: var(--grey); letter-spacing: -.02em; }
 .st p { margin-top: 16px; font-size: 30px; line-height: 1.3; color: var(--ink-2); }
@@ -80,7 +81,7 @@ b, strong { font-weight: 700; color: var(--ink); }
 .problem .hero-row .hero { margin-top: 0; font-size: 128px; white-space: normal; line-height: .92; }
 .problem .face { width: 150px; height: 150px; flex: none; border-radius: 50%; object-fit: cover; background: var(--alu-1); }
 .problem .lead { margin-top: 48px; font-size: 46px; }
-.problem .qr-big { background: var(--surface); border-radius: 32px; padding: 28px; }
+.problem .qr-big { background: var(--surface); border-radius: var(--r-card); padding: 28px; }
 .problem .qr-big { text-align: center; padding-top: 20px; padding-bottom: 30px; }
 .problem .qr-big svg { width: 320px; height: 320px; display: block; margin: 0 auto; }
 .problem .qr-big span { display: block; margin-top: 2px; font-size: 26px; font-weight: 400; line-height: 1.2; color: var(--grey); }
@@ -90,38 +91,26 @@ b, strong { font-weight: 700; color: var(--ink); }
 .stat .num small { font-size: 96px; font-weight: 600; color: var(--grey); letter-spacing: -.02em; }
 .stat .txt { font-size: 44px; line-height: 1.25; max-width: 900px; color: var(--ink-2); }
 
-/* 2 · users */
-.users h1 { font-size: 120px; margin-top: 80px; }
-.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 80px; }
-.card { background: var(--surface); border-radius: 40px; padding: 56px 60px; box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 30px 60px -30px rgba(17,17,16,.18); }
-.tag { display: inline-flex; align-items: center; gap: 14px; font-size: 28px; font-weight: 500; color: var(--ink-2); }
-.tag i { width: 16px; height: 16px; border-radius: 50%; background: var(--ink); }
-.tag.pay i { background: var(--orange); }
-.card h2 { margin-top: 24px; font-size: 64px; font-weight: 800; font-stretch: 90%; letter-spacing: -.03em; line-height: 1.02; }
-.card p { margin-top: 24px; font-size: 34px; line-height: 1.35; color: var(--ink-2); }
-.card .fig { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--line); font-size: 30px; line-height: 1.35; color: var(--ink-2); }
-.card .fig b { font-size: 44px; font-stretch: 85%; letter-spacing: -.02em; }
-
 /* 2 · technical solution: built (solid) and next (dashed orange) */
 .atop { display: flex; align-items: baseline; justify-content: space-between; margin-top: 40px; }
 .arch h1 { font-size: 84px; }
 .arch .legend { display: flex; gap: 40px; font-size: 26px; color: var(--grey); }
 .arch .legend span { display: inline-flex; align-items: center; gap: 12px; }
-.arch .legend i { width: 34px; height: 20px; border-radius: 6px; background: var(--surface); box-shadow: 0 0 0 2px var(--ink); }
-.arch .legend i.nx { background: var(--orange-wash); box-shadow: none; border: 2px dashed var(--orange); }
+.arch .legend i { width: 34px; height: 20px; border-radius: 6px; background: var(--surface); }
+.arch .legend i.nx { background: var(--orange-wash); border: 2px dashed var(--orange); }
 .agrid { margin-top: 28px; display: grid; grid-template-columns: 380px 56px 1fr 56px 400px; align-items: stretch; }
 .acol { display: flex; flex-direction: column; }
 .acol h3 { font-size: 22px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--grey); margin-bottom: 12px; }
 .acol .stack { display: grid; gap: 12px; align-content: start; }
-.box { background: var(--surface); border-radius: 22px; padding: 14px 22px 16px; box-shadow: 0 0 0 2px var(--ink); }
+.box { background: var(--surface); border-radius: var(--r-box); padding: 14px 22px 16px; }
 .box b { display: block; font-size: 29px; letter-spacing: -.01em; line-height: 1.15; }
 .box span { display: block; margin-top: 4px; font-size: 22px; line-height: 1.3; color: var(--ink-2); }
 .box .nxt { color: var(--orange); font-weight: 600; }
-.box.core { background: var(--ink); box-shadow: none; }
+.box.core { background: var(--ink); }
 .box.core b { color: var(--alu-3); }
 .box.core span { color: #c9c8c2; }
 .box.core b .k { display: inline; color: var(--orange); font-size: inherit; margin: 0; }
-.box.nx { background: var(--orange-wash); box-shadow: none; border: 2px dashed var(--orange); }
+.box.nx { background: var(--orange-wash); border: 2px dashed var(--orange); }
 .aarrow { display: grid; place-items: center; font-size: 44px; color: var(--grey); }
 .abase { margin-top: 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 
@@ -156,7 +145,7 @@ b, strong { font-weight: 700; color: var(--ink); }
 .product .story { padding-top: 8px; }
 .ask { display: flex; gap: 24px; align-items: flex-start; position: relative; z-index: 2; }
 .who { flex: none; width: 88px; height: 88px; border-radius: 50%; background: var(--ink); color: var(--alu-3); display: grid; place-items: center; font-size: 34px; font-weight: 700; }
-.bubble { background: var(--surface); border-radius: 8px 40px 40px 40px; padding: 32px 40px; font-size: 42px; line-height: 1.3; max-width: 1080px; box-shadow: 0 30px 60px -36px rgba(17,17,16,.25); min-height: 1.3em; }
+.bubble { background: var(--surface); border-radius: 8px var(--r-card) var(--r-card) var(--r-card); padding: 32px 40px; font-size: 42px; line-height: 1.3; max-width: 1080px; min-height: 1.3em; }
 .bubble .caret { display: inline-block; width: 3px; height: 1em; margin-left: 4px; vertical-align: -.12em; background: var(--ink); animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 .who-line { margin-top: 14px; font-size: 26px; color: var(--grey); }
@@ -176,12 +165,12 @@ b, strong { font-weight: 700; color: var(--ink); }
 .phone .app-top .wordmark { font-size: 34px; }
 .phone .live { font-size: 20px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
 .phone .live i { width: 12px; height: 12px; border-radius: 50%; background: var(--orange); animation: pulse 1.6s var(--ease) infinite; }
-.phone .qr-card { align-self: stretch; background: var(--surface); border-radius: 36px; padding: 22px 16px 26px; text-align: center; box-shadow: 0 30px 50px -36px rgba(17,17,16,.3); }
+.phone .qr-card { align-self: stretch; background: var(--surface); border-radius: var(--r-card); padding: 22px 16px 26px; text-align: center; }
 .phone .qr-card svg { width: 280px; height: 280px; display: block; margin: 0 auto; }
 .phone .qr-card b { display: block; margin-top: 8px; font-size: 32px; }
 .phone .qr-card span { display: block; margin-top: 4px; font-size: 18px; color: var(--grey); }
 
-.qr { align-self: center; background: var(--surface); border-radius: 40px; padding: 40px; text-align: center; box-shadow: 0 40px 80px -40px rgba(17,17,16,.3); }
+.qr { align-self: center; background: var(--surface); border-radius: var(--r-card); padding: 40px; text-align: center; }
 .qr svg { width: 340px; height: 340px; display: block; margin: 0 auto; }
 .qr b { display: block; margin-top: 24px; font-size: 38px; }
 .qr span { display: block; margin-top: 6px; font-size: 24px; color: var(--grey); }
@@ -190,7 +179,7 @@ b, strong { font-weight: 700; color: var(--ink); }
 /* 4 · business */
 .biz h1 { font-size: 96px; margin-top: 72px; max-width: 1640px; }
 .tiers { margin-top: 96px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 64px; }
-.tier { padding-top: 28px; border-top: 2px solid var(--ink); }
+.tier { padding-top: 28px; border-top: var(--rule); }
 .tier span { font-size: 28px; color: var(--grey); }
 .tier h2 { margin-top: 16px; font-size: 64px; font-weight: 800; font-stretch: 90%; letter-spacing: -.03em; line-height: 1; }
 .tier p { margin-top: 18px; font-size: 32px; line-height: 1.35; color: var(--ink-2); }
@@ -201,9 +190,10 @@ b, strong { font-weight: 700; color: var(--ink); }
 /* 5 · next and close */
 .next h1 { font-size: 96px; margin-top: 56px; }
 .ngrid { margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-.nstep { background: var(--surface); border-radius: 28px; padding: 30px 34px; box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 30px 60px -36px rgba(17,17,16,.2); }
-.nstep .tag { font-size: 22px; }
-.nstep h2 { margin-top: 14px; font-size: 40px; font-weight: 800; font-stretch: 92%; letter-spacing: -.02em; line-height: 1.05; }
+.ngrid { column-gap: 64px; row-gap: 56px; }
+.nstep { padding-top: 24px; border-top: var(--rule); }
+.nstep span { font-size: 28px; color: var(--grey); }
+.nstep h2 { margin-top: 12px; font-size: 40px; font-weight: 800; font-stretch: 92%; letter-spacing: -.02em; line-height: 1.05; }
 .nstep p { margin-top: 12px; font-size: 26px; line-height: 1.35; color: var(--ink-2); }
 .close {
   position: absolute; inset: 0; z-index: 5; background: var(--ink); color: var(--alu-3);
@@ -217,7 +207,7 @@ b, strong { font-weight: 700; color: var(--ink); }
 .close h1 { margin-top: 72px; font-size: 128px; }
 .close h1 span { color: #9c9b95; }
 .close .team { margin-top: 72px; font-size: 32px; font-weight: 500; color: #c9c8c2; }
-.close .qr { box-shadow: none; padding: 60px 40px 52px; }
+.close .qr { padding: 60px 40px 52px; }
 .close .qr b { color: var(--ink); }
 
 .print-only { display: none; }
@@ -360,12 +350,12 @@ b, strong { font-weight: 700; color: var(--ink); }
   <div class="head"><div class="brand"><svg class="mark" viewBox="0 0 220 140" aria-hidden="true"><circle class="ring l" cx="72.5" cy="70" r="60"/><circle class="ring r" cx="147.5" cy="70" r="60"/><circle class="spark" cx="110" cy="70" r="14.5"/></svg><span class="wordmark">ReiNet</span></div><span class="pager">5 / 5 · Next</span></div>
   <h1>Next: from demo to product.</h1>
   <div class="ngrid">
-    <div class="nstep" data-s="1"><span class="tag pay"><i></i>1</span><h2>An agent for every person</h2><p>Claim your profile, say what you want now and approve what your agent answers for you.</p></div>
-    <div class="nstep" data-s="1"><span class="tag pay"><i></i>2</span><h2>Real people, not simulations</h2><p>The people you ask answer through their own agent, replacing today's simulated representatives.</p></div>
-    <div class="nstep" data-s="1"><span class="tag pay"><i></i>3</span><h2>Verified identity and consent</h2><p>Prove who you are before claiming a profile. Outsiders' data only with consent, and a delete button.</p></div>
-    <div class="nstep" data-s="2"><span class="tag"><i></i>4</span><h2>Live sources at scale</h2><p>Nova live search and outreach, and LinkedIn and web reading on paid plans, cached.</p></div>
-    <div class="nstep" data-s="2"><span class="tag"><i></i>5</span><h2>Always on</h2><p>A scheduled watcher that writes to you, in your chatbot or by email, only when something new fits.</p></div>
-    <div class="nstep" data-s="2"><span class="tag"><i></i>6</span><h2>Payments and a quality loop</h2><p>Pay in the app when the other person says yes, and agents that learn from every yes and no.</p></div>
+    <div class="nstep" data-s="1"><span>1</span><h2>An agent for every person</h2><p>Claim your profile, say what you want now and approve what your agent answers for you.</p></div>
+    <div class="nstep" data-s="1"><span>2</span><h2>Real people, not simulations</h2><p>The people you ask answer through their own agent, replacing today's simulated representatives.</p></div>
+    <div class="nstep" data-s="1"><span>3</span><h2>Verified identity and consent</h2><p>Prove who you are before claiming a profile. Outsiders' data only with consent, and a delete button.</p></div>
+    <div class="nstep" data-s="2"><span>4</span><h2>Live sources at scale</h2><p>Nova live search and outreach, and LinkedIn and web reading on paid plans, cached.</p></div>
+    <div class="nstep" data-s="2"><span>5</span><h2>Always on</h2><p>A scheduled watcher that writes to you, in your chatbot or by email, only when something new fits.</p></div>
+    <div class="nstep" data-s="2"><span>6</span><h2>Payments and a quality loop</h2><p>Pay in the app when the other person says yes, and agents that learn from every yes and no.</p></div>
   </div>
   <p class="note print-only">Alex Aguirre · Miguel Muelas Tenorio · Angels Gutierrez · reinet-working.vercel.app/app</p>
   <div class="close" id="close">
