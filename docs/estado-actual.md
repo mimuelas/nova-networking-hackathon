@@ -1,6 +1,6 @@
 # Estado actual
 
-Actualizado el 13/12/2026 a las 14:20.
+Actualizado el 13/12/2026 a las 14:25.
 
 ## Dónde estamos
 
@@ -114,6 +114,7 @@ Actualizado el 13/12/2026 a las 14:20.
 - 13/12, 14:05: **diapositiva de negocio del pitch (`docs/pitch/alex/`) con el modelo que acordó el equipo**, pedido por Angels a partir de sus notas y del dossier del jurado: «Free to start. You pay only when the other person says yes.»; tres tarjetas (todos gratis con 5 matches al día, y un match es un doble sí; fundadores y freelancers pagan por match extra o más límite; recruiters, plan mensual), y debajo «unos 2 céntimos por leer a una persona» y el por qué ahora. Sin precios: no están decididos. Fuera del deck lo que el dossier pide no decir: «30 agents asked in parallel» pasa a «30 profiles checked» y «agents can now talk to agents» desaparece; la métrica de la diapositiva 5 pasa a conexiones útiles preguntando a los dos. Guion y fuentes en `FUENTES.md`. Pendiente: que el equipo confirme que «match» es el doble sí y los precios.
 - 13/12, 14:15: la diapositiva de negocio del pitch (`docs/pitch/alex/`), más minimalista (pedido por Angels): sin tarjetas, puntos de color ni sombras; tres columnas con una línea arriba (Everyone · Free · 5 matches a day; Founders and freelancers · Per extra match; Recruiters · Monthly plan) y el coste por persona y el por qué ahora en una nota gris abajo. Publicada también como página privada de Claude: https://claude.ai/artifact/DEYYo7E5fQQoXrMxZFhmFk.
 - 13/12, 14:20: la nota gris de la diapositiva de negocio del pitch (`docs/pitch/alex/`) pierde «About 2 cents to read a person, measured» (pedido por Angels); queda solo el por qué ahora. El coste sigue en el guion, para decirlo si preguntan (`FUENTES.md`). HTML y PDF regenerados.
+- 13/12, 14:25: la diapositiva de negocio del pitch se queda sin nota gris (pedido por Angels): fuera también «Why now: 91 of 200…». Pasa de 3 pasos a 2 (título y las tres columnas). Lo que se dice está en `FUENTES.md`. HTML y PDF regenerados.
 
 ## Pendiente
 
