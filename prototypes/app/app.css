@@ -776,6 +776,15 @@ textarea.field.why-text { margin-top: var(--sp-3); min-height: 0; height: 84px; 
   pointer-events: none; /* the empty sides of the row let taps through to the content under it */
 }
 .navrow > * { pointer-events: auto; }
+/* when the menu floats over content: a soft band behind it, blurred and veiled in the screen colour, fading in from the top.
+   It reaches the bottom edge and spills past the sides (the phone clips it); over an empty screen it is invisible. */
+.navrow::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  left: -120px; right: -120px; top: -36px; bottom: calc(-16px - env(safe-area-inset-bottom) - 2px);
+  background: linear-gradient(180deg, rgba(241, 240, 236, 0), rgba(241, 240, 236, 0.72) 60%);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 55%); mask-image: linear-gradient(180deg, transparent, #000 55%);
+}
 .tabbar {
   display: flex; gap: var(--sp-0_5);
   padding: var(--sp-1_5); border-radius: var(--r-pill);
