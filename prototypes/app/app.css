@@ -634,8 +634,9 @@ textarea.field { min-height: 150px; margin-top: var(--sp-3_5); }
 .onb .aim-pills { margin-top: var(--sp-3_5); margin-bottom: var(--sp-1_5); }
 .onb .picks { margin-top: auto; padding-top: var(--sp-6); margin-bottom: var(--sp-1_5); }
 .onb .aim-pills ~ .onb-act, .onb .picks ~ .onb-act { margin-top: 0; }
-/* "Cuéntanos qué buscas" carries the aim chips under the text box; Seguir still waits at the bottom */
-.onb .tell-box ~ .onb-act { margin-top: auto; }
+/* "Cuéntanos qué buscas": title on top; the text box, the aim chips and Seguir sit together at the bottom */
+.onb .tell-box { margin-top: auto; }
+.onb .tell-box ~ .onb-act { margin-top: 0; }
 .onb .aim-k { margin: var(--sp-5) 0 0; }
 .onb .aim-k + .aim-pills { margin-top: var(--sp-2_5); }
 
