@@ -16,15 +16,50 @@ window.ReiNetVivo = (() => {
     if (feed.quien.foto && !F[id]) F[id] = feed.quien.foto;
     Object.values(feed.barajas).forEach((l) => l.forEach((c) => { const p = c.persona; if (p && p.foto && !F[p.id]) F[p.id] = p.foto; }));
     if (!keep) return;
+    store(feed);
+    faces(feed);
+  }
+  function store(feed) {
     try {
-      const all = JSON.parse(localStorage.getItem(FEEDS)) || {};
+      const all = JSON.parse(localStorage.getItem(FEEDS)) || {}, id = feed.quien.id;
       delete all[id]; all[id] = feed;
       const ks = Object.keys(all);
       while (ks.length > 3) delete all[ks.shift()];
       localStorage.setItem(FEEDS, JSON.stringify(all));
     } catch { /* storage full or blocked: the feed lives until reload and comes back from the server */ }
   }
-  try { Object.values(JSON.parse(localStorage.getItem(FEEDS)) || {}).forEach((f) => install(f, false)); } catch { /* nothing kept */ }
+  // People from outside the room come from the search engine, which gives no photos: one read (up to 8 profiles, and
+  // the server keeps them) fills in the faces of the deck. Rows already on screen with initials get theirs in place.
+  function faces(feed) {
+    const F = (window.REINET_FOTOS = window.REINET_FOTOS || {}), sin = [];
+    Object.entries(feed.barajas || {}).forEach(([deck, l]) => l.forEach((c, i) => {
+      const p = c.persona, url = p && !p.foto && !F[p.id] && p.social && p.social.linkedin && p.social.linkedin.url;
+      if (url && sin.length < 8) sin.push({ deck, i, p, url });
+    }));
+    if (!sin.length) return;
+    tool("fotos_perfil", { urls: sin.map((x) => x.url) }).then((f) => {
+      let got = 0;
+      sin.forEach(({ deck, i, p, url }) => {
+        const src = (f.fotos || {})[url];
+        if (!src) return;
+        p.foto = F[p.id] = src; got++;
+        document.querySelectorAll(`.row[data-deck="${deck}"][data-i="${i}"]`).forEach((row) => {
+          const av = row.querySelector(".avatar:not(.has-photo)"), b = row.querySelector("b");
+          if (!av || !b || b.textContent !== p.nombre) return;
+          const img = new Image();
+          img.referrerPolicy = "no-referrer"; img.alt = "";
+          img.onload = () => { av.textContent = ""; av.classList.add("has-photo"); av.appendChild(img); };
+          img.src = src;
+        });
+      });
+      if (got && window.REINET.feeds[feed.quien.id] === feed) store(feed);
+    }).catch(() => {});
+  }
+  try {
+    const kept = Object.values(JSON.parse(localStorage.getItem(FEEDS)) || {});
+    kept.forEach((f) => install(f, false));
+    setTimeout(() => kept.forEach(faces), 1500); // once the session is back: the feeds kept before this fix have no faces
+  } catch { /* nothing kept */ }
   // Opening the app on another browser: the account remembers who you are (V-… or S-…); the server kept your feed.
   async function restore(s) {
     if (!s || !/^(V|S)-/.test(s.pid || "") || window.REINET.feeds[s.pid]) return;
