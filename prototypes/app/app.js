@@ -340,7 +340,6 @@
     const mine = acct.pid && feedOf(acct.pid) && feedOf(acct.pid).quien ? feedOf(acct.pid) : null;
     mount(`
       <section class="view start">
-        <button class="lang-key" type="button" id="langKey" aria-haspopup="dialog" aria-label="${window.ReiNetI18n.lang === "en" ? "Language: English" : "Idioma: español"}" data-no-i18n>${lu("globe", 20)}<span>${window.ReiNetI18n.lang.toUpperCase()}</span></button>
         <div class="start-c">
         ${MARK}
         <span class="wordmark">ReiNet</span>
@@ -366,7 +365,10 @@
           </div>
         </div>` : ""}
         <!-- signed in: who you are is the search field's value; erase it with backspace to look someone else up -->
-        <p class="foot note">De Google solo leemos tu nombre, tu correo y tu foto, y los guardamos en tu cuenta de ReiNet. <a class="linkish" href="../privacidad/">Privacidad</a></p>
+        <div class="start-foot">
+          <button class="lang-key" type="button" id="langKey" aria-haspopup="dialog" aria-label="${window.ReiNetI18n.lang === "en" ? "Language: English" : "Idioma: español"}" data-no-i18n>${lu("globe", 20)}</button>
+          <p class="foot note">De Google solo leemos tu nombre, tu correo y tu foto, y los guardamos en tu cuenta de ReiNet. <a class="linkish" href="../privacidad/">Privacidad</a></p>
+        </div>
       </section>`, "start");
     typewriter($("#tw"));
     $("#langKey").addEventListener("click", langSheet);
