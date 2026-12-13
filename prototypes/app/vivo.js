@@ -134,8 +134,9 @@ window.ReiNetVivo = (() => {
   function card(c, i, only) {
     const { esc } = H, d = about(c);
     const pic = c.foto
-      ? `<span class="vivo-av has-photo" data-ini="${esc(ini(c.nombre))}"><img src="${esc(c.foto)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('has-photo');this.parentNode.textContent=this.parentNode.dataset.ini"></span>`
-      : `<span class="vivo-av">${esc(ini(c.nombre))}</span>`;
+      ? `<span class="vivo-av has-photo loading" data-ini="${esc(ini(c.nombre))}"><img src="${esc(c.foto)}" alt="" loading="lazy" referrerpolicy="no-referrer" onload="this.parentNode.classList.remove('loading')" onerror="this.parentNode.classList.remove('has-photo','loading');this.parentNode.textContent=this.parentNode.dataset.ini"></span>`
+      // no photo yet but a LinkedIn: choose() asks for it, so the circle spins until it lands (or shows the initials)
+      : `<span class="vivo-av${c.url ? " loading" : ""}">${esc(ini(c.nombre))}</span>`;
     return `<label class="vivo-card">
         <input class="sr" type="radio" name="vivoWho" value="${i}"${only ? " checked" : ""}>
         ${pic}
@@ -196,18 +197,21 @@ window.ReiNetVivo = (() => {
           <button class="key quiet ghost block" type="button" id="vivoNotMe">${list.length ? "¿No sales o no estás seguro?" : "¿No sales?"}</button></div>`;
     // the search engine gives no photos: the cards show initials and one read fills in the faces a few seconds later
     const sinFoto = list.map((c, i) => [c, i]).filter(([c]) => !c.foto && c.url);
+    const avOf = (i) => box.querySelector(`input[value="${i}"]`)?.parentNode.querySelector(".vivo-av");
+    const done = (av) => av && av.classList.remove("loading");
     if (sinFoto.length) tool("fotos_perfil", { urls: sinFoto.map(([c]) => c.url) }).then((f) => {
       if (!here()) return;
       sinFoto.forEach(([c, i]) => {
-        const src = (f.fotos || {})[c.url], av = box.querySelector(`input[value="${i}"]`)?.parentNode.querySelector(".vivo-av");
-        if (!src || !av) return;
+        const src = (f.fotos || {})[c.url], av = avOf(i);
+        if (!src || !av) return done(av);
         c.foto = src;
         const img = new Image();
         img.referrerPolicy = "no-referrer"; img.alt = "";
-        img.onload = () => { av.textContent = ""; av.classList.add("has-photo"); av.appendChild(img); };
+        img.onload = () => { av.textContent = ""; av.classList.add("has-photo"); av.appendChild(img); done(av); };
+        img.onerror = () => done(av);
         img.src = src;
       });
-    }).catch(() => {});
+    }).catch(() => sinFoto.forEach(([, i]) => done(avOf(i))));
     const next = $("#vivoSeguir", box), picked = () => $("input[name=vivoWho]:checked", box);
     $$("input[name=vivoWho]", box).forEach((x) => x.addEventListener("change", () => { next.disabled = !picked(); }));
     if (next) next.addEventListener("click", () => {
