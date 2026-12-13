@@ -589,7 +589,8 @@
     const q = feedOf(pid).quien || {};
     return { nombre: q.nombre, titular: q.titular, rol: q.rol || q.cargo, empresa: q.empresa, sector: q.sector || q.area, seniority: q.seniority, ciudad: q.ciudad, temas: (q.temas || []).slice(0, 8) };
   }
-  async function readIntent(pid, textos) {
+  // apply = false: Claude's reading is kept but the tiles, aim and ways you chose stay as they are
+  async function readIntent(pid, textos, apply = true) {
     const o = onb(pid), t = await DB.token();
     const r = await fetch("/api/intencion", { method: "POST", headers: { "Content-Type": "application/json", ...(t ? { Authorization: `Bearer ${t}` } : {}) },
       body: JSON.stringify({ perfil: profileFor(pid), textos, lang: window.ReiNetI18n.lang, ...(o.intencion ? { previo: o.intencion } : {}) }), signal: AbortSignal.timeout(60000) });
@@ -597,6 +598,7 @@
     if (!r.ok || !d.intencion) throw new Error(d.error || `El servidor contestó ${r.status}`);
     o.intencion = { ...d.intencion, ms: d.ms };
     // what Claude understood pre-fills the questions that follow, so none of them starts from zero
+    if (!apply) { sync(); return o.intencion; }
     if (o.intencion.busca.length) { o.buscas = o.intencion.busca.slice(); o.busca = o.buscas[0]; }
     if (o.intencion.roles.length && !o.aspiraMano) o.aspira = o.intencion.roles[0];
     if (o.intencion.como.length) o.como = o.intencion.como.slice();
@@ -672,10 +674,11 @@
   // keepPicks: the tiles, aim and ways they chose stay as they are (Claude's reading only adds who to look for)
   function refine(pid, textos, keepPicks) {
     if (reading[pid]) return reading[pid];
-    const o = onb(pid), keep = { buscas: o.buscas, busca: o.busca, aspira: o.aspira, como: o.como };
+    const o = onb(pid);
     const home = () => { if (location.hash.startsWith(`#/inicio/${pid}`)) viewHome(pid); };
-    reading[pid] = readIntent(pid, textos).then((it) => {
-      if (keepPicks) { Object.assign(o, keep); if (!it.busca.length) it.busca = (o.buscas || []).filter((k) => GOAL_OBJ[k] !== undefined); sync(); }
+    reading[pid] = readIntent(pid, textos, !keepPicks).then((it) => {
+      // it may arrive in the middle of onboarding (the search starts at step 1): every step still shows
+      if (keepPicks) { it.falta = STEPS.slice(); if (!it.busca.length) it.busca = (o.buscas || []).filter((k) => GOAL_OBJ[k] !== undefined); sync(); }
       delete reading[pid];
       const p = findPeople(pid); home(); return p;
     }).catch(() => {}).finally(() => { delete reading[pid]; home(); });
@@ -774,7 +777,11 @@
         // tiles only: on to the next step; "Otro" goes to Claude in the background, the tiles stay as you left them
         if (!written()) {
           delete o.intencion; o.textos = []; o.buscas = picked; syncGoals();
-          sync(); return go(nextStep(pid));
+          sync();
+          // a goal that asks for people (clients, a job, investors): Claude reads the tiles and the agent searches now,
+          // while steps 2-4 are answered, so the people are ready when the first-steps deck opens
+          if (wantsPeople(o) && !reading[pid]) { readOnce[pid] = true; refine(pid, tilesText(pid), true); }
+          return go(nextStep(pid));
         }
         // your words: Claude reads them and this same screen shows what it understood
         thinking(next, "Claude está leyendo lo que has escrito…");
@@ -952,25 +959,69 @@
 
   // The first screen: five first steps, stacked like a deck (the best deck first, then the others).
   // Right (swipe or the main button) does the step, left passes; each card slides out to its side.
+  // The people your agent found for your goal (findPeople) come first, with their photo; the engine's decks fill the rest.
+  // When you asked for people (clients, a job, investors), events only come in if there is nobody else to show.
   const FIRST_N = 5;
-  function firstCards(pid) {
+  const goalCards = (pid) => (onb(pid).gente || []).filter((g) => !g.estado).slice(0, FIRST_N)
+    .map((g, j) => ({ deck: "gente", card: Object.assign(g, { id: g.url }), j }));
+  const wantsPeople = (o) => (o.buscas || [o.busca]).some((k) => ["clientes", "trabajo", "inversor"].includes(k)) && (o.como || [])[0] !== "eventos";
+  // one kind per deck, never people and events mixed: people (yours first), or events when that is what fits
+  // (you like events most and asked for no people) or all there is
+  function engineCards(pid, n, events) {
     const B = feedOf(pid).barajas, pick = pickFirst(pid);
-    if (!pick) return [];
+    if (!pick || n <= 0) return [];
+    const decks = [pick.deck].concat(Object.keys(B).filter((k) => k !== pick.deck)).filter((d) => (d === "eventos") === events);
     const out = [];
-    for (const d of [pick.deck].concat(Object.keys(B).filter((k) => k !== pick.deck)))
-      for (let j = 0; j < (B[d] || []).length && out.length < FIRST_N; j++) out.push({ deck: d, card: B[d][j], j });
+    for (const d of decks)
+      for (let j = 0; j < (B[d] || []).length && out.length < n; j++) out.push({ deck: d, card: B[d][j], j });
     return out;
+  }
+  function firstCards(pid) {
+    const g = goalCards(pid), pick = pickFirst(pid);
+    const events = !g.length && !!pick && pick.deck === "eventos" && !wantsPeople(onb(pid));
+    const out = events ? engineCards(pid, FIRST_N, true) : g.concat(engineCards(pid, FIRST_N - g.length, false));
+    return out.length ? out : engineCards(pid, FIRST_N, true);
   }
   function viewFirst(pid) {
     const f = feedOf(pid);
     if (!f) return redirect("#/entrar");
-    const o = onb(pid), cards = firstCards(pid);
-    if (!cards.length) return redirect(`#/feed/${pid}`);
+    const o = onb(pid), F = (state.firstCards ||= {}), pending = reading[pid] || searching[pid];
+    // the agent is still looking (Claude's reading, then the search and the first faces): the deck waits for all of it,
+    // up to 20 s, on a loading screen (cards being dealt), so it opens complete instead of filling in later
+    if (!F[pid] && pending && !(state.firstWaited ||= {})[pid]) {
+      state.firstWaited[pid] = true;
+      const who = (o.intencion || {}).a_quien;
+      const lines = ["Claude está leyendo lo que buscas", who ? `Tu agente busca ${who}` : "Tu agente busca gente para tu objetivo", "Poniendo cara a cada uno"];
+      mount(`
+        <section class="view first fit">
+          <h1 class="title first-h">Preparando tus primeros pasos</h1>
+          <div class="stack first-stack deal" aria-hidden="true">
+            <div class="card ghost g3"></div><div class="card ghost g2"></div>
+            <div class="card ghost g1"><i class="gh-av"></i><i class="gh-l w70"></i><i class="gh-l w45"></i><i class="gh-l w90"></i><i class="gh-l w60"></i></div>
+          </div>
+          <p class="first-count deal-line" id="dealLine" role="status"><i class="vivo-spin"></i><span>${esc(lines[0])}…</span></p>
+          <div class="first-act"><button class="key quiet first-more" type="button" data-go="#/inicio/${esc(pid)}">Saltar por ahora</button></div>
+        </section>`, "done");
+      let k = 0;
+      const tick = setInterval(() => {
+        const el = $("#dealLine span");
+        if (!el) return clearInterval(tick);
+        k = Math.min(k + 1, lines.length - 1);
+        el.textContent = `${lines[k]}…`;
+      }, 3500);
+      Promise.race([Promise.resolve(pending), new Promise((ok) => setTimeout(ok, 20000))])
+        .then(() => { clearInterval(tick); if (location.hash === `#/primero/${pid}`) viewFirst(pid); });
+      return;
+    }
+    // the deck is built once per visit to the app, so coming back from «Ver ficha» keeps your place in it
+    const cards = (F[pid] ||= firstCards(pid));
+    if (!cards.length) return redirect(`#/inicio/${pid}`);
     const x = (GOALS.find((g) => g[0] === o.busca) || GOALS[3])[3];
     state.firstAt = state.firstAt || {};
     mount(`
       <section class="view first fit">
         <h1 class="title first-h">¡Tenemos tus primeros pasos hacia tu siguiente ${esc(x)}!</h1>
+        <p class="first-kind">${cards[0].deck === "eventos" ? `${lu("calendar", 14)} Eventos a los que ir` : `${lu("users", 14)} Personas para conocer`}</p>
         <div class="stack first-stack" id="stack"></div>
         <p class="first-count num" id="firstCount" aria-live="polite"></p>
         <div class="first-act">
@@ -1000,14 +1051,14 @@
       return;
     }
     const { deck, card, j } = cards[i];
-    const act = actionFor(pid, deck, card, true);
+    const act = deck === "gente" ? { kind: "match", label: "Match" } : actionFor(pid, deck, card, true);
     const behind = cards.slice(i + 1, i + 3).map((c, k) => k === 0
       ? `<div class="card behind b1 peek${arrive}" aria-hidden="true" inert>${cardHtml(pid, c.deck, c.card, i + 1, 0)}<i class="peek-veil"></i></div>`
       : `<div class="card behind b${k + 1}${arrive}" aria-hidden="true"></div>`).reverse().join("");
     stack.innerHTML = `${behind}<article class="card${promoted ? "" : " in"}" id="card">
-        <span class="stamp yes" aria-hidden="true">${esc(act.kind === "event" ? "Asistir" : act.kind === "cafe" ? "Café" : act.kind === "ask" ? "Pedir" : "Mensaje")}</span>
+        <span class="stamp yes" aria-hidden="true">${esc(act.kind === "event" ? "Asistir" : act.kind === "cafe" ? "Café" : act.kind === "ask" ? "Pedir" : act.kind === "match" ? "Match" : "Mensaje")}</span>
         <span class="stamp no" aria-hidden="true">Pasar</span>
-        <button class="save-key" type="button" id="saveCard" aria-pressed="${isSaved(pid, deck, card)}" aria-label="Guardar para más tarde" title="Guardar para más tarde">${lu("bookmark", 20)}</button>
+        ${deck === "gente" ? "" : `<button class="save-key" type="button" id="saveCard" aria-pressed="${isSaved(pid, deck, card)}" aria-label="Guardar para más tarde" title="Guardar para más tarde">${lu("bookmark", 20)}</button>`}
         ${cardHtml(pid, deck, card, i, 0)}</article>`;
     acts.className = "actions first-btns";
     acts.innerHTML = `<button class="key" type="button" id="pass">${lu("x", 18, 2)} Pasar</button>` +
@@ -1039,14 +1090,29 @@
       state.idx[key] = Math.max(state.idx[key] || 0, j + 1);
       state.firstAt[pid] = i + 1;
       if (dir === "right") (state.firstActed ||= {})[pid] = true;
+      // a person from your agent's search: passed here is passed in Inicio too (a match is marked by the match itself)
+      if (deck === "gente" && !card.estado) { card.estado = "pasado"; sync(); }
       // swap only once the card has left and the one behind has fully come forward
       setTimeout(() => { if (app.contains(el)) renderFirst(pid, cards, true); }, FIRST_OUT + 30);
     };
-    const doPrimary = () => runAction(pid, deck, card, act, () => next("right"));
+    // Match sends the double-yes request, as Inicio's «Gente para tu objetivo» does
+    let asking = false;
+    const doMatch = async () => {
+      if (asking) return;
+      asking = true; $("#primary").disabled = true; vibrate(10);
+      const r = await window.ReiNetMatch.ask({ pid, ref: card.url, nombre: card.nombre, url: card.url, motivo: card.motivo });
+      asking = false;
+      if (!app.contains(el)) return;
+      if (!r || !r.ok) { $("#primary").disabled = false; el.style.transform = ""; return toast("No se pudo enviar", (r && r.error) || "Prueba otra vez", "alert-triangle"); }
+      card.estado = "match"; sync();
+      toast("Match enviado", `Si ${first(card.nombre)} dice que sí, tenéis doble sí y os ponemos en contacto`, "check");
+      next("right");
+    };
+    const doPrimary = () => (deck === "gente" ? doMatch() : runAction(pid, deck, card, act, () => next("right")));
     $("#pass").addEventListener("click", () => next("left"));
     $("#primary").addEventListener("click", doPrimary);
     // save for later: the card stays (you can still pass or take the step); it waits in Inicio › Guardados
-    $("#saveCard").addEventListener("click", (e) => {
+    if ($("#saveCard")) $("#saveCard").addEventListener("click", (e) => {
       const on = toggleSaved(pid, deck, card);
       e.currentTarget.setAttribute("aria-pressed", String(on)); vibrate(6);
       if (on) toast("Guardado para más tarde", "Lo tienes en Inicio, en Guardados", "bookmark");
@@ -1255,7 +1321,7 @@
     if (!isCompany && o.intencion && !(o.gente || []).length) findPeople(pid);
     if (!isCompany && !o.intencion) { const t = tilesText(pid); if (t.length) { readOnce[pid] = true; refine(pid, t, true); } }
     loader(isCompany ? "Estamos preparando tu búsqueda" : "Conectándote con tu gente", steps,
-      isCompany ? `#/feed/${pid}/${Object.keys(f.barajas)[0]}` : o.intencion || reading[pid] ? `#/inicio/${pid}` : `#/primero/${pid}`, isCompany ? 2000 : 1300);
+      isCompany ? `#/feed/${pid}/${Object.keys(f.barajas)[0]}` : `#/primero/${pid}`, isCompany ? 2000 : 1300);
   }
 
   // ---------- 04 · feed ----------
@@ -1323,6 +1389,15 @@
   function cardHtml(pid, deck, card, i, n) {
     const isPrep = pid.startsWith("J-") || pid.startsWith("T-");
     const counter = n ? `<span class="label num">${i + 1} de ${n}</span>` : "";
+    if (deck === "gente") {
+      // someone your agent found outside (public profile): photo, headline, why them, and their LinkedIn
+      if (card.foto) FOTOS["F-" + card.url] = card.foto;
+      return `
+        <div class="who">${face("F-" + card.url, card.nombre, "avatar face")}<div class="who-t"><h2 class="title">${esc(card.nombre)}</h2><p class="meta">${esc(card.titular)}</p></div></div>
+        <p class="why-row"><span class="why">${esc(card.motivo)}</span></p>
+        <div class="facts">${factHtml({ v: "Lo ha encontrado tu agente para tu objetivo", s: "Perfil público" })}</div>
+        <a class="more" href="${esc(card.url)}" target="_blank" rel="noopener">Ver su LinkedIn ${lu("chevron-right", 16)}</a>`;
+    }
     if (deck === "eventos") {
       const e = card.evento;
       const d = new Date(e.inicio);

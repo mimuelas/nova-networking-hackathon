@@ -719,6 +719,22 @@ button.search-box.other { width: 100%; text-align: left; cursor: pointer; font-s
 .first-stack .card:not(.first-done) { display: flex; flex-direction: column; }
 .first-stack .card:not(.first-done) > .more { margin-top: auto; padding-top: var(--sp-3); }
 .first-stack .card.measure { position: absolute; left: 0; right: 0; top: 0; visibility: hidden; animation: none; }
+/* what the deck holds (people or events, never both), as a small pill under the headline */
+.first-kind { display: flex; align-items: center; justify-content: center; gap: 6px; width: max-content; margin: var(--sp-2) auto 0; padding: 4px 12px; border-radius: 999px; background: var(--alu-0); font-size: var(--fs-xs); font-weight: 600; color: var(--ink); }
+/* loading the first steps: three blank cards; the top one is dealt again and again while its lines shimmer */
+.first-stack.deal { position: relative; min-height: 340px; }
+.first-stack .card.ghost { position: absolute; left: 0; right: 0; top: var(--sp-6); height: 300px; display: flex; flex-direction: column; gap: 12px; padding: var(--sp-5); }
+.first-stack .card.ghost.g2 { transform: translateY(14px) scale(0.95); opacity: 0.7; }
+.first-stack .card.ghost.g3 { transform: translateY(28px) scale(0.9); opacity: 0.45; }
+.first-stack .card.ghost.g1 { animation: deal 1.8s var(--ease) infinite; }
+.gh-av { width: 56px; height: 56px; border-radius: 50%; margin-bottom: 8px; }
+.gh-l { height: 12px; border-radius: 6px; }
+.gh-l.w70 { width: 70%; } .gh-l.w45 { width: 45%; } .gh-l.w90 { width: 90%; } .gh-l.w60 { width: 60%; }
+.gh-av, .gh-l { background: linear-gradient(90deg, var(--alu-0) 25%, #fff 50%, var(--alu-0) 75%); background-size: 200% 100%; animation: shimmer 1.2s linear infinite; }
+.deal-line { display: flex; align-items: center; justify-content: center; gap: var(--sp-2); font-size: var(--fs-sm); color: var(--ink); }
+@keyframes deal { 0% { transform: translateX(110%) rotate(8deg); opacity: 0; } 25%, 75% { transform: none; opacity: 1; } 100% { transform: translateX(-110%) rotate(-8deg); opacity: 0; } }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .first-stack .card.ghost.g1, .gh-av, .gh-l { animation: none; } }
 .first-act { display: flex; flex-direction: column; align-items: stretch; gap: var(--sp-1); margin: 0 calc(-1 * var(--pad)); }
 /* «Saltar por ahora» / «Ahora no»: a ghost key under the two buttons, full width like «Ahora no» under «Seguir»;
    as the last key of the screen it ends --pad from the bottom, like every bottom bar */

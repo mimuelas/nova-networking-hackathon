@@ -780,5 +780,14 @@ window.REINET_EN = {
 "Guardados": "Saved",
 "Conectar {0}": "Connect {0}",
 "Para conectarlo, entra con tu cuenta de Google: así queda unido a ti en cualquier dispositivo.": "To connect it, sign in with your Google account: that way it stays tied to you on any device.",
-"Gente para tu siguiente {0}": "People for your next {0}"
+"Gente para tu siguiente {0}": "People for your next {0}",
+"Lo ha encontrado tu agente para tu objetivo": "Your agent found them for your goal",
+"gente para tu objetivo": "people for your goal",
+"Preparando tus primeros pasos": "Getting your first steps ready",
+"Claude está leyendo lo que buscas…": "Claude is reading what you are looking for…",
+"Tu agente busca {0}…": "Your agent is looking for {0}…",
+"Tu agente busca gente para tu objetivo…": "Your agent is looking for people for your goal…",
+"Poniendo cara a cada uno…": "Putting a face to each one…",
+"Eventos a los que ir": "Events to go to",
+"Personas para conocer": "People to meet"
 };
