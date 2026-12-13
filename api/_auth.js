@@ -13,7 +13,7 @@ export async function caller(req) {
     const r = await fetch(url.replace(/\/$/, "") + "/auth/v1/user", {
       headers: { Authorization: auth, apikey: anon }, signal: AbortSignal.timeout(8000),
     });
-    if (r.ok) { const u = await r.json(); return { ok: true, user: { id: u.id, email: u.email || "" }, auth }; }
+    if (r.ok) { const u = await r.json(); return { ok: true, user: { id: u.id, email: u.email || "", anonymous: !!u.is_anonymous }, auth }; }
   } catch { /* Supabase unreachable: treated as not signed in */ }
   return { ok: open, user: null, auth: "" };
 }

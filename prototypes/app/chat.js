@@ -500,6 +500,8 @@ window.ReiNetChat = (() => {
     const wrap = document.createElement("div");
     wrap.className = "set-real";
     host.prepend(wrap);
+    // Tools are tied to a real account: entering by name makes an anonymous one that lives only in this browser.
+    const LOGIN_NOTE = "Para enlazarlo, entra con tu cuenta de Google: así queda unido a ti en cualquier dispositivo.";
     const draw = async () => {
       const g = gmail();
       wrap.innerHTML = `
@@ -518,9 +520,10 @@ window.ReiNetChat = (() => {
         if (!wrap.isConnected) return;
         tg.disabled = !s.available;
         tg.classList.toggle("on", !!s.linked);
-        tg.innerHTML = !s.available ? "Pronto" : s.linked ? `${CHECK} Enlazado` : "Enlazar";
-        sub.textContent = s.linked ? `Enlazado${s.username ? ` como @${s.username}` : ""}. Escribe al bot cuando quieras.` : "Habla con tu agente desde Telegram";
+        tg.innerHTML = !s.available ? "Pronto" : s.linked ? `${CHECK} Enlazado` : s.needs_login ? "Entrar con Google" : "Enlazar";
+        sub.textContent = s.linked ? `Enlazado${s.username ? ` como @${s.username}` : ""}. Escribe al bot cuando quieras.` : s.needs_login ? LOGIN_NOTE : "Habla con tu agente desde Telegram";
         tg.onclick = async () => {
+          if (s.needs_login && !s.linked) return H.redirect("#/salir");
           if (s.linked) { await api("/api/telegram-link", null, "DELETE"); return status(); }
           const r = await api("/api/telegram-link", { pid, perfil: perfilOf(pid) });
           const j = await r.json().catch(() => ({}));
@@ -557,8 +560,10 @@ window.ReiNetChat = (() => {
         if (!wrap.isConnected) return;
         ai.disabled = !s.available;
         ai.classList.toggle("on", !!s.connected);
-        ai.innerHTML = !s.available ? "Pronto" : s.connected ? `${CHECK} Conectado` : "Conectar";
+        ai.innerHTML = !s.available ? "Pronto" : s.connected ? `${CHECK} Conectado` : s.needs_login ? "Entrar con Google" : "Conectar";
+        if (s.needs_login && !s.connected) aiSub.textContent = LOGIN_NOTE;
         ai.onclick = async () => {
+          if (s.needs_login && !s.connected) return H.redirect("#/salir");
           const r = await api("/api/mcp-link", { pid, perfil: perfilOf(pid) });
           const j = await r.json().catch(() => ({}));
           if (!r.ok || !j.url) return H.toast("No se pudo conectar", j.error || "Inténtalo de nuevo");

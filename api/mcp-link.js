@@ -2,6 +2,7 @@
 //   GET    /api/mcp-link                   -> { available, connected, url? }
 //   POST   /api/mcp-link { pid, perfil }   -> { url }   creates the key the first time, refreshes who they are after
 //   DELETE /api/mcp-link                   -> { connected: false }   the old address stops working
+// Only with a real account (Google): an anonymous one lives in one browser, so the address would be lost with it.
 // The key lives in agent_state (server only): key "mcp" = { token, pid, perfil }. api/mcp.js checks it.
 import { randomBytes } from "node:crypto";
 import { caller } from "./_auth.js";
@@ -15,11 +16,12 @@ export default async function handler(req, res) {
   try {
     if (req.method === "GET") {
       const m = available ? await getState(who.user.id, "mcp") : null;
-      return res.status(200).json({ available, connected: !!(m && m.token), ...(m && m.token ? { url: address(m.token) } : {}) });
+      return res.status(200).json({ available, connected: !!(m && m.token), needs_login: !!(who.user && who.user.anonymous), ...(m && m.token ? { url: address(m.token) } : {}) });
     }
     if (!available) return res.status(401).json({ error: "Sign in first" });
     if (req.method === "DELETE") { await dropState(who.user.id, "mcp"); return res.status(200).json({ available, connected: false }); }
     if (req.method === "POST") {
+      if (who.user.anonymous) return res.status(403).json({ needs_login: true, error: "Entra con Google para conectar tu IA: así queda unida a ti en cualquier dispositivo." });
       let b = req.body;
       if (typeof b === "string") { try { b = JSON.parse(b); } catch { b = {}; } }
       const old = await getState(who.user.id, "mcp");
