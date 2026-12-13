@@ -147,14 +147,16 @@ window.ReiNetVivo = (() => {
 
   async function choose(kit, name, hint) {
     H = kit;
-    const { $, $$, esc, lu, mount } = H, mine = ++run;
+    const { $, $$, esc, lu, mount } = H, mine = ++run, at = location.hash;
+    // left with the back button while it searched: the answer must not land on the screen they went to
+    const here = () => mine === run && location.hash === at;
     const finish = finding(name);
     let r, err;
     try { r = await tool("buscar_persona", { nombre: name, ...(hint ? { pista: hint } : {}) }); }
     catch (e) { err = e; }
-    if (mine !== run) return;
+    if (!here()) return;
     await finish();
-    if (mine !== run) return;
+    if (!here()) return;
     const back = `<div class="top flush"><button class="back" type="button" data-go="#/entrar" aria-label="Volver">${lu("chevron-left", 22)}</button></div>`;
     // the search could not run: a centred note in the product's terms, try again or give a hint to find you
     if (err) {
@@ -274,8 +276,8 @@ window.ReiNetVivo = (() => {
     H.bindProfile(b.pid);
     if (/^V-/.test(b.pid)) expand(b.pid);
     await load.done();
-    // replace, so going back from the next step does not land on the loader again
-    if (mine === run) H.redirect(`#/herramientas/${encodeURIComponent(b.pid)}`);
+    // replace, so going back from the next step does not land on the loader again (not if they left during the fade)
+    if (alive()) H.redirect(`#/herramientas/${encodeURIComponent(b.pid)}`);
   }
 
   // Second read, in the background (approved by Miguel on 13/12): the server opens the best pages that name the person

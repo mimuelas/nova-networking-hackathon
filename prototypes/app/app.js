@@ -642,7 +642,8 @@
     const written = () => box.value.trim().length >= 8;
     const art = () => setArt(o.aspira.trim() ? ["user", "route", "aim"] : ["user", "route"], o.aspira.trim() ? `Gente que ya llegó a ${o.aspira.trim()}` : "Gente que ya hizo ese camino");
     const upd = () => {
-      if (!it) { next.disabled = false; return; } // a chip is always picked: «Crecer en mi rol actual» by default
+      // a chip is always picked («Crecer en mi rol actual» by default), so Seguir only waits for words too short to read
+      if (!it) { next.disabled = !!box.value.trim() && !written(); return; }
       next.disabled = !written();
       next.textContent = pick || changed() ? "Seguir" : "Así es, seguir";
     };
@@ -660,6 +661,7 @@
         it[b.dataset.k].splice(+b.dataset.i, 1);
         if (b.dataset.k === "busca") { o.buscas = it.busca.slice(); o.busca = o.buscas[0] || ""; if (!it.busca.length && !it.falta.includes("busca")) it.falta.push("busca"); }
         if (b.dataset.k === "roles" && !it.roles.length && !it.falta.includes("aspira")) it.falta.push("aspira");
+        if (b.dataset.k === "roles" && !o.aspiraMano && !it.roles.includes(o.aspira)) o.aspira = it.roles[0] || "";
         vibrate(6); sync(); viewTell(pid);
       }));
       $$("#opts .chip").forEach((b) => b.addEventListener("click", () => {
@@ -683,9 +685,10 @@
       if (!pick && !changed()) return go(nextStep(pid));
       // you rewrote your words and/or answered Claude's question: it reads again and you move on
       thinking(next, "Claude está afinando tu perfil…");
+      const before = { intencion: o.intencion, textos: o.textos, aspira: o.aspira, buscas: o.buscas, busca: o.busca, como: o.como };
       if (changed()) { delete o.intencion; o.textos = [{ pregunta: "Qué haces y qué buscas", respuesta: text }]; }
       try { await readIntent(pid, pick ? said(o, it.pregunta.texto, pick) : o.textos); }
-      catch (e) { toast("No hemos podido afinarlo", e.message, "alert-triangle"); }
+      catch (e) { Object.assign(o, before); sync(); toast("No hemos podido afinarlo", `${e.message}. Seguimos con lo que ya habíamos entendido.`, "alert-triangle"); }
       if (app.contains(next)) go(nextStep(pid));
     });
   }
@@ -1314,6 +1317,7 @@
       if (state.firstAt && typeof firstCards === "function") {
         const at = firstCards(pid).findIndex((x) => x.card === card);
         if (at >= 0 && (state.firstAt[pid] || 0) === at) state.firstAt[pid] = at + 1;
+        if (at >= 0) (state.firstActed ||= {})[pid] = true;
       }
       back();
     }));
