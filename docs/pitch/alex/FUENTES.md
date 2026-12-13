@@ -23,7 +23,7 @@
 
 Cada pulsación de → hace aparecer lo siguiente.
 
-**Portada** (antes de empezar): logo animado, «ReiNet» y «Meaningful connections in seconds», con el equipo abajo. Se queda en pantalla mientras os presentan. No sale en el PDF, para que la entrega siga teniendo 5 diapositivas. La tecla **0** vuelve a ella.
+**Portada** (antes de empezar): logo animado (más pequeño), «Reinventing Network», que se cierra en «ReiNet», y «Meaningful connections in seconds», con el equipo abajo. Se queda en pantalla mientras os presentan. No sale en el PDF, para que la entrega siga teniendo 5 diapositivas. La tecla **0** vuelve a ella.
 
 **1 · Problem** (0:00)
 - Paso 0, «Alex needs a co-founder.»: *"This is Alex. Alex needs a co-founder."*
