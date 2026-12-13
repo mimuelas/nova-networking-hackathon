@@ -408,12 +408,12 @@ def _pagina(url, nombre, scrape=None):
     texto = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", texto)  # links keep their text
     texto = re.sub(r"[#*_>`|]+", " ", texto)
     palabras = _palabras(nombre)
-    apellido = palabras[-1] if palabras else ""
+    claves = {palabras[0], palabras[-1]} if palabras else set()  # bios name them by first name after the first line
     frases, vistas = [], set()
     for f in re.split(r"(?<=[.!?])\s+|\n+", texto):
         f = re.sub(r"\s+", " ", f).strip()
         n = _norm(f)
-        if 40 <= len(f) <= 320 and apellido and apellido in n and n not in vistas:
+        if 40 <= len(f) <= 320 and claves & set(re.split(r"[^a-z0-9]+", n)) and n not in vistas:
             vistas.add(n)
             frases.append(f)
         if len(frases) == 2:
