@@ -204,7 +204,17 @@ b, strong { font-weight: 700; color: var(--ink); }
 .tier .pay b { color: var(--ink); }
 
 /* 5 · next and close */
-.next h1 { font-size: 96px; margin-top: 56px; }
+.lanes { margin-top: 56px; display: grid; grid-template-columns: 200px repeat(3, 1fr); column-gap: 56px; }
+.lanes .ph { padding-top: 20px; border-top: var(--rule); }
+.lanes .ph span { font-size: 26px; color: var(--grey); }
+.lanes .ph h2 { margin-top: 8px; font-size: 42px; font-weight: 800; font-stretch: 92%; letter-spacing: -.02em; line-height: 1.05; }
+.lanes .lane { padding-top: 32px; font-size: 24px; font-weight: 600; line-height: 1.25; color: var(--grey); }
+.lanes ul { margin: 0; padding: 32px 0 0; list-style: none; display: grid; gap: 14px; align-content: start; }
+.lanes li { position: relative; padding-left: 26px; font-size: 27px; line-height: 1.3; color: var(--ink-2); }
+.lanes li::before { content: ""; position: absolute; left: 0; top: .5em; width: 10px; height: 10px; border-radius: 50%; background: var(--orange); }
+.lanes .biz { margin-top: 32px; border-top: 1px solid rgba(17,17,16,.12); }
+.lanes ul.biz li::before { background: var(--ink); }
+.next h1 { font-size: 88px; margin-top: 48px; }
 .ngrid { margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
 .ngrid { column-gap: 64px; row-gap: 56px; }
 .nstep { padding-top: 24px; border-top: var(--rule); }
@@ -383,10 +393,19 @@ b, strong { font-weight: 700; color: var(--ink); }
 <section class="slide next" data-steps="4">
   <div class="head"><div class="brand"><svg class="mark" viewBox="0 0 220 140" aria-hidden="true"><circle class="ring l" cx="72.5" cy="70" r="60"/><circle class="ring r" cx="147.5" cy="70" r="60"/><circle class="spark" cx="110" cy="70" r="14.5"/></svg><span class="wordmark">ReiNet</span></div><span class="pager">5 / 5 · Next</span></div>
   <h1>Next: from demo to a real product.</h1>
-  <div class="ngrid road">
-    <div class="nstep" data-s="1"><span>Next month</span><h2>Pilot with this community</h2><ul><li>Real people claim their agent and correct what it knows</li><li>Verified identity, consent and a delete button (GDPR)</li><li>Count useful connections, asking both people</li></ul></div>
-    <div class="nstep" data-s="1"><span>Months 2 to 3</span><h2>A sharper product</h2><ul><li>Calendar, Notion and WhatsApp connected</li><li>Always-on watcher: alerts only when something new fits</li><li>More live sources, cached to cut the cost per search</li></ul></div>
-    <div class="nstep" data-s="2"><span>Months 4 to 6</span><h2>Launch</h2><ul><li>Turn on the daily match limit and in-app payments</li><li>Events and communities as the way in, starting with Nova</li><li>Beyond Madrid, one community at a time</li></ul></div>
+  <div class="lanes">
+    <i></i>
+    <div class="ph"><span>Next month</span><h2>Pilot with this community</h2></div>
+    <div class="ph"><span>Months 2 to 3</span><h2>A sharper product</h2></div>
+    <div class="ph"><span>Months 4 to 6</span><h2>Launch</h2></div>
+    <b class="lane" data-s="1">Product<br>and tech</b>
+    <ul data-s="1"><li>Real people claim their agent and correct what it knows</li><li>Verified identity, consent and a delete button (GDPR)</li></ul>
+    <ul data-s="1"><li>Calendar, Notion and WhatsApp connected</li><li>Always-on watcher: alerts only when something new fits</li><li>Cached live sources to cut the cost per search</li></ul>
+    <ul data-s="1"><li>Daily match limit and in-app payments</li><li>Ready for more than one community at a time</li></ul>
+    <b class="lane biz" data-s="2">Business<br>and marketing</b>
+    <ul class="biz" data-s="2"><li>Launch at this hackathon, with this room</li><li>Count useful connections, asking both people</li></ul>
+    <ul class="biz" data-s="2"><li>First recruiters on the monthly plan</li><li>Ask pilot users what they would pay</li></ul>
+    <ul class="biz" data-s="2"><li>Events and communities as the way in, starting with Nova</li><li>Beyond Madrid, one community at a time</li></ul>
   </div>
   <p class="note print-only">Alex Aguirre · Miguel Muelas Tenorio · Angels Gutierrez · reinet-working.vercel.app/app</p>
   <div class="close" id="close">

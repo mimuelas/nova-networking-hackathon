@@ -1,6 +1,6 @@
 # Estado actual
 
-Actualizado el 13/12/2026 a las 15:08.
+Actualizado el 13/12/2026 a las 15:25.
 
 ## Dónde estamos
 
@@ -129,6 +129,7 @@ Actualizado el 13/12/2026 a las 15:08.
 - 13/12, 15:15: **pitch de `docs/pitch/alex/` con una sola regla visual** (pedido por Angels, que veía unas diapositivas con línea y otras con tarjeta blanca): las listas de puntos llevan una línea negra arriba y nada más (cifras de la 1, precios de la 4 y ahora también los seis pasos de la 5, que eran tarjetas con sombra y puntos de color; el número va en gris como la etiqueta de los precios); los objetos son tarjetas blancas planas, con el mismo radio y sin sombra ni contorno (los QR de la 1, del móvil y del cierre, el mensaje de Alex y las cajas de la arquitectura de la 2, que pierden el contorno negro). Solo el móvil conserva su sombra. Fuera el CSS de la antigua diapositiva de usuarios. HTML y PDF regenerados.
 - 13/12, 15:20: diapositiva 3 · Product del pitch (`docs/pitch/alex/`), pedido por Angels: el badge «Live demo» ya no solo aparece; entra como una pastilla naranja suave que crece desde el punto (salta con rebote, el punto se enciende y el texto se despliega) y el punto sigue latiendo. Sigue en el mismo clic (paso 3).
 - 13/12, 15:08: formato del deck confirmado en BuilderBase (Hand in › Pitch deck): PDF de 5 diapositivas como máximo, en el orden problema, usuario, producto, negocio, siguientes pasos; reemplazable hasta las 15:30. Anotado en `docs/informe.md` §0. Se sube `docs/pitch/alex/pitch.pdf` (5 páginas).
+- 13/12, 15:25: diapositiva 5 · Next del pitch (`docs/pitch/alex/`), pedido por Angels: los siguientes pasos se separan en dos filas, producto y técnica (puntos naranjas) y negocio y marketing (puntos negros), con las mismas tres etapas en columnas. Cada fila sale en un clic. Guion de `FUENTES.md` al día.
 
 ## Pendiente
 
