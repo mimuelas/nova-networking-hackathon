@@ -140,7 +140,8 @@ window.ReiNetMatch = (() => {
       const { error } = a && sb ? await sb.from("accounts").update({ contact }).eq("id", a.id) : { error: true };
       if (error) { save.disabled = false; return k.toast("No se ha guardado", "Prueba otra vez en un momento.", "alert-triangle"); }
       a.contact = contact;
-      k.toast("Canal guardado", `${NAME[canal]} · solo tras un doble sí`, "check");
+      // in onboarding the loader comes next, so no toast on top of it; from Configuración it confirms the change
+      if (!after) k.toast("Canal guardado", `${NAME[canal]} · solo tras un doble sí`, "check");
       next();
     });
     const skip = $("#skipContact"); if (skip) skip.addEventListener("click", next);
