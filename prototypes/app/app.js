@@ -507,7 +507,8 @@
       // a verification card, not a CV: the five most telling facts, in this order
       .sort((x, y) => SUM_ORDER.indexOf(x[0]) - SUM_ORDER.indexOf(y[0])).slice(0, 5);
     const missingCv = !isPrepId(pid) && pid !== "EMPRESA" && (imp.experiencias || 0) < 3;
-    const srcLine = (imp.en_vivo ? "Leído ahora de tu perfil público" : isPrepId(pid) ? "Perfil público y lo que conectaste" : "Datos del reto (simulado) y lo que conectaste");
+    // a live read needs no source line (asked by Angels); simulated people keep theirs so it never passes as real
+    const srcLine = imp.en_vivo ? "" : isPrepId(pid) ? "Perfil público y lo que conectaste" : "Datos del reto (simulado) y lo que conectaste";
     mount(`
       <section class="view onb">
         ${onbTop(`#/herramientas/${esc(pid)}`, 0)}
@@ -524,7 +525,7 @@
                  <button class="key sm" type="button" id="cv">${o.cv ? CHECK + " Listo" : "Subir CV"}</button>
                </div>`
             : ""}
-          <p class="sum-src">${esc(srcLine)}</p>
+          ${srcLine ? `<p class="sum-src">${esc(srcLine)}</p>` : ""}
         </div>
         <div class="actions one onb-act">
           <button class="key primary block" type="button" data-go="#/cuentanos/${esc(pid)}">${missingCv && !o.cv ? "Seguir sin CV" : "Seguir"}</button>
