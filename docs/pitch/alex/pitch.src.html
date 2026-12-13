@@ -250,7 +250,9 @@ b, strong { font-weight: 700; color: var(--ink); }
   .slide { position: relative; width: 1920px; height: 1080px; opacity: 1; visibility: visible; break-after: page; page-break-after: always; transition: none; }
   .slide:last-child { break-after: auto; page-break-after: auto; }
   [data-s] { opacity: 1; transform: none; transition: none; }
-  .reveal, .close, .live, .caret { display: none !important; }
+  .reveal, .live, .caret { display: none !important; }
+  .slide.next { height: 2160px; background-size: 100% 1080px; background-repeat: no-repeat; }
+  .close { inset: 1080px 0 auto 0; height: 1080px; opacity: 1; visibility: visible; transition: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .cover * { animation: none !important; }
   .cover .wordmark .go { display: none; }
   .print-only { display: block; }
