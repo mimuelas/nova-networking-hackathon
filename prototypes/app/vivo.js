@@ -36,6 +36,8 @@ window.ReiNetVivo = (() => {
   // a company or a city tells namesakes apart; a LinkedIn link goes straight to the profile
   const HINT = `<form class="vivo-hint" id="vivoHint"><label class="sr" for="vivoPista">Tu empresa, tu ciudad o tu enlace de LinkedIn</label>
     <input class="vivo-q" id="vivoPista" type="text" autocomplete="off" placeholder="Tu empresa, tu ciudad o tu enlace de LinkedIn"><button class="key primary block" type="submit">Buscar de nuevo</button></form>`;
+  // under «Reintentar» the search is the second way out, so it goes ghost and «Reintentar» stays the one orange key
+  const HINT_GHOST = HINT.replace("key primary block", "key quiet ghost block");
 
   // Someone who has just picked their name gets an anonymous account a moment later: wait for its token (up to 8 s)
   // instead of calling without one, which the server refuses.
@@ -170,7 +172,7 @@ window.ReiNetVivo = (() => {
           <p class="label">${esc(err.message)}</p>
           <button class="key primary block" type="button" id="vivoRetry">Reintentar</button>
         </div>
-        <div class="vivo-foot" id="vivoPick">${HINT}</div>
+        <div class="vivo-foot" id="vivoPick">${HINT_GHOST}</div>
       </section>`, "connect");
       const box = $("#vivoPick", $("#app .vivo"));
       $("#vivoRetry").addEventListener("click", () => choose(kit, name, hint));
