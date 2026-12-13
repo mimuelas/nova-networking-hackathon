@@ -158,13 +158,11 @@ b, strong { font-weight: 700; color: var(--ink); }
 
 /* 4 · business */
 .biz h1 { font-size: 96px; margin-top: 72px; max-width: 1640px; }
-.tiers { margin-top: 64px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
-.tiers .card { padding: 44px 48px 48px; }
-.tiers .card h2 { margin-top: 20px; font-size: 54px; }
-.tiers .card p { margin-top: 18px; font-size: 30px; }
-.biz .foot { margin-top: 48px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
-.biz .foot p { font-size: 30px; line-height: 1.35; color: var(--ink-2); padding-top: 22px; border-top: 2px solid var(--ink); }
-.biz .foot b { color: var(--ink); }
+.tiers { margin-top: 96px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 64px; }
+.tier { padding-top: 28px; border-top: 2px solid var(--ink); }
+.tier span { font-size: 28px; color: var(--grey); }
+.tier h2 { margin-top: 16px; font-size: 64px; font-weight: 800; font-stretch: 90%; letter-spacing: -.03em; line-height: 1; }
+.tier p { margin-top: 18px; font-size: 32px; line-height: 1.35; color: var(--ink-2); }
 
 /* 5 · next and close */
 .next h1 { font-size: 120px; margin-top: 88px; }
@@ -286,26 +284,11 @@ b, strong { font-weight: 700; color: var(--ink); }
   <div class="head"><div class="brand">{{MARK}}<span class="wordmark">ReiNet</span></div><span class="pager">4 / 5 · Business</span></div>
   <h1>Free to start. You pay only when the other person says yes.</h1>
   <div class="tiers" data-s="1">
-    <div class="card">
-      <span class="tag"><i></i>Everyone · free</span>
-      <h2>5 matches a day</h2>
-      <p>A match is a double yes: both people said yes. Asking and saying no are always free.</p>
-    </div>
-    <div class="card">
-      <span class="tag pay"><i></i>Founders and freelancers</span>
-      <h2>Per extra match</h2>
-      <p>Or a higher daily limit. The limit brings you back every day, and daily use soon outgrows it.</p>
-    </div>
-    <div class="card">
-      <span class="tag pay"><i></i>Recruiters</span>
-      <h2>Monthly plan</h2>
-      <p>Candidates who want to talk now, and other recruiters to work with.</p>
-    </div>
+    <div class="tier"><span>Everyone</span><h2>Free</h2><p>5 matches a day. A match is a double yes.</p></div>
+    <div class="tier"><span>Founders and freelancers</span><h2>Per extra match</h2><p>Or a higher daily limit.</p></div>
+    <div class="tier"><span>Recruiters</span><h2>Monthly plan</h2><p>Candidates, and recruiters to work with.</p></div>
   </div>
-  <div class="foot" data-s="2">
-    <p><b>About 2 cents to read a person.</b> Measured. The code decides who fits; Claude writes.</p>
-    <p><b>Why now.</b> 91 of 200 often get AI-written messages. Now AI can read who someone is in seconds.</p>
-  </div>
+  <p class="note" data-s="2">About 2 cents to read a person, measured. Why now: 91 of 200 often get AI-written messages (challenge kit, simulated answers).</p>
 </section>
 
 <!-- 5 · Next -->

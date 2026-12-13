@@ -45,7 +45,7 @@ Cada pulsación de → hace aparecer lo siguiente.
 **4 · Business** (4:00)
 - Paso 0, el título: *"Having an agent is free. You pay only when the other person says yes."*
 - Paso 1, las tres tarjetas: *"Everyone gets five matches a day. A match is a double yes: both people said yes. Founders and freelancers who use it every day pay per extra match, or raise their limit. Recruiters pay a monthly plan: here they find candidates who want to talk now, and other recruiters to work with."*
-- Paso 2, coste y por qué ahora: *"Reading a person costs us about two cents. The code decides who fits; Claude writes. What we don't know yet is the price. We start testing it with this room."*
+- Paso 2, la nota gris de abajo (coste por persona y por qué ahora): *"Reading a person costs us about two cents. The code decides who fits; Claude writes. What we don't know yet is the price. We start testing it with this room."*
 - Cierre de la diapositiva, sin explicarlo: *"The agent finds. You earn the trust."*
 - No se dice: cuántos matches o mensajes en total, porcentajes de aceptación, «MCP», «agents talking to agents», «Tinder». Si preguntan el precio: *"Today, we don't know yet. Recruiters next to what Nova Recruiter charges today."* (Starter, 49 € al mes).
 
