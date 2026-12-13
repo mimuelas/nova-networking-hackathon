@@ -39,8 +39,7 @@ Cada pulsación de → hace aparecer lo siguiente.
 - Paso 0, **la animación del logo** en fondo negro (los dos aros entran desde los lados, sale el punto naranja con una onda, luego «ReiNet» y la frase). Espera unos 4 segundos sin hablar. Después: *"Don't write to strangers. Ask their agent."*
 - Paso 1, el móvil con el QR en la pantalla: *"Scan it now. Look yourself up by name."*
 - Paso 2, Alex escribe su petición, letra a letra; el mensaje se monta sobre el móvil.
-- Paso 3, los 30 puntos: cuentan hasta 30, se apagan 28 y quedan 2 en naranja. *"His agent checked 30 profiles. The code decides who fits. Two fit, and both said yes."* (en pantalla, «30 profiles checked»: el dossier del jurado pide no vender «agents talking to agents»)
-- Paso 4: *"Match, double yes, and a button to their channel. Let me show you."* Aquí se pasa a la app (demo de 1:30 a 4:00, según `docs/guion.md` §5).
+- Paso 3, sale «Live demo» en el móvil (los 30 puntos y «Match → Double yes → Their channel» ya no están en la diapositiva, pedido por Angels el 13/12 a las 14:50): *"His agent checked 30 profiles. The code decides who fits. Two fit, and both said yes. Let me show you."* Se hace clic en **reinet-working.vercel.app/app**, debajo del móvil: abre la app en una pestaña nueva y no pasa de diapositiva. Aquí se pasa a la app (demo de 1:30 a 4:00, según `docs/guion.md` §5).
 
 **4 · Business** (4:00)
 - Paso 0, el título: *"Having an agent is free. You pay only when the other person says yes."*

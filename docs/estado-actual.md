@@ -1,6 +1,6 @@
 # Estado actual
 
-Actualizado el 13/12/2026 a las 14:45.
+Actualizado el 13/12/2026 a las 14:55.
 
 ## Dónde estamos
 
@@ -121,6 +121,7 @@ Actualizado el 13/12/2026 a las 14:45.
 - 13/12, 14:35: diapositiva 1 · Problem del pitch (`docs/pitch/alex/`), pedido por Angels: QR grande (384 px en tarjeta blanca) a la derecha, a la altura del título y la frase; a la izquierda, la foto de Alex con el título en dos líneas (128 px) y debajo la frase (46 px). Las tres cifras siguen abajo a todo el ancho.
 - 13/12, 14:45: diapositivas 2 y 5 del pitch (`docs/pitch/alex/`), pedido por Miguel: la 2 · Technical solution es el esquema de la arquitectura (dónde hablas: app web y tu asistente de IA con un token para cualquier chatbot, sin Telegram; en Vercel: agente con Claude Opus 5.5, motor en Python y doble sí; datos: Apify, Unipile, Firecrawl, Nova y Luma; base: Supabase, Gmail y GitHub Actions → Vercel; en naranja discontinuo lo previsto: vigía, agentes reales hablando entre sí y Nova en vivo). La 5 · Next pasa a seis pasos para el producto final (agente para cada persona, agentes que hablan de verdad, identidad y consentimiento, fuentes a escala, siempre encendido, pagos y bucle de calidad). El resto del deck, sin tocar.
 - 13/12, 14:45: diapositiva 3 · Product del pitch (`docs/pitch/alex/`), pedido por Angels: tres columnas. A la izquierda, el título (80 px, en cuatro líneas); en el centro, el móvil con el marco del prototipo en escritorio (gris claro, esquinas de 56 px, sombra suave, sin bisel negro ni isla), con el logo de ReiNet centrado y la tarjeta del QR abajo; a la derecha, la petición de Alex, los 30 puntos y «Match → Double yes → Their channel» en los pasos 2 a 4. La petición ya no cruza por encima del móvil.
+- 13/12, 14:55: diapositiva 3 · Product del pitch (`docs/pitch/alex/`), pedido por Angels: título alineado a la derecha en tres líneas, junto al móvil; la petición de Alex se monta un poco sobre el móvil, con su foto en lugar de «AA»; fuera el embudo de 30 puntos y las píldoras (la diapositiva pasa de 5 a 4 pasos); debajo del móvil, **reinet-working.vercel.app/app como enlace** que abre la app en otra pestaña para la demo (un clic en un enlace ya no avanza la diapositiva).
 
 ## Pendiente
 
