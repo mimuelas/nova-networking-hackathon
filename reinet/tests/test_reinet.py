@@ -442,5 +442,27 @@ _fetch3 = lambda q, n: [] if "-site:" in q else _filas[True] if f'"{_nom}"' in q
 _v3 = _ab.persona(S, _nom, linkedin=_li, fetch=_fetch3, leer=_leer2, guardar=False, motor=M)["feed"]
 check("feed en vivo: la propia persona no sale entre sus tarjetas", not any(_ab._es(_nom, c["persona"]["nombre"]) for c in _v3["barajas"]["conocer"]) and _v3["v"] == 3)
 
+
+print("Segunda lectura del perfil")
+_guardado_real = _ab._guardado
+_kept = {"perfil": {"nombre": "Ada Ejemplo"}, "ficha": {"empresa": "Motores SL"}, "feed": {"quien": {"id": "V-ada"}},
+         "menciones": [{"tipo": "X", "url": "https://x.com/ada", "sitio": "x.com"},
+                       {"tipo": "GitHub", "url": "https://github.com/adaej", "sitio": "github.com", "confianza": "doubtful"},
+                       {"tipo": "web", "url": "https://ada.dev/sobre", "sitio": "ada.dev", "confianza": "inferred", "evidencia": "Same full name and mentions Motores SL"}]}
+_ab._guardado = lambda n, l, ref=None: (_kept, "2026-12-13T08:00:00", "row-1") if ref == "V-ada" else None
+_gh = lambda u: {"name": "Ada Ejemplo", "company": "@MotoresSL", "bio": "Construyo motores", "public_repos": 12} if u.endswith("/adaej") else [
+    {"name": "motor", "language": "Python", "description": "Un motor", "html_url": "https://github.com/adaej/motor"}]
+_sc = lambda u: ("Sobre Ada", "# Sobre mí\nAda Ejemplo fundó Motores SL en 2020 para construir motores eléctricos.\nOtra frase sin el nombre que no cuenta para nada aquí.")
+_a = _ab.ampliar(S, "V-ada", get=_gh, scrape=_sc, guardar=False)
+_h = _a.get("ampliado", {}).get("hechos", [])
+check("segunda lectura: abre GitHub y la web (no X), cada dato con fuente y enlace",
+      _a["modo"] == "expanded" and {h["fuente"] for h in _h} == {"GitHub · github.com", "web · ada.dev"} and all(h["url"] and h["confianza"] for h in _h), str(_a)[:300])
+check("segunda lectura: saca la frase que la nombra y el resumen de repos",
+      any("fundó Motores SL" in h["texto"] for h in _h) and any("12 repositorios" in h["texto"] for h in _h) and "GitHub (12 repos)" in _a["ampliado"]["resumen"], _a["ampliado"]["resumen"])
+check("segunda lectura: Nova Recruiter sale como no conectado, sin inventar",
+      any(f["fuente"] == "Nova Recruiter" and not f["ok"] for f in _a["ampliado"]["fuentes"]))
+check("segunda lectura: queda en el paquete de la app y no se repite", _a["feed"]["quien"]["ampliado"] and _ab.ampliar(S, "V-ada", get=_gh, scrape=_sc, guardar=False)["modo"] == "already expanded")
+check("segunda lectura: sin nadie guardado no lee nada", _ab.ampliar(S, "V-nadie", get=_gh, scrape=_sc, guardar=False)["modo"] == "nothing found")
+_ab._guardado = _guardado_real
 print(f"\n{ok} ok · {fail} fallos")
 sys.exit(1 if fail else 0)

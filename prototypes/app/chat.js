@@ -197,7 +197,7 @@ window.ReiNetChat = (() => {
       nombre: s.name && s.name.split(" ").length > 1 && s.name.split(" ")[0] === H.first(q.nombre) ? s.name : q.nombre || s.name || "",
       rol: q.rol || q.cargo || "", empresa: q.empresa || "", ciudad: q.ciudad || "", area: q.area || "", sector: q.sector || "", seniority: q.seniority || "",
       temas: q.temas || undefined, titular: q.titular || undefined, linkedin: q.linkedin || undefined,
-      perfil_simulado_del_dataset: q.fuente === "dataset" ? true : undefined,
+      leido_en_segundo_plano: q.ampliado && q.ampliado.length ? q.ampliado : undefined,
       leido_en_vivo_de_fuentes_publicas: f && f.importado && f.importado.en_vivo ? true : undefined,
       aspira_a: o.aspira || undefined,
       busca: (o.buscas || [o.busca]).filter(Boolean).map((g) => name(H.GOALS, g) || g),
@@ -214,7 +214,7 @@ window.ReiNetChat = (() => {
     const { $, $$, esc, lu } = H;
     const ck = lv ? `vivo:${lv.nombre}` : pid; // one conversation per person
     const st = load(ck);
-    const hello = `Hola, ${H.first(f.quien.nombre)}. Soy tu agente: conozco a la gente de la sala, el dataset del reto y puedo buscar fuera. Dime qué necesitas y te preparo el paso; enviarlo es cosa tuya.`;
+    const hello = `Hola, ${H.first(f.quien.nombre)}. Soy tu agente: conozco a la gente de la sala y puedo buscar a quien sea fuera. Dime qué necesitas y te preparo el paso; enviarlo es cosa tuya.`;
     H.mount(`
       <section class="view chat">
         <div class="chat-top">

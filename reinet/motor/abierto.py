@@ -354,3 +354,145 @@ def persona(sala, nombre, pista=None, linkedin=None, guardar=None, fetch=None, l
         except ValueError as e:  # the lookup still answers if the database does not
             r["guardado"] = {"guardado": False, "nota": str(e)}
     return r
+
+
+# ---- second read, in the background (approved by Miguel on 13/12/2026) ----
+# The first read (persona) only lists web mentions. This opens the best ones once the person is in: GitHub through its
+# public API, other pages through Firecrawl. Facts are taken by code (no model): the page title and up to two sentences
+# that name the person, each with its link. Nova Recruiter is not searched: the project has no key for it.
+MAX_ABRIR = 3
+ORDEN_TIPO = {"GitHub": 0, "web": 1, "article": 2, "YouTube": 3, "company profile": 4}  # X and Instagram ask for a login
+
+
+def _github(url, get=None):
+    """Public GitHub profile and latest repos of a github.com/<user> link, as facts."""
+    import json
+    import urllib.request
+    login = (urllib.parse.urlparse(url).path.strip("/").split("/") or [""])[0]
+    if not re.fullmatch(r"[A-Za-z0-9-]{1,39}", login or ""):
+        raise ValueError("Not a GitHub profile link")
+
+    def _get(u):
+        medir.llamada("github")
+        req = urllib.request.Request(u, headers={"User-Agent": "reinet", "Accept": "application/vnd.github+json"})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            return json.loads(r.read().decode("utf-8"))
+    get = get or _get
+    u = get(f"https://api.github.com/users/{login}")
+    repos = get(f"https://api.github.com/users/{login}/repos?sort=pushed&per_page=10") or []
+    perfil = f"https://github.com/{login}"
+    out = []
+    if u.get("bio"):
+        out.append({"texto": u["bio"].strip(), "detalle": "Bio de GitHub"})
+    if u.get("company"):
+        out.append({"texto": f"Empresa en GitHub: {u['company'].strip()}"})
+    langs = [x for x, _ in __import__("collections").Counter(r["language"] for r in repos if r.get("language") and not r.get("fork")).most_common(3)]
+    resumen = f"{u.get('public_repos', 0)} repositorios públicos" + (f", sobre todo en {', '.join(langs)}" if langs else "")
+    out.append({"texto": resumen, "resumen": f"GitHub ({u.get('public_repos', 0)} repos)"})
+    for r in [r for r in repos if not r.get("fork")][:2]:
+        out.append({"texto": f"Repositorio {r['name']}" + (f": {r['description'].strip()}" if r.get("description") else ""), "url": r.get("html_url")})
+    for x in out:
+        x.setdefault("url", perfil)
+    return out, u.get("name") or "", u.get("company") or ""
+
+
+def _pagina(url, nombre, scrape=None):
+    """Title and up to two sentences that name the person, from a page read through Firecrawl."""
+    if scrape is None:
+        def scrape(u):
+            d = fuera._post("https://api.firecrawl.dev/v2/scrape", {"url": u, "formats": ["markdown"], "onlyMainContent": True, "timeout": 20000},
+                            os.environ["FIRECRAWL_API_KEY"], timeout=30).get("data") or {}
+            return (d.get("metadata") or {}).get("title") or "", d.get("markdown") or ""
+    titulo, md = scrape(url)
+    texto = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", md)  # images out
+    texto = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", texto)  # links keep their text
+    texto = re.sub(r"[#*_>`|]+", " ", texto)
+    palabras = _palabras(nombre)
+    apellido = palabras[-1] if palabras else ""
+    frases, vistas = [], set()
+    for f in re.split(r"(?<=[.!?])\s+|\n+", texto):
+        f = re.sub(r"\s+", " ", f).strip()
+        n = _norm(f)
+        if 40 <= len(f) <= 320 and apellido and apellido in n and n not in vistas:
+            vistas.add(n)
+            frases.append(f)
+        if len(frases) == 2:
+            break
+    out = [{"texto": f, "detalle": titulo[:140] or None, "url": url} for f in frases]
+    if not out and titulo:
+        out.append({"texto": titulo[:200], "url": url})
+    return out, texto
+
+
+def _elegir_menciones(menciones):
+    usables = [m for m in menciones or [] if m.get("tipo") in ORDEN_TIPO]
+    usables.sort(key=lambda m: (m.get("confianza") != "inferred", ORDEN_TIPO[m["tipo"]]))
+    return usables[:MAX_ABRIR]
+
+
+def ampliar(sala, pid, get=None, scrape=None, guardar=True):
+    """Second read of someone already looked up live (V-…): opens their best web mentions and adds what they say.
+    Answers {modo, pid, ampliado: {hechos, fuentes, resumen, leido}}; keeps it with the profile and the app feed, so
+    the chat and another browser see it. Reads nothing if it was already done."""
+    pid = str(pid or "").strip()[:60]
+    antes = _guardado(None, None, ref=pid) if pid else None
+    if not antes:
+        return {"modo": "nothing found", "pid": pid, "nota": "Nobody kept under that id: look them up first."}
+    r, _, persona_id = antes
+    if r.get("ampliado"):
+        return {"modo": "already expanded", "pid": pid, "ampliado": r["ampliado"]}
+    medir.inicio()
+    t0 = time.perf_counter()
+    pf = r.get("perfil") or {}
+    nombre = pf.get("nombre") or r.get("nombre") or ""
+    empresa = _norm((r.get("ficha") or {}).get("empresa") or "")
+    elegidas = _elegir_menciones(r.get("menciones"))
+    fuentes, hechos, crudo = [], [], {}
+
+    def abrir(m):
+        t = time.perf_counter()
+        try:
+            if m["tipo"] == "GitHub":
+                xs, gh_nombre, gh_empresa = _github(m["url"], get)
+                suyo = _es(nombre, gh_nombre) if gh_nombre else False
+                conf = "inferred" if (suyo and empresa and empresa in _norm(gh_empresa)) or m.get("confianza") == "inferred" else "doubtful"
+                ev = "GitHub name matches" + (" and so does the company" if conf == "inferred" else "; company not checked") if suyo else "Same name in the search only: not verified"
+            else:
+                xs, txt = _pagina(m["url"], nombre, scrape)
+                crudo[m["url"]] = txt[:4000]
+                conf = "inferred" if m.get("confianza") == "inferred" or (empresa and empresa in _norm(txt)) else "doubtful"
+                ev = m.get("evidencia") or "Same full name only: not verified"
+            for x in xs:
+                x.update(categoria="web_page", fuente=f"{m['tipo']} · {m['sitio']}", confianza=conf, evidencia=ev)
+            return xs, {"fuente": m["sitio"], "proveedor": "github" if m["tipo"] == "GitHub" else "firecrawl", "ok": bool(xs),
+                        "ms": round((time.perf_counter() - t) * 1000), "nota": f"{len(xs)} fact(s)"}
+        except Exception as e:  # one page failing never stops the others
+            return [], {"fuente": m["sitio"], "proveedor": "github" if m["tipo"] == "GitHub" else "firecrawl", "ok": False,
+                        "ms": round((time.perf_counter() - t) * 1000), "nota": str(e)[:200]}
+    if elegidas:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_ABRIR) as ex:
+            for xs, paso in ex.map(abrir, elegidas):
+                hechos += xs
+                fuentes.append(paso)
+    fuentes.append({"fuente": "Nova Recruiter", "proveedor": "nova", "ok": False, "ms": 0, "nota": "not connected: the project has no Nova Recruiter API key"})
+    partes = []
+    for h in hechos:
+        etiqueta = h.pop("resumen", None) or h["fuente"].split(" · ")[-1]
+        if etiqueta not in partes:
+            partes.append(etiqueta)
+    amp = {"leido": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "hechos": hechos, "fuentes": fuentes,
+           "resumen": (f"{len(hechos)} dato(s) nuevo(s): " + ", ".join(partes[:4])) if hechos else "Nada nuevo en las páginas que te nombran"}
+    r["ampliado"] = amp
+    if isinstance(r.get("feed"), dict):
+        r["feed"].setdefault("quien", {})["ampliado"] = [{k: h.get(k) for k in ("texto", "fuente", "url", "confianza")} for h in hechos]
+    if guardar:
+        try:
+            import bd
+            if hechos:
+                f = bd.guardar_fuente(persona_id, "web_pages", "", raw={"menciones": elegidas, "texto": crudo}, herramienta="abierto.py · second read")
+                bd.guardar_datos(persona_id, [{"categoria": h["categoria"], "texto": h["texto"], "detalle": h.get("detalle"), "url": h.get("url"),
+                                               "evidencia": h["evidencia"], "confianza": h["confianza"]} for h in hechos], fuente_id=f["id"])
+            _guardar_lectura(persona_id, r)
+        except ValueError as e:
+            amp["guardado"] = {"guardado": False, "nota": str(e)}
+    return {"modo": "expanded", "pid": pid, "ampliado": amp, "feed": r.get("feed"), "ms": round((time.perf_counter() - t0) * 1000), "meta": medir.meta()}

@@ -255,8 +255,24 @@ window.ReiNetVivo = (() => {
     if (!(b.feed && b.pid)) { goBox.innerHTML = `<p class="label">No hemos podido calcular tus tarjetas. Puedes seguir con lo de abajo.</p>`; return; }
     install(b.feed, true);
     H.bindProfile(b.pid);
+    if (/^V-/.test(b.pid)) expand(b.pid);
     const n = Object.values(b.feed.barajas).reduce((x, l) => x + l.length, 0);
     goBox.innerHTML = `<div class="vivo-go"><p class="label">Tu perfil y tus ${n} tarjetas están listos.</p><button class="key primary block" type="button" data-go="#/herramientas/${esc(b.pid)}">Seguir</button></div>`;
+  }
+
+  // Second read, in the background (approved by Miguel on 13/12): the server opens the best pages that name the person
+  // (GitHub, their web, talks, press) and keeps what they add; when it is done, their agent says what it added.
+  async function expand(pid) {
+    try {
+      const t = await token();
+      const r = await fetch("/api/persona", { method: "POST", headers: { "Content-Type": "application/json", ...(t ? { Authorization: `Bearer ${t}` } : {}) },
+        body: JSON.stringify({ pid, ampliar: true }) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || d.modo !== "expanded") return;
+      if (d.feed && d.feed.quien) install(d.feed, true);
+      const n = (d.ampliado.hechos || []).length;
+      if (n) H.toast("Tu agente ha leído más sobre ti", `${d.ampliado.resumen}. Cada dato lleva su fuente.`, "sparkles");
+    } catch { /* the first read is enough to go on: this one only adds */ }
   }
 
   return { view, restore };
