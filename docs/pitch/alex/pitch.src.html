@@ -149,47 +149,47 @@ b, strong { font-weight: 700; color: var(--ink); }
 @keyframes wordIn { from { opacity: 0; letter-spacing: .04em; } to { opacity: 1; letter-spacing: -.03em; } }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 
-.product { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 96px; flex: 1; margin-top: 40px; }
-.product h1 { font-size: 88px; }
-.ask { margin-top: 36px; display: flex; gap: 24px; align-items: flex-start; position: relative; z-index: 2; }
+.product { display: grid; grid-template-columns: minmax(0, 1fr) 420px minmax(0, 1fr); gap: 72px; align-items: start; flex: 1; margin-top: 40px; }
+.product h1 { font-size: 80px; line-height: .98; }
+.product .story { padding-top: 8px; }
+.ask { display: flex; gap: 24px; align-items: flex-start; position: relative; z-index: 2; }
 .who { flex: none; width: 88px; height: 88px; border-radius: 50%; background: var(--ink); color: var(--alu-3); display: grid; place-items: center; font-size: 34px; font-weight: 700; }
 .bubble { background: var(--surface); border-radius: 8px 40px 40px 40px; padding: 32px 40px; font-size: 42px; line-height: 1.3; max-width: 1080px; box-shadow: 0 30px 60px -36px rgba(17,17,16,.25); min-height: 1.3em; }
 .bubble .caret { display: inline-block; width: 3px; height: 1em; margin-left: 4px; vertical-align: -.12em; background: var(--ink); animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 .who-line { margin-top: 14px; font-size: 26px; color: var(--grey); }
-/* Alex's request runs over the edge of the phone, into the app */
-.product .bubble { width: 1400px; max-width: none; box-shadow: 0 40px 70px -30px rgba(17,17,16,.35), 0 0 0 1px rgba(17,17,16,.04); }
+.product .who { width: 72px; height: 72px; font-size: 28px; }
+.product .bubble { font-size: 32px; padding: 26px 32px; }
+.product .who-line { font-size: 24px; }
 
-/* the phone on the right: the app, with the QR on its screen */
-.phone { align-self: end; justify-self: center; width: 380px; height: 800px; padding: 12px; border-radius: 66px; background: var(--ink); box-shadow: 0 50px 90px -40px rgba(17,17,16,.5), inset 0 0 0 2px #2c2c29; }
-.phone .screen { height: 100%; border-radius: 54px; background: linear-gradient(180deg, var(--alu-3), var(--alu-1)); overflow: hidden; display: flex; flex-direction: column; align-items: center; padding: 18px 16px 16px; }
-.phone .island { flex: none; width: 112px; height: 32px; border-radius: 999px; background: var(--ink); }
-.phone .app-top { align-self: stretch; margin-top: 24px; padding: 0 10px; display: flex; justify-content: space-between; align-items: center; }
-.phone .app-top .brand { gap: 10px; }
-.phone .app-top .mark { width: 40px; }
-.phone .app-top .wordmark { font-size: 22px; }
-.phone .live { font-size: 18px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+/* the phone in the middle, framed like the prototype on desktop */
+.phone { width: 420px; height: 780px; padding: 24px 22px 22px; border-radius: 56px; background: var(--alu-2); box-shadow: 0 0 0 1px rgba(17,17,16,.06), 0 50px 90px -40px rgba(17,17,16,.35); display: flex; flex-direction: column; align-items: center; }
+.phone .app-top { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; }
+.phone .app-top .brand { gap: 14px; }
+.phone .app-top .mark { width: 56px; }
+.phone .app-top .wordmark { font-size: 34px; }
+.phone .live { font-size: 20px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
 .phone .live i { width: 12px; height: 12px; border-radius: 50%; background: var(--orange); animation: pulse 1.6s var(--ease) infinite; }
-.phone .qr-card { margin-top: auto; align-self: stretch; background: var(--surface); border-radius: 38px; padding: 18px 16px 24px; text-align: center; }
-.phone .qr-card svg { width: 264px; height: 264px; display: block; margin: 0 auto; }
+.phone .qr-card { align-self: stretch; background: var(--surface); border-radius: 36px; padding: 22px 16px 26px; text-align: center; box-shadow: 0 30px 50px -36px rgba(17,17,16,.3); }
+.phone .qr-card svg { width: 280px; height: 280px; display: block; margin: 0 auto; }
 .phone .qr-card b { display: block; margin-top: 8px; font-size: 32px; }
 .phone .qr-card span { display: block; margin-top: 4px; font-size: 18px; color: var(--grey); }
 
-.funnel { margin-top: 40px; display: flex; gap: 64px; align-items: center; }
-.dots { display: grid; grid-template-columns: repeat(10, 34px); gap: 16px; }
-.dot { width: 34px; height: 34px; border-radius: 50%; background: var(--ink); transform: scale(0); transition: transform .5s cubic-bezier(.3, 1.5, .5, 1), opacity .8s var(--ease), background .8s var(--ease); }
+.funnel { margin-top: 44px; display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
+.dots { display: grid; grid-template-columns: repeat(10, 30px); gap: 12px; }
+.dot { width: 30px; height: 30px; border-radius: 50%; background: var(--ink); transform: scale(0); transition: transform .5s cubic-bezier(.3, 1.5, .5, 1), opacity .8s var(--ease), background .8s var(--ease); }
 .funnel.in .dot { transform: scale(1); }
 .funnel.done .dot.no { opacity: .14; }
 .funnel.done .dot.yes { background: var(--orange); transform: scale(1.18); }
-.counts { display: grid; gap: 18px; }
-.count { font-size: 40px; color: var(--ink-2); }
-.count b { font-size: 76px; font-stretch: 82%; letter-spacing: -.03em; margin-right: 14px; }
+.counts { display: grid; gap: 8px; }
+.count { font-size: 32px; color: var(--ink-2); }
+.count b { font-size: 60px; font-stretch: 82%; letter-spacing: -.03em; margin-right: 14px; }
 .count.yes { opacity: 0; transition: opacity .8s var(--ease); }
 .funnel.done .count.yes { opacity: 1; }
-.src { font-size: 22px; color: var(--grey); margin-top: 18px; }
+.src { font-size: 20px; color: var(--grey); margin-top: 8px; }
 
-.flow { margin-top: 40px; display: flex; align-items: center; gap: 22px; font-size: 38px; font-weight: 600; }
-.pill { padding: 16px 30px; border-radius: 999px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
+.flow { margin-top: 36px; display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; font-size: 24px; font-weight: 600; }
+.pill { padding: 10px 16px; border-radius: 999px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
 .pill.hot { background: var(--orange); color: var(--ink); box-shadow: none; }
 .arrow { color: var(--grey); font-weight: 400; }
 
@@ -334,8 +334,12 @@ b, strong { font-weight: 700; color: var(--ink); }
   </div>
   <div class="head"><div class="brand">{{MARK}}<span class="wordmark">ReiNet</span></div><span class="pager">3 / 5 · Product</span></div>
   <div class="product">
-    <div>
-      <h1>Your agent, on top of the networks you already use.</h1>
+    <h1>Your agent, on top of the networks you already use.</h1>
+    <div class="phone" data-s="1">
+      <div class="app-top"><div class="brand">{{MARK}}<span class="wordmark">ReiNet</span></div><span class="live" data-s="4"><i></i>Live demo</span></div>
+      <div class="qr-card">{{QR}}<b>Try it now</b><span>reinet-working.vercel.app/app</span></div>
+    </div>
+    <div class="story">
       <div class="ask" data-s="2">
         <div class="who">AA</div>
         <div>
@@ -348,20 +352,13 @@ b, strong { font-weight: 700; color: var(--ink); }
         <div class="counts">
           <div class="count"><b id="asked">30</b>profiles checked</div>
           <div class="count yes"><b>2</b>fit and said yes</div>
-          <div class="src">6 on ReiNet, 24 from Nova lists. Measured in production, 13 Dec.</div>
+          <div class="src">6 on ReiNet, 24 from Nova lists. Measured live, 13 Dec.</div>
         </div>
       </div>
       <div class="flow" data-s="4">
         <span class="pill">Match</span><span class="arrow">→</span>
         <span class="pill hot">Double yes</span><span class="arrow">→</span>
         <span class="pill">Their channel</span>
-      </div>
-    </div>
-    <div class="phone" data-s="1">
-      <div class="screen">
-        <div class="island"></div>
-        <div class="app-top"><div class="brand">{{MARK}}<span class="wordmark">ReiNet</span></div><span class="live" data-s="4"><i></i>Live demo</span></div>
-        <div class="qr-card">{{QR}}<b>Try it now</b><span>reinet-working.vercel.app/app</span></div>
       </div>
     </div>
   </div>
