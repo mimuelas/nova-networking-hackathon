@@ -78,6 +78,8 @@ b, strong { font-weight: 700; color: var(--ink); }
 .problem .face-row { display: flex; align-items: center; gap: 40px; margin-top: 56px; }
 .problem .face { width: 168px; height: 168px; flex: none; border-radius: 50%; object-fit: cover; background: var(--alu-1); }
 .problem .lead { margin: 0; }
+.qr-corner { position: absolute; right: 32px; bottom: 32px; background: var(--surface); border-radius: 18px; padding: 14px; }
+.qr-corner svg { width: 148px; height: 148px; display: block; }
 .stat { display: flex; align-items: baseline; gap: 40px; margin-top: 72px; margin-bottom: 32px; }
 .stat .num { font-size: 200px; font-weight: 800; font-stretch: 80%; letter-spacing: -.04em; line-height: .9; }
 .stat .num small { font-size: 96px; font-weight: 600; color: var(--grey); letter-spacing: -.02em; }
@@ -229,11 +231,12 @@ b, strong { font-weight: 700; color: var(--ink); }
     <div class="st" data-s="4"><div class="num">91<small>/200</small></div><p>often get AI-written messages.</p></div>
   </div>
   <p class="note" data-s="2">Challenge kit: 200 real anonymised profiles with simulated answers (questions 14, 3 and 21). Not market data.</p>
+  <div class="qr-corner">{{QR}}</div>
 </section>
 
 <!-- 2 · Users -->
 <section class="slide users" data-steps="1">
-  <div class="head"><div class="brand">{{MARK}}<span class="wordmark">ReiNet</span></div><span class="pager">2 / 5 · Users</span></div>
+  <div class="head"><div class="brand">{{MARK}}<span class="wordmark">ReiNet</span></div><span class="pager">2 / 5 · Technical solution</span></div>
   <!-- left empty on purpose: Miguel fills this slide -->
 </section>
 

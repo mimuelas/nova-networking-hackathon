@@ -32,8 +32,8 @@ Cada pulsación de → hace aparecer lo siguiente.
 - Paso 3: *"Half made two useful connections or fewer in three months."*
 - Paso 4: *"And 91 of 200 get AI-written messages often or almost always."*
 
-**2 · Users** (0:30)
-- **Vacía a propósito** (13/12, pedido por Angels): la rellena Miguel. Solo queda la cabecera con «2 / 5 · Users». El contenido anterior (dos columnas, quien busca paga y quien es encontrado no) está en el historial de git, commit d0ab56b.
+**2 · Technical solution** (0:30)
+- **Vacía a propósito** (13/12, pedido por Angels): la rellena Miguel. Solo queda la cabecera, que desde el 13/12 a las 14:25 dice «2 / 5 · Technical solution» (antes «Users»). El contenido anterior (dos columnas, quien busca paga y quien es encontrado no) está en el historial de git, commit d0ab56b.
 
 **3 · Product** (0:45)
 - Paso 0, **la animación del logo** en fondo negro (los dos aros entran desde los lados, sale el punto naranja con una onda, luego «ReiNet» y la frase). Espera unos 4 segundos sin hablar. Después: *"Don't write to strangers. Ask their agent."*

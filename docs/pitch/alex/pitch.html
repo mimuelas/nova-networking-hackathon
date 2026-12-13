@@ -78,6 +78,8 @@ b, strong { font-weight: 700; color: var(--ink); }
 .problem .face-row { display: flex; align-items: center; gap: 40px; margin-top: 56px; }
 .problem .face { width: 168px; height: 168px; flex: none; border-radius: 50%; object-fit: cover; background: var(--alu-1); }
 .problem .lead { margin: 0; }
+.qr-corner { position: absolute; right: 32px; bottom: 32px; background: var(--surface); border-radius: 18px; padding: 14px; }
+.qr-corner svg { width: 148px; height: 148px; display: block; }
 .stat { display: flex; align-items: baseline; gap: 40px; margin-top: 72px; margin-bottom: 32px; }
 .stat .num { font-size: 200px; font-weight: 800; font-stretch: 80%; letter-spacing: -.04em; line-height: .9; }
 .stat .num small { font-size: 96px; font-weight: 600; color: var(--grey); letter-spacing: -.02em; }
@@ -229,11 +231,13 @@ b, strong { font-weight: 700; color: var(--ink); }
     <div class="st" data-s="4"><div class="num">91<small>/200</small></div><p>often get AI-written messages.</p></div>
   </div>
   <p class="note" data-s="2">Challenge kit: 200 real anonymised profiles with simulated answers (questions 14, 3 and 21). Not market data.</p>
+  <div class="qr-corner"><svg role="img" aria-label="QR code to reinet-working.vercel.app/app" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h37v37H0z"/><path stroke="#1a1a1a" d="M4 4.5h7m2 0h2m4 0h1m1 0h4m1 0h7M4 5.5h1m5 0h1m1 0h1m1 0h4m1 0h1m2 0h3m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m2 0h1m1 0h2m2 0h2m1 0h2m2 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h3m3 0h1m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m2 0h2m3 0h3m1 0h2m2 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M14 11.5h2m1 0h3m1 0h1m2 0h1M4 12.5h1m1 0h1m1 0h1m1 0h1m4 0h2m1 0h1m1 0h2m1 0h2m3 0h1m2 0h1M6 13.5h1m1 0h2m1 0h2m1 0h1m5 0h2m2 0h3m2 0h1m2 0h1M4 14.5h1m1 0h3m1 0h3m4 0h1m7 0h2m3 0h3M4 15.5h1m2 0h3m3 0h1m1 0h2m3 0h4m4 0h1m2 0h1M5 16.5h2m2 0h3m1 0h2m1 0h1m2 0h3m1 0h4m2 0h1m1 0h2M4 17.5h2m2 0h2m2 0h2m2 0h2m3 0h2m1 0h1m1 0h1m2 0h1m2 0h1M5 18.5h1m2 0h1m1 0h2m1 0h1m1 0h2m1 0h1m1 0h3m2 0h5m1 0h2M5 19.5h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1m3 0h1m1 0h3m1 0h1M5 20.5h3m1 0h2m1 0h2m1 0h1m2 0h1m2 0h1m1 0h2m1 0h1m2 0h1m1 0h2M5 21.5h2m1 0h1m2 0h1m2 0h2m2 0h1m1 0h2m2 0h3m2 0h2m1 0h1M4 22.5h1m1 0h3m1 0h1m1 0h2m2 0h2m2 0h3m1 0h2m1 0h2m2 0h2M5 23.5h4m2 0h3m1 0h2m2 0h1m1 0h2m6 0h1m1 0h1M4 24.5h1m1 0h3m1 0h4m1 0h1m5 0h1m2 0h5M12 25.5h2m1 0h1m1 0h1m2 0h2m2 0h1m3 0h1m1 0h3M4 26.5h7m3 0h3m1 0h1m4 0h2m1 0h1m1 0h2m1 0h2M4 27.5h1m5 0h1m4 0h5m1 0h2m1 0h1m3 0h2m1 0h2M4 28.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m2 0h5m2 0h2M4 29.5h1m1 0h3m1 0h1m4 0h1m2 0h1m1 0h1m3 0h1m2 0h2m1 0h3M4 30.5h1m1 0h3m1 0h1m1 0h1m3 0h2m2 0h1m2 0h1m1 0h1m1 0h3m2 0h1M4 31.5h1m5 0h1m5 0h1m1 0h1m1 0h2m1 0h2m2 0h2m2 0h1M4 32.5h7m1 0h1m1 0h3m2 0h7m2 0h2m1 0h2"/></svg>
+</div>
 </section>
 
 <!-- 2 · Users -->
 <section class="slide users" data-steps="1">
-  <div class="head"><div class="brand"><svg class="mark" viewBox="0 0 220 140" aria-hidden="true"><circle class="ring l" cx="72.5" cy="70" r="60"/><circle class="ring r" cx="147.5" cy="70" r="60"/><circle class="spark" cx="110" cy="70" r="14.5"/></svg><span class="wordmark">ReiNet</span></div><span class="pager">2 / 5 · Users</span></div>
+  <div class="head"><div class="brand"><svg class="mark" viewBox="0 0 220 140" aria-hidden="true"><circle class="ring l" cx="72.5" cy="70" r="60"/><circle class="ring r" cx="147.5" cy="70" r="60"/><circle class="spark" cx="110" cy="70" r="14.5"/></svg><span class="wordmark">ReiNet</span></div><span class="pager">2 / 5 · Technical solution</span></div>
   <!-- left empty on purpose: Miguel fills this slide -->
 </section>
 

@@ -115,6 +115,7 @@ Actualizado el 13/12/2026 a las 14:25.
 - 13/12, 14:15: la diapositiva de negocio del pitch (`docs/pitch/alex/`), más minimalista (pedido por Angels): sin tarjetas, puntos de color ni sombras; tres columnas con una línea arriba (Everyone · Free · 5 matches a day; Founders and freelancers · Per extra match; Recruiters · Monthly plan) y el coste por persona y el por qué ahora en una nota gris abajo. Publicada también como página privada de Claude: https://claude.ai/artifact/DEYYo7E5fQQoXrMxZFhmFk.
 - 13/12, 14:20: la nota gris de la diapositiva de negocio del pitch (`docs/pitch/alex/`) pierde «About 2 cents to read a person, measured» (pedido por Angels); queda solo el por qué ahora. El coste sigue en el guion, para decirlo si preguntan (`FUENTES.md`). HTML y PDF regenerados.
 - 13/12, 14:25: la diapositiva de negocio del pitch se queda sin nota gris (pedido por Angels): fuera también «Why now: 91 of 200…». Pasa de 3 pasos a 2 (título y las tres columnas). Lo que se dice está en `FUENTES.md`. HTML y PDF regenerados.
+- 13/12, 14:25: pitch de `docs/pitch/alex/`, pedido por Angels: QR pequeño (148 px, fondo blanco) en la esquina inferior derecha de la diapositiva 1 · Problem, visible desde el principio; la cabecera de la diapositiva 2 pasa de «Users» a «Technical solution» (la diapositiva sigue vacía para Miguel).
 
 ## Pendiente
 
