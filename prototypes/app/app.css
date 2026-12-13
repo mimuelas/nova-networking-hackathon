@@ -1460,7 +1460,7 @@ h1[tabindex="-1"]:focus, .sheet:focus { outline: none; }
 /* ---------- language: «English / Español» on the start screen and the Idioma row in Settings (i18n.js) ---------- */
 /* the globe key: bottom left of the start screen, beside the privacy note; only the icon (the sheet names the languages) */
 .start-foot { margin-top: auto; padding-top: var(--sp-6); display: flex; align-items: center; gap: var(--sp-2); }
-.start .start-foot .foot.note { margin: 0; padding: 0; flex: 1; min-width: 0; }
+.start .start-foot .foot.note { margin: 0; padding: 0; flex: 1; min-width: 0; text-align: left; } /* beside the globe it reads from the left, not centred */
 .lang-key {
   flex: none; width: 44px; height: 44px; margin-left: -10px; display: grid; place-items: center; padding: 0;
   border: 0; border-radius: 50%; background: none; color: var(--grey); cursor: pointer;
