@@ -544,7 +544,7 @@
   // ---------- Claude reads what you write (POST /api/intencion) ----------
   // Your own words ("Cuéntanos", the answer to Claude's question, any "Otro") become an intent profile that is kept in
   // the account (onboarding[pid].intencion, Supabase) and read by the chat, the round of agents and the search outside.
-  const STEPS = ["aspira", "busca", "como"];
+  const STEPS = ["busca", "como"]; // the aim is asked on "Cuéntanos qué buscas" itself
   const secs = (ms) => `${(ms / 1000).toFixed(1).replace(".", ",")} s`;
   const todo = (o) => (o.intencion ? STEPS.filter((s) => (o.intencion.falta || []).includes(s)) : STEPS);
   const nextStep = (pid, cur) => { const t = todo(onb(pid)), i = cur ? t.indexOf(cur) : -1; return t[i + 1] ? `#/${t[i + 1]}/${pid}` : `#/contacto/${pid}/onb`; };
@@ -597,25 +597,26 @@
     return searching[pid];
   }
 
-  // "Cuéntanos" and what Claude understood are one screen: you write, Claude reads it, and what it understood shows up
-  // under your words (step 2 of 3) with its one question; correct things in the same text box or by tapping a chip.
-  // Two layouts to compare (Angels, 13/12): the box stays on top, or with ?abajo in the URL it moves under the question.
-  const TELL_LOW = new URLSearchParams(location.search).has("abajo");
+  // One screen for "Cuéntanos qué buscas" and "¿A qué perfil aspiras?" (Angels, 13/12): your words in the text box,
+  // and under it the profiles you could aim for as chips. With text, Claude reads it and what it understood shows up
+  // on this same screen (step 2 of 3); correct it in the same box or by dropping chips. Without text, a chip is enough
+  // and the list questions follow. «¿A qué perfil aspiras?» stays reachable on its own from Configuración only.
   const INTENT_ROWS = [["roles", "Perfiles"], ["busca", "Buscas"], ["modalidad", "Cómo quieres trabajar"], ["sectores", "Sectores"], ["palabras_clave", "Palabras clave"]];
   function viewTell(pid) {
     const f = feedOf(pid);
     if (!f) return redirect("#/entrar");
     const o = onb(pid), it = o.intencion, first_ = (o.textos || [])[0], said0 = first_ ? first_.respuesta : "";
-    const low = !!it && TELL_LOW;
+    const roles = (it && it.roles) || [];
+    const sugg = [...new Set(roles.concat(suggestAims(pid)))].slice(0, 6);
+    if (o.aspira == null) o.aspira = sugg[0] || "";
+    // once Claude has read your roles they show in the "Perfiles" row, so the aim chips only stay when it found none
+    const aims = (!it || !roles.length) && sugg.length;
     const label = (k, v) => (k === "busca" ? (GOALS.find((g) => g[0] === v) || [, v])[1] : v);
-    const tell = `<label class="sr" for="tell">Qué haces y qué buscas</label>
-        <textarea class="tell-box${it ? " read" : ""}" id="tell" rows="${it ? 3 : 6}" placeholder="Por ejemplo: soy ingeniero de datos, quiero hacerme autónomo y busco mis primeros clientes de proyectos cloud">${esc(said0)}</textarea>`;
     const understood = it ? `
         <p class="intent-says">${lu("sparkles", 18)}<span>${esc(it.entiendo)}</span></p>
         <div class="intent-q">
           <p class="body"><b>${esc(it.pregunta.texto)}</b></p>
           <div class="chips" id="opts">${it.pregunta.opciones.map((v) => `<button class="chip" type="button" data-v="${esc(v)}" aria-pressed="false">${esc(v)}</button>`).join("")}</div>
-          ${low ? tell : ""}
         </div>
         <div class="intent-rows" id="rows">${INTENT_ROWS.filter(([k]) => (it[k] || []).length).map(([k, t]) => `
           <div class="intent-row"><span class="k">${esc(t)}</span><span class="chips">${it[k].map((v, i) => `<button class="chip intent-chip" type="button" data-k="${k}" data-i="${i}" aria-label="Quitar ${esc(label(k, v))}">${esc(label(k, v))} ${lu("x", 14)}</button>`).join("")}</span></div>`).join("")}</div>
@@ -625,21 +626,32 @@
         ${onbTop(`#/conectar/${esc(pid)}`, it ? 2 : 1)}
         <h1 class="title">Cuéntanos qué buscas</h1>
         <p class="sub">${it ? "Esto es lo que hemos entendido de ti. Si algo no encaja, cámbialo en tu texto o quita lo que sobre." : "A qué te dedicas y qué quieres ahora, a tu manera. Claude lo lee para buscarte a la gente adecuada."}</p>
-        ${low ? "" : tell}
+        <label class="sr" for="tell">Qué haces y qué buscas</label>
+        <textarea class="tell-box${it ? " read" : ""}" id="tell" rows="${it ? 3 : 5}" placeholder="Por ejemplo: soy ingeniero de datos, quiero hacerme autónomo y busco mis primeros clientes de proyectos cloud">${esc(said0)}</textarea>
+        ${aims ? `<p class="label aim-k">¿A qué perfil aspiras?</p>
+        <div class="chips aim-pills" id="aims">${sugg.map((v) => `<button class="chip" type="button" data-v="${esc(v)}" aria-pressed="${v === o.aspira}">${esc(v)}</button>`).join("")}</div>` : ""}
         ${understood}
-        <div class="actions one onb-act"><button class="key primary block" type="button" id="next">${it ? "Así es, seguir" : "Seguir"}</button>
-          ${it ? "" : `<button class="key quiet ghost block" type="button" id="skip">Prefiero elegir de una lista</button>`}</div>
+        <div class="actions one onb-act"><button class="key primary block" type="button" id="next">${it ? "Así es, seguir" : "Seguir"}</button></div>
       </section>`, "connect");
     const box = $("#tell"), next = $("#next");
     let pick = "";
     const changed = () => box.value.trim() !== said0.trim();
+    const written = () => box.value.trim().length >= 8;
+    const art = () => setArt(o.aspira.trim() ? ["user", "route", "aim"] : ["user", "route"], o.aspira.trim() ? `Gente que ya llegó a ${o.aspira.trim()}` : "Gente que ya hizo ese camino");
     const upd = () => {
-      if (!it) { next.disabled = box.value.trim().length < 8; return; }
-      next.disabled = box.value.trim().length < 8;
+      if (!it) { next.disabled = !written() && !o.aspira.trim(); return; }
+      next.disabled = !written();
       next.textContent = pick || changed() ? "Seguir" : "Así es, seguir";
     };
     box.addEventListener("input", upd); upd();
-    if (!it) $("#skip").addEventListener("click", () => { delete o.intencion; o.textos = []; go(`#/aspira/${pid}`); });
+    // aim chips: one at a time, tap again to drop it; picking one by hand keeps Claude from replacing it
+    $$("#aims .chip").forEach((b) => b.addEventListener("click", () => {
+      const on = b.getAttribute("aria-pressed") !== "true";
+      o.aspira = on ? b.dataset.v : ""; o.aspiraMano = on;
+      $$("#aims .chip").forEach((x) => x.setAttribute("aria-pressed", String(on && x === b)));
+      vibrate(6); art(); upd(); sync();
+    }));
+    if (aims) art();
     if (it) {
       $$("#rows .intent-chip").forEach((b) => b.addEventListener("click", () => {
         it[b.dataset.k].splice(+b.dataset.i, 1);
@@ -655,12 +667,14 @@
     }
     next.addEventListener("click", async () => {
       const text = box.value.trim();
-      // first read: Claude reads your words and this same screen shows what it understood
       if (!it) {
+        // only a chip, no words: straight on to the list questions
+        if (!written()) { delete o.intencion; o.textos = []; sync(); return go(nextStep(pid)); }
+        // your words: Claude reads them and this same screen shows what it understood
         thinking(next, "Claude está leyendo lo que has escrito…");
         o.textos = [{ pregunta: "Qué haces y qué buscas", respuesta: text }];
         try { await readIntent(pid, o.textos); if (app.contains(next)) viewTell(pid); }
-        catch (e) { toast("No hemos podido leerlo ahora", `${e.message}. Seguimos con las preguntas.`, "alert-triangle"); go(`#/aspira/${pid}`); }
+        catch (e) { toast("No hemos podido leerlo ahora", `${e.message}. Seguimos con las preguntas.`, "alert-triangle"); go(nextStep(pid)); }
         return;
       }
       if (!pick && !changed()) return go(nextStep(pid));
@@ -724,7 +738,7 @@
     syncGoals();
     mount(`
       <section class="view onb">
-        ${onbTop(o.intencion ? prevStep(pid, "busca") : `#/aspira/${esc(pid)}`, 3)}
+        ${onbTop(o.intencion ? prevStep(pid, "busca") : `#/cuentanos/${esc(pid)}`, 3)}
         <h1 class="title">¿Qué buscas?</h1>
         <p class="sub">${told ? "Lo hemos marcado por lo que nos contaste. Cambia lo que quieras." : "Te marcamos lo que encaja con tu perfil. Puedes elegir más de una."}</p>
         <div class="picks tiles" id="picks">${GOALS.filter(([k]) => k !== "otro").map(([k, t, d]) => choice(k, t, d, o.buscas.includes(k), k === sug, GOAL_ICON[k])).join("")}</div>

@@ -634,6 +634,10 @@ textarea.field { min-height: 150px; margin-top: var(--sp-3_5); }
 .onb .aim-pills { margin-top: var(--sp-3_5); margin-bottom: var(--sp-1_5); }
 .onb .picks { margin-top: auto; padding-top: var(--sp-6); margin-bottom: var(--sp-1_5); }
 .onb .aim-pills ~ .onb-act, .onb .picks ~ .onb-act { margin-top: 0; }
+/* "Cuéntanos qué buscas" carries the aim chips under the text box; Seguir still waits at the bottom */
+.onb .tell-box ~ .onb-act { margin-top: auto; }
+.onb .aim-k { margin: var(--sp-5) 0 0; }
+.onb .aim-k + .aim-pills { margin-top: var(--sp-2_5); }
 
 /* onboarding art: fills the space between the question and the options with a super-soft preview.
    Logo on top, a white mini card on a peach wash; picked icons turn ink, the rest stay pale. */
@@ -1303,9 +1307,8 @@ h1[tabindex="-1"]:focus, .sheet:focus { outline: none; }
   font: inherit; font-size: var(--fs-base); color: var(--ink); line-height: 1.45;
 }
 .tell-box:focus, .tell-line:focus { outline: 0; border-color: var(--orange-pale); }
-/* once Claude has read it, your text stays editable but shorter; under the question when ?abajo */
+/* once Claude has read it, your text stays editable but shorter */
 .tell-box.read { min-height: 96px; }
-.intent-q .tell-box { margin-top: var(--sp-3); }
 .tell-line {
   width: 100%; margin-top: var(--sp-3); min-height: 48px; padding: 0 var(--sp-4);
   background: var(--surface); border: 1px solid var(--hair); border-radius: var(--r-pill);
