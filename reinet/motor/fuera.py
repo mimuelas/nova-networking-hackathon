@@ -226,5 +226,11 @@ def buscar(sala, persona, objetivo=None, consulta=None, limite=8, ciudad=None, f
                           "motivos": [{"dato": m, "fuente": "public search result"} for m in motivos],
                           "url": p["url"], "encontrado_con": q})
     gente.sort(key=lambda x: (-x["puntos"], x["nombre"]))
+    if nombre_prov != "test":  # faces already kept in ReiNet's database come with the list
+        import bd
+        hay = bd.fotos_de([g["url"] for g in gente[:limite]])
+        for g in gente[:limite]:
+            if g["url"] in hay:
+                g["foto"] = hay[g["url"]]
     return dict(base, modo=f"live ({nombre_prov})", gente=gente[:limite], descartados=len(vistos) - len(gente) - fuera_filtro,
                 filtros={"pais": pais, "excluir": vetadas, "min_puntos": min_puntos, "fuera_por_filtro": fuera_filtro})

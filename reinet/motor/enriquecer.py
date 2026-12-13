@@ -144,6 +144,11 @@ def _apify_perfil(url):
     est = [{"centro": e.get("schoolName"), "titulo": " ".join(x for x in (e.get("degree"), e.get("fieldOfStudy")) if x) or None}
            for e in (r.get("education") or [])[:3] if isinstance(e, dict)]
     foto = r.get("photo") if isinstance(r.get("photo"), str) else None
+    if foto and foto.startswith("https://"):
+        try:
+            _guardar_fotos({_slug(url).lower(): foto})
+        except ValueError:
+            pass
     return {"nombre": " ".join(x for x in (r.get("firstName"), r.get("lastName")) if x) or None, "titular": r.get("headline"),
             "ciudad": (loc.get("parsed") or {}).get("text") or loc.get("linkedinText"), "experiencia": exp, "estudios": est,
             "seguidores": r.get("followerCount"), "acerca": (r.get("about") or "")[:600] or None, "foto": foto}
@@ -161,15 +166,24 @@ def fotos(urls, leer=None):
     por_slug = {}
     for u in urls[:MAX_FOTOS]:
         por_slug.setdefault(_slug(str(u)).lower(), str(u))  # raises on anything that is not a LinkedIn profile
-    if leer is None:
+    guardadas, cache = {}, leer is None  # tests inject `leer` and never touch the database
+    if cache:
         fuera.cargar_env()
+        import bd
+        guardadas = {s: f for s, f in bd.fotos_de([f"https://www.linkedin.com/in/{s}" for s in por_slug]).items()}
+        guardadas = {bd.linkedin_slug(u): f for u, f in guardadas.items()}
+    faltan = [s for s in por_slug if s not in guardadas]
+    out = {por_slug[s]: f for s, f in guardadas.items() if s in por_slug}
+    if not faltan:
+        return {"modo": "stored", "fotos": out, "nota": f"{len(out)} photo(s) from ReiNet's database, none read."}
+    if leer is None:
         if not os.environ.get("APIFY_TOKEN"):
-            return {"modo": "not connected", "fotos": {}, "nota": "Add APIFY_TOKEN to read profile photos."}
+            return {"modo": "not connected", "fotos": out, "nota": "Add APIFY_TOKEN to read profile photos."}
         leer = lambda p: _apify(os.environ.get("APIFY_PROFILE_ACTOR") or APIFY_PERFIL, p)  # noqa: E731
-    rows = leer({"profileScraperMode": "Profile details no email ($4 per 1k)", "queries": [f"https://www.linkedin.com/in/{s}" for s in por_slug]})
+    rows = leer({"profileScraperMode": "Profile details no email ($4 per 1k)", "queries": [f"https://www.linkedin.com/in/{s}" for s in faltan]})
     rows = [r for r in rows if isinstance(r, dict)] if isinstance(rows, list) else []
     medir._E["usd"] += medir.TARIFAS["apify_perfil"] * len(rows)
-    out = {}
+    nuevas = {}
     for r in rows:
         foto = r.get("photo") if isinstance(r.get("photo"), str) and r["photo"].startswith("https://") else None
         try:
@@ -178,8 +192,20 @@ def fotos(urls, leer=None):
             s = None
         s = s if s in por_slug else str(r.get("publicIdentifier") or "").lower()
         if foto and s in por_slug:
-            out[por_slug[s]] = foto
-    return {"modo": "live (apify)", "fotos": out, "nota": f"{len(out)} photo(s) for {len(por_slug)} profile(s). Nothing stored."}
+            out[por_slug[s]] = nuevas[s] = foto
+    if cache and nuevas:
+        _guardar_fotos(nuevas)
+    return {"modo": "live (apify)", "fotos": out, "nota": f"{len(out)} photo(s) for {len(por_slug)} profile(s); {len(nuevas)} read now and kept."}
+
+
+def _guardar_fotos(fotos):
+    """Keeps {slug: photo} so the next list shows these faces at once. Never breaks the read that found them."""
+    try:
+        import bd
+        if bd.conectado():
+            bd.guardar_fotos(fotos)
+    except Exception:  # noqa: BLE001
+        pass
 
 
 def _apify_posts(url):

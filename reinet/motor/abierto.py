@@ -121,6 +121,12 @@ def _elegir(sala, nombre, pista, fetch, base, t0):
         for c in _paso(fuentes, "LinkedIn profiles with that name", prov, lambda: _candidatos(nombre, pista, fetch)) or []:
             if re.sub(r"^https?://[^/]+", "", c["url"]).rstrip("/").lower() not in vistos:
                 elegir.append({"nombre": c["nombre"], "titular": c.get("titular"), "extracto": c.get("extracto"), "url": c["url"]})
+        if prov != "test":  # faces already kept come with the list; the app reads only the missing ones
+            import bd
+            hay = bd.fotos_de([c["url"] for c in elegir if c.get("url") and not c.get("foto")])
+            for c in elegir:
+                if c.get("url") in hay:
+                    c["foto"] = hay[c["url"]]
     elif not elegir:
         return dict(base, modo="not connected", nota="Add FIRECRAWL_API_KEY (or APIFY_TOKEN) to search for people. Nothing is made up without it.")
     return dict(base, modo="choose" if elegir else "nothing found", elegir=elegir, fuentes=fuentes,

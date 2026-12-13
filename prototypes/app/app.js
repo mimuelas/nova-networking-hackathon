@@ -618,7 +618,7 @@
     o.buscando = true;
     searching[pid] = window.ReiNetVivo.tool("buscar_fuera", args).then((r) => {
       const why = { vender: "puede contratar lo que ofreces", inversion: "invierte en proyectos como el tuyo" }[objetivo] || "encaja con lo que buscas";
-      const nuevos = (r.gente || []).filter((g) => !vistos.includes(g.url)).map((g) => ({ nombre: g.nombre, titular: g.titular || "", url: g.url, motivo: `${first(g.nombre)} ${why}: ${g.titular || "su perfil público lo dice"}` }));
+      const nuevos = (r.gente || []).filter((g) => !vistos.includes(g.url)).map((g) => ({ nombre: g.nombre, titular: g.titular || "", url: g.url, ...(g.foto ? { foto: g.foto } : {}), motivo: `${first(g.nombre)} ${why}: ${g.titular || "su perfil público lo dice"}` }));
       o.gente = (o.gente || []).filter((g) => g.estado).concat(nuevos);
       o.buscadoCon = it.a_quien || words;
       // the search engine gives no photos: the first card waits for its face (one read, ~4-5 s, under "Tu agente está
@@ -639,7 +639,7 @@
           });
           sync();
         }).catch(() => {});
-      const [g1, ...rest] = nuevos.filter((g) => g.url);
+      const [g1, ...rest] = nuevos.filter((g) => g.url && !g.foto);
       if (!g1) return nuevos.length;
       if (rest.length) pics(rest);
       // never more than 6 s for the first face: if the provider is slow the card shows initials and the photo lands later
