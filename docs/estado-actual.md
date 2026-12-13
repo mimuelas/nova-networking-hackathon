@@ -1,6 +1,6 @@
 # Estado actual
 
-Actualizado el 13/12/2026 a las 15:00.
+Actualizado el 13/12/2026 a las 15:05.
 
 ## Dónde estamos
 
@@ -123,6 +123,7 @@ Actualizado el 13/12/2026 a las 15:00.
 - 13/12, 14:45: diapositiva 3 · Product del pitch (`docs/pitch/alex/`), pedido por Angels: tres columnas. A la izquierda, el título (80 px, en cuatro líneas); en el centro, el móvil con el marco del prototipo en escritorio (gris claro, esquinas de 56 px, sombra suave, sin bisel negro ni isla), con el logo de ReiNet centrado y la tarjeta del QR abajo; a la derecha, la petición de Alex, los 30 puntos y «Match → Double yes → Their channel» en los pasos 2 a 4. La petición ya no cruza por encima del móvil.
 - 13/12, 14:55: diapositiva 3 · Product del pitch (`docs/pitch/alex/`), pedido por Angels: título alineado a la derecha en tres líneas, junto al móvil; la petición de Alex se monta un poco sobre el móvil, con su foto en lugar de «AA»; fuera el embudo de 30 puntos y las píldoras (la diapositiva pasa de 5 a 4 pasos); debajo del móvil, **reinet-working.vercel.app/app como enlace** que abre la app en otra pestaña para la demo (un clic en un enlace ya no avanza la diapositiva).
 - 13/12, 15:00: diapositiva 1 · Problem del pitch (`docs/pitch/alex/`), pedido por Angels: debajo del QR, en la misma tarjeta blanca, «And you, / what do you need?» (el QR baja a 320 px para que quepa).
+- 13/12, 15:05: cierre del pitch (`docs/pitch/alex/`), pedido por Angels: el QR queda centrado en su tarjeta blanca (estaba pegado a la izquierda y arriba); el blanco de arriba iguala al de los lados.
 
 ## Pendiente
 
