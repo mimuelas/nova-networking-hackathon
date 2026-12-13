@@ -27,6 +27,7 @@ Hackathon Claude Community × Nova «Reinventing Networking in the AI Era» (Mad
 | `docs/investigacion/jurado.md` | Quién es cada juez, qué ha dicho en público y qué valora; patrocinadores y organización |
 | `docs/investigacion/nova.md` | Nova y Nova Recruiter: negocio, precios, lo que publican de su MCP y su tesis sobre networking |
 | `docs/investigacion/nova-mcp.md` | El MCP de Nova Recruiter comprobado al conectarlo: cómo se entra, las 165 herramientas, qué devuelve una búsqueda y un perfil, tiempos, límites y qué no llamar |
+| `docs/investigacion/nova-api.md` | La API pública de Nova Recruiter (36 operaciones, con clave): no busca perfiles, da listas, candidatos y ofertas; cómo la usa ReiNet en el modo «fuera» y en el match |
 | `docs/investigacion/charlas.md` | Lo que se dice en las charlas y presentaciones del fin de semana, con quién lo cuenta y cuándo |
 | `docs/charlas/` | Material en bruto de cada charla, una carpeta por charla con su `LEEME.md`. Hay una: `2026-12-12-karumi-agent-to-agent/`, con la transcripción y el resumen que mandó Angels |
 | `docs/investigacion/builderbase.md` | Lo que dice el panel de BuilderBase campo a campo: plazos, check-ins, entrega, criterios, jurado, premios, recursos y ayuda |

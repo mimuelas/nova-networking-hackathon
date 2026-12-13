@@ -61,6 +61,7 @@ window.ReiNetMatch = (() => {
     const r = await api("POST", {
       from_pid: o.pid || me.pid || "", from_name: o.de || nameOf(o.pid || me.pid) || me.name || "",
       to_ref: o.ref || o.url || o.nombre, to_name: o.nombre, to_url: o.url || "", motivo: o.motivo || "",
+      ...(o.nova ? { nova: o.nova, nova_url: o.nova_url || "" } : {}),
     }).catch(() => ({ ok: false, error: "No he podido enviar la solicitud. Prueba otra vez." }));
     cache = null;
     return r;

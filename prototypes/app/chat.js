@@ -114,7 +114,7 @@ window.ReiNetChat = (() => {
     return `<li class="rd-row ${fit}${open ? " open" : ""}" data-p="${esc(p.id)}">
         <button class="rd-head" type="button" ${more ? `aria-expanded="${open ? "true" : "false"}"` : "disabled"}>
           ${avatar(p)}
-          <span class="rd-who"><b>${esc(p.nombre)}</b><span>${esc(p.rol || (p.fuera ? "Fuera de la sala" : ""))}</span></span>
+          <span class="rd-who"><b>${esc(p.nombre)}</b><span>${esc([p.rol || (p.fuera ? "Fuera de la sala" : ""), p.origen && p.origen !== "sala" ? p.fuente : ""].filter(Boolean).join(" · "))}</span></span>
           ${a ? `<span class="rd-fit">${FIT[fit]}</span>${more ? lu("chevron-down", 16) : ""}` : `<span class="spin" role="img" aria-label="Esperando a su agente"></span>`}
         </button>
         <p class="rd-why">${a ? esc(a.motivo) : "Su agente está contestando…"}</p>
@@ -419,7 +419,7 @@ window.ReiNetChat = (() => {
         <div class="card-top"><span class="why">${a.encaja === "si" ? "Su agente dice que sí" : "Su agente dice que quizá"}</span><span class="label num">${i + 1} de ${cards.length}</span></div>
         <div class="who">${photo ? `<span class="avatar face has-photo"><img src="${esc(photo)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.textContent='${ini}'"></span>` : `<span class="avatar face">${ini}</span>`}
           <div class="who-t"><h2 class="title">${esc(f.nombre)}</h2><p class="meta">${esc(f.titular || "")}</p></div></div>
-        <p class="fin-tags"><span class="fin-tag">Simulado</span>${f.fuera ? `<span class="fin-tag out">Aún no está en ReiNet</span>` : ""}</p>
+        <p class="fin-tags"><span class="fin-tag">Simulado</span>${f.origen === "nova" ? `<span class="fin-tag out">Nova · entorno de pruebas</span>` : f.origen === "reinet" ? `<span class="fin-tag">En ReiNet</span>` : f.fuera ? `<span class="fin-tag out">Aún no está en ReiNet</span>` : ""}</p>
         ${f.trayectoria && f.trayectoria.length ? `<div class="fin-sec"><span>Trayectoria</span><ul>${f.trayectoria.map((l) => `<li>${esc(l)}</li>`).join("")}</ul></div>` : ""}
         <div class="facts">
           ${fact("Por qué", a.motivo || "")}
@@ -433,7 +433,7 @@ window.ReiNetChat = (() => {
       const yes = cards.filter((f) => it.decision[f.persona] && it.decision[f.persona] !== "pass");
       return `<div class="empty first-done card in"><h2 class="title">${yes.length ? `Match con ${yes.length}` : "Has pasado a todos"}</h2>
         ${yes.map((f) => { const d = it.decision[f.persona];
-          const line = d.estado === "pending" ? "Solicitud enviada; te aviso cuando conteste" : d.estado === "invited" ? "Aún no está en ReiNet: invítale a reclamar su agente" : "Guardado en tu chat";
+          const line = d.estado === "nova" ? "Enviada a Nova: se lo hará llegar; pendiente de su sí (entorno de pruebas)" : d.estado === "pending" ? "Solicitud enviada; te aviso cuando conteste" : d.estado === "invited" ? "Aún no está en ReiNet: invítale a reclamar su agente" : "Guardado en tu chat";
           return `<div class="fin-done"><b>${esc(f.nombre)}</b><span>${esc(line)}</span>
             <span class="fin-done-act">${d.invitacion ? `<button class="key sm" type="button" data-inv="${esc(d.invitacion)}">Copiar invitación</button>` : ""}
             <button class="key sm" type="button" data-msg="${esc(f.nombre)}">Preparar mensaje</button></span></div>`; }).join("")}
@@ -444,12 +444,13 @@ window.ReiNetChat = (() => {
       let d = { estado: "local" };
       if (window.ReiNetMatch && window.ReiNetMatch.ask) {
         try {
-          const r = await window.ReiNetMatch.ask({ pid, ref: f.persona, nombre: f.nombre, url: f.url || "", motivo: a.motivo || it.pregunta });
+          const r = await window.ReiNetMatch.ask({ pid, ref: f.persona, nombre: f.nombre, url: f.url || "", motivo: a.motivo || it.pregunta, nova: f.nova || "", nova_url: f.nova_url || "" });
           if (r && r.ok) d = { estado: r.estado, id: r.id || "", invitacion: r.invitacion || "", usuario: !!r.usuario };
           else H.toast("No se pudo enviar la solicitud", (r && r.error) || "Queda guardado en tu chat");
         } catch { H.toast("No se pudo enviar la solicitud", "Queda guardado en tu chat"); }
       }
-      if (d.estado === "pending") H.toast("Solicitud enviada", "Te aviso cuando conteste", "check");
+      if (d.estado === "nova") H.toast("Enviada a Nova", "Nova se lo hará llegar; falta su sí", "check");
+      else if (d.estado === "pending") H.toast("Solicitud enviada", "Te aviso cuando conteste", "check");
       else if (d.estado === "invited") H.toast("Aún no está en ReiNet", "Puedes invitarle a reclamar su agente", "check");
       return d;
     }
