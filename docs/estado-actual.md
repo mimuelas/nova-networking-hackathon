@@ -1,6 +1,6 @@
 # Estado actual
 
-Actualizado el 13/12/2026 a las 15:15.
+Actualizado el 13/12/2026 a las 16:00.
 
 ## Dónde estamos
 
@@ -134,6 +134,7 @@ Actualizado el 13/12/2026 a las 15:15.
 - 13/12, 15:40: el PDF del pitch lleva también el cierre en negro (logo, «Don't write to strangers. Ask their agent.», equipo y QR) como última página, pedido por Angels: 7 páginas en total (portada, las 5 diapositivas y el cierre).
 - 13/12, 15:10: diapositiva 1 · Problem del pitch (`docs/pitch/alex/`), pedido por Angels: debajo de la tarjeta del QR va el enlace reinet-working.vercel.app/app, con el mismo estilo que bajo el móvil de la diapositiva 3.
 - 13/12, 15:15: diapositiva 3 · Product del pitch (`docs/pitch/alex/`), pedido por Angels: después de la animación del logo sale todo a la vez (móvil con el QR, «Live demo» y la petición de Alex ya escrita, sin letra a letra); pasa de 4 pasos a 2.
+- 13/12, 16:00: diapositiva 5 · Next del pitch, pedido por Angels: más simple, una línea de tiempo de tres etapas (Pilot with this room, A sharper product, Launch), una por clic, y una captura de la app en un móvil (pantalla de entrada, `docs/pitch/alex/app.jpg`, la incrusta `build.py`). El cierre pasa al paso 4.
 
 ## Pendiente
 

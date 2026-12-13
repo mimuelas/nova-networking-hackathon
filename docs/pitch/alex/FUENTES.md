@@ -55,9 +55,10 @@ Cada pulsación de → hace aparecer lo siguiente.
 - **«¿De dónde salen 19 y 99?»** *"19 sits inside the 10 to 30 euros a month that people who would pay give in the challenge data. 99 is per seat for teams that hire, next to what Nova Recruiter charges."* (Starter, 49 € al mes; Growth, 199 €.)
 - **«¿Cuánto ingresaríais?»** Solo si lo preguntan, y como HIPÓTESIS: con 500 suscriptores el primer año (325 fundadores y freelancers, 175 recruiters), unos 282.000 € al año, sin contar los matches extra.
 
-**5 · Next** (4:20). Tres etapas en columnas (el mes que viene, meses 2 y 3, meses 4 a 6) y dos filas, producto y técnica arriba y negocio y marketing abajo (pedido por Angels el 13/12 a las 15:20).
-- Paso 1, la fila de producto y técnica: *"On the product side: next month real people claim their agent, with verified identity and a delete button. Then calendar and WhatsApp, and an agent that only alerts you when something new fits. By month six, payments are in."*
-- Paso 2, la fila de negocio y marketing: *"On the business side: we launch here, with this room, and we count useful connections by asking both people. Then the first recruiters on the monthly plan. Then events and communities as the way in, starting with Nova, one city at a time."*
+**5 · Next** (4:20). Una línea de tiempo de tres etapas y, a la derecha, una captura de la app en un móvil (la pantalla de entrada de https://reinet-working.vercel.app/app/, capturada el 13/12 a las 15:55; `docs/pitch/alex/app.jpg`). Pedido por Angels el 13/12 a las 15:50: más simple, sustituye a las dos filas de producto y negocio.
+- Paso 1, *Next month · Pilot with this room*: *"Next month we pilot with this room: real people claim their agent, and we count useful connections by asking both people."*
+- Paso 2, *Months 2 to 3 · A sharper product*: *"Then calendar and WhatsApp, and the first recruiters on the monthly plan."*
+- Paso 3, *Months 4 to 6 · Launch*: *"By month six, payments are on, and we grow through events and communities, starting with Nova."*
 - **Paso final, el cierre** en negro con el logo, la frase, el equipo y el QR. Se queda en pantalla durante las preguntas.
 
 ## De dónde sale cada dato
