@@ -480,7 +480,7 @@ def ampliar(sala, pid, get=None, scrape=None, guardar=True):
     partes = []
     for h in hechos:
         etiqueta = h.pop("resumen", None) or h["fuente"].split(" · ")[-1]
-        if etiqueta not in partes:
+        if etiqueta not in partes and not (h["fuente"].startswith("GitHub") and any(p.startswith("GitHub") for p in partes)):
             partes.append(etiqueta)
     amp = {"leido": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "hechos": hechos, "fuentes": fuentes,
            "resumen": (f"{len(hechos)} dato(s) nuevo(s): " + ", ".join(partes[:4])) if hechos else "Nada nuevo en las páginas que te nombran"}
