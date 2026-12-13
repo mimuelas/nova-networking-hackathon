@@ -1362,6 +1362,7 @@ h1[tabindex="-1"]:focus, .sheet:focus { outline: none; }
 .vivo-av.loading { color: transparent; }
 .vivo-av.loading img { opacity: 0; }
 .vivo-av.loading::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--alu-0); border-top-color: var(--ink); animation: spin 0.9s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .vivo-av.loading::after { animation: none; } } /* a still arc, like the other spinners */
 .vivo-c { flex: 1; min-width: 0; }
 .vivo-cn { display: flex; align-items: center; gap: var(--sp-1_5); min-height: 24px; padding-right: 34px; } /* room for the radio; the text below runs to the card's edge */
 .vivo-cn b { font-weight: 650; font-size: var(--fs-md); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1387,7 +1388,7 @@ h1[tabindex="-1"]:focus, .sheet:focus { outline: none; }
 .vivo-pick { flex: 1; display: flex; flex-direction: column; }
 /* «¿Cuál eres tú?»: the whole screen scrolls (the header goes up with the list, so the cards get all the height);
    the phone stays as tall as the viewport and Seguir (.actions, sticky) stays at the bottom, above Safari's bar */
-.view.vivo.fit { overflow-y: auto; overscroll-behavior: contain; }
+.view.vivo.fit { overflow-y: auto; overscroll-behavior: contain; scroll-padding-bottom: 160px; } /* keyboard focus never parks a card under the two keys */
 .vivo.fit .vivo-pick { flex: 1 0 auto; }
 .vivo.fit .vivo-cards { margin: var(--sp-5) 0 0; padding-bottom: var(--sp-4); }
 /* the cards now pass under the keys: solid screen colour from just under Seguir's top, so «¿No sales…» never sits on card text */
