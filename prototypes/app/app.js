@@ -346,8 +346,9 @@
           <div class="search-box">
             ${lu("search", 20)}
             <input id="q" type="text" enterkeyhint="search" autocomplete="name" spellcheck="false" placeholder="Escribe tu nombre y apellidos">
-            <button class="go" type="submit" id="go" aria-label="Buscarme" disabled hidden>${lu("arrow-right", 20, 2)}</button>
+            <button class="go" type="submit" id="go" aria-label="Buscarme" hidden>${lu("arrow-right", 20, 2)}</button>
           </div>
+          <p class="search-help" id="qHelp" role="alert" hidden>Para buscarte necesitamos al menos un apellido</p>
         </form>
         </div>
         ${login ? `
@@ -359,7 +360,7 @@
             <button class="key soc" type="button" data-soc="LinkedIn" aria-label="Continuar con LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" fill="${TOOL_LOGO.linkedin[0]}" aria-hidden="true"><path d="${TOOL_LOGO.linkedin[1]}"/></svg><span>LinkedIn</span></button>
           </div>
         </div>` : ""}
-        <!-- signed in: who you are is the search field's value; its × is "not me", it signs out and empties the field -->
+        <!-- signed in: who you are is the search field's value; erase it with backspace to look someone else up -->
         <p class="foot note">De Google solo leemos tu nombre, tu correo y tu foto, y los guardamos en tu cuenta de ReiNet. <a class="linkish" href="../privacidad/">Privacidad</a></p>
       </section>`, "start");
     typewriter($("#tw"));
@@ -368,12 +369,14 @@
     const typed = () => q.value.trim().replace(/\s+/g, " ");
     const me = (mine ? mine.quien.nombre : acct.name || "").trim().replace(/\s+/g, " ");
     const ready = () => typed().split(" ").length >= 2;
-    const render = () => { goBtn.hidden = !q.value.trim(); goBtn.disabled = !ready(); }; // the arrow shows once you type
+    // the arrow shows only once there is a name and a surname; Enter without a surname says what is missing
+    const help = $("#qHelp");
+    const render = () => { goBtn.hidden = !ready(); if (ready()) help.hidden = true; };
     q.addEventListener("input", render);
     // looking yourself up is enough to enter the demo: it opens a session without Google if there is none
     $("#qf").addEventListener("submit", (e) => {
       e.preventDefault();
-      if (!ready()) return q.focus();
+      if (!ready()) { help.hidden = !typed(); return q.focus(); }
       // halfway through onboarding and still yourself: carry on where you left it
       if (mine && typed() === me) return go(`#/herramientas/${encodeURIComponent(acct.pid)}`);
       ensureSession(typed());
@@ -514,7 +517,7 @@
         ${onbTop(`#/herramientas/${esc(pid)}`, 0)}
         <div class="sum-card">
           <div class="sum-id">${face(pid, q.nombre, "avatar xl")}<h1 class="title">Hola, ${esc(first(q.nombre))}</h1>
-            <p class="muted">Esto es lo que hemos leído de ti. Lo que buscas nos lo cuentas tú en el paso siguiente.</p></div>
+            <p class="muted">Esto es lo que hemos leído de ti.</p></div>
           <div class="sum-list">${rows.map(([k, v]) => Array.isArray(v)
             // topics as pills under their label: a list of tags reads better than one long line
             ? `<div class="sum-row tags"><span class="k">${esc(k)}</span><span class="v">${v.map((t) => `<span class="sum-tag" title="${esc(t)}">${esc(t.replace(/\s*\([A-Z0-9]{2,6}\)$/, ""))}</span>`).join("")}</span></div>`

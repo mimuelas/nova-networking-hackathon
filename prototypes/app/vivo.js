@@ -183,13 +183,13 @@ window.ReiNetVivo = (() => {
       </section>`, "connect");
     const box = $("#vivoPick", $("#app .vivo"));
     const list = (r && r.elegir) || [];
-    // cards first; the "not you?" hint and «Seguir» wait at the bottom
+    // cards first; at the bottom «Seguir» and, under it, "not you?", which opens a sheet with the hint field
     box.innerHTML = (list.length
       ? `<p class="label">${list.length} ${list.length === 1 ? "perfil" : "perfiles"} con ese nombre${hint ? ` y «${esc(hint)}»` : ""}. Abre su LinkedIn si dudas.</p>
         <div class="vivo-cards" role="radiogroup" aria-label="Tu perfil">${list.map((c, i) => card(c, i, list.length === 1)).join("")}</div>`
       : `<p class="label">No hemos encontrado un perfil público con ese nombre.</p>`)
-      + `<div class="vivo-foot"><p class="label">¿No sales${list.length ? " o no estás seguro" : ""}? Escribe tu empresa o tu ciudad, o pega el enlace de tu LinkedIn.</p>${HINT}</div>`
-      + (list.length ? `<div class="actions one onb-act"><button class="key primary block" type="button" id="vivoSeguir"${list.length === 1 ? "" : " disabled"}>Seguir</button></div>` : "");
+      + `<div class="actions one onb-act">${list.length ? `<button class="key primary block" type="button" id="vivoSeguir"${list.length === 1 ? "" : " disabled"}>Seguir</button>` : ""}
+          <button class="key quiet ghost block" type="button" id="vivoNotMe">${list.length ? "¿No sales o no estás seguro?" : "¿No sales?"}</button></div>`;
     const next = $("#vivoSeguir", box), picked = () => $("input[name=vivoWho]:checked", box);
     $$("input[name=vivoWho]", box).forEach((x) => x.addEventListener("change", () => { next.disabled = !picked(); }));
     if (next) next.addEventListener("click", () => {
@@ -198,7 +198,12 @@ window.ReiNetVivo = (() => {
       const c = list[+x.value];
       H.go(`#/vivo/${encodeURIComponent(c.nombre)}/${encodeURIComponent(c.pid || c.url)}`);
     });
-    hinted(kit, name, box);
+    $("#vivoNotMe", box).addEventListener("click", () => {
+      const sh = H.sheet(`<h2 class="title">¿No sales o no estás seguro?</h2>
+        <p class="sub">Escribe tu empresa o tu ciudad, o pega el enlace de tu LinkedIn.</p>${HINT}`);
+      hinted(kit, name, sh);
+      setTimeout(() => { const i = H.$("#vivoPista", sh); if (i) i.focus(); }, 320);
+    });
   }
   // the hint form: a LinkedIn link reads that profile; a company or a city narrows the list of who could be you
   function hinted(kit, name, box) {
@@ -207,6 +212,7 @@ window.ReiNetVivo = (() => {
       e.preventDefault();
       const v = H.$("#vivoPista", f).value.trim();
       if (!v) return;
+      if (H.closeSheet) H.closeSheet(true);
       if (/linkedin\.com\/in\//i.test(v)) H.go(`#/vivo/${encodeURIComponent(name)}/${encodeURIComponent(v)}`);
       else choose(kit, name, v);
     });
@@ -215,7 +221,7 @@ window.ReiNetVivo = (() => {
   // Reading your profile: the same full-screen loader, with one line per real stage (no timings), and straight on
   // to the next step once your cards are built. Only a failure, or a profile that cannot be read, stays on screen.
   const READ_LINES = ["Leyendo tu perfil público", "LinkedIn, tus publicaciones y la web"];
-  const CARD_LINES = ["Calculando tus tarjetas", "Buscando gente para ti fuera de la sala"];
+  const CARD_LINES = ["Buscando gente que trabaja en lo mismo que tú", "Eligiendo eventos que te pueden interesar"];
   async function view(kit, name, linkedin, fresh, hint, pid) {
     if (!linkedin && !pid) return choose(kit, name, hint);
     H = kit;
