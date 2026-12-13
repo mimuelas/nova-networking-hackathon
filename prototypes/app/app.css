@@ -1262,9 +1262,11 @@ h1[tabindex="-1"]:focus, .sheet:focus { outline: none; }
 .vivo-foot { margin-top: auto; padding-top: var(--sp-6); }
 .vivo-foot + .onb-act { margin-top: 0; }
 /* picker: «Seguir» and "not you?" sit low; the text of the last one ends as far from the bottom as the sides.
-   Cancels the view's own bottom padding (40px in .view.vivo, not the 24px of .view); the quiet key is 48px tall
-   around ~20px of text, so 14px of it already counts */
-.vivo-pick .onb-act { margin-bottom: calc(-1 * var(--sp-10, 40px)); padding-bottom: calc(var(--pad) - 14px + env(safe-area-inset-bottom)); }
+   The actions are sticky, and sticky keeps them clear of the view's bottom padding (40px in .view.vivo), so a
+   negative margin never moved them: the view drops that padding here instead. The quiet key is 48px tall around
+   ~20px of text, so 14px of it already counts */
+.view.vivo:has(.vivo-pick) { padding-bottom: 0; }
+.vivo-pick .onb-act { margin-bottom: 0; padding-bottom: calc(var(--pad) - 14px + env(safe-area-inset-bottom)); }
 /* the search could not run: centred, in the product's terms */
 .vivo-err { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: var(--sp-2); padding: var(--sp-6) 0; }
 .vivo-err-ic { display: grid; place-items: center; width: 64px; height: 64px; margin-bottom: var(--sp-2); border-radius: 50%; background: var(--alu-1); color: var(--ink-2); }
