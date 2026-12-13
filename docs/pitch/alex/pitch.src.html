@@ -75,13 +75,14 @@ b, strong { font-weight: 700; color: var(--ink); }
 .st .num { font-size: 120px; font-weight: 800; font-stretch: 80%; letter-spacing: -.04em; line-height: .9; }
 .st .num small { font-size: 48px; font-weight: 600; color: var(--grey); letter-spacing: -.02em; }
 .st p { margin-top: 16px; font-size: 30px; line-height: 1.3; color: var(--ink-2); }
-.problem .hero-row { display: flex; align-items: center; gap: 40px; margin-top: 110px; }
-.problem .hero-row .hero { margin-top: 0; font-size: 136px; }
+.problem .top { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 80px; align-items: center; margin-top: 64px; }
+.problem .hero-row { display: flex; align-items: center; gap: 40px; }
+.problem .hero-row .hero { margin-top: 0; font-size: 128px; white-space: normal; line-height: .92; }
 .problem .face { width: 150px; height: 150px; flex: none; border-radius: 50%; object-fit: cover; background: var(--alu-1); }
-.problem .face-row { display: flex; align-items: center; gap: 40px; margin-top: 56px; }
-.problem .lead { margin: 0; }
-.problem .qr-mini { flex: none; width: 150px; height: 150px; background: var(--surface); border-radius: 18px; padding: 12px; }
-.problem .qr-mini svg { width: 126px; height: 126px; display: block; }
+.problem .lead { margin-top: 48px; font-size: 46px; }
+.problem .qr-big { background: var(--surface); border-radius: 32px; padding: 28px; }
+.problem .qr-big svg { width: 384px; height: 384px; display: block; }
+.problem .stats { margin-top: 64px; }
 .stat { display: flex; align-items: baseline; gap: 40px; margin-top: 72px; margin-bottom: 32px; }
 .stat .num { font-size: 200px; font-weight: 800; font-stretch: 80%; letter-spacing: -.04em; line-height: .9; }
 .stat .num small { font-size: 96px; font-weight: 600; color: var(--grey); letter-spacing: -.02em; }
@@ -125,14 +126,31 @@ b, strong { font-weight: 700; color: var(--ink); }
 @keyframes wordIn { from { opacity: 0; letter-spacing: .04em; } to { opacity: 1; letter-spacing: -.03em; } }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 
-.product { display: grid; grid-template-columns: 1fr 420px; gap: 96px; flex: 1; margin-top: 40px; }
+.product { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 96px; flex: 1; margin-top: 40px; }
 .product h1 { font-size: 88px; }
-.ask { margin-top: 36px; display: flex; gap: 24px; align-items: flex-start; }
+.ask { margin-top: 36px; display: flex; gap: 24px; align-items: flex-start; position: relative; z-index: 2; }
 .who { flex: none; width: 88px; height: 88px; border-radius: 50%; background: var(--ink); color: var(--alu-3); display: grid; place-items: center; font-size: 34px; font-weight: 700; }
 .bubble { background: var(--surface); border-radius: 8px 40px 40px 40px; padding: 32px 40px; font-size: 42px; line-height: 1.3; max-width: 1080px; box-shadow: 0 30px 60px -36px rgba(17,17,16,.25); min-height: 1.3em; }
 .bubble .caret { display: inline-block; width: 3px; height: 1em; margin-left: 4px; vertical-align: -.12em; background: var(--ink); animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 .who-line { margin-top: 14px; font-size: 26px; color: var(--grey); }
+/* Alex's request runs over the edge of the phone, into the app */
+.product .bubble { width: 1400px; max-width: none; box-shadow: 0 40px 70px -30px rgba(17,17,16,.35), 0 0 0 1px rgba(17,17,16,.04); }
+
+/* the phone on the right: the app, with the QR on its screen */
+.phone { align-self: end; justify-self: center; width: 380px; height: 800px; padding: 12px; border-radius: 66px; background: var(--ink); box-shadow: 0 50px 90px -40px rgba(17,17,16,.5), inset 0 0 0 2px #2c2c29; }
+.phone .screen { height: 100%; border-radius: 54px; background: linear-gradient(180deg, var(--alu-3), var(--alu-1)); overflow: hidden; display: flex; flex-direction: column; align-items: center; padding: 18px 16px 16px; }
+.phone .island { flex: none; width: 112px; height: 32px; border-radius: 999px; background: var(--ink); }
+.phone .app-top { align-self: stretch; margin-top: 24px; padding: 0 10px; display: flex; justify-content: space-between; align-items: center; }
+.phone .app-top .brand { gap: 10px; }
+.phone .app-top .mark { width: 40px; }
+.phone .app-top .wordmark { font-size: 22px; }
+.phone .live { font-size: 18px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.phone .live i { width: 12px; height: 12px; border-radius: 50%; background: var(--orange); animation: pulse 1.6s var(--ease) infinite; }
+.phone .qr-card { margin-top: auto; align-self: stretch; background: var(--surface); border-radius: 38px; padding: 18px 16px 24px; text-align: center; }
+.phone .qr-card svg { width: 264px; height: 264px; display: block; margin: 0 auto; }
+.phone .qr-card b { display: block; margin-top: 8px; font-size: 32px; }
+.phone .qr-card span { display: block; margin-top: 4px; font-size: 18px; color: var(--grey); }
 
 .funnel { margin-top: 40px; display: flex; gap: 64px; align-items: center; }
 .dots { display: grid; grid-template-columns: repeat(10, 34px); gap: 16px; }
@@ -156,8 +174,6 @@ b, strong { font-weight: 700; color: var(--ink); }
 .qr svg { width: 340px; height: 340px; display: block; }
 .qr b { display: block; margin-top: 24px; font-size: 38px; }
 .qr span { display: block; margin-top: 6px; font-size: 24px; color: var(--grey); }
-.demo { position: absolute; right: 128px; bottom: 88px; font-size: 30px; font-weight: 600; display: flex; align-items: center; gap: 14px; }
-.demo i { width: 18px; height: 18px; border-radius: 50%; background: var(--orange); animation: pulse 1.6s var(--ease) infinite; }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,90,31,.6); } 100% { box-shadow: 0 0 0 26px rgba(255,90,31,0); } }
 
 /* 4 · business */
@@ -199,7 +215,7 @@ b, strong { font-weight: 700; color: var(--ink); }
   .slide { position: relative; width: 1920px; height: 1080px; opacity: 1; visibility: visible; break-after: page; page-break-after: always; transition: none; }
   .slide:last-child { break-after: auto; page-break-after: auto; }
   [data-s] { opacity: 1; transform: none; transition: none; }
-  .reveal, .close, .demo, .caret, .cover { display: none !important; }
+  .reveal, .close, .live, .caret, .cover { display: none !important; }
   .dot { transform: scale(1); transition: none; }
   .dot.no { opacity: .14; }
   .dot.yes { background: var(--orange); }
@@ -222,13 +238,15 @@ b, strong { font-weight: 700; color: var(--ink); }
 <!-- 1 · Problem -->
 <section class="slide problem" data-steps="5">
   <div class="head"><div class="brand">{{MARK}}<span class="wordmark">ReiNet</span></div><span class="pager">1 / 5 · Problem</span></div>
-  <div class="hero-row">
-    <img class="face" src="data:image/png;base64,{{ALEX}}" alt="Alex Aguirre">
-    <h1 class="hero">Alex needs a co&#8209;founder.</h1>
-  </div>
-  <div class="face-row">
-    <div class="qr-mini">{{QR}}</div>
-    <p class="lead" data-s="1">Alex writes to strangers on LinkedIn, while the right person might be in this room.</p>
+  <div class="top">
+    <div>
+      <div class="hero-row">
+        <img class="face" src="data:image/png;base64,{{ALEX}}" alt="Alex Aguirre">
+        <h1 class="hero">Alex needs a co&#8209;founder.</h1>
+      </div>
+      <p class="lead" data-s="1">Alex writes to strangers on LinkedIn, while the right person might be in this room.</p>
+    </div>
+    <div class="qr-big">{{QR}}</div>
   </div>
   <div class="stats">
     <div class="st" data-s="2"><div class="num">100<small>/200</small></div><p>rate their network 1 or 2 out of 5.</p></div>
@@ -281,9 +299,14 @@ b, strong { font-weight: 700; color: var(--ink); }
         <span class="pill">Their channel</span>
       </div>
     </div>
-    <div class="qr" data-s="1">{{QR}}<b>Try it now</b><span>reinet-working.vercel.app/app</span></div>
+    <div class="phone" data-s="1">
+      <div class="screen">
+        <div class="island"></div>
+        <div class="app-top"><div class="brand">{{MARK}}<span class="wordmark">ReiNet</span></div><span class="live" data-s="4"><i></i>Live demo</span></div>
+        <div class="qr-card">{{QR}}<b>Try it now</b><span>reinet-working.vercel.app/app</span></div>
+      </div>
+    </div>
   </div>
-  <div class="demo" data-s="4"><i></i>Live demo</div>
 </section>
 
 <!-- 4 · Business -->

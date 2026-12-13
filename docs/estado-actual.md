@@ -1,6 +1,6 @@
 # Estado actual
 
-Actualizado el 13/12/2026 a las 14:30.
+Actualizado el 13/12/2026 a las 14:35.
 
 ## Dónde estamos
 
@@ -117,6 +117,8 @@ Actualizado el 13/12/2026 a las 14:30.
 - 13/12, 14:25: la diapositiva de negocio del pitch se queda sin nota gris (pedido por Angels): fuera también «Why now: 91 of 200…». Pasa de 3 pasos a 2 (título y las tres columnas). Lo que se dice está en `FUENTES.md`. HTML y PDF regenerados.
 - 13/12, 14:25: pitch de `docs/pitch/alex/`, pedido por Angels: QR pequeño (148 px, fondo blanco) en la esquina inferior derecha de la diapositiva 1 · Problem, visible desde el principio; la cabecera de la diapositiva 2 pasa de «Users» a «Technical solution» (la diapositiva sigue vacía para Miguel).
 - 13/12, 14:30: diapositiva 1 · Problem del pitch (`docs/pitch/alex/`), pedido por Angels: la foto de Alex sube junto al título (que baja a 136 px para caber en una línea) y el QR pasa de la esquina a la izquierda de la frase «Alex writes to strangers…», donde estaba la foto; el QR se ve desde el principio y la frase sigue entrando en el paso 1.
+- 13/12, 14:40: diapositiva 3 · Product del pitch (`docs/pitch/alex/`), pedido por Angels: el QR va en la pantalla de un móvil dibujado (380×800 px, con la cabecera de ReiNet y «Live demo» dentro, que ya no va suelto abajo a la derecha) y el mensaje de Alex se alarga hasta montarse sobre el móvil. Republicada en https://claude.ai/artifact/DEYYo7E5fQQoXrMxZFhmFk.
+- 13/12, 14:35: diapositiva 1 · Problem del pitch (`docs/pitch/alex/`), pedido por Angels: QR grande (384 px en tarjeta blanca) a la derecha, a la altura del título y la frase; a la izquierda, la foto de Alex con el título en dos líneas (128 px) y debajo la frase (46 px). Las tres cifras siguen abajo a todo el ancho.
 
 ## Pendiente
 
