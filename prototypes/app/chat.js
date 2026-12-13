@@ -1,6 +1,6 @@
 // ReiNet · chat with your agent. Loaded before app.js; exposes window.ReiNetChat.
 // app.js owns the router and hands over its helpers (H): this file only draws the chat screen
-// (#/chat/<pid>) and the real tool rows of Settings (Gmail, Telegram).
+// (#/chat/<pid>) and the real tool rows of Settings (Gmail, AI assistant).
 //
 // The agent runs on the server (POST /api/chat, streamed as one JSON object per line). The browser keeps
 // the conversation (localStorage) and sends it back on every turn. Product rule: the agent prepares,
@@ -525,7 +525,7 @@ window.ReiNetChat = (() => {
 
 
   // ---------- Settings › Herramientas: the real rows ----------
-  // Replaces the mock Gmail row with the real connection and adds Telegram. `host` is #setTools.
+  // Replaces the mock Gmail and Grok Bot rows with the real ones. `host` is #setTools.
   function settings(h, pid, host) {
     H = h;
     const { $, esc, lu } = H, CHECK = lu("check", 14, 2.6);
@@ -549,36 +549,10 @@ window.ReiNetChat = (() => {
         <div class="set-row"><span class="set-logo"><img src="tools/gmail.png" alt="" width="22" height="22"></span>
           <span class="set-t"><b>Gmail</b><span>${g ? esc(g.email || "Conectado") : "Tu agente deja borradores en tu correo; los envías tú"}</span></span>
           <button class="key sm${g ? " on" : ""}" type="button" id="realGmail">${g ? `${CHECK} Conectado` : gmailWas() ? "Reconectar" : "Conectar"}</button></div>
-        <div class="set-row"><span class="set-logo">${lu("send", 18)}</span>
-          <span class="set-t"><b>Telegram</b><span id="realTgSub">Habla con tu agente desde Telegram</span></span>
-          <button class="key sm" type="button" id="realTg" disabled>…</button></div>
         <div class="set-row"><span class="set-logo">${lu("sparkles", 18)}</span>
           <span class="set-t"><b>Asistente de IA</b><span id="realAiSub">Usa tu agente de ReiNet desde Grok Bot, Muse, Claude o ChatGPT</span></span>
           <button class="key sm" type="button" id="realAi" disabled>…</button></div>`;
       $("#realGmail", wrap).addEventListener("click", async () => { if (gmail()) disconnectGmail(); else await connectGmail(); if (wrap.isConnected) draw(); });
-      const tg = $("#realTg", wrap), sub = $("#realTgSub", wrap);
-      const paint = (s) => {
-        if (!wrap.isConnected) return;
-        tg.disabled = !s.available;
-        tg.classList.toggle("on", !!s.linked);
-        tg.innerHTML = !s.available ? "Pronto" : s.linked ? `${CHECK} Conectado` : "Conectar";
-        sub.textContent = s.linked ? `Enlazado${s.username ? ` como @${s.username}` : ""}. Escribe al bot cuando quieras.` : "Habla con tu agente desde Telegram";
-        tg.onclick = async () => {
-          if (s.needs_login && !s.linked) return needLogin("Telegram");
-          if (s.linked) { await api("/api/telegram-link", null, "DELETE"); return status(); }
-          const r = await api("/api/telegram-link", { pid, perfil: perfilOf(pid) });
-          const j = await r.json().catch(() => ({}));
-          if (!r.ok || !j.url) return H.toast("No se pudo enlazar Telegram", j.error || "Inténtalo de nuevo");
-          window.open(j.url, "_blank", "noopener");
-          sub.textContent = "Pulsa «Iniciar» en Telegram y vuelve aquí.";
-          let n = 0; const t = setInterval(async () => { if (!wrap.isConnected || ++n > 40) return clearInterval(t); const x = await status(true); if (x && x.linked) clearInterval(t); }, 3000);
-        };
-      };
-      const status = async (quiet) => {
-        try { const r = await api("/api/telegram-link", null, "GET"); const s = r.ok ? await r.json() : { available: false }; if (!quiet || s.linked) paint(s); return s; }
-        catch { paint({ available: false }); return null; }
-      };
-      status();
       // Any AI assistant that speaks MCP (Grok Bot, Muse, Claude, ChatGPT): the person's own address of ReiNet's MCP server
       const ai = $("#realAi", wrap), aiSub = $("#realAiSub", wrap);
       const openAi = (url) => {

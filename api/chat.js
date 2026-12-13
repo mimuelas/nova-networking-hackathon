@@ -16,7 +16,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { caller } from "./_auth.js";
 import { runAgent } from "./_agent.js";
-import { getState, stateReady } from "./_connectors.js";
 
 const MAX_BODY = 1_500_000; // characters of transcript the browser may send back
 
@@ -33,10 +32,7 @@ export default async function handler(req, res) {
   if (!who.ok) return res.status(401).json({ error: "Sign in first: the agent runs on your account" });
 
   const gmail = body.connectors && body.connectors.gmail;
-  const connectors = { gmail: gmail && typeof gmail.access_token === "string" ? { access_token: gmail.access_token, email: String(gmail.email || "") } : null, telegram: null };
-  if (who.user && stateReady()) {
-    try { connectors.telegram = await getState(who.user.id, "telegram"); } catch { /* table not there yet: Telegram shows as not linked */ }
-  }
+  const connectors = { gmail: gmail && typeof gmail.access_token === "string" ? { access_token: gmail.access_token, email: String(gmail.email || "") } : null };
 
   res.writeHead(200, { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-cache, no-transform", "X-Accel-Buffering": "no" });
   const emit = (e) => res.write(JSON.stringify(e) + "\n");
