@@ -793,13 +793,14 @@ textarea.field.why-text { margin-top: var(--sp-3); min-height: 0; height: 84px; 
 .tabbar button[aria-current="page"] { background: var(--ink); color: var(--alu-3); padding: 0 var(--sp-5) 0 var(--sp-3_5); }
 .tabbar button[aria-current="page"] .t { max-width: 120px; opacity: 1; margin-left: var(--sp-2); transition: max-width 0.6s var(--ease-glide), opacity 0.4s ease 0.22s, margin 0.6s var(--ease-glide); }
 @media (hover: hover) { .tabbar button:not([aria-current]):hover { color: var(--ink); } }
-/* your agent: a round white key with the ReiNet mark, as tall as the menu, right next to it */
+/* your agent: a round orange key with the ReiNet mark (ink rings, white spark), as tall as the menu, right next to it */
 .agent-fab {
   width: 58px; height: 58px; flex: none;
   display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%;
-  background: var(--surface); box-shadow: var(--float); cursor: pointer;
+  background: var(--orange); box-shadow: var(--float); cursor: pointer;
   transition: transform 0.2s var(--ease);
 }
+.agent-fab .mark .spark, .mini-fab .mark .spark { fill: var(--surface); }
 .agent-fab:active { transform: scale(0.94); }
 .agent-fab .mark { width: 34px; height: auto; }
 .agent-fab .mark .ring { stroke-width: 12; }
@@ -1142,7 +1143,7 @@ h1[tabindex="-1"]:focus, .sheet:focus { outline: none; }
 }
 .mini-bar span { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 30px; height: 30px; border-radius: var(--r-pill); }
 /* the agent is what this sheet points out: its key a little larger, a peach halo that breathes and a "Pregúntame" bubble */
-.mini-fab { position: relative; flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); box-shadow: 0 0 0 4px var(--orange-pale), var(--soft); animation: fabHalo 2.4s var(--ease-soft) infinite; }
+.mini-fab { position: relative; flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--orange); box-shadow: 0 0 0 4px var(--orange-pale), var(--soft); animation: fabHalo 2.4s var(--ease-soft) infinite; }
 @keyframes fabHalo { 50% { box-shadow: 0 0 0 7px var(--orange-pale), var(--soft); } }
 .mini-fab .mark { width: 24px; height: auto; }
 .mini-say {
@@ -1296,14 +1297,8 @@ h1[tabindex="-1"]:focus, .sheet:focus { outline: none; }
 .chat-send { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--orange); color: var(--ink); display: grid; place-items: center; cursor: pointer; transition: opacity 0.2s, transform 0.09s; }
 .chat-send:active { transform: scale(0.94); }
 .chat-box.busy .chat-send { opacity: 0.4; pointer-events: none; }
-/* entry points: the agent key in the in-app header and the ask row on Home */
+/* the agent's only entry point is the orange key next to the menu (the ask row on Home went away: it repeated it) */
 .app-top .top-keys { display: flex; align-items: center; }
-.ask-row {
-  display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 56px; margin-top: var(--sp-4); padding: 0 var(--sp-2) 0 var(--sp-5);
-  border: 0; border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--soft); color: var(--grey); font: inherit; font-size: var(--fs-base); text-align: left; cursor: pointer;
-}
-.ask-row span { flex: 1; }
-.ask-row i { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--orange); color: var(--ink); display: grid; place-items: center; }
 .set-real .set-row + .set-row, .set-real + .set-row { border-top: 1px solid var(--hair); }
 @media (prefers-reduced-motion: reduce) { .bubble.wait span, .chat-steps .spin, .rd-head .spin, .rd-fit { animation: none; } .rd-row, .rd-head > .lu { transition: none; } }
 

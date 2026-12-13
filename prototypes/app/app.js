@@ -1938,7 +1938,6 @@
       <section class="view home">
         ${appTop(pid, "Inicio")}
         <p class="home-hi">Hola, ${esc(first(q.nombre))}. Esto es lo que tienes hoy.</p>
-        <button class="ask-row" type="button" data-go="#/chat/${esc(pid)}"><span>Pregunta a tu agente…</span><i>${lu("sparkles", 18)}</i></button>
         ${goalSec}
         ${it ? "" : nx ? sec("Tu siguiente paso", `<div class="next-card">
             <button class="next-who" type="button" data-deck="${nx.d}" data-i="${nx.i}">${face(nx.c.persona.id, nx.c.persona.nombre, "avatar")}<span class="row-t"><b>${esc(nx.c.persona.nombre)}</b><span>${esc(why(nx.c))}</span></span></button>
