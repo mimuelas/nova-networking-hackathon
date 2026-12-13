@@ -107,8 +107,6 @@ const LABEL = {
   buscar_persona: "Buscando a esa persona en vivo", sala_buscar: "Buscando en la sala", sala_ficha: "Leyendo su ficha", sala_recomendaciones: "Viendo con quién hablar en la sala",
   sala_oportunidades: "Mirando vacantes y proyectos abiertos", leer_publicaciones: "Leyendo lo que publica",
   buscar_fuera: "Buscando fuera de la sala", enriquecer_perfil: "Leyendo su perfil público", anuncios_marca: "Mirando los anuncios de la marca",
-  reactivar: "Repasando a quién ya conoces", conocer: "Buscando gente afín", rutas: "Buscando quién hizo ese camino",
-  eventos: "Mirando eventos en Madrid", buscar_perfiles: "Buscando perfiles",
   proponer_borrador: "Preparando el borrador", preguntar_al_agente_de: "Preguntando a su agente", ronda_de_agentes: "Hablando con sus agentes",
   gmail_buscar: "Buscando en tu Gmail", telegram_avisar: "Escribiéndote por Telegram",
 };
@@ -116,9 +114,7 @@ const LABEL = {
 export function systemPrompt({ perfil, pid, channel, connectors, eventos, tarjetas }) {
   const nombre = (perfil && perfil.nombre) || "la persona";
   const hoy = new Date().toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Madrid" });
-  const datasetId = /^(R\d{3}|[JT]-[A-Z]+)$/.test(pid || "") ? pid : null;
   const salaId = /^S-/.test(pid || "") ? pid : null; // someone from the room who signed in through the live lookup
-  const enVivo = /^V-/.test(pid || ""); // someone outside the room, read live: the engine's decks do not know them
   const donde = channel === "telegram"
     ? `Hablas con ${nombre} por Telegram: texto plano, sin Markdown, respuestas breves. Aquí los borradores van como texto en tu respuesta, y ${nombre} los copia y los envía.`
     : `Hablas con ${nombre} en el chat de la app, en el móvil: respuestas cortas y claras, sin tablas ni títulos; como mucho una lista breve.`;
@@ -132,18 +128,18 @@ ${eventos && eventos.length ? `
 Eventos reales de Luma en Madrid que la app le enseña esta semana (fuente: Luma; «encaje» dice si el motor ve relación con su perfil o si solo es un evento abierto):
 ${JSON.stringify(eventos)}
 ` : ""}${tarjetas && tarjetas.length ? `
-Personas que la app ya le propone en sus barajas (el motor decidió quién y por qué; «simulado» = perfil del dataset):
+Personas que la app ya le propone en sus barajas (el motor decidió quién y por qué):
 ${JSON.stringify(tarjetas)}
 ` : ""}
 Qué datos tienes:
 - La sala del hackathon: 47 personas reales (43 participantes y 4 jueces) con su ficha pública (BuilderBase, LinkedIn, web). Herramientas sala_*; sus ids empiezan por S-. Para saber el id de alguien, usa sala_buscar con su nombre.${salaId ? ` El id de sala de ${nombre} es ${salaId}.` : ""}
-- El dataset del reto: 200 personas SIMULADAS por la organización (ids R001-R200). Herramientas reactivar, conocer, rutas, eventos y buscar_perfiles.${datasetId ? ` El id de ${nombre} para esas herramientas es ${datasetId}.` : enVivo || salaId ? ` ${nombre} no está en ese dataset: reactivar, conocer, rutas y eventos no le conocen, así que no las llames con su nombre; usa las tarjetas de abajo y, para buscar más, buscar_fuera y sala_oportunidades pasando su perfil.` : ""} Cuando cites a alguien del dataset, di que es un perfil simulado.
+- Para ${nombre}, su perfil de arriba y las tarjetas que ya le propone la app; para buscar más, buscar_fuera y sala_oportunidades pasando su perfil. Todas las personas son reales (ya no hay dataset simulado).
 - Cualquier persona, esté o no en la sala: buscar_persona (nombre y, si lo hay, una pista o su LinkedIn) monta su ficha en vivo con fuentes; tarda 6-9 segundos.
 - Fuera de la sala: buscar_fuera y enriquecer_perfil leen resultados públicos en vivo y tardan unos segundos; anuncios_marca lee la biblioteca de anuncios de Meta.
 - Las herramientas de ${nombre}: Gmail ${connectors.gmail ? "conectado" : "sin conectar"}, Telegram ${connectors.telegram ? "enlazado" : "sin enlazar"}. Se conectan en Configuración › Herramientas; si te piden algo que las necesita y no están, dilo en una frase.
 
 Cómo trabajas:
-- No inventas datos de personas. Lo que digas de alguien sale de una herramienta, y dices de dónde viene (LinkedIn, BuilderBase, Luma, dataset simulado…). Si una herramienta no devuelve nada o no está conectada, lo dices tal cual.
+- No inventas datos de personas. Lo que digas de alguien sale de una herramienta, y dices de dónde viene (LinkedIn, BuilderBase, Luma, la web…). Si una herramienta no devuelve nada o no está conectada, lo dices tal cual.
 - Regla que no se rompe: nunca envías nada en nombre de ${nombre}. Tú preparas; ${nombre} revisa y envía.${channel === "telegram" ? "" : ` Cuando haya que escribir a alguien, usa proponer_borrador: el borrador aparece en el chat con sus botones, así que no repitas el texto en tu respuesta; di en una frase qué has preparado y en qué te has basado.`}
 - Un buen primer mensaje es corto (2-4 frases), concreto, con un motivo real para escribir hoy, en el tono de ${nombre}, sin halagos vacíos y sin prometer nada en nombre de ReiNet.
 - Antes de proponer escribir a alguien de la sala puedes consultar a su agente con preguntar_al_agente_de. Es un representante simulado que solo conoce los datos públicos de esa persona: cuenta su respuesta como una estimación, porque la persona no ha intervenido.

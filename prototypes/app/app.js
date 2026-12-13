@@ -76,7 +76,7 @@
       `<button type="button" data-k="${k}" data-go="${esc(href)}" aria-label="${esc(t)}"${k === cur ? ' aria-current="page"' : ""}>${lu(ic, 22)}<span class="t" aria-hidden="true">${esc(t)}</span></button>`).join("")}</nav>`;
   }
   // In-app header: the module's name and the settings key (no back arrow, no profile)
-  const appTop = (pid, title, cls = "") => `<div class="app-top"><h1 class="title ${cls}">${esc(title)}</h1><span class="top-keys">${pid === "EMPRESA" ? "" : `<button class="icon-btn" type="button" data-go="#/chat/${esc(pid)}" aria-label="Tu agente">${lu("sparkles", 22)}</button>`}<button class="icon-btn" type="button" data-go="#/ajustes/${esc(pid)}" aria-label="Configuración">${lu("settings", 22)}</button></span></div>`;
+  const appTop = (pid, title, cls = "") => `<div class="app-top"><h1 class="title ${cls}">${esc(title)}</h1><span class="top-keys">${pid === "EMPRESA" ? "" : `<button class="icon-btn" type="button" data-go="#/solicitudes/${esc(pid)}" aria-label="Solicitudes">${lu("inbox", 22)}</button><button class="icon-btn" type="button" data-go="#/chat/${esc(pid)}" aria-label="Tu agente">${lu("sparkles", 22)}</button>`}<button class="icon-btn" type="button" data-go="#/ajustes/${esc(pid)}" aria-label="Configuración">${lu("settings", 22)}</button></span></div>`;
 
   const state = { onb: {}, idx: {}, flows: {}, sent: [], toastT: 0 };
 
@@ -341,9 +341,8 @@
             <button class="key soc" type="button" data-soc="LinkedIn" aria-label="Continuar con LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" fill="${TOOL_LOGO.linkedin[0]}" aria-hidden="true"><path d="${TOOL_LOGO.linkedin[1]}"/></svg><span>LinkedIn</span></button>
           </div>
         </div>` : ""}
-        <p class="foot"><button class="linkish" type="button" id="company">Buscar perfiles como empresa</button></p>
         ${login ? "" : `<p class="foot acct">${acct.picture ? `<img class="acct-pic" src="${esc(acct.picture)}" alt="" referrerpolicy="no-referrer">` : ""}<b>${esc(acct.email || acct.name || "")}</b> <button class="linkish" type="button" data-go="#/salir">Cambiar</button></p>`}
-        <p class="foot note">${login ? `De Google solo leemos tu nombre, tu correo y tu foto, y los guardamos en tu cuenta de ReiNet. <a class="linkish" href="../privacidad/">Privacidad</a>` : "Datos del reto con respuestas simuladas. Eventos de Luma reales, consultados el 12/12."}</p>
+        <p class="foot note">${login ? `De Google solo leemos tu nombre, tu correo y tu foto, y los guardamos en tu cuenta de ReiNet. <a class="linkish" href="../privacidad/">Privacidad</a>` : "Perfiles públicos leídos en directo, cada dato con su fuente. Eventos de Luma reales, consultados el 12/12."}</p>
       </section>`, "start");
     typewriter($("#tw"));
     const q = $("#q"), res = $("#res"), clear = $("#clear");
@@ -367,7 +366,7 @@
             <span class="dd-txt"><span class="dd-name">${esc(p.nombre)}</span><span class="dd-sub">${esc(p.sub)}</span></span>
             ${tag(p)}
           </button>`).join("")
-        : `<p class="dd-none" role="option" aria-disabled="true">Nadie con ese nombre en el reto.</p>`;
+        : `<p class="dd-none" role="option" aria-disabled="true">Escribe tu nombre y apellido para buscarte.</p>`;
       // not in the list: with a first name and a surname, the engine's real tools look them up live (vivo.js)
       const typed = q.value.trim().replace(/\s+/g, " ");
       if (typed.split(" ").length >= 2 && !hits.some((p) => norm(p.nombre) === norm(typed))) res.innerHTML += `
@@ -381,7 +380,6 @@
     q.addEventListener("input", render);
     // picking yourself is enough to enter the demo: it opens a session without Google if there is none
     res.addEventListener("click", (e) => { const b = e.target.closest(".dd-item"); if (b) ensureSession($(".dd-name", b).textContent); });
-    $("#company").addEventListener("click", () => { ensureSession("Empresa"); go("#/generando/EMPRESA"); });
     if (login) {
       $$(".soc[data-soc]").forEach((b) => b.addEventListener("click", () =>
         toast(`Entrar con ${b.dataset.soc} llegará pronto`, "De momento, busca tu nombre o entra con Google.", "clock")));
@@ -648,7 +646,7 @@
       b.setAttribute("aria-pressed", String(o.como.includes(k))); sync();
     }));
     sync();
-    next.addEventListener("click", () => go(`#/generando/${pid}`));
+    next.addEventListener("click", () => go(`#/contacto/${pid}/onb`));
   }
 
   // the first card: from the deck that fits what you look for and how you like to connect
@@ -1713,6 +1711,7 @@
           ${pref("Perfil al que aspiras", o.aspira, `#/aspira/${esc(pid)}`)}
           ${pref("Qué buscas", goalNames, `#/busca/${esc(pid)}`)}
           ${pref("Cómo te gusta conectar", wayNames, `#/como/${esc(pid)}`)}
+          ${pref("Por dónde te escriben", (() => { const c = (DB.account() || {}).contact || {}; return c.canal ? `${{ linkedin: "LinkedIn", email: "Correo", telefono: "Teléfono", whatsapp: "WhatsApp" }[c.canal] || c.canal} · ${c.valor}` : ""; })(), `#/contacto/${esc(pid)}`)}
         </div></section>`}
         <section class="set-sec"><h2 class="sec-t">Avisos</h2><div class="set-card">
           <label class="set-row"><span class="set-t"><b>Cuando alguien conteste</b><span>Te avisamos en el móvil</span></span><input class="switch" type="checkbox" id="notify" ${o.notify === false ? "" : "checked"}></label>
@@ -1802,6 +1801,8 @@
     if (view === "primero") return viewFirst(a);
     if (view === "inicio") return viewHome(a);
     if (view === "ajustes") return viewSettings(a);
+    if (view === "contacto") return window.ReiNetMatch.viewContact(chatKit(), a, b === "onb" ? () => go(`#/generando/${a}`) : null);
+    if (view === "solicitudes") return window.ReiNetMatch.viewRequests(chatKit(), a);
     if (view === "chat") return window.ReiNetChat.view(chatKit(), a);
     if (view === "finalistas") return window.ReiNetChat.finalists(chatKit(), decodeURIComponent(a || ""), b);
     if (view === "vivo") return window.ReiNetVivo.view(chatKit(), decodeURIComponent(a || ""));
