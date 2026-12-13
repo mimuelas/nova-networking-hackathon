@@ -591,6 +591,8 @@ textarea.field { min-height: 150px; margin-top: var(--sp-3_5); }
 /* "Otro": white like the tiles, with the same round check on the right; writing in it ticks it */
 .search-box.other { position: relative; margin-top: var(--sp-2); min-height: 52px; padding: 0 52px 0 var(--sp-4); background: var(--surface); border-color: transparent; box-shadow: none; border-radius: var(--r-md); }
 .search-box.other input { height: 50px; font-size: var(--fs-sm); }
+/* in "Cuéntanos qué buscas" Otro is a button that opens the text box under it */
+button.search-box.other { width: 100%; text-align: left; cursor: pointer; font-size: var(--fs-sm); color: var(--grey-2); }
 .search-box.other:focus-within, .search-box.other.on { border-color: var(--orange); }
 .search-box.other .pick-c { width: 20px; height: 20px; border-color: var(--alu-0); }
 .search-box.other .pick-c svg { width: 12px; height: 12px; }

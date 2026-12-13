@@ -617,7 +617,7 @@
     const label = (k, v) => (k === "busca" ? (GOALS.find((g) => g[0] === v) || [, v])[1] : v);
     const tiles = it ? "" : `
         <div class="picks tiles" id="picks">${GOALS.filter(([k]) => k !== "otro").map(([k, t, d]) => choice(k, t, d, o.buscas.includes(k), k === sug, GOAL_ICON[k])).join("")}</div>
-        <div class="search-box other${(o.otro || "").trim() ? " on" : ""}" id="otherBox"><input id="other" type="text" autocomplete="off" aria-label="Otra cosa que buscas" placeholder="Otro: cuéntanos qué buscas" value="${esc(o.otro || "")}"><span class="pick-c" aria-hidden="true">${CHECK}</span></div>`;
+        <button class="search-box other${said0 ? " on" : ""}" type="button" id="otherBox" aria-expanded="${!!said0}" aria-controls="tell">Otro: cuéntanos qué buscas<span class="pick-c" aria-hidden="true">${CHECK}</span></button>`;
     const understood = it ? `
         <p class="intent-says">${lu("sparkles", 18)}<span>${esc(it.entiendo)}</span></p>
         <div class="intent-q">
@@ -634,17 +634,18 @@
         <p class="sub">${it ? "Esto es lo que hemos entendido de ti. Si algo no encaja, cámbialo en tu texto o quita lo que sobre." : "A qué te dedicas y qué quieres ahora, a tu manera. Claude lo lee para buscarte a la gente adecuada."}</p>
         ${tiles}
         <label class="sr" for="tell">Qué haces y qué buscas</label>
-        <textarea class="tell-box${it ? " read" : " under"}" id="tell" rows="${it ? 3 : 4}" placeholder="Por ejemplo: soy ingeniero de datos, quiero hacerme autónomo y busco mis primeros clientes de proyectos cloud">${esc(said0)}</textarea>
+        <textarea class="tell-box${it ? " read" : " under"}" id="tell" rows="${it ? 3 : 4}"${it || said0 ? "" : " hidden"} placeholder="Por ejemplo: soy ingeniero de datos, quiero hacerme autónomo y busco mis primeros clientes de proyectos cloud">${esc(said0)}</textarea>
         ${understood}
         <div class="actions one onb-act"><button class="key primary block" type="button" id="next">${it ? "Así es, seguir" : "Seguir"}</button></div>
       </section>`, "connect");
     const box = $("#tell"), next = $("#next");
     let pick = "";
     const changed = () => box.value.trim() !== said0.trim();
-    const written = () => box.value.trim().length >= 8;
+    // before Claude reads, the text box only counts while "Otro" keeps it open
+    const written = () => !box.hidden && box.value.trim().length >= 8;
     const upd = () => {
       // before Claude reads: a goal or words long enough to read (1-7 characters wait instead of being dropped)
-      if (!it) { next.disabled = (!!box.value.trim() && !written()) || (!o.buscas.length && !written()); return; }
+      if (!it) { next.disabled = (!box.hidden && !!box.value.trim() && !written()) || (!o.buscas.length && !written()); return; }
       next.disabled = !written();
       next.textContent = pick || changed() ? "Seguir" : "Así es, seguir";
     };
@@ -658,13 +659,14 @@
         setArt(o.buscas, lineFor(o.buscas, "Elige qué buscas"));
         upd();
       }));
-      // "Otro" is a quiet field under the tiles: writing in it counts as picking it
-      $("#other").addEventListener("input", (e) => {
-        o.otro = e.target.value;
-        const has = !!o.otro.trim();
-        o.buscas = o.buscas.filter((x) => x !== "otro").concat(has ? ["otro"] : []);
-        $("#otherBox").classList.toggle("on", has);
-        syncGoals(); upd();
+      // "Otro" opens the text box Claude reads (closed, the screen stays compact); tapping it again closes it
+      $("#otherBox").addEventListener("click", (e) => {
+        const open = box.hidden;
+        box.hidden = !open;
+        e.currentTarget.classList.toggle("on", open);
+        e.currentTarget.setAttribute("aria-expanded", String(open));
+        vibrate(6); upd();
+        if (open) box.focus();
       });
     }
     if (it) {
@@ -684,18 +686,16 @@
     next.addEventListener("click", async () => {
       const text = box.value.trim();
       if (!it) {
-        const picked = o.buscas.slice(), other = (o.otro || "").trim();
+        const picked = o.buscas.filter((k) => k !== "otro");
         const keep = () => { if (picked.length && o.intencion) { o.buscas = picked; o.busca = picked[0] || ""; o.intencion.busca = picked.filter((k) => GOALS.some((g) => g[0] === k)); } sync(); };
         // tiles only: on to the next step; "Otro" goes to Claude in the background, the tiles stay as you left them
         if (!written()) {
-          delete o.intencion; o.textos = [];
-          if (other) { o.otroLeido = other; readIntent(pid, said(o, "Qué buscas (otro)", other)).then(keep, () => {}); }
+          delete o.intencion; o.textos = []; o.buscas = picked; syncGoals();
           sync(); return go(nextStep(pid));
         }
-        // your words (and "Otro"): Claude reads them and this same screen shows what it understood
+        // your words: Claude reads them and this same screen shows what it understood
         thinking(next, "Claude está leyendo lo que has escrito…");
-        o.textos = [{ pregunta: "Qué haces y qué buscas", respuesta: text }].concat(other ? [{ pregunta: "Qué buscas (otro)", respuesta: other }] : []);
-        if (other) o.otroLeido = other;
+        o.textos = [{ pregunta: "Qué haces y qué buscas", respuesta: text }];
         try { await readIntent(pid, o.textos); keep(); if (app.contains(next)) viewTell(pid); }
         catch (e) { toast("No hemos podido leerlo ahora", `${e.message}. Seguimos con las preguntas.`, "alert-triangle"); go(nextStep(pid)); }
         return;
@@ -805,7 +805,8 @@
     const f = feedOf(pid);
     if (!f) return redirect("#/entrar");
     const o = onb(pid);
-    if (!o.como) o.como = ["cafe", "mensajes"];
+    // nothing picked by default (Angels, 13/12): Buscar waits until you choose; only what Claude read in your words pre-fills it
+    if (!o.como) o.como = [];
     mount(`
       <section class="view onb">
         ${onbTop(o.intencion ? prevStep(pid, "como") : `#/aspira/${esc(pid)}`, 3)}
