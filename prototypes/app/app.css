@@ -702,6 +702,8 @@ button.search-box.other { width: 100%; text-align: left; cursor: pointer; font-s
 .first-act { display: flex; flex-direction: column; align-items: stretch; gap: var(--sp-1); margin: 0 calc(-1 * var(--pad)); }
 .first-act .first-more { margin-top: var(--sp-3); } /* «Saltar» stands apart from the two buttons */
 .first-act .first-more { align-self: center; }
+/* «Saltar por ahora» ends the screen: its text ends as far from the bottom as the sides (--pad); the link has sp-2 of its own padding */
+.first-act:has(.first-more:last-child) { padding-bottom: calc(var(--pad) - var(--sp-2) + env(safe-area-inset-bottom)); }
 .first-btns { position: static; background: none; padding-bottom: var(--sp-2); }
 .first-btns:last-child { padding-bottom: calc(var(--pad) + env(safe-area-inset-bottom)); } /* bottom of the screen (finalists): same rule as every bottom bar */
 .first-btns .key svg { width: 18px; height: 18px; }

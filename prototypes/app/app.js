@@ -881,7 +881,7 @@
         <div class="stack first-stack" id="stack"></div>
         <div class="first-act">
           <div class="actions first-btns" id="acts"></div>
-          <button class="linkish first-more" type="button" data-go="#/inicio/${esc(pid)}">Saltar</button>
+          <button class="linkish first-more" type="button" data-go="#/inicio/${esc(pid)}">Saltar por ahora</button>
         </div>
       </section>`, "done");
     renderFirst(pid, cards);
