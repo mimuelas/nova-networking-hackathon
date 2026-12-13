@@ -366,6 +366,7 @@ textarea.field { min-height: 150px; margin-top: var(--sp-3_5); }
   display: inline-flex; align-items: center; gap: var(--sp-1_5);
 }
 .more { text-decoration: none; }
+.card > .more { display: flex; width: fit-content; margin-left: auto; } /* «Ver ficha» bottom right */
 .more svg { width: 16px; height: 16px; transition: transform 0.25s var(--ease); }
 @media (hover: hover) { .more:hover svg { transform: translateX(3px); } }
 
@@ -540,7 +541,7 @@ textarea.field { min-height: 150px; margin-top: var(--sp-3_5); }
   border: 1.5px solid var(--alu-0); display: grid; place-items: center; color: transparent;
   transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
-.tool-card[aria-pressed="true"] .tool-tick { background: var(--ink); border-color: var(--ink); color: #fff; }
+.tool-card[aria-pressed="true"] .tool-tick { background: var(--orange); border-color: var(--orange); color: var(--surface); } /* same orange check as the other picks */
 .tool-card.ok .tool-tick { background: var(--led); border-color: var(--led); }
 .tool-act { gap: var(--sp-3); }
 .key.ghost { border-color: transparent; color: var(--ink); }
@@ -684,8 +685,8 @@ textarea.field { min-height: 150px; margin-top: var(--sp-3_5); }
 .first .top { justify-content: center; min-height: 62px; }
 .first-h { margin-top: var(--sp-1); padding: 0 var(--sp-2); text-align: center; font-size: var(--fs-h2); line-height: 1.15; animation: viewIn 0.4s var(--ease) both; }
 /* the card sits in the middle, between the heading and the actions */
-/* logo, headline and card travel together, centred above the action: the headline sits right over the card */
-.first .top { margin-top: auto; }
+/* headline and card travel together, centred above the action: the headline sits right over the card */
+.first .first-h { margin-top: auto; }
 .first .first-stack { flex: none; margin: 0 0 auto; padding: var(--sp-6) 0 var(--sp-5); }
 .first-stack .card.in { animation-delay: 0.15s; }
 /* the deck: room under the top card for the two behind it to peek out */
@@ -695,10 +696,8 @@ textarea.field { min-height: 150px; margin-top: var(--sp-3_5); }
 .first-stack .card:not(.first-done) { display: flex; flex-direction: column; }
 .first-stack .card:not(.first-done) > .more { margin-top: auto; padding-top: var(--sp-3); }
 .first-stack .card.measure { position: absolute; left: 0; right: 0; top: 0; visibility: hidden; animation: none; }
-/* the small mark next to the wordmark, as on the start screen */
-.first-brand { gap: var(--sp-2); }
-.first-brand .mark { width: 30px; height: auto; }
 .first-act { display: flex; flex-direction: column; align-items: stretch; gap: var(--sp-1); margin: 0 calc(-1 * var(--pad)); }
+.first-act .first-more { margin-top: var(--sp-3); } /* «Saltar» stands apart from the two buttons */
 .first-act .first-more { align-self: center; }
 .first-btns { position: static; background: none; padding-bottom: var(--sp-2); }
 .first-btns:last-child { padding-bottom: calc(var(--pad) + env(safe-area-inset-bottom)); } /* bottom of the screen (finalists): same rule as every bottom bar */
@@ -800,7 +799,10 @@ textarea.field.why-text { margin-top: var(--sp-3); min-height: 0; height: 84px; 
 .card-top { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); }
 .card-top .num { white-space: nowrap; }
 /* the reason, as a small pill */
-.card-top .why { min-width: 0; padding: var(--sp-1_5) var(--sp-3); border-radius: var(--r-sm); background: var(--alu-2); font-size: var(--fs-xs); color: var(--ink-2); line-height: 1.3; }
+.card-top.end { justify-content: flex-end; }
+/* the reason to write sits under the path chart */
+.card .why-row { margin: var(--sp-3) 0 0; }
+.card .why { display: inline-block; min-width: 0; padding: var(--sp-1_5) var(--sp-3); border-radius: var(--r-sm); background: var(--alu-2); font-size: var(--fs-xs); color: var(--ink-2); line-height: 1.3; }
 .card .title { margin-top: var(--sp-2); }
 .card .meta { margin-top: var(--sp-1_5); color: var(--ink-2); font-size: var(--fs-md); }
 .card .source { margin-top: var(--sp-3); font-size: var(--fs-2xs); color: var(--grey); }
@@ -915,6 +917,16 @@ h1[tabindex="-1"]:focus, .sheet:focus { outline: none; }
 /* scaled from the bottom edge, so each one peeks out under the card in front */
 .card.behind.b1 { transform: translateY(12px) scale(0.95); opacity: 0.9; z-index: 1; }
 .card.behind.b2 { transform: translateY(24px) scale(0.9); opacity: 0.65; z-index: 0; }
+/* the next card shows behind, blurred under a white veil; dragging the top one away (--reveal 0→1, set from JS)
+   sharpens it, lifts the veil and brings it to full size */
+.card.behind.peek {
+  padding: var(--sp-6) var(--sp-6) var(--sp-5); overflow: hidden; display: flex; flex-direction: column;
+  transform: translateY(calc(12px * (1 - var(--reveal, 0)))) scale(calc(0.95 + 0.05 * var(--reveal, 0)));
+  opacity: calc(0.9 + 0.1 * var(--reveal, 0)); filter: blur(calc(5px * (1 - var(--reveal, 0))));
+  transition: transform 0.22s var(--ease), opacity 0.22s, filter 0.22s;
+}
+.peek-veil { position: absolute; inset: 0; border-radius: inherit; background: var(--surface); opacity: calc(0.72 * (1 - var(--reveal, 0))); transition: opacity 0.22s; pointer-events: none; }
+.stack:has(.card.dragging) .card.behind.peek, .stack:has(.card.dragging) .peek-veil { transition: none; }
 .feed .actions .key svg { width: 18px; height: 18px; }
 
 /* ---------- sheets: who it goes to and how ---------- */
