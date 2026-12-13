@@ -1212,3 +1212,13 @@ h1[tabindex="-1"]:focus, .sheet:focus { outline: none; }
 .fin-done { display: flex; flex-direction: column; gap: 2px; padding: var(--sp-2) 0; border-top: 1px solid var(--alu-2); text-align: left; }
 .fin-done span { font-size: var(--fs-2xs); color: var(--ink-2); }
 .fin-done-act { display: flex; gap: var(--sp-2); margin-top: var(--sp-1); }
+
+/* ---------- roadmap towards the person's goal ---------- */
+.rm-list { list-style: none; margin: var(--sp-3) 0 0; padding: 0; display: grid; gap: var(--sp-2); }
+.rm-list li { display: flex; gap: var(--sp-2); align-items: flex-start; }
+.rm-list li > span:last-child { display: flex; flex-direction: column; gap: 2px; font-size: var(--fs-md); }
+.rm-list li > span:last-child span { font-size: var(--fs-2xs); color: var(--ink-2); }
+.rm-list .rm-next { color: var(--ink) !important; }
+.rm-ic { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--alu-0); display: grid; place-items: center; margin-top: 1px; }
+.rm-list li.ok .rm-ic { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.rm-list li.ok b { text-decoration: line-through; color: var(--ink-2); }

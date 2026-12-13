@@ -142,6 +142,14 @@ window.ReiNetChat = (() => {
   function itemHtml(it) {
     const { esc, lu } = H;
     if (it.k === "round") return roundHtml(it);
+    if (it.k === "roadmap") {
+      const r = it.roadmap || {}, pasos = r.pasos || [], done = pasos.filter((p) => p.hecho).length;
+      return `<article class="chat-card roadmap">
+        <header><span class="rt-ic">${lu("route", 16)}</span><span class="cc-t"><b>Tu plan hacia ${esc(r.objetivo || "tu objetivo")}</b><span>${done} de ${pasos.length} pasos hechos${it.update ? " · actualizado" : ""}</span></span></header>
+        <ol class="rm-list">${pasos.map((p) => `<li class="${p.hecho ? "ok" : ""}"><span class="rm-ic">${p.hecho ? lu("check", 13, 2.6) : ""}</span><span><b>${esc(p.titulo)}</b>${p.por_que ? `<span>${esc(p.por_que)}</span>` : ""}${!p.hecho && p.siguiente ? `<span class="rm-next">Siguiente: ${esc(p.siguiente)}</span>` : ""}</span></li>`).join("")}</ol>
+        <p class="note">Tu agente lo actualiza cuando avanzas o cambias de rumbo.</p>
+      </article>`;
+    }
     if (it.k === "user") return `<div class="cm user"><div class="bubble">${esc(it.text).replace(/\n/g, "<br>")}</div></div>`;
     if (it.k === "text") return `<div class="cm agent"><div class="bubble">${md(it.text)}</div></div>`;
     if (it.k === "error") return `<div class="cm agent"><div class="bubble err">${esc(it.text)}</div></div>`;
@@ -246,7 +254,7 @@ window.ReiNetChat = (() => {
     input.addEventListener("input", grow);
     input.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); box.requestSubmit(); } });
     box.addEventListener("submit", (e) => { e.preventDefault(); send(input.value); });
-    $("#chatNew").addEventListener("click", () => { if (busy) return; st.items = []; st.transcript = []; save(ck, st); drawAll(); input.focus(); });
+    $("#chatNew").addEventListener("click", () => { if (busy) return; st.items = []; st.transcript = []; save(ck, st); /* the roadmap stays */ drawAll(); input.focus(); });
 
     // draft cards and idea chips: one delegated listener
     list.addEventListener("click", async (e) => {
@@ -311,6 +319,7 @@ window.ReiNetChat = (() => {
           if (owner) { Object.assign(owner.steps.find((s) => s.id === ev.id), { ok: ev.ok, ms: ev.ms }); redrawSteps(owner); }
         } else if (ev.t === "agent") { cur = { k: "peer", persona: ev.persona, pregunta: ev.pregunta, respuesta: ev.respuesta }; curEl = push(cur); waiting(true); }
         else if (ev.t === "draft") { cur = { k: "draft", draft: ev.draft }; curEl = push(cur); waiting(true); }
+        else if (ev.t === "roadmap") { cur = { k: "roadmap", roadmap: ev.roadmap, update: !!st.roadmap }; st.roadmap = ev.roadmap; curEl = push(cur); waiting(true); }
         else if (ev.t === "round") { cur = { k: "round", id: ev.id, ck, pregunta: ev.pregunta, personas: ev.personas || [], answers: {}, done: false }; curEl = push(cur); waiting(false); }
         else if (ev.t === "round_final") { const it = st.items.find((x) => x.k === "round" && x.id === ev.id); if (it) it.finalistas = ev.finalistas || []; }
         else if (ev.t === "round_answer") {
@@ -349,7 +358,7 @@ window.ReiNetChat = (() => {
         const tarjetas = ["reactivar", "conocer", "rutas"].flatMap((d) => ((f.barajas && f.barajas[d]) || []).filter((c) => c.persona).slice(0, 4).map((c) => ({
           baraja: d, nombre: c.persona.nombre, rol: c.persona.rol || undefined, empresa: c.persona.empresa || undefined, por_que: c.por_que || c.titular || undefined,
           simulado: c.persona.fuente === "dataset" ? true : undefined })));
-        const r = await api("/api/chat", { message: text, transcript: st.transcript, pid, perfil: perfilOf(pid), eventos, tarjetas, connectors: g ? { gmail: { access_token: g.access_token, email: g.email } } : {} });
+        const r = await api("/api/chat", { message: text, transcript: st.transcript, pid, perfil: perfilOf(pid), eventos, tarjetas, roadmap: st.roadmap || undefined, connectors: g ? { gmail: { access_token: g.access_token, email: g.email } } : {} });
         if (!r.ok || !r.body) {
           const j = await r.json().catch(() => ({}));
           handle({ t: "error", message: r.status === 401 ? "Tu sesión ha caducado. Vuelve a entrar para hablar con tu agente." : j.error || "El agente no está disponible ahora mismo." });

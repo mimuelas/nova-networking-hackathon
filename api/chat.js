@@ -6,6 +6,7 @@
 //   perfil       who the person is: { nombre, rol, empresa, ciudad, busca, aspira, como, ... }
 //   eventos      the Luma events the app is showing them this week: [{ nombre, inicio, lugar, url, encaje }]
 //   tarjetas     the people the app already proposes in their decks: [{ baraja, nombre, rol, empresa, por_que, simulado }]
+//   roadmap      the plan towards their goal the agent last proposed: { objetivo, pasos: [{ titulo, por_que, siguiente, hecho }] }
 //   connectors   the person's own Google access token for Gmail; used for this request only, never stored
 //
 // Events: {t:"text",d} text as it is written · {t:"tool",id,name,label} / {t:"tool_done",id,ok,ms} a tool call ·
@@ -47,6 +48,7 @@ export default async function handler(req, res) {
       perfil: body.perfil && typeof body.perfil === "object" ? body.perfil : {}, connectors, emit,
       eventos: Array.isArray(body.eventos) ? body.eventos.slice(0, 6) : [],
       tarjetas: Array.isArray(body.tarjetas) ? body.tarjetas.slice(0, 12) : [],
+      roadmap: body.roadmap && typeof body.roadmap === "object" && Array.isArray(body.roadmap.pasos) ? { objetivo: String(body.roadmap.objetivo || "").slice(0, 300), pasos: body.roadmap.pasos.slice(0, 4) } : null,
     }, messages);
     emit({ t: "done", transcript: messages, usage });
   } catch (e) {
