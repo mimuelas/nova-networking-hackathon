@@ -6,7 +6,7 @@
 import { getState, stateReady, telegram, telegramReady } from "./_connectors.js";
 
 // Links in a notice always point to the published app: Telegram refuses buttons to localhost.
-export const APP_URL = (process.env.REINET_PUBLIC_URL || "https://reinet-blond.vercel.app").replace(/\/$/, "") + "/app/";
+export const APP_URL = (process.env.REINET_PUBLIC_URL || "https://reinet-working.vercel.app").replace(/\/$/, "") + "/app/";
 
 // Service-role access to the REST API of Supabase (bypasses RLS: server only).
 export async function db(path, init = {}) {

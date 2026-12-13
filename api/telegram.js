@@ -73,7 +73,7 @@ async function handle(req, updateId, chatId, msg, text) {
     return telegramSay(chatId, `Listo${nombre ? `, ${nombre}` : ""}. Soy tu agente de ReiNet y ya puedes escribirme por aquí: a quién escribir hoy, qué sabe la sala de alguien, o que te prepare un mensaje. Yo preparo y tú envías.\n\nCon /nueva empiezo una conversación desde cero.`);
   }
   const owner = await findState("telegram", "chat_id", chatId);
-  if (!owner) return telegramSay(chatId, "Hola. Soy el agente de ReiNet, pero todavía no sé de quién. Abre ReiNet (reinet-blond.vercel.app), entra en Configuración › Herramientas y pulsa «Enlazar» en Telegram.");
+  if (!owner) return telegramSay(chatId, "Hola. Soy el agente de ReiNet, pero todavía no sé de quién. Abre ReiNet (reinet-working.vercel.app), entra en Configuración › Herramientas y pulsa «Enlazar» en Telegram.");
   if (start) return telegramSay(chatId, "Ya estamos enlazados. Escríbeme lo que necesites.");
   // Telegram delivers an update again if the answer takes long: each one is handled once.
   if (owner.value.last_update === updateId) return null;
