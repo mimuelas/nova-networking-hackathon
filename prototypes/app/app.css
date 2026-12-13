@@ -1023,10 +1023,13 @@ h1[tabindex="-1"]:focus, .sheet:focus { outline: none; }
 .set-t b { font-weight: 600; }
 .set-t span { margin-top: 2px; font-size: var(--fs-xs); color: var(--grey); }
 .set-logo, .set-ic { flex: none; width: 36px; height: 36px; border-radius: 12px; background: var(--alu-2); display: grid; place-items: center; }
-.set-logo img { width: 22px; height: 22px; object-fit: contain; }
-.set-ok { display: inline-flex; align-items: center; gap: var(--sp-1); font-size: var(--fs-xs); font-weight: 600; color: var(--ok-ink); }
-.set-tool { min-height: 36px; --ledge: 0px; border-color: var(--line); gap: var(--sp-1); }
-.set-tool.on { background: var(--ok-wash); color: var(--ok-ink); border-color: transparent; }
+.set-logo img { width: 22px; height: 22px; object-fit: contain; border-radius: 5px; } /* square logos (Nova, Shakers) get soft corners */
+/* Herramientas: every action in a row is the same flat pill, no border and no ledge (Conectar, Enlazar, Pronto, Reconectar);
+   connected reads the same everywhere: a green pill, whether it is a button (mock tools, Gmail, Telegram) or fixed (Claude, Nova, Shakers) */
+.set-card .key.sm { --ledge: 0px; min-height: 36px; padding: 0 var(--sp-4); gap: var(--sp-1); border-color: transparent; background: var(--alu-2); box-shadow: none; }
+.set-card .key.sm.on, .set-ok { background: var(--ok-wash); color: var(--ok-ink); }
+.set-card .key.sm svg, .set-ok svg { width: 14px; height: 14px; }
+.set-ok { flex: none; display: inline-flex; align-items: center; gap: var(--sp-1); min-height: 36px; padding: 0 var(--sp-4); border: 1.5px solid transparent; border-radius: var(--r-pill); font-size: var(--fs-sm); font-weight: 650; }
 .set-row.acct .avatar { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; flex: none; object-fit: cover; }
 .switch { appearance: none; flex: none; width: 46px; height: 28px; border-radius: 999px; background: var(--alu-0); position: relative; cursor: pointer; transition: background 0.25s var(--ease); }
 .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--surface); box-shadow: 0 1px 3px rgba(17, 17, 16, 0.2); transition: transform 0.3s var(--ease-glide); }
@@ -1268,8 +1271,6 @@ h1[tabindex="-1"]:focus, .sheet:focus { outline: none; }
 .ask-row span { flex: 1; }
 .ask-row i { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--orange); color: var(--ink); display: grid; place-items: center; }
 .set-real .set-row + .set-row, .set-real + .set-row { border-top: 1px solid var(--hair); }
-.set-real .key.sm { min-height: 36px; --ledge: 0px; border-color: var(--line); gap: var(--sp-1); }
-.set-real .key.sm.on { background: var(--ok-wash); color: var(--ok-ink); border-color: transparent; }
 @media (prefers-reduced-motion: reduce) { .bubble.wait span, .chat-steps .spin, .rd-head .spin, .rd-fit { animation: none; } .rd-row, .rd-head > .lu { transition: none; } }
 
 /* ---------- Live lookup of anyone (vivo.js) ---------- */

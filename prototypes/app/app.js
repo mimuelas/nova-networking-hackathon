@@ -1064,7 +1064,7 @@
 
   // ---------- 02a · connecting your tools, before the summary ----------
   // A short history that scrolls: each tool spins, turns into a check, and the next one rises.
-  const TOOLS = [["Claude", "Claude conectado"], ["Nova", "Nova conectado"], ["Shakers", "Shakers conectado"]];
+  const TOOLS = [["Claude", "Claude conectado", "tools/claude.png"], ["Nova", "Nova conectado", "tools/nova.png"], ["Shakers", "Shakers conectado", "tools/shakers.png"]];
   function viewReading(pid) {
     const f = feedOf(pid);
     if (!f) return redirect("#/entrar");
@@ -2030,7 +2030,7 @@
           <button class="set-row link" type="button" data-go="#/salir"><span class="set-ic">${lu("log-out", 18)}</span><span class="set-t">Cerrar sesión</span></button>
         </div></section>
         <section class="set-sec"><h2 class="sec-t">Herramientas</h2><div class="set-card" id="setTools">
-          ${TOOLS.map(([t]) => `<div class="set-row"><span class="set-logo">${lu("plug", 18)}</span><span class="set-t">${esc(t)}</span><span class="set-ok">${CHECK} Conectado</span></div>`).join("")}
+          ${TOOLS.map(([t, , img]) => `<div class="set-row"><span class="set-logo"><img src="${img}" alt="" width="22" height="22"></span><span class="set-t">${esc(t)}</span><span class="set-ok">${CHECK} Conectado</span></div>`).join("")}
           ${MORE_TOOLS.concat(EXTRA_TOOLS).map(toolRow).join("")}
         </div></section>
         ${pid === "EMPRESA" ? "" : `<section class="set-sec"><h2 class="sec-t">Lo que buscas</h2><div class="set-card">
