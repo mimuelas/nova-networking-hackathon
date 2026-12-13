@@ -18,6 +18,7 @@ server only, never in the browser. Needs SUPABASE_URL and SUPABASE_SERVICE_ROLE_
 import json
 import os
 import re
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -266,3 +267,39 @@ def cuenta_de(token):
 def enlazar_cuenta(cuenta_id, persona_id):
     """Link an account to a person (after a live lookup created the person): the app then opens that profile."""
     return _rest("PATCH", "accounts", {"id": f"eq.{cuenta_id}"}, {"app_pid": persona_id}, "return=representation")
+
+
+def _vigente(url):
+    """False once the LinkedIn photo address is past its own expiry (its `e=` parameter, in seconds)."""
+    m = re.search(r"[?&]e=(\d{9,11})", url or "")
+    return not m or int(m.group(1)) > time.time() + 3600
+
+
+def fotos_guardadas(slugs):
+    """{slug: photo url} for the slugs already in `photos` whose address has not expired."""
+    slugs = sorted({s for s in slugs if s})
+    if not slugs:
+        return {}
+    rows = _rest("GET", "photos", {"slug": f"in.({','.join(_quoted(s) for s in slugs)})", "select": "slug,url"}) or []
+    return {r["slug"]: r["url"] for r in rows if _vigente(r["url"])}
+
+
+def guardar_fotos(fotos):
+    """Keeps {slug: photo url} in `photos`, replacing older reads."""
+    rows = [{"slug": s, "url": u, "read_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())} for s, u in fotos.items() if s and u]
+    if rows:
+        _rest("POST", "photos", {"on_conflict": "slug"}, rows, "resolution=merge-duplicates,return=minimal")
+    return len(rows)
+
+
+def fotos_de(urls):
+    """{url as given: photo} for LinkedIn links whose photo is already kept. Never raises: without Supabase, or if it
+    fails, the list just goes without faces and the app reads them as before."""
+    try:
+        if not conectado():
+            return {}
+        por = {u: linkedin_slug(u) for u in urls if u}
+        hay = fotos_guardadas(por.values())
+        return {u: hay[s] for u, s in por.items() if s in hay}
+    except Exception:  # noqa: BLE001 - a cache miss must never break a search
+        return {}
